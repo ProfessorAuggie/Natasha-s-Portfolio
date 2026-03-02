@@ -115,9 +115,9 @@
       body.hovering .custom-cursor-follower {
         width: 60px;
         height: 60px;
-        background-color: rgba(139, 92, 246, 0.1); /* violet-500 */
+        background-color: rgba(139, 92, 246, 0.15); /* violet-500 */
         border-color: #8b5cf6;
-        backdrop-filter: blur(2px);
+        /* Removed backdrop-filter to ensure text beneath remains perfectly sharp */
       }
     }
 
@@ -252,10 +252,10 @@
         
         <h2 class="text-3xl md:text-5xl font-display font-bold text-slate-600 dark:text-slate-400 mb-8 leading-tight max-w-4xl">
           I craft strategies that <br class="md:hidden" />
-          <span class="rotating-text text-transparent bg-clip-text bg-gradient-to-r from-violet-600 to-fuchsia-500 dark:from-violet-400 dark:to-fuchsia-400">
-            <span class="active">connect.</span>
-            <span>engage.</span>
-            <span>drive growth.</span>
+          <span class="rotating-text inline-block align-top">
+            <span class="active text-transparent bg-clip-text bg-gradient-to-r from-violet-600 to-fuchsia-500 dark:from-violet-400 dark:to-fuchsia-400">connect.</span>
+            <span class="text-transparent bg-clip-text bg-gradient-to-r from-violet-600 to-fuchsia-500 dark:from-violet-400 dark:to-fuchsia-400">engage.</span>
+            <span class="text-transparent bg-clip-text bg-gradient-to-r from-violet-600 to-fuchsia-500 dark:from-violet-400 dark:to-fuchsia-400">drive growth.</span>
           </span>
         </h2>
         
