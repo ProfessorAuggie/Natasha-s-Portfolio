@@ -527,16 +527,28 @@
                 </a>
               </div>
 
-              <!-- Instagram Screenshots Gallery -->
-              <div class="pt-6 border-t border-slate-200/50 dark:border-slate-800/50">
+              <!-- Instagram Screenshots Gallery Slider -->
+              <div class="pt-6 border-t border-slate-200/50 dark:border-slate-800/50 relative group/slider">
                 <p class="uppercase tracking-widest text-[10px] font-bold text-slate-400 dark:text-slate-500 mb-4">Instagram Visuals & Content</p>
-                <div class="flex gap-4 overflow-x-auto pb-4 snap-x hide-scrollbar w-full items-center">
-                   <img src="Orvana 1.jpeg" alt="Orvana Content 1" class="h-48 sm:h-64 w-auto rounded-xl shadow-sm snap-start hover:scale-[1.02] transition-transform object-contain bg-slate-100 dark:bg-slate-800/50 border border-slate-200/50 dark:border-slate-700/50" onerror="this.style.display='none'">
-                   <img src="Orvana 2.jpeg" alt="Orvana Content 2" class="h-48 sm:h-64 w-auto rounded-xl shadow-sm snap-start hover:scale-[1.02] transition-transform object-contain bg-slate-100 dark:bg-slate-800/50 border border-slate-200/50 dark:border-slate-700/50" onerror="this.style.display='none'">
-                   <img src="Orvana 3.jpeg" alt="Orvana Content 3" class="h-48 sm:h-64 w-auto rounded-xl shadow-sm snap-start hover:scale-[1.02] transition-transform object-contain bg-slate-100 dark:bg-slate-800/50 border border-slate-200/50 dark:border-slate-700/50" onerror="this.style.display='none'">
-                   <img src="Orvana 4.PNG" alt="Orvana Content 4" class="h-48 sm:h-64 w-auto rounded-xl shadow-sm snap-start hover:scale-[1.02] transition-transform object-contain bg-slate-100 dark:bg-slate-800/50 border border-slate-200/50 dark:border-slate-700/50" onerror="this.style.display='none'">
-                   <img src="Orvana 5.PNG" alt="Orvana Content 5" class="h-48 sm:h-64 w-auto rounded-xl shadow-sm snap-start hover:scale-[1.02] transition-transform object-contain bg-slate-100 dark:bg-slate-800/50 border border-slate-200/50 dark:border-slate-700/50" onerror="this.style.display='none'">
+                
+                <!-- Left Navigation Arrow -->
+                <button id="slider-left" class="absolute left-0 top-[60%] -translate-y-1/2 -translate-x-4 z-20 bg-white dark:bg-slate-800 p-2 rounded-full shadow-lg text-slate-600 dark:text-slate-300 opacity-0 group-hover/slider:opacity-100 transition-opacity hover:text-fuchsia-500 focus:outline-none hidden sm:flex border border-slate-200 dark:border-slate-700" aria-label="Previous image">
+                  <i data-lucide="chevron-left" class="w-5 h-5"></i>
+                </button>
+
+                <!-- Scroll Container -->
+                <div id="slider-container" class="flex gap-4 overflow-x-auto pb-4 snap-x snap-mandatory hide-scrollbar w-full items-center scroll-smooth">
+                   <img src="Orvana 1.jpeg" alt="Orvana Content 1" class="h-48 sm:h-64 w-auto rounded-xl shadow-sm snap-center hover:scale-[1.02] transition-transform object-contain bg-slate-100 dark:bg-slate-800/50 border border-slate-200/50 dark:border-slate-700/50 shrink-0" onerror="this.style.display='none'">
+                   <img src="Orvana 2.jpeg" alt="Orvana Content 2" class="h-48 sm:h-64 w-auto rounded-xl shadow-sm snap-center hover:scale-[1.02] transition-transform object-contain bg-slate-100 dark:bg-slate-800/50 border border-slate-200/50 dark:border-slate-700/50 shrink-0" onerror="this.style.display='none'">
+                   <img src="Orvana 3.jpeg" alt="Orvana Content 3" class="h-48 sm:h-64 w-auto rounded-xl shadow-sm snap-center hover:scale-[1.02] transition-transform object-contain bg-slate-100 dark:bg-slate-800/50 border border-slate-200/50 dark:border-slate-700/50 shrink-0" onerror="this.style.display='none'">
+                   <img src="Orvana 4.PNG" alt="Orvana Content 4" class="h-48 sm:h-64 w-auto rounded-xl shadow-sm snap-center hover:scale-[1.02] transition-transform object-contain bg-slate-100 dark:bg-slate-800/50 border border-slate-200/50 dark:border-slate-700/50 shrink-0" onerror="this.style.display='none'">
+                   <img src="Orvana 5.PNG" alt="Orvana Content 5" class="h-48 sm:h-64 w-auto rounded-xl shadow-sm snap-center hover:scale-[1.02] transition-transform object-contain bg-slate-100 dark:bg-slate-800/50 border border-slate-200/50 dark:border-slate-700/50 shrink-0" onerror="this.style.display='none'">
                 </div>
+
+                <!-- Right Navigation Arrow -->
+                <button id="slider-right" class="absolute right-0 top-[60%] -translate-y-1/2 translate-x-4 z-20 bg-white dark:bg-slate-800 p-2 rounded-full shadow-lg text-slate-600 dark:text-slate-300 opacity-0 group-hover/slider:opacity-100 transition-opacity hover:text-fuchsia-500 focus:outline-none hidden sm:flex border border-slate-200 dark:border-slate-700" aria-label="Next image">
+                  <i data-lucide="chevron-right" class="w-5 h-5"></i>
+                </button>
               </div>
 
             </div>
@@ -722,6 +734,55 @@
           document.body.classList.remove('hovering');
         });
       });
+    }
+
+    // Instagram Gallery Slider Logic
+    const sliderContainer = document.getElementById('slider-container');
+    const sliderLeft = document.getElementById('slider-left');
+    const sliderRight = document.getElementById('slider-right');
+    
+    if (sliderContainer && sliderLeft && sliderRight) {
+      const scrollAmount = 300; // Scroll by 300px on click
+      
+      // Manual Controls
+      sliderLeft.addEventListener('click', () => {
+        sliderContainer.scrollBy({ left: -scrollAmount, behavior: 'smooth' });
+      });
+      
+      sliderRight.addEventListener('click', () => {
+        sliderContainer.scrollBy({ left: scrollAmount, behavior: 'smooth' });
+      });
+
+      // Auto Slide Logic
+      let autoSlideInterval;
+      
+      const startAutoSlide = () => {
+        autoSlideInterval = setInterval(() => {
+          // If we are at the end of the scroll container, reset to 0
+          if (sliderContainer.scrollLeft + sliderContainer.clientWidth >= sliderContainer.scrollWidth - 10) {
+            sliderContainer.scrollTo({ left: 0, behavior: 'smooth' });
+          } else {
+            // Otherwise keep scrolling right
+            sliderContainer.scrollBy({ left: scrollAmount, behavior: 'smooth' });
+          }
+        }, 3000); // Slides every 3 seconds
+      };
+
+      const stopAutoSlide = () => {
+        clearInterval(autoSlideInterval);
+      };
+
+      // Start the autoplay immediately
+      startAutoSlide();
+
+      // Pause autoplay when hovering over the slider container area
+      const sliderWrapper = sliderContainer.parentElement;
+      sliderWrapper.addEventListener('mouseenter', stopAutoSlide);
+      sliderWrapper.addEventListener('mouseleave', startAutoSlide);
+      
+      // Pause autoplay when touching/swiping on mobile
+      sliderContainer.addEventListener('touchstart', stopAutoSlide);
+      sliderContainer.addEventListener('touchend', startAutoSlide);
     }
   </script>
 </body>
