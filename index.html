@@ -117,7 +117,6 @@
         height: 60px;
         background-color: rgba(139, 92, 246, 0.15); /* violet-500 */
         border-color: #8b5cf6;
-        /* Removed backdrop-filter to ensure text beneath remains perfectly sharp */
       }
     }
 
@@ -148,6 +147,15 @@
     
     .animation-delay-2000 { animation-delay: 2s; }
     .animation-delay-4000 { animation-delay: 4s; }
+
+    /* Hide Scrollbar for Horizontal Gallery */
+    .hide-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .hide-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
   </style>
 </head>
 <body class="bg-bgLight dark:bg-bgDark text-slate-600 dark:text-slate-300 font-sans min-h-screen flex flex-col relative overflow-x-hidden transition-colors duration-300">
@@ -260,7 +268,8 @@
         </h2>
         
         <p class="max-w-xl text-slate-500 dark:text-slate-400 text-lg leading-relaxed mb-10 transition-colors duration-300">
-          A creative and curious marketing enthusiast who enjoys brainstorming bold concepts and transforming them into engaging campaigns backed by strong market research and consumer insights.
+          Hi! I’m an MBA in Marketing who lives for bold ideas and scroll-stopping campaigns. I love dreaming up fresh concepts that spark curiosity, spark conversations, and make brands unforgettable.<br/><br/>
+          Think big. Think creative. Think impact — that’s my vibe. Let’s build something amazing.
         </p>
         
         <div class="flex flex-wrap gap-4">
@@ -472,8 +481,8 @@
                 <span class="px-3 py-1 bg-violet-50 dark:bg-violet-900/20 text-violet-700 dark:text-violet-300 rounded-lg text-xs font-bold border border-violet-100 dark:border-violet-800/30">Notion & Canva</span>
               </div>
               <div>
-                <a href="Nykaa mock campaign idea.pptx" target="_blank" rel="noopener noreferrer" class="interactive-element inline-flex items-center text-slate-900 dark:text-white font-bold hover:text-violet-600 dark:hover:text-violet-400 transition-colors">
-                  View Pitch Deck <i data-lucide="arrow-up-right" class="ml-1 w-5 h-5 group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform"></i>
+                <a href="Nykaa mock campaign idea.pptx" target="_blank" rel="noopener noreferrer" class="interactive-element inline-flex items-center text-slate-900 dark:text-white font-bold hover:text-violet-600 dark:hover:text-violet-400 transition-colors group/btn">
+                  View Pitch Deck <i data-lucide="arrow-up-right" class="ml-1 w-5 h-5 group-hover/btn:translate-x-1 group-hover/btn:-translate-y-1 transition-transform"></i>
                 </a>
               </div>
             </div>
@@ -508,11 +517,28 @@
                 <span class="px-3 py-1 bg-fuchsia-50 dark:bg-fuchsia-900/20 text-fuchsia-700 dark:text-fuchsia-300 rounded-lg text-xs font-bold border border-fuchsia-100 dark:border-fuchsia-800/30">Content Strategy</span>
                 <span class="px-3 py-1 bg-fuchsia-50 dark:bg-fuchsia-900/20 text-fuchsia-700 dark:text-fuchsia-300 rounded-lg text-xs font-bold border border-fuchsia-100 dark:border-fuchsia-800/30">Instagram Marketing</span>
               </div>
-              <div>
-                <a href="https://orvanacollection.com/" target="_blank" rel="noopener noreferrer" class="interactive-element inline-flex items-center text-slate-900 dark:text-white font-bold hover:text-fuchsia-600 dark:hover:text-fuchsia-400 transition-colors">
-                  Visit Live Site <i data-lucide="arrow-up-right" class="ml-1 w-5 h-5 group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform"></i>
+              
+              <div class="flex flex-wrap gap-6 items-center mb-8">
+                <a href="https://orvanacollection.com/" target="_blank" rel="noopener noreferrer" class="interactive-element inline-flex items-center text-slate-900 dark:text-white font-bold hover:text-fuchsia-600 dark:hover:text-fuchsia-400 transition-colors group/link">
+                  Visit Live Site <i data-lucide="arrow-up-right" class="ml-1 w-5 h-5 group-hover/link:translate-x-1 group-hover/link:-translate-y-1 transition-transform"></i>
+                </a>
+                <a href="https://www.instagram.com/orvanacollection/" target="_blank" rel="noopener noreferrer" class="interactive-element inline-flex items-center text-slate-900 dark:text-white font-bold hover:text-fuchsia-600 dark:hover:text-fuchsia-400 transition-colors group/link">
+                  Instagram <i data-lucide="instagram" class="ml-1.5 w-4 h-4 group-hover/link:scale-110 transition-transform"></i>
                 </a>
               </div>
+
+              <!-- Instagram Screenshots Gallery -->
+              <div class="pt-6 border-t border-slate-200/50 dark:border-slate-800/50">
+                <p class="uppercase tracking-widest text-[10px] font-bold text-slate-400 dark:text-slate-500 mb-4">Instagram Visuals & Content</p>
+                <div class="flex gap-4 overflow-x-auto pb-2 snap-x hide-scrollbar w-full">
+                   <img src="Orvana 1.jpeg" alt="Orvana Instagram Content 1" class="h-40 sm:h-56 w-auto rounded-xl shadow-sm snap-start hover:-translate-y-1 transition-transform object-cover border border-slate-200/50 dark:border-slate-700/50" onerror="this.style.display='none'">
+                   <img src="Orvana 2.jpeg" alt="Orvana Instagram Content 2" class="h-40 sm:h-56 w-auto rounded-xl shadow-sm snap-start hover:-translate-y-1 transition-transform object-cover border border-slate-200/50 dark:border-slate-700/50" onerror="this.style.display='none'">
+                   <img src="Orvana 3.jpeg" alt="Orvana Instagram Content 3" class="h-40 sm:h-56 w-auto rounded-xl shadow-sm snap-start hover:-translate-y-1 transition-transform object-cover border border-slate-200/50 dark:border-slate-700/50" onerror="this.style.display='none'">
+                   <img src="Orvana 4.PNG" alt="Orvana Instagram Content 4" class="h-40 sm:h-56 w-auto rounded-xl shadow-sm snap-start hover:-translate-y-1 transition-transform object-cover border border-slate-200/50 dark:border-slate-700/50" onerror="this.style.display='none'">
+                   <img src="Orvana 5.PNG" alt="Orvana Instagram Content 5" class="h-40 sm:h-56 w-auto rounded-xl shadow-sm snap-start hover:-translate-y-1 transition-transform object-cover border border-slate-200/50 dark:border-slate-700/50" onerror="this.style.display='none'">
+                </div>
+              </div>
+
             </div>
           </div>
         </div>
