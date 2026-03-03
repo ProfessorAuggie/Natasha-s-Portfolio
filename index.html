@@ -2,7 +2,7 @@
 <html lang="en" class="scroll-smooth overflow-x-hidden">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
   <title>Natasha Pandey | Marketing Professional</title>
   
   <!-- Google Fonts for a Premium, Tech-Forward Vibe -->
@@ -57,6 +57,12 @@
   </script>
 
   <style>
+    /* Strict layout constraint to prevent gaps on mobile desktop mode */
+    html, body {
+      max-width: 100vw;
+      overflow-x: hidden;
+    }
+
     /* Custom Selection Color (Fuchsia) */
     ::selection {
       background-color: #e879f9; /* fuchsia-400 */
@@ -152,7 +158,7 @@
     }
   </style>
 </head>
-<body class="bg-bgLight dark:bg-bgDark text-slate-600 dark:text-slate-300 font-sans min-h-screen flex flex-col relative overflow-x-hidden transition-colors duration-300">
+<body class="bg-bgLight dark:bg-bgDark text-slate-600 dark:text-slate-300 font-sans min-h-screen flex flex-col relative transition-colors duration-300 w-full overflow-x-hidden">
 
   <!-- Custom Cursor Elements -->
   <div class="custom-cursor hidden md:block"></div>
@@ -238,44 +244,70 @@
     <div class="w-px h-24 bg-gradient-to-t from-slate-300 dark:from-slate-800 to-transparent mt-24"></div>
   </div>
 
-  <main class="flex-1">
+  <main class="flex-1 w-full overflow-hidden">
     
     <!-- Hero Section -->
-    <section class="min-h-screen flex flex-col justify-center px-6 max-w-6xl mx-auto pt-20">
-      <div class="reveal">
-        <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/50 dark:bg-slate-900/50 border border-slate-200/50 dark:border-slate-800/50 backdrop-blur-md mb-6 shadow-sm">
-          <span class="w-2 h-2 rounded-full bg-violet-500 animate-pulse"></span>
-          <p class="uppercase tracking-widest text-xs font-bold text-slate-600 dark:text-slate-300">Available for new roles</p>
+    <section class="min-h-screen flex items-center px-6 max-w-6xl mx-auto pt-24 pb-12">
+      <div class="flex flex-col-reverse md:flex-row items-center justify-between gap-12 lg:gap-20 w-full">
+        
+        <!-- Text Content -->
+        <div class="w-full md:w-3/5 reveal">
+          <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/50 dark:bg-slate-900/50 border border-slate-200/50 dark:border-slate-800/50 backdrop-blur-md mb-6 shadow-sm">
+            <span class="w-2 h-2 rounded-full bg-violet-500 animate-pulse"></span>
+            <p class="uppercase tracking-widest text-xs font-bold text-slate-600 dark:text-slate-300">Available for new roles</p>
+          </div>
+          
+          <h1 class="text-5xl sm:text-6xl md:text-[5.5rem] lg:text-[7rem] font-display font-extrabold text-slate-900 dark:text-white mb-4 tracking-tighter leading-[1.1] transition-colors duration-300">
+            Natasha Pandey.
+          </h1>
+          
+          <h2 class="text-3xl md:text-4xl lg:text-5xl font-display font-bold text-slate-600 dark:text-slate-400 mb-8 leading-tight max-w-4xl">
+            I craft strategies that <br class="md:hidden" />
+            <!-- Fixed Container for Rotating Text prevents layout jumping on mobile -->
+            <span class="rotating-text relative inline-block align-bottom w-[200px] sm:w-[260px] lg:w-[380px] h-[1.2em]">
+              <span class="active text-transparent bg-clip-text bg-gradient-to-r from-violet-600 to-fuchsia-500 dark:from-violet-400 dark:to-fuchsia-400">connect.</span>
+              <span class="text-transparent bg-clip-text bg-gradient-to-r from-violet-600 to-fuchsia-500 dark:from-violet-400 dark:to-fuchsia-400">engage.</span>
+              <span class="text-transparent bg-clip-text bg-gradient-to-r from-violet-600 to-fuchsia-500 dark:from-violet-400 dark:to-fuchsia-400">drive growth.</span>
+            </span>
+          </h2>
+          
+          <p class="max-w-xl text-slate-500 dark:text-slate-400 text-lg leading-relaxed mb-10 transition-colors duration-300">
+            Hi! I’m an MBA in Marketing who lives for bold ideas and scroll-stopping campaigns. I love dreaming up fresh concepts that spark curiosity, spark conversations, and make brands unforgettable.<br/><br/>
+            Think big. Think creative. Think impact — that’s my vibe. Let’s build something amazing.
+          </p>
+          
+          <div class="flex flex-wrap gap-4">
+            <a href="#projects" class="interactive-element inline-flex items-center px-8 py-4 bg-slate-900 dark:bg-white text-white dark:text-slate-900 font-bold rounded-full shadow-xl shadow-violet-500/10 hover:shadow-violet-500/30 hover:-translate-y-1 transition-all duration-300">
+              Explore Work
+              <i data-lucide="arrow-down-right" class="ml-2 w-5 h-5"></i>
+            </a>
+            <a href="#about" class="interactive-element inline-flex items-center px-8 py-4 bg-white/50 dark:bg-slate-900/50 text-slate-900 dark:text-white backdrop-blur-md border border-slate-200 dark:border-slate-800 font-bold rounded-full hover:bg-white dark:hover:bg-slate-800 transition-all duration-300">
+              About Me
+            </a>
+          </div>
         </div>
-        
-        <h1 class="text-5xl sm:text-6xl md:text-[7rem] font-display font-extrabold text-slate-900 dark:text-white mb-4 tracking-tighter leading-[1.1] transition-colors duration-300">
-          Natasha Pandey.
-        </h1>
-        
-        <h2 class="text-3xl md:text-5xl font-display font-bold text-slate-600 dark:text-slate-400 mb-8 leading-tight max-w-4xl">
-          I craft strategies that <br class="md:hidden" />
-          <!-- Fixed Container for Rotating Text prevents layout jumping on mobile -->
-          <span class="rotating-text relative inline-block align-bottom w-[220px] sm:w-[260px] md:w-[380px] h-[1.2em]">
-            <span class="active text-transparent bg-clip-text bg-gradient-to-r from-violet-600 to-fuchsia-500 dark:from-violet-400 dark:to-fuchsia-400">connect.</span>
-            <span class="text-transparent bg-clip-text bg-gradient-to-r from-violet-600 to-fuchsia-500 dark:from-violet-400 dark:to-fuchsia-400">engage.</span>
-            <span class="text-transparent bg-clip-text bg-gradient-to-r from-violet-600 to-fuchsia-500 dark:from-violet-400 dark:to-fuchsia-400">drive growth.</span>
-          </span>
-        </h2>
-        
-        <p class="max-w-xl text-slate-500 dark:text-slate-400 text-lg leading-relaxed mb-10 transition-colors duration-300">
-          Hi! I’m an MBA in Marketing who lives for bold ideas and scroll-stopping campaigns. I love dreaming up fresh concepts that spark curiosity, spark conversations, and make brands unforgettable.<br/><br/>
-          Think big. Think creative. Think impact — that’s my vibe. Let’s build something amazing.
-        </p>
-        
-        <div class="flex flex-wrap gap-4">
-          <a href="#projects" class="interactive-element inline-flex items-center px-8 py-4 bg-slate-900 dark:bg-white text-white dark:text-slate-900 font-bold rounded-full shadow-xl shadow-violet-500/10 hover:shadow-violet-500/30 hover:-translate-y-1 transition-all duration-300">
-            Explore Work
-            <i data-lucide="arrow-down-right" class="ml-2 w-5 h-5"></i>
-          </a>
-          <a href="#about" class="interactive-element inline-flex items-center px-8 py-4 bg-white/50 dark:bg-slate-900/50 text-slate-900 dark:text-white backdrop-blur-md border border-slate-200 dark:border-slate-800 font-bold rounded-full hover:bg-white dark:hover:bg-slate-800 transition-all duration-300">
-            About Me
-          </a>
+
+        <!-- Photo Content -->
+        <div class="w-full md:w-2/5 flex justify-center md:justify-end reveal">
+          <div class="relative w-64 h-64 sm:w-72 sm:h-72 md:w-80 md:h-80 lg:w-[400px] lg:h-[400px] group">
+            <!-- Glow Background -->
+            <div class="absolute inset-0 bg-gradient-to-tr from-violet-500 to-fuchsia-500 rounded-full blur-3xl opacity-30 group-hover:opacity-50 transition-opacity duration-700 animate-pulse"></div>
+            <!-- Image Container -->
+            <div class="relative w-full h-full rounded-full border-4 border-white/30 dark:border-slate-800/80 shadow-2xl overflow-hidden interactive-element">
+              <img 
+                src="profile.jpeg" 
+                alt="Natasha Pandey" 
+                class="object-cover w-full h-full group-hover:scale-105 transition-transform duration-700"
+                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+              />
+              <div class="hidden absolute inset-0 bg-slate-100 dark:bg-slate-900 flex-col items-center justify-center text-slate-400 dark:text-slate-500 font-sans transition-colors duration-300">
+                 <i data-lucide="image" class="w-10 h-10 mb-2 text-violet-400 dark:text-violet-600"></i>
+                 <span class="text-sm uppercase tracking-widest font-bold text-center px-4">profile.jpeg</span>
+              </div>
+            </div>
+          </div>
         </div>
+
       </div>
     </section>
 
@@ -286,40 +318,23 @@
         <div class="ml-8 w-full h-px bg-slate-200 dark:bg-slate-800 transition-colors duration-300"></div>
       </div>
       
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 auto-rows-[minmax(180px,auto)]">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
         
-        <!-- Bio Box -->
-        <div class="md:col-span-2 md:row-span-2 bg-white/60 dark:bg-slate-900/60 backdrop-blur-xl border border-slate-200/50 dark:border-slate-800/50 rounded-3xl p-8 lg:p-10 shadow-sm hover:shadow-md transition-shadow">
+        <!-- Bio Box (Full Width across the grid) -->
+        <div class="md:col-span-3 bg-white/60 dark:bg-slate-900/60 backdrop-blur-xl border border-slate-200/50 dark:border-slate-800/50 rounded-3xl p-8 lg:p-10 shadow-sm hover:shadow-md transition-shadow">
           <div class="w-12 h-12 bg-violet-100 dark:bg-violet-900/30 text-violet-600 dark:text-violet-400 rounded-2xl flex items-center justify-center mb-6">
             <i data-lucide="user" class="w-6 h-6"></i>
           </div>
           <h3 class="text-2xl font-display font-bold text-slate-900 dark:text-white mb-4">The Marketer Behind the Strategies</h3>
-          <p class="text-slate-600 dark:text-slate-300 leading-relaxed mb-4">
+          <p class="text-slate-600 dark:text-slate-300 leading-relaxed mb-4 max-w-4xl">
             Hi! I’m an MBA in Marketing from Chandigarh University who lives for bold ideas and scroll-stopping campaigns. I love dreaming up fresh concepts that spark curiosity, spark conversations, and make brands unforgettable.
           </p>
-          <p class="text-slate-600 dark:text-slate-300 leading-relaxed mb-6">
+          <p class="text-slate-600 dark:text-slate-300 leading-relaxed mb-6 max-w-4xl">
             Outside of core marketing, I've honed my leadership and organizational skills by serving as Finance Coordinator & Outreach for C Square Club and Secretary for the Coding Ninjas Student Chapter.
           </p>
           <p class="text-slate-900 dark:text-white leading-relaxed font-bold text-lg">
             Think big. Think creative. Think impact — that’s my vibe. Let’s build something amazing.
           </p>
-        </div>
-        
-        <!-- Photo Box -->
-        <div class="md:col-span-1 md:row-span-2 relative group rounded-3xl overflow-hidden border border-slate-200/50 dark:border-slate-800/50 shadow-sm min-h-[300px] md:min-h-0">
-          <div class="absolute inset-0 bg-gradient-to-t from-slate-900/80 to-transparent z-10 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-6">
-            <p class="text-white font-display font-bold">Always brainstorming. 💡</p>
-          </div>
-          <img 
-            src="profile.jpeg" 
-            alt="Natasha Pandey" 
-            class="object-cover w-full h-full group-hover:scale-105 transition-transform duration-700"
-            onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
-          />
-          <div class="hidden absolute inset-0 bg-slate-100 dark:bg-slate-900 flex-col items-center justify-center text-slate-400 dark:text-slate-500 font-sans transition-colors duration-300">
-             <i data-lucide="image" class="w-10 h-10 mb-2 text-violet-400 dark:text-violet-600"></i>
-             <span class="text-sm uppercase tracking-widest font-bold">profile.jpeg</span>
-          </div>
         </div>
 
         <!-- Skills Box 1 -->
@@ -506,7 +521,7 @@
             </div>
             
             <!-- Content Area -->
-            <div class="w-full md:w-7/12 p-6 sm:p-8 md:p-12 flex flex-col justify-center relative z-10">
+            <div class="w-full md:w-7/12 p-6 sm:p-8 md:p-12 flex flex-col justify-center relative z-10 w-full overflow-hidden">
               <div class="flex items-center gap-3 mb-4">
                 <span class="w-8 h-px bg-fuchsia-500"></span>
                 <p class="uppercase tracking-widest text-xs font-bold text-fuchsia-600 dark:text-fuchsia-400">E-commerce & Strategy</p>
@@ -534,8 +549,8 @@
               <div class="pt-6 border-t border-slate-200/50 dark:border-slate-800/50 relative group/slider">
                 <p class="uppercase tracking-widest text-[10px] font-bold text-slate-400 dark:text-slate-500 mb-4">Instagram Visuals & Content <span class="normal-case opacity-70 font-normal ml-1">(Click to expand)</span></p>
                 
-                <!-- Left Navigation Arrow -->
-                <button id="slider-left" class="absolute left-0 top-[60%] -translate-y-1/2 -translate-x-4 z-20 bg-white dark:bg-slate-800 p-2 rounded-full shadow-lg text-slate-600 dark:text-slate-300 opacity-0 group-hover/slider:opacity-100 transition-opacity hover:text-fuchsia-500 focus:outline-none hidden sm:flex border border-slate-200 dark:border-slate-700" aria-label="Previous image">
+                <!-- Left Navigation Arrow (Fixed positioning inside bounds) -->
+                <button id="slider-left" class="absolute left-2 top-[60%] -translate-y-1/2 z-20 bg-white dark:bg-slate-800 p-2 rounded-full shadow-lg text-slate-600 dark:text-slate-300 opacity-0 group-hover/slider:opacity-100 transition-opacity hover:text-fuchsia-500 focus:outline-none hidden sm:flex border border-slate-200 dark:border-slate-700" aria-label="Previous image">
                   <i data-lucide="chevron-left" class="w-5 h-5"></i>
                 </button>
 
@@ -548,8 +563,8 @@
                    <img src="Orvana 5.PNG" alt="Orvana Content 5" onclick="openModal(this.src, this.alt)" class="interactive-element cursor-pointer h-56 sm:h-72 w-auto max-w-[85vw] md:max-w-none rounded-xl shadow-sm snap-center hover:scale-[1.02] transition-transform object-contain bg-slate-100 dark:bg-slate-800/50 border border-slate-200/50 dark:border-slate-700/50 shrink-0" onerror="this.style.display='none'">
                 </div>
 
-                <!-- Right Navigation Arrow -->
-                <button id="slider-right" class="absolute right-0 top-[60%] -translate-y-1/2 translate-x-4 z-20 bg-white dark:bg-slate-800 p-2 rounded-full shadow-lg text-slate-600 dark:text-slate-300 opacity-0 group-hover/slider:opacity-100 transition-opacity hover:text-fuchsia-500 focus:outline-none hidden sm:flex border border-slate-200 dark:border-slate-700" aria-label="Next image">
+                <!-- Right Navigation Arrow (Fixed positioning inside bounds) -->
+                <button id="slider-right" class="absolute right-2 top-[60%] -translate-y-1/2 z-20 bg-white dark:bg-slate-800 p-2 rounded-full shadow-lg text-slate-600 dark:text-slate-300 opacity-0 group-hover/slider:opacity-100 transition-opacity hover:text-fuchsia-500 focus:outline-none hidden sm:flex border border-slate-200 dark:border-slate-700" aria-label="Next image">
                   <i data-lucide="chevron-right" class="w-5 h-5"></i>
                 </button>
               </div>
