@@ -495,8 +495,14 @@
           
           <div class="flex flex-col md:flex-row-reverse">
             <!-- Image Area -->
-            <div class="w-full md:w-5/12 relative aspect-video md:aspect-auto overflow-hidden bg-slate-100 dark:bg-slate-800/50 border-b md:border-b-0 md:border-l border-slate-200/50 dark:border-slate-800/50 flex items-center justify-center">
-               <div class="flex flex-col items-center text-fuchsia-400 dark:text-fuchsia-500/80 group-hover:scale-110 group-hover:text-fuchsia-500 transition-all duration-700">
+            <div class="w-full md:w-5/12 relative aspect-video md:aspect-auto overflow-hidden bg-slate-100 dark:bg-slate-800/50 border-b md:border-b-0 md:border-l border-slate-200/50 dark:border-slate-800/50 flex items-center justify-center group/img">
+               <img 
+                 src="Orvana Logo.jpeg" 
+                 alt="Orvana Collection Logo" 
+                 class="object-contain p-8 w-full h-full absolute inset-0 group-hover:scale-105 transition-transform duration-700 z-10"
+                 onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+               />
+               <div class="hidden absolute inset-0 flex flex-col items-center justify-center text-fuchsia-400 dark:text-fuchsia-500/80 transition-all duration-700">
                   <i data-lucide="shopping-bag" class="w-16 h-16 mb-4 drop-shadow-lg"></i>
                   <span class="font-display font-bold text-xl tracking-tight">Shopify Storefront</span>
                </div>
