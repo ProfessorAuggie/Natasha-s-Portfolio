@@ -214,7 +214,7 @@
     </div>
 
     <!-- Mobile Nav Overlay -->
-    <div id="mobile-menu" class="hidden md:hidden absolute top-full left-0 w-full bg-white/95 dark:bg-slate-950/95 backdrop-blur-2xl shadow-2xl border-t border-slate-200/50 dark:border-slate-800/50 transition-colors">
+    <div id="mobile-menu" class="hidden md:hidden absolute top-full left-0 w-full bg-white/95 dark:bg-slate-950/95 backdrop-blur-2xl shadow-2xl border-t border-slate-200/50 dark:border-slate-800/50 transition-colors z-50">
       <div class="flex flex-col px-6 py-4 space-y-2">
         <a href="#about" class="mobile-link text-slate-600 dark:text-slate-300 hover:text-violet-600 dark:hover:text-violet-400 text-lg font-semibold py-3 border-b border-slate-100 dark:border-slate-800/50">About</a>
         <a href="#experience" class="mobile-link text-slate-600 dark:text-slate-300 hover:text-violet-600 dark:hover:text-violet-400 text-lg font-semibold py-3 border-b border-slate-100 dark:border-slate-800/50">Experience</a>
@@ -225,7 +225,7 @@
   </nav>
 
   <!-- Side Social Links (Desktop) -->
-  <div class="hidden md:flex flex-col items-center fixed bottom-0 left-10 z-50">
+  <div class="hidden md:flex flex-col items-center fixed bottom-0 left-10 z-40">
     <div class="flex flex-col space-y-6 mb-6">
       <a href="https://www.linkedin.com/in/natasha-pandey" target="_blank" class="interactive-element text-slate-400 dark:text-slate-500 hover:text-violet-500 dark:hover:text-violet-400 hover:-translate-y-1 bg-white/50 dark:bg-slate-900/50 backdrop-blur-md p-2.5 rounded-full shadow-sm transition-all border border-slate-200/50 dark:border-slate-800/50">
         <i data-lucide="linkedin" class="w-5 h-5"></i>
@@ -235,7 +235,7 @@
   </div>
 
   <!-- Side Email Link (Desktop) -->
-  <div class="hidden md:flex flex-col items-center fixed bottom-0 right-10 z-50">
+  <div class="hidden md:flex flex-col items-center fixed bottom-0 right-10 z-40">
     <div class="mb-6 rotate-90 translate-y-24">
       <a href="https://mail.google.com/mail/?view=cm&fs=1&to=natashapandey2611@gmail.com" target="_blank" rel="noopener noreferrer" class="interactive-element text-slate-400 dark:text-slate-500 hover:text-violet-500 dark:hover:text-violet-400 font-sans font-semibold text-xs uppercase tracking-[0.2em] hover:-translate-x-1 transition-all inline-block">
         natashapandey2611@gmail.com
@@ -313,9 +313,9 @@
 
     <!-- Bento Grid About Section -->
     <section id="about" class="py-24 px-6 max-w-6xl mx-auto reveal">
-      <div class="flex items-center mb-12">
-        <h2 class="text-3xl md:text-4xl font-display font-extrabold text-slate-900 dark:text-white whitespace-nowrap transition-colors duration-300">About Me</h2>
-        <div class="ml-8 w-full h-px bg-slate-200 dark:bg-slate-800 transition-colors duration-300"></div>
+      <div class="flex items-center gap-4 md:gap-8 mb-12">
+        <h2 class="text-3xl md:text-4xl font-display font-extrabold text-slate-900 dark:text-white transition-colors duration-300">About Me</h2>
+        <div class="flex-1 h-px bg-slate-200 dark:bg-slate-800 transition-colors duration-300"></div>
       </div>
       
       <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
@@ -378,9 +378,9 @@
 
     <!-- Experience Section -->
     <section id="experience" class="py-24 px-6 max-w-4xl mx-auto">
-      <div class="reveal flex items-center mb-16">
-         <h2 class="text-3xl md:text-4xl font-display font-extrabold text-slate-900 dark:text-white whitespace-nowrap transition-colors duration-300">Where I've Worked</h2>
-         <div class="ml-8 w-full h-px bg-slate-200 dark:bg-slate-800 transition-colors duration-300"></div>
+      <div class="reveal flex items-center gap-4 md:gap-8 mb-16">
+         <h2 class="text-3xl md:text-4xl font-display font-extrabold text-slate-900 dark:text-white transition-colors duration-300">Where I've Worked</h2>
+         <div class="flex-1 h-px bg-slate-200 dark:bg-slate-800 transition-colors duration-300"></div>
       </div>
       
       <div class="relative space-y-8 before:absolute before:inset-0 before:ml-5 before:-translate-x-px md:before:mx-auto md:before:translate-x-0 before:h-full before:w-0.5 before:bg-gradient-to-b before:from-transparent before:via-slate-200 dark:before:via-slate-800 before:to-transparent">
@@ -451,9 +451,9 @@
 
     <!-- Projects Section -->
     <section id="projects" class="py-24 px-6 max-w-6xl mx-auto">
-      <div class="reveal flex items-center mb-16">
-        <h2 class="text-3xl md:text-4xl font-display font-extrabold text-slate-900 dark:text-white whitespace-nowrap transition-colors duration-300">Creative Projects</h2>
-        <div class="ml-8 w-full h-px bg-slate-200 dark:bg-slate-800 transition-colors duration-300"></div>
+      <div class="reveal flex items-center gap-4 md:gap-8 mb-16">
+        <h2 class="text-3xl md:text-4xl font-display font-extrabold text-slate-900 dark:text-white transition-colors duration-300">Creative Projects</h2>
+        <div class="flex-1 h-px bg-slate-200 dark:bg-slate-800 transition-colors duration-300"></div>
       </div>
       
       <div class="space-y-16">
