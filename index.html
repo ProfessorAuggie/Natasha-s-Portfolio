@@ -311,7 +311,7 @@
         </div>
         
         <!-- Photo Box -->
-        <div class="md:col-span-1 md:row-span-2 relative group rounded-3xl overflow-hidden border border-slate-200/50 dark:border-slate-800/50 shadow-sm">
+        <div class="md:col-span-1 md:row-span-2 relative group rounded-3xl overflow-hidden border border-slate-200/50 dark:border-slate-800/50 shadow-sm min-h-[300px] md:min-h-0">
           <div class="absolute inset-0 bg-gradient-to-t from-slate-900/80 to-transparent z-10 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-6">
             <p class="text-white font-display font-bold">Always brainstorming. 💡</p>
           </div>
@@ -454,7 +454,7 @@
           
           <div class="flex flex-col md:flex-row">
             <!-- Image Area -->
-            <div class="w-full md:w-5/12 relative aspect-[9/16] sm:aspect-[3/4] md:aspect-auto overflow-hidden bg-slate-100 dark:bg-slate-800/50 border-b md:border-b-0 md:border-r border-slate-200/50 dark:border-slate-800/50 flex items-center justify-center group/img">
+            <div class="w-full md:w-5/12 relative min-h-[300px] sm:min-h-[400px] md:min-h-full overflow-hidden bg-slate-100 dark:bg-slate-800/50 border-b md:border-b-0 md:border-r border-slate-200/50 dark:border-slate-800/50 flex items-center justify-center group/img">
                <img 
                  src="nykaa-make your own divine Campaign Visual.png" 
                  alt="Make Your Own Divine Campaign Visual" 
@@ -497,7 +497,7 @@
           
           <div class="flex flex-col md:flex-row-reverse">
             <!-- Image Area -->
-            <div class="w-full md:w-5/12 relative aspect-video md:aspect-auto overflow-hidden bg-slate-100 dark:bg-slate-800/50 border-b md:border-b-0 md:border-l border-slate-200/50 dark:border-slate-800/50 flex items-center justify-center group/img">
+            <div class="w-full md:w-5/12 relative min-h-[300px] sm:min-h-[400px] md:min-h-full overflow-hidden bg-slate-100 dark:bg-slate-800/50 border-b md:border-b-0 md:border-l border-slate-200/50 dark:border-slate-800/50 flex items-center justify-center group/img">
                <img 
                  src="Orvana Logo.jpeg" 
                  alt="Orvana Collection Logo" 
@@ -544,13 +544,13 @@
                   <i data-lucide="chevron-left" class="w-5 h-5"></i>
                 </button>
 
-                <!-- Scroll Container -->
-                <div id="slider-container" class="flex gap-4 overflow-x-auto pb-4 snap-x snap-mandatory hide-scrollbar w-full items-center scroll-smooth">
-                   <img src="Orvana 1.jpeg" alt="Orvana Content 1" onclick="openModal(this.src, this.alt)" class="interactive-element cursor-pointer h-48 sm:h-64 w-auto rounded-xl shadow-sm snap-center hover:scale-[1.02] transition-transform object-contain bg-slate-100 dark:bg-slate-800/50 border border-slate-200/50 dark:border-slate-700/50 shrink-0" onerror="this.style.display='none'">
-                   <img src="Orvana 2.jpeg" alt="Orvana Content 2" onclick="openModal(this.src, this.alt)" class="interactive-element cursor-pointer h-48 sm:h-64 w-auto rounded-xl shadow-sm snap-center hover:scale-[1.02] transition-transform object-contain bg-slate-100 dark:bg-slate-800/50 border border-slate-200/50 dark:border-slate-700/50 shrink-0" onerror="this.style.display='none'">
-                   <img src="Orvana 3.jpeg" alt="Orvana Content 3" onclick="openModal(this.src, this.alt)" class="interactive-element cursor-pointer h-48 sm:h-64 w-auto rounded-xl shadow-sm snap-center hover:scale-[1.02] transition-transform object-contain bg-slate-100 dark:bg-slate-800/50 border border-slate-200/50 dark:border-slate-700/50 shrink-0" onerror="this.style.display='none'">
-                   <img src="Orvana 4.PNG" alt="Orvana Content 4" onclick="openModal(this.src, this.alt)" class="interactive-element cursor-pointer h-48 sm:h-64 w-auto rounded-xl shadow-sm snap-center hover:scale-[1.02] transition-transform object-contain bg-slate-100 dark:bg-slate-800/50 border border-slate-200/50 dark:border-slate-700/50 shrink-0" onerror="this.style.display='none'">
-                   <img src="Orvana 5.PNG" alt="Orvana Content 5" onclick="openModal(this.src, this.alt)" class="interactive-element cursor-pointer h-48 sm:h-64 w-auto rounded-xl shadow-sm snap-center hover:scale-[1.02] transition-transform object-contain bg-slate-100 dark:bg-slate-800/50 border border-slate-200/50 dark:border-slate-700/50 shrink-0" onerror="this.style.display='none'">
+                <!-- Scroll Container (Hardware Accelerated for Mobile) -->
+                <div id="slider-container" class="flex gap-4 overflow-x-auto pb-4 snap-x snap-mandatory hide-scrollbar w-full items-center scroll-smooth [-webkit-overflow-scrolling:touch]">
+                   <img src="Orvana 1.jpeg" alt="Orvana Content 1" onclick="openModal(this.src, this.alt)" class="interactive-element cursor-pointer h-56 sm:h-72 w-auto max-w-[85vw] md:max-w-none rounded-xl shadow-sm snap-center hover:scale-[1.02] transition-transform object-contain bg-slate-100 dark:bg-slate-800/50 border border-slate-200/50 dark:border-slate-700/50 shrink-0" onerror="this.style.display='none'">
+                   <img src="Orvana 2.jpeg" alt="Orvana Content 2" onclick="openModal(this.src, this.alt)" class="interactive-element cursor-pointer h-56 sm:h-72 w-auto max-w-[85vw] md:max-w-none rounded-xl shadow-sm snap-center hover:scale-[1.02] transition-transform object-contain bg-slate-100 dark:bg-slate-800/50 border border-slate-200/50 dark:border-slate-700/50 shrink-0" onerror="this.style.display='none'">
+                   <img src="Orvana 3.jpeg" alt="Orvana Content 3" onclick="openModal(this.src, this.alt)" class="interactive-element cursor-pointer h-56 sm:h-72 w-auto max-w-[85vw] md:max-w-none rounded-xl shadow-sm snap-center hover:scale-[1.02] transition-transform object-contain bg-slate-100 dark:bg-slate-800/50 border border-slate-200/50 dark:border-slate-700/50 shrink-0" onerror="this.style.display='none'">
+                   <img src="Orvana 4.PNG" alt="Orvana Content 4" onclick="openModal(this.src, this.alt)" class="interactive-element cursor-pointer h-56 sm:h-72 w-auto max-w-[85vw] md:max-w-none rounded-xl shadow-sm snap-center hover:scale-[1.02] transition-transform object-contain bg-slate-100 dark:bg-slate-800/50 border border-slate-200/50 dark:border-slate-700/50 shrink-0" onerror="this.style.display='none'">
+                   <img src="Orvana 5.PNG" alt="Orvana Content 5" onclick="openModal(this.src, this.alt)" class="interactive-element cursor-pointer h-56 sm:h-72 w-auto max-w-[85vw] md:max-w-none rounded-xl shadow-sm snap-center hover:scale-[1.02] transition-transform object-contain bg-slate-100 dark:bg-slate-800/50 border border-slate-200/50 dark:border-slate-700/50 shrink-0" onerror="this.style.display='none'">
                 </div>
 
                 <!-- Right Navigation Arrow -->
