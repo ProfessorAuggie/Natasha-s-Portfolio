@@ -1,0 +1,108 @@
+/* Strict layout constraint to prevent gaps on mobile desktop mode */
+html, body {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+/* Custom Selection Color (Fuchsia) */
+::selection {
+  background-color: #e879f9;
+  color: #4a044e;
+}
+
+.dark ::selection {
+  background-color: #c026d3;
+  color: #fdf4ff;
+}
+
+/* Scroll Reveal Classes */
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: all 0.8s cubic-bezier(0.5, 0, 0, 1);
+}
+
+.reveal.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Custom Cursor Styles (Violet) */
+@media (pointer: fine) {
+  body { cursor: none; }
+
+  .custom-cursor {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 10px;
+    height: 10px;
+    background-color: #8b5cf6;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9999;
+    transform: translate(-50%, -50%);
+    transition: width 0.2s, height 0.2s, background-color 0.2s;
+  }
+
+  .custom-cursor-follower {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 40px;
+    height: 40px;
+    border: 1px solid rgba(139, 92, 246, 0.5);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9998;
+    transform: translate(-50%, -50%);
+    transition: transform 0.1s ease-out, width 0.2s, height 0.2s;
+  }
+
+  body.hovering .custom-cursor {
+    width: 0;
+    height: 0;
+  }
+
+  body.hovering .custom-cursor-follower {
+    width: 60px;
+    height: 60px;
+    background-color: rgba(139, 92, 246, 0.15);
+    border-color: #8b5cf6;
+  }
+}
+
+/* Rotating Text Animation Setup */
+.rotating-text span {
+  position: absolute;
+  top: 0;
+  left: 0;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: all 0.5s ease;
+  white-space: nowrap;
+}
+
+.rotating-text span.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.rotating-text span.out {
+  opacity: 0;
+  transform: translateY(-20px);
+}
+
+.animation-delay-2000 { animation-delay: 2s; }
+.animation-delay-4000 { animation-delay: 4s; }
+
+/* Hide Scrollbar for Horizontal Gallery */
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.hide-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}

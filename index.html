@@ -59,108 +59,7 @@
     }
   </script>
 
-  <style>
-    /* Strict layout constraint to prevent gaps on mobile desktop mode */
-    html, body {
-      width: 100%;
-      max-width: 100%;
-      overflow-x: hidden;
-    }
-
-    /* Custom Selection Color (Fuchsia) */
-    ::selection {
-      background-color: #e879f9; /* fuchsia-400 */
-      color: #4a044e; /* fuchsia-900 */
-    }
-    .dark ::selection {
-      background-color: #c026d3; /* fuchsia-600 */
-      color: #fdf4ff; /* fuchsia-50 */
-    }
-    
-    /* Scroll Reveal Classes */
-    .reveal {
-      opacity: 0;
-      transform: translateY(30px);
-      transition: all 0.8s cubic-bezier(0.5, 0, 0, 1);
-    }
-    .reveal.active {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    /* Custom Cursor Styles (Violet) */
-    @media (pointer: fine) {
-      body { cursor: none; }
-      .custom-cursor {
-        position: fixed;
-        top: 0;
-        left: 0;
-        width: 10px;
-        height: 10px;
-        background-color: #8b5cf6; /* violet-500 */
-        border-radius: 50%;
-        pointer-events: none;
-        z-index: 9999;
-        transform: translate(-50%, -50%);
-        transition: width 0.2s, height 0.2s, background-color 0.2s;
-      }
-      .custom-cursor-follower {
-        position: fixed;
-        top: 0;
-        left: 0;
-        width: 40px;
-        height: 40px;
-        border: 1px solid rgba(139, 92, 246, 0.5); /* violet-500 */
-        border-radius: 50%;
-        pointer-events: none;
-        z-index: 9998;
-        transform: translate(-50%, -50%);
-        transition: transform 0.1s ease-out, width 0.2s, height 0.2s;
-      }
-      /* Expand cursor on hover elements */
-      body.hovering .custom-cursor {
-        width: 0;
-        height: 0;
-      }
-      body.hovering .custom-cursor-follower {
-        width: 60px;
-        height: 60px;
-        background-color: rgba(139, 92, 246, 0.15); /* violet-500 */
-        border-color: #8b5cf6;
-      }
-    }
-
-    /* Rotating Text Animation Setup */
-    .rotating-text span {
-      position: absolute;
-      top: 0;
-      left: 0;
-      opacity: 0;
-      transform: translateY(20px);
-      transition: all 0.5s ease;
-      white-space: nowrap;
-    }
-    .rotating-text span.active {
-      opacity: 1;
-      transform: translateY(0);
-    }
-    .rotating-text span.out {
-      opacity: 0;
-      transform: translateY(-20px);
-    }
-    
-    .animation-delay-2000 { animation-delay: 2s; }
-    .animation-delay-4000 { animation-delay: 4s; }
-
-    /* Hide Scrollbar for Horizontal Gallery */
-    .hide-scrollbar::-webkit-scrollbar {
-      display: none;
-    }
-    .hide-scrollbar {
-      -ms-overflow-style: none;
-      scrollbar-width: none;
-    }
-  </style>
+  <link rel="stylesheet" href="assets/css/styles.css">
 </head>
 <body class="bg-bgLight dark:bg-bgDark text-slate-600 dark:text-slate-300 font-sans min-h-screen flex flex-col relative transition-colors duration-300 w-full overflow-x-hidden">
 
@@ -288,7 +187,7 @@
             <a href="#about" class="interactive-element inline-flex items-center px-8 py-4 bg-white/50 dark:bg-slate-900/50 text-slate-900 dark:text-white backdrop-blur-md border border-slate-200 dark:border-slate-800 font-bold rounded-full hover:bg-white dark:hover:bg-slate-800 transition-all duration-300">
               About Me
             </a>
-            <button onclick="openResumeModal()" class="interactive-element inline-flex items-center px-8 py-4 bg-transparent border-2 border-violet-600 text-violet-600 dark:border-violet-400 dark:text-violet-400 hover:bg-violet-600 hover:text-white dark:hover:bg-violet-400 dark:hover:text-slate-900 font-bold rounded-full transition-all duration-300 hover:-translate-y-1 shadow-lg shadow-violet-500/10">
+            <button onclick="openResumeModal(event)" class="interactive-element inline-flex items-center px-8 py-4 bg-transparent border-2 border-violet-600 text-violet-600 dark:border-violet-400 dark:text-violet-400 hover:bg-violet-600 hover:text-white dark:hover:bg-violet-400 dark:hover:text-slate-900 font-bold rounded-full transition-all duration-300 hover:-translate-y-1 shadow-lg shadow-violet-500/10">
               <i data-lucide="file-text" class="mr-2 w-5 h-5"></i> View Resume
             </button>
             <a href="https://drive.google.com/uc?export=download&id=1dCl9SPYe5xNA3dJsvLZiVwLAIPXQKOX9" target="_blank" rel="noopener noreferrer" class="interactive-element inline-flex items-center px-8 py-4 bg-transparent border-2 border-fuchsia-600 text-fuchsia-600 dark:border-fuchsia-400 dark:text-fuchsia-400 hover:bg-fuchsia-600 hover:text-white dark:hover:bg-fuchsia-400 dark:hover:text-slate-900 font-bold rounded-full transition-all duration-300 hover:-translate-y-1 shadow-lg shadow-fuchsia-500/10">
@@ -305,7 +204,7 @@
             <!-- Image Container -->
             <div class="relative w-full h-full rounded-full border-4 border-white/30 dark:border-slate-800/80 shadow-2xl overflow-hidden interactive-element">
               <img 
-                src="profile.jpeg" 
+                src="assets/images/profile.jpeg" 
                 alt="Natasha Pandey" 
                 class="object-cover w-full h-full group-hover:scale-105 transition-transform duration-700"
                 onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
@@ -478,7 +377,7 @@
             <!-- Image Area -->
             <div class="w-full md:w-5/12 relative min-h-[300px] sm:min-h-[400px] md:min-h-full overflow-hidden bg-slate-100 dark:bg-slate-800/50 border-b md:border-b-0 md:border-r border-slate-200/50 dark:border-slate-800/50 flex items-center justify-center group/img">
                <img 
-                 src="nykaa-make your own divine Campaign Visual.png" 
+                 src="assets/images/nykaa-make-your-own-divine-campaign-visual.png" 
                  alt="Make Your Own Divine Campaign Visual" 
                  class="object-contain p-4 w-full h-full absolute inset-0 group-hover:scale-105 transition-transform duration-700 z-10"
                  onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
@@ -505,7 +404,7 @@
                 <span class="px-3 py-1 bg-violet-50 dark:bg-violet-900/20 text-violet-700 dark:text-violet-300 rounded-lg text-xs font-bold border border-violet-100 dark:border-violet-800/30">Notion & Canva</span>
               </div>
               <div>
-                <a href="Nykaa mock campaign idea.pptx" target="_blank" rel="noopener noreferrer" class="interactive-element inline-flex items-center text-slate-900 dark:text-white font-bold hover:text-violet-600 dark:hover:text-violet-400 transition-colors group/btn">
+                <a href="assets/docs/nykaa-mock-campaign-idea.pptx" target="_blank" rel="noopener noreferrer" class="interactive-element inline-flex items-center text-slate-900 dark:text-white font-bold hover:text-violet-600 dark:hover:text-violet-400 transition-colors group/btn">
                   View Pitch Deck <i data-lucide="arrow-up-right" class="ml-1 w-5 h-5 group-hover/btn:translate-x-1 group-hover/btn:-translate-y-1 transition-transform"></i>
                 </a>
               </div>
@@ -521,7 +420,7 @@
             <!-- Image Area -->
             <div class="w-full md:w-5/12 relative min-h-[300px] sm:min-h-[400px] md:min-h-full overflow-hidden bg-slate-100 dark:bg-slate-800/50 border-b md:border-b-0 md:border-l border-slate-200/50 dark:border-slate-800/50 flex items-center justify-center group/img">
                <img 
-                 src="Orvana Logo.jpeg" 
+                 src="assets/images/orvana-logo.jpeg" 
                  alt="Orvana Collection Logo" 
                  class="object-contain p-8 w-full h-full absolute inset-0 group-hover:scale-105 transition-transform duration-700 z-10"
                  onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
@@ -569,13 +468,13 @@
                 <!-- Scroll Container (Hardware Accelerated for Mobile) -->
                 <div id="slider-container" class="flex gap-4 overflow-x-auto pb-4 snap-x snap-mandatory hide-scrollbar w-full items-center scroll-smooth [-webkit-overflow-scrolling:touch]">
                    <!-- Highlight Video/Reel -->
-                   <video src="Orvana Sale Reel.MP4" autoplay loop muted playsinline controls class="h-56 sm:h-72 w-auto max-w-[85vw] md:max-w-none rounded-xl shadow-sm snap-center hover:scale-[1.02] transition-transform object-contain bg-slate-100 dark:bg-slate-800/50 border border-slate-200/50 dark:border-slate-700/50 shrink-0" title="Orvana Sale Reel" style="max-height: 100%;"></video>
+                   <video src="assets/videos/orvana-sale-reel.mp4" autoplay loop muted playsinline controls class="h-56 sm:h-72 w-auto max-w-[85vw] md:max-w-none rounded-xl shadow-sm snap-center hover:scale-[1.02] transition-transform object-contain bg-slate-100 dark:bg-slate-800/50 border border-slate-200/50 dark:border-slate-700/50 shrink-0" title="Orvana Sale Reel" style="max-height: 100%;"></video>
                    
-                   <img src="Orvana 1.jpeg" alt="Orvana Content 1" onclick="openModal(this.src, this.alt)" class="interactive-element cursor-pointer h-56 sm:h-72 w-auto max-w-[85vw] md:max-w-none rounded-xl shadow-sm snap-center hover:scale-[1.02] transition-transform object-contain bg-slate-100 dark:bg-slate-800/50 border border-slate-200/50 dark:border-slate-700/50 shrink-0" onerror="this.style.display='none'">
-                   <img src="Orvana 2.jpeg" alt="Orvana Content 2" onclick="openModal(this.src, this.alt)" class="interactive-element cursor-pointer h-56 sm:h-72 w-auto max-w-[85vw] md:max-w-none rounded-xl shadow-sm snap-center hover:scale-[1.02] transition-transform object-contain bg-slate-100 dark:bg-slate-800/50 border border-slate-200/50 dark:border-slate-700/50 shrink-0" onerror="this.style.display='none'">
-                   <img src="Orvana 3.jpeg" alt="Orvana Content 3" onclick="openModal(this.src, this.alt)" class="interactive-element cursor-pointer h-56 sm:h-72 w-auto max-w-[85vw] md:max-w-none rounded-xl shadow-sm snap-center hover:scale-[1.02] transition-transform object-contain bg-slate-100 dark:bg-slate-800/50 border border-slate-200/50 dark:border-slate-700/50 shrink-0" onerror="this.style.display='none'">
-                   <img src="Orvana 4.PNG" alt="Orvana Content 4" onclick="openModal(this.src, this.alt)" class="interactive-element cursor-pointer h-56 sm:h-72 w-auto max-w-[85vw] md:max-w-none rounded-xl shadow-sm snap-center hover:scale-[1.02] transition-transform object-contain bg-slate-100 dark:bg-slate-800/50 border border-slate-200/50 dark:border-slate-700/50 shrink-0" onerror="this.style.display='none'">
-                   <img src="Orvana 5.PNG" alt="Orvana Content 5" onclick="openModal(this.src, this.alt)" class="interactive-element cursor-pointer h-56 sm:h-72 w-auto max-w-[85vw] md:max-w-none rounded-xl shadow-sm snap-center hover:scale-[1.02] transition-transform object-contain bg-slate-100 dark:bg-slate-800/50 border border-slate-200/50 dark:border-slate-700/50 shrink-0" onerror="this.style.display='none'">
+                   <img src="assets/images/orvana-1.jpeg" alt="Orvana Content 1" onclick="openModal(this.src, this.alt)" class="interactive-element cursor-pointer h-56 sm:h-72 w-auto max-w-[85vw] md:max-w-none rounded-xl shadow-sm snap-center hover:scale-[1.02] transition-transform object-contain bg-slate-100 dark:bg-slate-800/50 border border-slate-200/50 dark:border-slate-700/50 shrink-0" onerror="this.style.display='none'">
+                   <img src="assets/images/orvana-2.jpeg" alt="Orvana Content 2" onclick="openModal(this.src, this.alt)" class="interactive-element cursor-pointer h-56 sm:h-72 w-auto max-w-[85vw] md:max-w-none rounded-xl shadow-sm snap-center hover:scale-[1.02] transition-transform object-contain bg-slate-100 dark:bg-slate-800/50 border border-slate-200/50 dark:border-slate-700/50 shrink-0" onerror="this.style.display='none'">
+                   <img src="assets/images/orvana-3.jpeg" alt="Orvana Content 3" onclick="openModal(this.src, this.alt)" class="interactive-element cursor-pointer h-56 sm:h-72 w-auto max-w-[85vw] md:max-w-none rounded-xl shadow-sm snap-center hover:scale-[1.02] transition-transform object-contain bg-slate-100 dark:bg-slate-800/50 border border-slate-200/50 dark:border-slate-700/50 shrink-0" onerror="this.style.display='none'">
+                   <img src="assets/images/orvana-4.png" alt="Orvana Content 4" onclick="openModal(this.src, this.alt)" class="interactive-element cursor-pointer h-56 sm:h-72 w-auto max-w-[85vw] md:max-w-none rounded-xl shadow-sm snap-center hover:scale-[1.02] transition-transform object-contain bg-slate-100 dark:bg-slate-800/50 border border-slate-200/50 dark:border-slate-700/50 shrink-0" onerror="this.style.display='none'">
+                   <img src="assets/images/orvana-5.png" alt="Orvana Content 5" onclick="openModal(this.src, this.alt)" class="interactive-element cursor-pointer h-56 sm:h-72 w-auto max-w-[85vw] md:max-w-none rounded-xl shadow-sm snap-center hover:scale-[1.02] transition-transform object-contain bg-slate-100 dark:bg-slate-800/50 border border-slate-200/50 dark:border-slate-700/50 shrink-0" onerror="this.style.display='none'">
                 </div>
 
                 <!-- Right Navigation Arrow (Fixed positioning inside bounds) -->
@@ -685,300 +584,6 @@
   </div>
 
   <!-- Interactivity Scripts -->
-  <script>
-    // Initialize Icons
-    lucide.createIcons();
-
-    // Theme Toggle Logic
-    const themeToggleDesktop = document.getElementById('theme-toggle-desktop');
-    const themeToggleMobile = document.getElementById('theme-toggle-mobile');
-    const htmlElement = document.documentElement;
-
-    function toggleTheme() {
-      htmlElement.classList.toggle('dark');
-      if (htmlElement.classList.contains('dark')) {
-        localStorage.setItem('theme', 'dark');
-      } else {
-        localStorage.setItem('theme', 'light');
-      }
-    }
-
-    themeToggleDesktop.addEventListener('click', toggleTheme);
-    themeToggleMobile.addEventListener('click', toggleTheme);
-
-    // Navbar Scroll Effect
-    const navbar = document.getElementById('navbar');
-    window.addEventListener('scroll', () => {
-      if (window.scrollY > 50) {
-        navbar.classList.add('bg-white/80', 'dark:bg-bgDark/80', 'backdrop-blur-xl', 'shadow-sm', 'py-4', 'border-b', 'border-slate-200/50', 'dark:border-slate-800/50');
-        navbar.classList.remove('bg-transparent', 'py-6');
-      } else {
-        navbar.classList.remove('bg-white/80', 'dark:bg-bgDark/80', 'backdrop-blur-xl', 'shadow-sm', 'py-4', 'border-b', 'border-slate-200/50', 'dark:border-slate-800/50');
-        navbar.classList.add('bg-transparent', 'py-6');
-      }
-    });
-
-    // Mobile Menu Toggle
-    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
-    const mobileMenu = document.getElementById('mobile-menu');
-    const menuIcon = document.getElementById('menu-icon');
-    const closeIcon = document.getElementById('close-icon');
-
-    mobileMenuBtn.addEventListener('click', () => {
-      mobileMenu.classList.toggle('hidden');
-      menuIcon.classList.toggle('hidden');
-      closeIcon.classList.toggle('hidden');
-    });
-
-    // Close mobile menu on link click
-    document.querySelectorAll('.mobile-link').forEach(link => {
-      link.addEventListener('click', () => {
-        mobileMenu.classList.add('hidden');
-        menuIcon.classList.remove('hidden');
-        closeIcon.classList.add('hidden');
-      });
-    });
-
-    // Calculate dynamic duration for current job
-    const startDate = new Date(2026, 0); // Jan 2026 (Month is 0-indexed)
-    const currentDate = new Date();
-    const totalMonths = (currentDate.getFullYear() - startDate.getFullYear()) * 12 + (currentDate.getMonth() - startDate.getMonth()) + 1;
-    
-    if (totalMonths > 0) {
-      const years = Math.floor(totalMonths / 12);
-      const months = totalMonths % 12;
-      let durationStr = '';
-      if (years > 0) durationStr += `${years} yr${years > 1 ? 's' : ''} `;
-      if (months > 0) durationStr += `${months} mo${months > 1 ? 's' : ''}`;
-      
-      const durationElement = document.getElementById('current-job-duration');
-      if (durationElement && durationStr.trim() !== '') {
-        durationElement.textContent = `· ${durationStr.trim()}`;
-      }
-    }
-
-    // Scroll Reveal Animation
-    const revealElements = document.querySelectorAll('.reveal');
-    const revealObserver = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('active');
-          revealObserver.unobserve(entry.target); // Only animate once
-        }
-      });
-    }, {
-      root: null,
-      threshold: 0.15,
-      rootMargin: "0px 0px -50px 0px"
-    });
-
-    revealElements.forEach(el => revealObserver.observe(el));
-
-    // Dynamic Rotating Text in Hero
-    const words = document.querySelectorAll('.rotating-text span');
-    let currentWordIndex = 0;
-
-    function rotateText() {
-      const currentWord = words[currentWordIndex];
-      const nextWordIndex = (currentWordIndex + 1) % words.length;
-      const nextWord = words[nextWordIndex];
-
-      currentWord.classList.remove('active');
-      currentWord.classList.add('out');
-
-      nextWord.classList.remove('out');
-      nextWord.classList.add('active');
-
-      setTimeout(() => {
-        currentWord.classList.remove('out');
-      }, 500);
-
-      currentWordIndex = nextWordIndex;
-    }
-    
-    // Set initial state for rotating text
-    words.forEach((word, index) => {
-      if (index !== 0) word.classList.remove('active');
-    });
-    setInterval(rotateText, 2500);
-
-    // Custom Cursor Logic
-    const cursor = document.querySelector('.custom-cursor');
-    const cursorFollower = document.querySelector('.custom-cursor-follower');
-    const interactiveElements = document.querySelectorAll('a, button, .interactive-element, img[onclick]');
-
-    if (cursor && cursorFollower && window.matchMedia("(pointer: fine)").matches) {
-      document.addEventListener('mousemove', (e) => {
-        cursor.style.left = e.clientX + 'px';
-        cursor.style.top = e.clientY + 'px';
-        
-        // Slight delay for follower
-        setTimeout(() => {
-          cursorFollower.style.left = e.clientX + 'px';
-          cursorFollower.style.top = e.clientY + 'px';
-        }, 80);
-      });
-
-      // Add hover states for cursor
-      interactiveElements.forEach(el => {
-        el.addEventListener('mouseenter', () => {
-          document.body.classList.add('hovering');
-        });
-        el.addEventListener('mouseleave', () => {
-          document.body.classList.remove('hovering');
-        });
-      });
-    }
-
-    // Instagram Gallery Slider Logic
-    const sliderContainer = document.getElementById('slider-container');
-    const sliderLeft = document.getElementById('slider-left');
-    const sliderRight = document.getElementById('slider-right');
-    
-    if (sliderContainer && sliderLeft && sliderRight) {
-      const scrollAmount = 300; // Scroll by 300px on click
-      
-      // Manual Controls
-      sliderLeft.addEventListener('click', () => {
-        sliderContainer.scrollBy({ left: -scrollAmount, behavior: 'smooth' });
-      });
-      
-      sliderRight.addEventListener('click', () => {
-        sliderContainer.scrollBy({ left: scrollAmount, behavior: 'smooth' });
-      });
-
-      // Auto Slide Logic
-      let autoSlideInterval;
-      
-      const startAutoSlide = () => {
-        autoSlideInterval = setInterval(() => {
-          // If we are at the end of the scroll container, reset to 0
-          if (sliderContainer.scrollLeft + sliderContainer.clientWidth >= sliderContainer.scrollWidth - 10) {
-            sliderContainer.scrollTo({ left: 0, behavior: 'smooth' });
-          } else {
-            // Otherwise keep scrolling right
-            sliderContainer.scrollBy({ left: scrollAmount, behavior: 'smooth' });
-          }
-        }, 3000); // Slides every 3 seconds
-      };
-
-      const stopAutoSlide = () => {
-        clearInterval(autoSlideInterval);
-      };
-
-      // Start the autoplay immediately
-      startAutoSlide();
-
-      // Pause autoplay when hovering over the slider container area
-      const sliderWrapper = sliderContainer.parentElement;
-      sliderWrapper.addEventListener('mouseenter', stopAutoSlide);
-      sliderWrapper.addEventListener('mouseleave', startAutoSlide);
-      
-      // Pause autoplay when touching/swiping on mobile
-      sliderContainer.addEventListener('touchstart', stopAutoSlide);
-      sliderContainer.addEventListener('touchend', startAutoSlide);
-    }
-
-    // Lightbox Modal Logic
-    const imageModal = document.getElementById('image-modal');
-    const modalImage = document.getElementById('modal-image');
-    const closeModalBtn = document.getElementById('close-modal');
-
-    window.openModal = function(src, alt) {
-      modalImage.src = src;
-      modalImage.alt = alt;
-      imageModal.classList.remove('hidden');
-      imageModal.classList.add('flex'); // Add flex dynamically to prevent mobile layout conflicts
-      
-      // Slight delay to allow display:block to apply before changing opacity for smooth fade in
-      setTimeout(() => {
-        imageModal.classList.remove('opacity-0');
-        modalImage.classList.remove('scale-95');
-        modalImage.classList.add('scale-100');
-      }, 10);
-      
-      // Prevent background scrolling
-      document.body.style.overflow = 'hidden'; 
-    }
-
-    const closeModal = () => {
-      imageModal.classList.add('opacity-0');
-      modalImage.classList.remove('scale-100');
-      modalImage.classList.add('scale-95');
-      
-      setTimeout(() => {
-        imageModal.classList.add('hidden');
-        imageModal.classList.remove('flex'); // Remove flex dynamically
-        modalImage.src = '';
-      }, 300); // match duration-300
-      
-      // Restore background scrolling
-      document.body.style.overflow = '';
-    }
-
-    if (closeModalBtn && imageModal) {
-      closeModalBtn.addEventListener('click', closeModal);
-      // Close if clicking outside the image
-      imageModal.addEventListener('click', (e) => {
-        if (e.target === imageModal) {
-          closeModal();
-        }
-      });
-      // Close on Escape key
-      document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape' && !imageModal.classList.contains('hidden')) {
-          closeModal();
-        }
-      });
-    }
-
-    // Resume Modal Logic
-    const resumeModal = document.getElementById('resume-modal');
-    const resumeModalContent = document.getElementById('resume-modal-content');
-    const closeResumeBtn = document.getElementById('close-resume-modal');
-
-    window.openResumeModal = function() {
-      // Prevent default anchor jump if bound to an <a> tag
-      if (event && event.preventDefault) event.preventDefault();
-      
-      resumeModal.classList.remove('hidden');
-      resumeModal.classList.add('flex');
-      
-      setTimeout(() => {
-        resumeModal.classList.remove('opacity-0');
-        resumeModalContent.classList.remove('scale-95');
-        resumeModalContent.classList.add('scale-100');
-      }, 10);
-      
-      document.body.style.overflow = 'hidden';
-    }
-
-    const closeResumeModal = () => {
-      resumeModal.classList.add('opacity-0');
-      resumeModalContent.classList.remove('scale-100');
-      resumeModalContent.classList.add('scale-95');
-      
-      setTimeout(() => {
-        resumeModal.classList.add('hidden');
-        resumeModal.classList.remove('flex');
-      }, 300);
-      
-      document.body.style.overflow = '';
-    }
-
-    if (closeResumeBtn && resumeModal) {
-      closeResumeBtn.addEventListener('click', closeResumeModal);
-      resumeModal.addEventListener('click', (e) => {
-        if (e.target === resumeModal) {
-          closeResumeModal();
-        }
-      });
-      document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape' && !resumeModal.classList.contains('hidden')) {
-          closeResumeModal();
-        }
-      });
-    }
-  </script>
+  <script src="assets/js/main.js"></script>
 </body>
 </html>
