@@ -1,507 +1,589 @@
-import React, { useState, useEffect, useRef } from 'react';
-import { 
-  TrendingUp, 
-  Mail, 
-  Linkedin, 
-  Instagram,
-  ArrowRight,
-  Menu,
-  X,
-  Zap,
-  Star,
-  ExternalLink,
-  MoveRight,
-  Download,
-  FileText,
-  Sparkles,
-  ShoppingBag,
-  Target
-} from 'lucide-react';
-
-// Custom Reveal Hook for Staggered Animations
-const useReveal = () => {
-  const [isVisible, setIsVisible] = useState(false);
-  const ref = useRef(null);
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setIsVisible(true);
-          observer.unobserve(entry.target);
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth overflow-x-hidden">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <title>Natasha Pandey | Marketing Professional</title>
+  
+  <!-- Dynamic SVG Favicon (Letter V) -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%238b5cf6'/><text x='50%' y='68%' font-family='sans-serif' font-weight='bold' font-size='60' fill='white' text-anchor='middle'>V</text></svg>">
+  
+  <!-- Google Fonts for a Premium, Tech-Forward Vibe -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Syne:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Tailwind CSS Configuration -->
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Syne', 'sans-serif'],
+          },
+          colors: {
+            bgLight: '#f8fafc', /* slate-50 */
+            bgDark: '#020617', /* slate-950 */
+          },
+          animation: {
+            'spin-slow': 'spin 8s linear infinite',
+            'blob': 'blob 10s infinite',
+          },
+          keyframes: {
+            blob: {
+              "0%": { transform: "translate(0px, 0px) scale(1)" },
+              "33%": { transform: "translate(30px, -50px) scale(1.1)" },
+              "66%": { transform: "translate(-20px, 20px) scale(0.9)" },
+              "100%": { transform: "translate(0px, 0px) scale(1)" }
+            }
+          }
         }
-      },
-      { threshold: 0.15 }
-    );
-    if (ref.current) observer.observe(ref.current);
-    return () => observer.disconnect();
-  }, []);
+      }
+    }
+  </script>
+  
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
 
-  return [ref, isVisible];
-};
+  <!-- Theme initialization script (prevents flash of wrong theme) -->
+  <script>
+    if (localStorage.getItem('theme') === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+      document.documentElement.classList.add('dark');
+    } else {
+      document.documentElement.classList.remove('dark');
+    }
+  </script>
 
-const App = () => {
-  const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
-  const [mousePos, setMousePos] = useState({ x: 0, y: 0 });
-  const [sliderPos, setSliderPos] = useState(50);
-  const [activeWordIndex, setActiveWordIndex] = useState(0);
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body class="bg-bgLight dark:bg-bgDark text-slate-600 dark:text-slate-300 font-sans min-h-screen flex flex-col relative transition-colors duration-300 w-full overflow-x-hidden">
 
-  const rotatingWords = ["connect.", "engage.", "drive growth."];
+  <!-- Custom Cursor Elements -->
+  <div class="custom-cursor hidden md:block"></div>
+  <div class="custom-cursor-follower hidden md:block"></div>
 
-  useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 50);
-    const handleMouseMove = (e) => setMousePos({ x: e.clientX, y: e.clientY });
-    const wordInterval = setInterval(() => {
-      setActiveWordIndex((prev) => (prev + 1) % rotatingWords.length);
-    }, 2500);
+  <!-- Dynamic Ambient Background (Optimized for Mobile) -->
+  <div class="fixed top-0 left-0 w-full h-full overflow-hidden -z-10 pointer-events-none">
+    <div class="absolute top-[-10%] left-[-10%] w-[20rem] h-[20rem] md:w-[40rem] md:h-[40rem] bg-violet-400/40 dark:bg-violet-900/20 rounded-full mix-blend-multiply dark:mix-blend-screen filter blur-[80px] md:blur-[120px] animate-blob"></div>
+    <div class="absolute top-[20%] right-[-10%] w-[18rem] h-[18rem] md:w-[35rem] md:h-[35rem] bg-fuchsia-400/30 dark:bg-fuchsia-900/20 rounded-full mix-blend-multiply dark:mix-blend-screen filter blur-[80px] md:blur-[120px] animate-blob animation-delay-2000"></div>
+    <div class="absolute bottom-[-20%] left-[20%] w-[25rem] h-[25rem] md:w-[45rem] md:h-[45rem] bg-indigo-400/30 dark:bg-indigo-900/20 rounded-full mix-blend-multiply dark:mix-blend-screen filter blur-[80px] md:blur-[120px] animate-blob animation-delay-4000"></div>
+  </div>
+
+  <!-- Navbar -->
+  <nav id="navbar" class="fixed w-full z-50 transition-all duration-300 bg-transparent py-6">
+    <div class="max-w-6xl mx-auto px-6 flex justify-between items-center">
+      <a href="#" class="interactive-element font-display text-3xl font-extrabold text-slate-900 dark:text-white tracking-tighter transition-transform flex items-center gap-2">
+        <div class="w-8 h-8 bg-gradient-to-br from-violet-500 to-fuchsia-500 rounded-lg flex items-center justify-center text-white text-lg">N</div>
+        Pandey.
+      </a>
+
+      <!-- Desktop Nav -->
+      <div class="hidden md:flex items-center space-x-8">
+        <a href="#about" class="interactive-element text-slate-600 dark:text-slate-300 hover:text-violet-600 dark:hover:text-violet-400 text-sm font-semibold transition-colors">About</a>
+        <a href="#experience" class="interactive-element text-slate-600 dark:text-slate-300 hover:text-violet-600 dark:hover:text-violet-400 text-sm font-semibold transition-colors">Experience</a>
+        <a href="#projects" class="interactive-element text-slate-600 dark:text-slate-300 hover:text-violet-600 dark:hover:text-violet-400 text-sm font-semibold transition-colors">Projects</a>
+        <a href="#contact" class="interactive-element text-slate-600 dark:text-slate-300 hover:text-violet-600 dark:hover:text-violet-400 text-sm font-semibold transition-colors">Contact</a>
+        
+        <!-- Theme Toggle Desktop -->
+        <button id="theme-toggle-desktop" class="interactive-element text-slate-600 dark:text-slate-300 hover:text-violet-600 dark:hover:text-violet-400 focus:outline-none transition-colors" aria-label="Toggle Dark Mode">
+          <i data-lucide="moon" class="w-5 h-5 dark:hidden"></i>
+          <i data-lucide="sun" class="w-5 h-5 hidden dark:block"></i>
+        </button>
+
+        <a href="https://mail.google.com/mail/?view=cm&fs=1&to=natashapandey2611@gmail.com" target="_blank" rel="noopener noreferrer" class="interactive-element px-6 py-2.5 bg-slate-900 dark:bg-white text-white dark:text-slate-900 rounded-full hover:bg-violet-600 dark:hover:bg-violet-500 hover:text-white shadow-lg hover:shadow-violet-500/25 transition-all text-sm font-bold flex items-center gap-2">
+          Say Hi <i data-lucide="arrow-right" class="w-4 h-4"></i>
+        </a>
+      </div>
+
+      <!-- Mobile Controls -->
+      <div class="flex items-center gap-4 md:hidden">
+        <!-- Theme Toggle Mobile -->
+        <button id="theme-toggle-mobile" class="text-slate-800 dark:text-slate-200 hover:text-violet-600 dark:hover:text-violet-400 focus:outline-none bg-white/50 dark:bg-slate-800/50 backdrop-blur-md p-2 rounded-full shadow-sm" aria-label="Toggle Dark Mode">
+          <i data-lucide="moon" class="w-5 h-5 dark:hidden"></i>
+          <i data-lucide="sun" class="w-5 h-5 hidden dark:block"></i>
+        </button>
+
+        <!-- Mobile Menu Button -->
+        <button id="mobile-menu-btn" class="text-slate-800 dark:text-slate-200 hover:text-violet-600 dark:hover:text-violet-400 focus:outline-none bg-white/50 dark:bg-slate-800/50 backdrop-blur-md p-2 rounded-full shadow-sm border border-transparent dark:border-slate-700">
+          <i data-lucide="menu" id="menu-icon" class="w-6 h-6"></i>
+          <i data-lucide="x" id="close-icon" class="w-6 h-6 hidden"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Nav Overlay -->
+    <div id="mobile-menu" class="hidden md:hidden absolute top-full left-0 w-full bg-white/95 dark:bg-slate-950/95 backdrop-blur-2xl shadow-2xl border-t border-slate-200/50 dark:border-slate-800/50 transition-colors z-50">
+      <div class="flex flex-col px-6 py-4 space-y-2">
+        <a href="#about" class="mobile-link text-slate-600 dark:text-slate-300 hover:text-violet-600 dark:hover:text-violet-400 text-lg font-semibold py-3 border-b border-slate-100 dark:border-slate-800/50">About</a>
+        <a href="#experience" class="mobile-link text-slate-600 dark:text-slate-300 hover:text-violet-600 dark:hover:text-violet-400 text-lg font-semibold py-3 border-b border-slate-100 dark:border-slate-800/50">Experience</a>
+        <a href="#projects" class="mobile-link text-slate-600 dark:text-slate-300 hover:text-violet-600 dark:hover:text-violet-400 text-lg font-semibold py-3 border-b border-slate-100 dark:border-slate-800/50">Projects</a>
+        <a href="#contact" class="mobile-link text-slate-600 dark:text-slate-300 hover:text-violet-600 dark:hover:text-violet-400 text-lg font-semibold py-3 border-b border-slate-100 dark:border-slate-800/50">Contact</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Side Social Links (Desktop) -->
+  <div class="hidden md:flex flex-col items-center fixed bottom-0 left-10 z-40">
+    <div class="flex flex-col space-y-6 mb-6">
+      <a href="https://www.linkedin.com/in/natasha-pandey" target="_blank" class="interactive-element text-slate-400 dark:text-slate-500 hover:text-violet-500 dark:hover:text-violet-400 hover:-translate-y-1 bg-white/50 dark:bg-slate-900/50 backdrop-blur-md p-2.5 rounded-full shadow-sm transition-all border border-slate-200/50 dark:border-slate-800/50">
+        <i data-lucide="linkedin" class="w-5 h-5"></i>
+      </a>
+    </div>
+    <div class="w-px h-24 bg-gradient-to-t from-slate-300 dark:from-slate-800 to-transparent"></div>
+  </div>
+
+  <!-- Side Email Link (Desktop) -->
+  <div class="hidden md:flex flex-col items-center fixed bottom-0 right-10 z-40">
+    <div class="mb-6 rotate-90 translate-y-24">
+      <a href="https://mail.google.com/mail/?view=cm&fs=1&to=natashapandey2611@gmail.com" target="_blank" rel="noopener noreferrer" class="interactive-element text-slate-400 dark:text-slate-500 hover:text-violet-500 dark:hover:text-violet-400 font-sans font-semibold text-xs uppercase tracking-[0.2em] hover:-translate-x-1 transition-all inline-block">
+        natashapandey2611@gmail.com
+      </a>
+    </div>
+    <div class="w-px h-24 bg-gradient-to-t from-slate-300 dark:from-slate-800 to-transparent mt-24"></div>
+  </div>
+
+  <main class="flex-1 w-full overflow-hidden">
     
-    window.addEventListener('scroll', handleScroll);
-    window.addEventListener('mousemove', handleMouseMove);
-    return () => {
-      window.removeEventListener('scroll', handleScroll);
-      window.removeEventListener('mousemove', handleMouseMove);
-      clearInterval(wordInterval);
-    };
-  }, []);
-
-  const expertise = [
-    { title: "SALES STRATEGY", desc: "Go-to-market communication & lead gen" },
-    { title: "BRAND POSITIONING", desc: "Market research & competitor analysis" },
-    { title: "DIGITAL MARKETING", desc: "SEO/SEM, HubSpot CRM, Semrush" },
-    { title: "CREATIVE CONTENT", desc: "Canva, CapCut, Adobe Express, VN Editor" },
-    { title: "E-COMMERCE OPS", desc: "Shopify storefront & Instagram growth" }
-  ];
-
-  const experience = [
-    { year: "2026", role: "Freelance Marketer", company: "ORVANA (US STARTUP)" },
-    { year: "2025", role: "Growth Associate", company: "MOVERS TECH LLP" },
-    { year: "2025", role: "Management Trainee", company: "INTERVIEW VECTOR" }
-  ];
-
-  const animationStyles = `
-    @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Inter:wght@300;400;600;700;900&display=swap');
-    
-    .font-serif { font-family: 'Playfair Display', serif; }
-    .font-sans { font-family: 'Inter', sans-serif; }
-
-    @keyframes float {
-      0%, 100% { transform: translateY(0px); }
-      50% { transform: translateY(-10px); }
-    }
-    
-    .reveal-hidden { opacity: 0; transform: translateY(40px); transition: all 1s cubic-bezier(0.16, 1, 0.3, 1); }
-    .reveal-visible { opacity: 1; transform: translateY(0); }
-    
-    .spotlight {
-      background: radial-gradient(circle at center, rgba(139, 29, 29, 0.08) 0%, transparent 70%);
-    }
-
-    .phone-frame {
-      box-shadow: 0 30px 60px -12px rgba(0,0,0,0.25), 0 18px 36px -18px rgba(0,0,0,0.3);
-      border: 8px solid #1a1a1a;
-      border-radius: 2.5rem;
-    }
-
-    .marquee {
-      display: flex;
-      white-space: nowrap;
-      animation: marquee 40s linear infinite;
-    }
-
-    @keyframes marquee {
-      0% { transform: translateX(0); }
-      100% { transform: translateX(-50%); }
-    }
-
-    .word-cycle-enter { animation: wordFadeIn 0.5s ease-out forwards; }
-    @keyframes wordFadeIn {
-      from { opacity: 0; transform: translateY(10px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-  `;
-
-  return (
-    <div className="min-h-screen bg-[#fcfaf7] text-[#1a1a1a] font-sans selection:bg-[#8b1d1d] selection:text-white overflow-x-hidden">
-      <style>{animationStyles}</style>
-
-      {/* Hardcore Mouse Spotlight */}
-      <div 
-        className="fixed pointer-events-none z-[9999] w-[800px] h-[800px] rounded-full spotlight transition-opacity duration-1000 hidden md:block"
-        style={{
-          left: `${mousePos.x - 400}px`,
-          top: `${mousePos.y - 400}px`,
-          opacity: scrolled ? 0.3 : 1
-        }}
-      />
-
-      {/* Navigation */}
-      <nav className={`fixed w-full z-50 transition-all duration-700 ${scrolled ? 'bg-[#fcfaf7]/90 backdrop-blur-xl py-4 border-b border-black/5 shadow-sm' : 'bg-transparent py-10'}`}>
-        <div className="max-w-[1400px] mx-auto px-8 flex justify-between items-center">
-          <div className="font-serif text-3xl font-black tracking-tighter group cursor-pointer flex items-center gap-3">
-            <div className="w-10 h-10 bg-[#8b1d1d] text-white flex items-center justify-center font-sans text-xl rounded-lg group-hover:rotate-12 transition-transform">N</div>
-            Natasha <span className="text-[#8b1d1d] group-hover:italic transition-all">Pandey.</span>
+    <!-- Hero Section -->
+    <section class="min-h-screen flex items-center px-6 max-w-6xl mx-auto pt-24 pb-12">
+      <div class="flex flex-col-reverse md:flex-row items-center justify-between gap-12 lg:gap-20 w-full">
+        
+        <!-- Text Content -->
+        <div class="w-full md:w-3/5 reveal">
+          <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/50 dark:bg-slate-900/50 border border-slate-200/50 dark:border-slate-800/50 backdrop-blur-md mb-6 shadow-sm">
+            <span class="w-2 h-2 rounded-full bg-violet-500 animate-pulse"></span>
+            <p class="uppercase tracking-widest text-xs font-bold text-slate-600 dark:text-slate-300">Available for new roles</p>
           </div>
-
-          <div className="hidden md:flex items-center space-x-12">
-            {['About', 'Work', 'Experience', 'Contact'].map((item) => (
-              <a key={item} href={`#${item.toLowerCase()}`} className="text-[11px] font-black uppercase tracking-[0.3em] text-[#1a1a1a]/40 hover:text-[#8b1d1d] transition-all relative group">
-                {item}
-                <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-[#8b1d1d] group-hover:w-full transition-all duration-300"></span>
-              </a>
-            ))}
-            <a href="https://mail.google.com/mail/?view=cm&fs=1&to=natashapandey2611@gmail.com" target="_blank" className="px-8 py-3 bg-[#1a1a1a] text-white text-[11px] font-black uppercase tracking-[0.2em] hover:bg-[#8b1d1d] transition-all transform hover:-translate-y-1 flex items-center gap-2">
-              Say Hi <ArrowRight size={14} />
+          
+          <h1 class="text-5xl sm:text-6xl md:text-[5.5rem] lg:text-[7rem] font-display font-extrabold text-slate-900 dark:text-white mb-4 tracking-tighter leading-[1.1] transition-colors duration-300">
+            Natasha Pandey.
+          </h1>
+          
+          <h2 class="text-3xl md:text-4xl lg:text-5xl font-display font-bold text-slate-600 dark:text-slate-400 mb-8 leading-tight max-w-4xl">
+            I craft strategies that <br class="md:hidden" />
+            <!-- Fixed Container for Rotating Text prevents layout jumping on mobile -->
+            <span class="rotating-text relative inline-block align-bottom w-[200px] sm:w-[260px] lg:w-[380px] h-[1.2em]">
+              <span class="active text-transparent bg-clip-text bg-gradient-to-r from-violet-600 to-fuchsia-500 dark:from-violet-400 dark:to-fuchsia-400">connect.</span>
+              <span class="text-transparent bg-clip-text bg-gradient-to-r from-violet-600 to-fuchsia-500 dark:from-violet-400 dark:to-fuchsia-400">engage.</span>
+              <span class="text-transparent bg-clip-text bg-gradient-to-r from-violet-600 to-fuchsia-500 dark:from-violet-400 dark:to-fuchsia-400">drive growth.</span>
+            </span>
+          </h2>
+          
+          <p class="max-w-xl text-slate-500 dark:text-slate-400 text-lg leading-relaxed mb-10 transition-colors duration-300">
+            Hi! I’m an MBA in Marketing who lives for bold ideas and scroll-stopping campaigns. I love dreaming up fresh concepts that spark curiosity, spark conversations, and make brands unforgettable.<br/><br/>
+            Think big. Think creative. Think impact — that’s my vibe. Let’s build something amazing.
+          </p>
+          
+          <div class="flex flex-wrap gap-4">
+            <a href="#projects" class="interactive-element inline-flex items-center px-8 py-4 bg-slate-900 dark:bg-white text-white dark:text-slate-900 font-bold rounded-full shadow-xl shadow-violet-500/10 hover:shadow-violet-500/30 hover:-translate-y-1 transition-all duration-300">
+              Explore Work
+              <i data-lucide="arrow-down-right" class="ml-2 w-5 h-5"></i>
+            </a>
+            <a href="#about" class="interactive-element inline-flex items-center px-8 py-4 bg-white/50 dark:bg-slate-900/50 text-slate-900 dark:text-white backdrop-blur-md border border-slate-200 dark:border-slate-800 font-bold rounded-full hover:bg-white dark:hover:bg-slate-800 transition-all duration-300">
+              About Me
+            </a>
+            <button onclick="openResumeModal(event)" class="interactive-element inline-flex items-center px-8 py-4 bg-transparent border-2 border-violet-600 text-violet-600 dark:border-violet-400 dark:text-violet-400 hover:bg-violet-600 hover:text-white dark:hover:bg-violet-400 dark:hover:text-slate-900 font-bold rounded-full transition-all duration-300 hover:-translate-y-1 shadow-lg shadow-violet-500/10">
+              <i data-lucide="file-text" class="mr-2 w-5 h-5"></i> View Resume
+            </button>
+            <a href="https://drive.google.com/uc?export=download&id=1dCl9SPYe5xNA3dJsvLZiVwLAIPXQKOX9" target="_blank" rel="noopener noreferrer" class="interactive-element inline-flex items-center px-8 py-4 bg-transparent border-2 border-fuchsia-600 text-fuchsia-600 dark:border-fuchsia-400 dark:text-fuchsia-400 hover:bg-fuchsia-600 hover:text-white dark:hover:bg-fuchsia-400 dark:hover:text-slate-900 font-bold rounded-full transition-all duration-300 hover:-translate-y-1 shadow-lg shadow-fuchsia-500/10">
+              <i data-lucide="download" class="mr-2 w-5 h-5"></i> Download Resume
             </a>
           </div>
-
-          <button className="md:hidden p-2" onClick={() => setIsMenuOpen(!isMenuOpen)}>
-            {isMenuOpen ? <X /> : <Menu />}
-          </button>
         </div>
 
-        {/* Mobile Menu Overlay */}
-        {isMenuOpen && (
-          <div className="md:hidden absolute top-full left-0 w-full bg-white border-b border-black/5 p-8 flex flex-col space-y-6 shadow-2xl animate-[wordFadeIn_0.3s_ease-out]">
-            {['About', 'Work', 'Experience', 'Contact'].map((item) => (
-              <a key={item} href={`#${item.toLowerCase()}`} onClick={() => setIsMenuOpen(false)} className="text-xl font-serif italic text-[#1a1a1a]">
-                {item}
-              </a>
-            ))}
+        <!-- Photo Content -->
+        <div class="w-full md:w-2/5 flex justify-center md:justify-end reveal">
+          <div class="relative w-64 h-64 sm:w-72 sm:h-72 md:w-80 md:h-80 lg:w-[400px] lg:h-[400px] group">
+            <!-- Glow Background -->
+            <div class="absolute inset-0 bg-gradient-to-tr from-violet-500 to-fuchsia-500 rounded-full blur-3xl opacity-30 group-hover:opacity-50 transition-opacity duration-700 animate-pulse"></div>
+            <!-- Image Container -->
+            <div class="relative w-full h-full rounded-full border-4 border-white/30 dark:border-slate-800/80 shadow-2xl overflow-hidden interactive-element">
+              <img 
+                src="assets/images/profile.jpeg" 
+                alt="Natasha Pandey" 
+                class="object-cover w-full h-full group-hover:scale-105 transition-transform duration-700"
+                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+              />
+              <div class="hidden absolute inset-0 bg-slate-100 dark:bg-slate-900 flex-col items-center justify-center text-slate-400 dark:text-slate-500 font-sans transition-colors duration-300">
+                 <i data-lucide="image" class="w-10 h-10 mb-2 text-violet-400 dark:text-violet-600"></i>
+                 <span class="text-sm uppercase tracking-widest font-bold text-center px-4">profile.jpeg</span>
+              </div>
+            </div>
           </div>
-        )}
-      </nav>
-
-      {/* Hero Section */}
-      <section className="relative min-h-screen flex items-center px-8 pt-20 overflow-hidden">
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 font-serif text-[25vw] font-black text-black/[0.02] whitespace-nowrap pointer-events-none select-none">
-          STRATEGY
         </div>
 
-        <div className="max-w-[1400px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-center relative z-10">
-          <div className="lg:col-span-7">
-            <div className="inline-flex items-center space-x-3 mb-8 opacity-0 animate-[reveal-visible_1s_ease-out_forwards]">
-                <div className="w-12 h-[1px] bg-[#8b1d1d]"></div>
-                <span className="text-xs font-black uppercase tracking-[0.4em] text-[#8b1d1d]">MBA IN MARKETING</span>
+      </div>
+    </section>
+
+    <!-- Bento Grid About Section -->
+    <section id="about" class="py-24 px-6 max-w-6xl mx-auto reveal">
+      <div class="flex items-center gap-4 md:gap-8 mb-12">
+        <h2 class="text-3xl md:text-4xl font-display font-extrabold text-slate-900 dark:text-white transition-colors duration-300">About Me</h2>
+        <div class="flex-1 h-px bg-slate-200 dark:bg-slate-800 transition-colors duration-300"></div>
+      </div>
+      
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        
+        <!-- Bio Box (Full Width across the grid) -->
+        <div class="md:col-span-3 bg-white/60 dark:bg-slate-900/60 backdrop-blur-xl border border-slate-200/50 dark:border-slate-800/50 rounded-3xl p-8 lg:p-10 shadow-sm hover:shadow-md transition-shadow">
+          <div class="w-12 h-12 bg-violet-100 dark:bg-violet-900/30 text-violet-600 dark:text-violet-400 rounded-2xl flex items-center justify-center mb-6">
+            <i data-lucide="user" class="w-6 h-6"></i>
+          </div>
+          <h3 class="text-2xl font-display font-bold text-slate-900 dark:text-white mb-4">The Marketer Behind the Strategies</h3>
+          <p class="text-slate-600 dark:text-slate-300 leading-relaxed mb-4 max-w-4xl">
+            Hi! I’m an MBA in Marketing from Chandigarh University who lives for bold ideas and scroll-stopping campaigns. I love dreaming up fresh concepts that spark curiosity, spark conversations, and make brands unforgettable.
+          </p>
+          <p class="text-slate-600 dark:text-slate-300 leading-relaxed mb-6 max-w-4xl">
+            Outside of core marketing, I've honed my leadership and organizational skills by serving as Finance Coordinator & Outreach for C Square Club and Secretary for the Coding Ninjas Student Chapter.
+          </p>
+          <p class="text-slate-900 dark:text-white leading-relaxed font-bold text-lg">
+            Think big. Think creative. Think impact — that’s my vibe. Let’s build something amazing.
+          </p>
+        </div>
+
+        <!-- Skills Box 1 -->
+        <div class="md:col-span-1 bg-white/60 dark:bg-slate-900/60 backdrop-blur-xl border border-slate-200/50 dark:border-slate-800/50 rounded-3xl p-6 shadow-sm flex flex-col justify-center">
+          <p class="text-xs uppercase tracking-widest font-bold text-violet-600 dark:text-violet-400 mb-3">Strategy</p>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-3 py-1.5 bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 rounded-lg text-sm font-medium">Sales Strategy</span>
+            <span class="px-3 py-1.5 bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 rounded-lg text-sm font-medium">Go-to-Market</span>
+            <span class="px-3 py-1.5 bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 rounded-lg text-sm font-medium">Brand Positioning</span>
+          </div>
+        </div>
+
+        <!-- Skills Box 2 -->
+        <div class="md:col-span-1 bg-white/60 dark:bg-slate-900/60 backdrop-blur-xl border border-slate-200/50 dark:border-slate-800/50 rounded-3xl p-6 shadow-sm flex flex-col justify-center">
+          <p class="text-xs uppercase tracking-widest font-bold text-fuchsia-600 dark:text-fuchsia-400 mb-3">Analytics & Tools</p>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-3 py-1.5 bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 rounded-lg text-sm font-medium">SEO/SEM</span>
+            <span class="px-3 py-1.5 bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 rounded-lg text-sm font-medium">Hubspot CRM</span>
+            <span class="px-3 py-1.5 bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 rounded-lg text-sm font-medium">Semrush</span>
+            <span class="px-3 py-1.5 bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 rounded-lg text-sm font-medium">Mailchimp</span>
+          </div>
+        </div>
+
+        <!-- Skills Box 3 (Highlight) -->
+        <div class="md:col-span-1 bg-gradient-to-br from-violet-500 to-fuchsia-500 rounded-3xl p-6 shadow-md flex flex-col justify-center relative overflow-hidden group">
+          <div class="absolute -right-4 -top-4 text-white/20 group-hover:scale-110 group-hover:rotate-12 transition-transform duration-500">
+            <i data-lucide="palette" class="w-32 h-32"></i>
+          </div>
+          <div class="relative z-10">
+            <p class="text-xs uppercase tracking-widest font-bold text-white/80 mb-3">Creative Setup</p>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-3 py-1.5 bg-white/20 backdrop-blur-md text-white border border-white/30 rounded-lg text-sm font-bold">Campaign Concept</span>
+              <span class="px-3 py-1.5 bg-white/20 backdrop-blur-md text-white border border-white/30 rounded-lg text-sm font-bold">Canva</span>
+              <span class="px-3 py-1.5 bg-white/20 backdrop-blur-md text-white border border-white/30 rounded-lg text-sm font-bold">CapCut</span>
+              <span class="px-3 py-1.5 bg-white/20 backdrop-blur-md text-white border border-white/30 rounded-lg text-sm font-bold">Adobe Express</span>
+              <span class="px-3 py-1.5 bg-white/20 backdrop-blur-md text-white border border-white/30 rounded-lg text-sm font-bold">VN Editor</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section id="experience" class="py-24 px-6 max-w-4xl mx-auto">
+      <div class="reveal flex items-center gap-4 md:gap-8 mb-16">
+         <h2 class="text-3xl md:text-4xl font-display font-extrabold text-slate-900 dark:text-white transition-colors duration-300">Where I've Worked</h2>
+         <div class="flex-1 h-px bg-slate-200 dark:bg-slate-800 transition-colors duration-300"></div>
+      </div>
+      
+      <div class="relative space-y-8 before:absolute before:inset-0 before:ml-5 before:-translate-x-px md:before:mx-auto md:before:translate-x-0 before:h-full before:w-0.5 before:bg-gradient-to-b before:from-transparent before:via-slate-200 dark:before:via-slate-800 before:to-transparent">
+        
+        <!-- Job 1 -->
+        <div class="reveal relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group">
+          <div class="flex items-center justify-center w-10 h-10 rounded-full border-4 border-bgLight dark:border-bgDark bg-violet-500 text-white shadow-lg shadow-violet-500/30 shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2 z-10 group-hover:scale-125 transition-all duration-300">
+            <i data-lucide="briefcase" class="w-4 h-4"></i>
+          </div>
+          <div class="interactive-element w-[calc(100%-4rem)] md:w-[calc(50%-3rem)] bg-white/60 dark:bg-slate-900/60 backdrop-blur-xl p-6 md:p-8 rounded-3xl shadow-sm border border-slate-200/50 dark:border-slate-800/50 hover:shadow-xl hover:shadow-violet-500/5 hover:-translate-y-1 hover:border-violet-200 dark:hover:border-violet-500/30 transition-all duration-300">
+            <div class="flex flex-col md:flex-row md:justify-between md:items-start mb-4 gap-2">
+              <div>
+                <h3 class="text-xl font-bold text-slate-900 dark:text-white font-display">Freelance Marketer</h3>
+                <a href="https://orvanacollection.com/" target="_blank" rel="noopener noreferrer" class="text-violet-600 dark:text-violet-400 font-bold text-sm mt-1 inline-flex items-center hover:underline group/link">
+                  @ Orvana (US Startup) <i data-lucide="external-link" class="w-3 h-3 ml-1 group-hover/link:-translate-y-0.5 group-hover/link:translate-x-0.5 transition-transform"></i>
+                </a>
+              </div>
+              <div class="bg-slate-100 dark:bg-slate-800 px-3 py-1.5 rounded-lg text-xs font-bold text-slate-500 dark:text-slate-400 whitespace-nowrap">
+                Jan 2026 - Present <span id="current-job-duration" class="ml-1 text-violet-500"></span>
+              </div>
+            </div>
+            <p class="text-slate-600 dark:text-slate-300 leading-relaxed text-sm md:text-base">
+              Managing the <strong class="text-slate-800 dark:text-slate-200">Shopify</strong> storefront for this US-based e-commerce startup to drive sales and optimize user experience. Simultaneously executing their Instagram content strategy by designing visuals, scheduling posts, and developing engaging captions consistent with the brand tone, alongside contributing to styling direction for shoots.
+            </p>
+          </div>
+        </div>
+
+        <!-- Job 2 -->
+        <div class="reveal relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group">
+          <div class="flex items-center justify-center w-10 h-10 rounded-full border-4 border-bgLight dark:border-bgDark bg-fuchsia-500 text-white shadow-lg shadow-fuchsia-500/30 shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2 z-10 group-hover:scale-125 transition-all duration-300">
+            <i data-lucide="trending-up" class="w-4 h-4"></i>
+          </div>
+          <div class="interactive-element w-[calc(100%-4rem)] md:w-[calc(50%-3rem)] bg-white/60 dark:bg-slate-900/60 backdrop-blur-xl p-6 md:p-8 rounded-3xl shadow-sm border border-slate-200/50 dark:border-slate-800/50 hover:shadow-xl hover:shadow-fuchsia-500/5 hover:-translate-y-1 hover:border-fuchsia-200 dark:hover:border-fuchsia-500/30 transition-all duration-300">
+            <div class="flex flex-col md:flex-row md:justify-between md:items-start mb-4 gap-2">
+              <div>
+                <h3 class="text-xl font-bold text-slate-900 dark:text-white font-display">Growth Associate</h3>
+                <span class="text-fuchsia-600 dark:text-fuchsia-400 font-bold text-sm mt-1 inline-block">@ Movers Tech LLP</span>
+              </div>
+              <div class="bg-slate-100 dark:bg-slate-800 px-3 py-1.5 rounded-lg text-xs font-bold text-slate-500 dark:text-slate-400 whitespace-nowrap">
+                Jul 2025 - Oct 2025 <span class="ml-1 text-fuchsia-500">· 4 mos</span>
+              </div>
+            </div>
+            <p class="text-slate-600 dark:text-slate-300 leading-relaxed text-sm md:text-base">Refined go-to-market communication strategies, generated leads through various platforms, and executed personalized email campaigns. Tracked engagement metrics via CRM dashboards.</p>
+          </div>
+        </div>
+
+        <!-- Job 3 -->
+        <div class="reveal relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group">
+          <div class="flex items-center justify-center w-10 h-10 rounded-full border-4 border-bgLight dark:border-bgDark bg-indigo-500 text-white shadow-lg shadow-indigo-500/30 shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2 z-10 group-hover:scale-125 transition-all duration-300">
+            <i data-lucide="users" class="w-4 h-4"></i>
+          </div>
+          <div class="interactive-element w-[calc(100%-4rem)] md:w-[calc(50%-3rem)] bg-white/60 dark:bg-slate-900/60 backdrop-blur-xl p-6 md:p-8 rounded-3xl shadow-sm border border-slate-200/50 dark:border-slate-800/50 hover:shadow-xl hover:shadow-indigo-500/5 hover:-translate-y-1 hover:border-indigo-200 dark:hover:border-indigo-500/30 transition-all duration-300">
+            <div class="flex flex-col md:flex-row md:justify-between md:items-start mb-4 gap-2">
+              <div>
+                <h3 class="text-xl font-bold text-slate-900 dark:text-white font-display">Management Trainee</h3>
+                <span class="text-indigo-600 dark:text-indigo-400 font-bold text-sm mt-1 inline-block">@ Interview Vector</span>
+              </div>
+              <div class="bg-slate-100 dark:bg-slate-800 px-3 py-1.5 rounded-lg text-xs font-bold text-slate-500 dark:text-slate-400 whitespace-nowrap">
+                Mar 2025 - May 2025 <span class="ml-1 text-indigo-500">· 3 mos</span>
+              </div>
+            </div>
+            <p class="text-slate-600 dark:text-slate-300 leading-relaxed text-sm md:text-base">Conducted market research and competitor analysis to identify sales growth opportunities. Evaluated lead quality, crafted high-conversion email campaigns, and managed SEO for key stakeholders.</p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="py-24 px-6 max-w-6xl mx-auto">
+      <div class="reveal flex items-center gap-4 md:gap-8 mb-16">
+        <h2 class="text-3xl md:text-4xl font-display font-extrabold text-slate-900 dark:text-white transition-colors duration-300">Creative Projects</h2>
+        <div class="flex-1 h-px bg-slate-200 dark:bg-slate-800 transition-colors duration-300"></div>
+      </div>
+      
+      <div class="space-y-16">
+        
+        <!-- Project 1 (Glass Panel style) -->
+        <div class="reveal group relative bg-white/60 dark:bg-slate-900/60 backdrop-blur-xl border border-slate-200/50 dark:border-slate-800/50 rounded-[2rem] overflow-hidden shadow-sm hover:shadow-2xl transition-all duration-500">
+          <div class="absolute inset-0 bg-gradient-to-r from-violet-500/5 to-fuchsia-500/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+          
+          <div class="flex flex-col md:flex-row">
+            <!-- Image Area -->
+            <div class="w-full md:w-5/12 relative min-h-[300px] sm:min-h-[400px] md:min-h-full overflow-hidden bg-slate-100 dark:bg-slate-800/50 border-b md:border-b-0 md:border-r border-slate-200/50 dark:border-slate-800/50 flex items-center justify-center group/img">
+               <img 
+                 src="assets/images/nykaa-make-your-own-divine-campaign-visual.png" 
+                 alt="Make Your Own Divine Campaign Visual" 
+                 class="object-contain p-4 w-full h-full absolute inset-0 group-hover:scale-105 transition-transform duration-700 z-10"
+                 onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+               />
+               <div class="hidden absolute inset-0 flex flex-col items-center justify-center text-violet-400 dark:text-violet-500/80 transition-all duration-700">
+                  <i data-lucide="sparkles" class="w-16 h-16 mb-4 drop-shadow-lg"></i>
+                  <span class="font-display font-bold text-xl tracking-tight">Campaign Visuals</span>
+               </div>
             </div>
             
-            <h1 className="font-serif text-[10vw] lg:text-[8vw] font-black leading-[0.85] mb-8 tracking-tighter">
-              Natasha <br />
-              <span className="italic text-[#8b1d1d]">Pandey</span>
-            </h1>
-
-            <h2 className="text-3xl md:text-5xl lg:text-6xl font-serif font-black mb-12 leading-tight">
-              I craft strategies that <br />
-              <span className="text-[#8b1d1d] italic min-w-[300px] inline-block word-cycle-enter" key={activeWordIndex}>
-                {rotatingWords[activeWordIndex]}
-              </span>
-            </h2>
-
-            <p className="text-lg md:text-xl text-[#1a1a1a]/60 font-sans max-w-xl mb-12 leading-relaxed">
-              Hi! I live for bold ideas and scroll-stopping campaigns. I specialize in turning fresh concepts into unforgettable brand impact.
-            </p>
-
-            <div className="flex flex-wrap gap-4">
-               <button className="group flex items-center px-10 py-5 bg-[#8b1d1d] text-white text-xs font-black uppercase tracking-[0.3em] hover:bg-black transition-all shadow-xl shadow-[#8b1d1d]/20">
-                  Explore Work <MoveRight className="ml-4 group-hover:translate-x-2 transition-transform" size={18} />
-               </button>
-               <a href="https://drive.google.com/uc?export=download&id=1dCl9SPYe5xNA3dJsvLZiVwLAIPXQKOX9" target="_blank" className="flex items-center px-10 py-5 bg-white border border-black/10 text-black text-xs font-black uppercase tracking-[0.3em] hover:border-[#8b1d1d] transition-all">
-                  CV <Download className="ml-4" size={16} />
-               </a>
-            </div>
-          </div>
-
-          <div className="lg:col-span-5 relative mt-12 lg:mt-0">
-            <div className="relative group">
-               <div className="absolute -inset-8 border border-[#8b1d1d]/10 -z-10 group-hover:inset-0 transition-all duration-700"></div>
-               <div className="aspect-[4/5] bg-slate-200 overflow-hidden relative shadow-2xl rounded-sm">
-                 <img 
-                   src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&q=80&w=1000" 
-                   className="w-full h-full object-cover grayscale brightness-95 group-hover:grayscale-0 group-hover:scale-105 transition-all duration-1000"
-                   alt="Natasha Pandey Profile"
-                 />
-                 <div className="absolute inset-0 bg-gradient-to-t from-[#8b1d1d]/20 to-transparent opacity-60"></div>
-               </div>
-               
-               <div className="absolute -bottom-6 -right-6 bg-white p-8 shadow-2xl border border-black/5 animate-float z-20">
-                  <p className="font-serif italic text-3xl mb-1 text-[#8b1d1d]">Growth</p>
-                  <p className="text-[10px] font-black uppercase tracking-widest opacity-40">Coordinator @ CSquare</p>
-               </div>
+            <!-- Content Area -->
+            <div class="w-full md:w-7/12 p-6 sm:p-8 md:p-12 flex flex-col justify-center relative z-10">
+              <div class="flex items-center gap-3 mb-4">
+                <span class="w-8 h-px bg-violet-500"></span>
+                <p class="uppercase tracking-widest text-xs font-bold text-violet-600 dark:text-violet-400">Brand Campaign</p>
+              </div>
+              <h3 class="text-3xl md:text-4xl font-display font-bold text-slate-900 dark:text-white mb-6">Make Your Own Divine</h3>
+              <p class="text-slate-600 dark:text-slate-300 leading-relaxed mb-8">
+                Independently conceptualized an inclusive beauty campaign positioning makeup as a choice ("bare or bold, it's yours"). Derived insights through Gen Z trend studies, social listening, and competitor analysis to build a strategic 4-slide pitch deck detailing the film concept and digital roadmap.
+              </p>
+              <div class="flex flex-wrap gap-2 mb-8">
+                <span class="px-3 py-1 bg-violet-50 dark:bg-violet-900/20 text-violet-700 dark:text-violet-300 rounded-lg text-xs font-bold border border-violet-100 dark:border-violet-800/30">Campaign Strategy</span>
+                <span class="px-3 py-1 bg-violet-50 dark:bg-violet-900/20 text-violet-700 dark:text-violet-300 rounded-lg text-xs font-bold border border-violet-100 dark:border-violet-800/30">Market Research</span>
+                <span class="px-3 py-1 bg-violet-50 dark:bg-violet-900/20 text-violet-700 dark:text-violet-300 rounded-lg text-xs font-bold border border-violet-100 dark:border-violet-800/30">Notion & Canva</span>
+              </div>
+              <div>
+                <a href="assets/docs/nykaa-mock-campaign-idea.pptx" target="_blank" rel="noopener noreferrer" class="interactive-element inline-flex items-center text-slate-900 dark:text-white font-bold hover:text-violet-600 dark:hover:text-violet-400 transition-colors group/btn">
+                  View Pitch Deck <i data-lucide="arrow-up-right" class="ml-1 w-5 h-5 group-hover/btn:translate-x-1 group-hover/btn:-translate-y-1 transition-transform"></i>
+                </a>
+              </div>
             </div>
           </div>
         </div>
-      </section>
 
-      {/* Skills Ticker */}
-      <div className="py-14 bg-[#1a1a1a] overflow-hidden border-y border-white/5 relative z-20">
-        <div className="marquee">
-          {[...Array(8)].map((_, i) => (
-            <div key={i} className="flex items-center space-x-12 px-12">
-               <span className="text-white text-2xl font-serif italic opacity-30">Sales Strategy</span>
-               <Star size={16} className="text-[#8b1d1d] fill-[#8b1d1d]" />
-               <span className="text-white text-2xl font-serif italic opacity-30">Go-To-Market</span>
-               <Star size={16} className="text-[#8b1d1d] fill-[#8b1d1d]" />
-               <span className="text-white text-2xl font-serif italic opacity-30">Shopify & Meta Ads</span>
-               <Star size={16} className="text-[#8b1d1d] fill-[#8b1d1d]" />
-               <span className="text-white text-2xl font-serif italic opacity-30">Brand Positioning</span>
-               <Star size={16} className="text-[#8b1d1d] fill-[#8b1d1d]" />
+        <!-- Project 2 (Glass Panel style) -->
+        <div class="reveal group relative bg-white/60 dark:bg-slate-900/60 backdrop-blur-xl border border-slate-200/50 dark:border-slate-800/50 rounded-[2rem] overflow-hidden shadow-sm hover:shadow-2xl transition-all duration-500">
+          <div class="absolute inset-0 bg-gradient-to-r from-fuchsia-500/5 to-indigo-500/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+          
+          <div class="flex flex-col md:flex-row-reverse">
+            <!-- Image Area -->
+            <div class="w-full md:w-5/12 relative min-h-[300px] sm:min-h-[400px] md:min-h-full overflow-hidden bg-slate-100 dark:bg-slate-800/50 border-b md:border-b-0 md:border-l border-slate-200/50 dark:border-slate-800/50 flex items-center justify-center group/img">
+               <img 
+                 src="assets/images/orvana-logo.jpeg" 
+                 alt="Orvana Collection Logo" 
+                 class="object-contain p-8 w-full h-full absolute inset-0 group-hover:scale-105 transition-transform duration-700 z-10"
+                 onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+               />
+               <div class="hidden absolute inset-0 flex flex-col items-center justify-center text-fuchsia-400 dark:text-fuchsia-500/80 transition-all duration-700">
+                  <i data-lucide="shopping-bag" class="w-16 h-16 mb-4 drop-shadow-lg"></i>
+                  <span class="font-display font-bold text-xl tracking-tight">Shopify Storefront</span>
+               </div>
             </div>
-          ))}
+            
+            <!-- Content Area -->
+            <div class="w-full md:w-7/12 p-6 sm:p-8 md:p-12 flex flex-col justify-center relative z-10 w-full overflow-hidden">
+              <div class="flex items-center gap-3 mb-4">
+                <span class="w-8 h-px bg-fuchsia-500"></span>
+                <p class="uppercase tracking-widest text-xs font-bold text-fuchsia-600 dark:text-fuchsia-400">E-commerce & Strategy</p>
+              </div>
+              <h3 class="text-3xl md:text-4xl font-display font-bold text-slate-900 dark:text-white mb-6">Orvana Collection (US Startup)</h3>
+              <p class="text-slate-600 dark:text-slate-300 leading-relaxed mb-8">
+                Managing the Shopify storefront for this US-based e-commerce startup to drive sales and optimize the user experience. Simultaneously executing their Instagram content strategy by designing visuals, scheduling posts, and developing engaging captions consistent with the brand tone.
+              </p>
+              <div class="flex flex-wrap gap-2 mb-8">
+                <span class="px-3 py-1 bg-fuchsia-50 dark:bg-fuchsia-900/20 text-fuchsia-700 dark:text-fuchsia-300 rounded-lg text-xs font-bold border border-fuchsia-100 dark:border-fuchsia-800/30">Shopify</span>
+                <span class="px-3 py-1 bg-fuchsia-50 dark:bg-fuchsia-900/20 text-fuchsia-700 dark:text-fuchsia-300 rounded-lg text-xs font-bold border border-fuchsia-100 dark:border-fuchsia-800/30">Content Strategy</span>
+                <span class="px-3 py-1 bg-fuchsia-50 dark:bg-fuchsia-900/20 text-fuchsia-700 dark:text-fuchsia-300 rounded-lg text-xs font-bold border border-fuchsia-100 dark:border-fuchsia-800/30">Instagram Marketing</span>
+              </div>
+              
+              <div class="flex flex-wrap gap-6 items-center mb-8">
+                <a href="https://orvanacollection.com/" target="_blank" rel="noopener noreferrer" class="interactive-element inline-flex items-center text-slate-900 dark:text-white font-bold hover:text-fuchsia-600 dark:hover:text-fuchsia-400 transition-colors group/link">
+                  Visit Live Site <i data-lucide="arrow-up-right" class="ml-1 w-5 h-5 group-hover/link:translate-x-1 group-hover/link:-translate-y-1 transition-transform"></i>
+                </a>
+                <a href="https://www.instagram.com/orvanacollection/" target="_blank" rel="noopener noreferrer" class="interactive-element inline-flex items-center text-slate-900 dark:text-white font-bold hover:text-fuchsia-600 dark:hover:text-fuchsia-400 transition-colors group/link">
+                  Instagram <i data-lucide="instagram" class="ml-1.5 w-4 h-4 group-hover/link:scale-110 transition-transform"></i>
+                </a>
+              </div>
+
+              <!-- Instagram Screenshots Gallery Slider -->
+              <div class="pt-6 border-t border-slate-200/50 dark:border-slate-800/50 relative group/slider">
+                <p class="uppercase tracking-widest text-[10px] font-bold text-slate-400 dark:text-slate-500 mb-4">Instagram Visuals & Content <span class="normal-case opacity-70 font-normal ml-1">(Click to expand)</span></p>
+                
+                <!-- Left Navigation Arrow (Fixed positioning inside bounds) -->
+                <button id="slider-left" class="absolute left-2 top-[60%] -translate-y-1/2 z-20 bg-white dark:bg-slate-800 p-2 rounded-full shadow-lg text-slate-600 dark:text-slate-300 opacity-0 group-hover/slider:opacity-100 transition-opacity hover:text-fuchsia-500 focus:outline-none hidden sm:flex border border-slate-200 dark:border-slate-700" aria-label="Previous image">
+                  <i data-lucide="chevron-left" class="w-5 h-5"></i>
+                </button>
+
+                <!-- Scroll Container (Hardware Accelerated for Mobile) -->
+                <div id="slider-container" class="flex gap-4 overflow-x-auto pb-4 snap-x snap-mandatory hide-scrollbar w-full items-center scroll-smooth [-webkit-overflow-scrolling:touch]">
+                   <!-- Highlight Video/Reel -->
+                   <video src="assets/videos/orvana-sale-reel.mp4" autoplay loop muted playsinline controls class="h-56 sm:h-72 w-auto max-w-[85vw] md:max-w-none rounded-xl shadow-sm snap-center hover:scale-[1.02] transition-transform object-contain bg-slate-100 dark:bg-slate-800/50 border border-slate-200/50 dark:border-slate-700/50 shrink-0" title="Orvana Sale Reel" style="max-height: 100%;"></video>
+                   
+                   <img src="assets/images/orvana-1.jpeg" alt="Orvana Content 1" onclick="openModal(this.src, this.alt)" class="interactive-element cursor-pointer h-56 sm:h-72 w-auto max-w-[85vw] md:max-w-none rounded-xl shadow-sm snap-center hover:scale-[1.02] transition-transform object-contain bg-slate-100 dark:bg-slate-800/50 border border-slate-200/50 dark:border-slate-700/50 shrink-0" onerror="this.style.display='none'">
+                   <img src="assets/images/orvana-2.jpeg" alt="Orvana Content 2" onclick="openModal(this.src, this.alt)" class="interactive-element cursor-pointer h-56 sm:h-72 w-auto max-w-[85vw] md:max-w-none rounded-xl shadow-sm snap-center hover:scale-[1.02] transition-transform object-contain bg-slate-100 dark:bg-slate-800/50 border border-slate-200/50 dark:border-slate-700/50 shrink-0" onerror="this.style.display='none'">
+                   <img src="assets/images/orvana-3.jpeg" alt="Orvana Content 3" onclick="openModal(this.src, this.alt)" class="interactive-element cursor-pointer h-56 sm:h-72 w-auto max-w-[85vw] md:max-w-none rounded-xl shadow-sm snap-center hover:scale-[1.02] transition-transform object-contain bg-slate-100 dark:bg-slate-800/50 border border-slate-200/50 dark:border-slate-700/50 shrink-0" onerror="this.style.display='none'">
+                   <img src="assets/images/orvana-4.png" alt="Orvana Content 4" onclick="openModal(this.src, this.alt)" class="interactive-element cursor-pointer h-56 sm:h-72 w-auto max-w-[85vw] md:max-w-none rounded-xl shadow-sm snap-center hover:scale-[1.02] transition-transform object-contain bg-slate-100 dark:bg-slate-800/50 border border-slate-200/50 dark:border-slate-700/50 shrink-0" onerror="this.style.display='none'">
+                   <img src="assets/images/orvana-5.png" alt="Orvana Content 5" onclick="openModal(this.src, this.alt)" class="interactive-element cursor-pointer h-56 sm:h-72 w-auto max-w-[85vw] md:max-w-none rounded-xl shadow-sm snap-center hover:scale-[1.02] transition-transform object-contain bg-slate-100 dark:bg-slate-800/50 border border-slate-200/50 dark:border-slate-700/50 shrink-0" onerror="this.style.display='none'">
+                </div>
+
+                <!-- Right Navigation Arrow (Fixed positioning inside bounds) -->
+                <button id="slider-right" class="absolute right-2 top-[60%] -translate-y-1/2 z-20 bg-white dark:bg-slate-800 p-2 rounded-full shadow-lg text-slate-600 dark:text-slate-300 opacity-0 group-hover/slider:opacity-100 transition-opacity hover:text-fuchsia-500 focus:outline-none hidden sm:flex border border-slate-200 dark:border-slate-700" aria-label="Next image">
+                  <i data-lucide="chevron-right" class="w-5 h-5"></i>
+                </button>
+              </div>
+
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Resume Section (NEW) -->
+    <section id="resume" class="py-24 px-6 max-w-6xl mx-auto">
+      <div class="reveal flex flex-col items-center mb-16">
+        <h2 class="text-3xl md:text-4xl font-display font-extrabold text-slate-900 dark:text-white transition-colors duration-300">Resume</h2>
+        <div class="w-24 h-1 bg-violet-500 mt-4 rounded-full transition-colors duration-300"></div>
+      </div>
+      
+      <div class="reveal max-w-4xl mx-auto flex flex-col items-center w-full">
+        <!-- Google Drive Preview iframe -->
+        <iframe 
+          src="https://drive.google.com/file/d/1dCl9SPYe5xNA3dJsvLZiVwLAIPXQKOX9/preview"
+          class="w-full h-[500px] md:h-[700px] rounded-[2rem] border border-slate-200 dark:border-slate-800 shadow-2xl bg-white/50 dark:bg-slate-900/50 backdrop-blur-xl"
+          allow="autoplay">
+        </iframe>
+        
+        <!-- Download Button -->
+        <a href="https://drive.google.com/uc?export=download&id=1dCl9SPYe5xNA3dJsvLZiVwLAIPXQKOX9"
+           class="mt-10 interactive-element inline-flex items-center px-8 py-4 bg-violet-600 text-white font-bold rounded-full hover:bg-violet-700 shadow-xl shadow-violet-500/20 hover:shadow-violet-500/40 transition-all duration-300 hover:-translate-y-1">
+           <i data-lucide="download" class="mr-2 w-5 h-5"></i> Download Resume
+        </a>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-32 px-6 max-w-2xl mx-auto text-center reveal">
+      <div class="w-20 h-20 bg-gradient-to-br from-violet-500 to-fuchsia-500 rounded-3xl mx-auto mb-8 flex items-center justify-center rotate-12 hover:rotate-0 transition-transform duration-500 shadow-xl shadow-violet-500/20">
+        <i data-lucide="mail" class="w-10 h-10 text-white"></i>
+      </div>
+      <p class="uppercase tracking-widest text-sm font-bold text-violet-600 dark:text-violet-400 mb-4">What's Next?</p>
+      <h2 class="text-5xl md:text-7xl font-display font-extrabold text-slate-900 dark:text-white mb-6 tracking-tight transition-colors duration-300">Let's Connect.</h2>
+      <p class="text-slate-600 dark:text-slate-300 text-lg leading-relaxed mb-12 transition-colors duration-300">
+        Plot twist: I'm currently looking for my next big role! Whether you have an exciting opportunity, a wild campaign idea, or just want to debate the latest Gen Z trends, my inbox is wide open.
+      </p>
+      <a href="https://mail.google.com/mail/?view=cm&fs=1&to=natashapandey2611@gmail.com" target="_blank" rel="noopener noreferrer" class="interactive-element inline-flex items-center px-10 py-5 bg-slate-900 dark:bg-white text-white dark:text-slate-900 font-bold text-lg rounded-full shadow-2xl hover:shadow-violet-500/25 hover:bg-violet-600 dark:hover:bg-violet-500 hover:text-white dark:hover:text-white hover:-translate-y-1 transition-all duration-300 group">
+        Say Hello <i data-lucide="arrow-right" class="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform"></i>
+      </a>
+    </section>
+
+  </main>
+  
+  <!-- Footer -->
+  <footer class="py-8 text-center bg-white/50 dark:bg-slate-950/50 backdrop-blur-md border-t border-slate-200/50 dark:border-slate-800/50 transition-colors duration-300">
+    <div class="flex justify-center space-x-6 mb-6 md:hidden">
+      <a href="https://mail.google.com/mail/?view=cm&fs=1&to=natashapandey2611@gmail.com" target="_blank" rel="noopener noreferrer" class="text-slate-500 hover:text-violet-600 bg-white dark:bg-slate-900 p-3 rounded-full transition-colors shadow-sm">
+        <i data-lucide="mail" class="w-5 h-5"></i>
+      </a>
+      <a href="https://www.linkedin.com/in/natasha-pandey" target="_blank" class="text-slate-500 hover:text-violet-600 bg-white dark:bg-slate-900 p-3 rounded-full transition-colors shadow-sm">
+        <i data-lucide="linkedin" class="w-5 h-5"></i>
+      </a>
+    </div>
+    <p class="text-slate-500 dark:text-slate-500 font-sans font-medium text-sm transition-colors flex items-center justify-center gap-1">
+      Designed & Built with <i data-lucide="heart" class="w-4 h-4 text-violet-500 mx-1"></i> by Natasha Pandey
+    </p>
+  </footer>
+
+  <!-- Image Modal (Lightbox) -->
+  <div id="image-modal" class="fixed inset-0 z-[100] hidden bg-slate-950/90 backdrop-blur-md items-center justify-center p-4 opacity-0 transition-opacity duration-300">
+    <button id="close-modal" class="absolute top-6 right-6 text-white/70 hover:text-white bg-black/50 p-2 rounded-full focus:outline-none transition-colors interactive-element" aria-label="Close image">
+      <i data-lucide="x" class="w-8 h-8"></i>
+    </button>
+    <img id="modal-image" src="" alt="Expanded Image" class="max-h-[90vh] max-w-[90vw] object-contain rounded-xl shadow-2xl transform scale-95 transition-transform duration-300">
+  </div>
+
+  <!-- Resume Modal -->
+  <div id="resume-modal" class="fixed inset-0 z-[100] hidden bg-slate-950/90 backdrop-blur-md items-center justify-center p-4 sm:p-6 opacity-0 transition-opacity duration-300">
+    <div class="relative w-full max-w-5xl h-[85vh] flex flex-col bg-white dark:bg-slate-900 rounded-2xl shadow-2xl overflow-hidden transform scale-95 transition-transform duration-300" id="resume-modal-content">
+      
+      <!-- Modal Header -->
+      <div class="flex justify-between items-center px-6 py-4 border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950/50">
+        <h3 class="font-display font-bold text-xl text-slate-900 dark:text-white flex items-center gap-2">
+          <i data-lucide="file-text" class="w-5 h-5 text-violet-500"></i> Resume
+        </h3>
+        <div class="flex items-center gap-4">
+          <a href="https://drive.google.com/uc?export=download&id=1dCl9SPYe5xNA3dJsvLZiVwLAIPXQKOX9" class="text-sm font-bold text-violet-600 dark:text-violet-400 hover:underline flex items-center gap-1">
+            <i data-lucide="download" class="w-4 h-4"></i> Download
+          </a>
+          <button id="close-resume-modal" class="text-slate-500 hover:text-slate-900 dark:hover:text-white focus:outline-none transition-colors" aria-label="Close resume">
+            <i data-lucide="x" class="w-6 h-6"></i>
+          </button>
         </div>
       </div>
 
-      {/* About Section */}
-      <section id="about" className="py-32 bg-white relative">
-        <div className="max-w-[1400px] mx-auto px-8 grid grid-cols-1 lg:grid-cols-2 gap-24 items-center">
-          <div>
-            <span className="text-[#8b1d1d] text-xs font-black tracking-[0.4em] mb-6 block">01 / BACKGROUND</span>
-            <h2 className="font-serif text-6xl md:text-7xl font-black mb-12 tracking-tighter leading-none">The Marketer Behind <br />the Strategy.</h2>
-            <p className="text-xl leading-relaxed text-[#1a1a1a]/70 mb-8 font-serif italic">
-              "Think big. Think creative. Think impact—that’s my vibe. From Chandigarh University to leading Outreach for CSquare, I build results."
-            </p>
-            <p className="text-lg text-[#1a1a1a]/60 leading-relaxed mb-12 max-w-xl">
-              MBA grad with a focus on bold ideas and scroll-stopping campaigns. Outside of core marketing, I've honed leadership skills as Finance Coordinator & Outreach for C Square Club and Secretary for the Coding Ninjas Student Chapter.
-            </p>
-            <div className="flex items-center space-x-8">
-              {[{ Icon: Linkedin, label: 'LI', url: 'https://www.linkedin.com/in/natasha-pandey' }, { Icon: Mail, label: 'EMAIL', url: 'mailto:natashapandey2611@gmail.com' }].map((social, i) => (
-                <a key={i} href={social.url} target="_blank" className="flex items-center space-x-3 group">
-                   <div className="w-12 h-12 rounded-full border border-black/5 flex items-center justify-center group-hover:bg-[#8b1d1d] group-hover:border-[#8b1d1d] group-hover:text-white transition-all shadow-sm">
-                      <social.Icon size={18} />
-                   </div>
-                   <span className="text-[10px] font-black tracking-widest opacity-0 group-hover:opacity-100 transition-opacity">{social.label}</span>
-                </a>
-              ))}
-            </div>
-          </div>
-          
-          <div className="grid grid-cols-1 gap-4">
-             {expertise.map((skill, i) => {
-               const [ref, visible] = useReveal();
-               return (
-                 <div 
-                   key={i} ref={ref}
-                   className={`p-8 bg-[#8b1d1d] text-white flex flex-col md:flex-row md:items-center justify-between group hover:bg-black transition-all duration-500 reveal-hidden ${visible ? 'reveal-visible' : ''}`}
-                   style={{ transitionDelay: `${i * 100}ms` }}
-                 >
-                    <div>
-                      <h3 className="font-serif text-2xl font-bold mb-1 tracking-tight">{skill.title}</h3>
-                      <p className="text-xs text-white/50 font-bold uppercase tracking-widest">{skill.desc}</p>
-                    </div>
-                    <ArrowRight className="mt-4 md:mt-0 opacity-0 group-hover:opacity-100 group-hover:translate-x-2 transition-all" />
-                 </div>
-               );
-             })}
-          </div>
-        </div>
-      </section>
-
-      {/* Featured Projects */}
-      <section id="work" className="py-32 bg-[#1a1a1a] text-white">
-        <div className="max-w-[1400px] mx-auto px-8">
-          <div className="flex flex-col md:flex-row items-end justify-between mb-24 gap-12">
-            <div className="max-w-2xl">
-              <span className="text-xs font-black uppercase tracking-[0.4em] text-[#8b1d1d] mb-6 block">02 / PORTFOLIO</span>
-              <h2 className="font-serif text-6xl md:text-9xl font-black leading-[0.8] tracking-tighter">Creative <br /><span className="italic opacity-50">Impact</span></h2>
-            </div>
-            <div className="text-right">
-               <p className="text-white/40 text-sm mb-4 max-w-xs ml-auto">Strategy & execution for Nykaa and Orvana Collection.</p>
-               <div className="h-px w-24 bg-[#8b1d1d] ml-auto"></div>
-            </div>
-          </div>
-
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-20">
-            {/* Project: Nykaa */}
-            <div className="group reveal-hidden reveal-visible">
-               <div className="aspect-video bg-white/5 overflow-hidden relative mb-8 rounded-sm">
-                  <img 
-                    src="https://images.unsplash.com/photo-1596462502278-27bfdc4033c8?auto=format&fit=crop&q=80&w=800" 
-                    className="w-full h-full object-cover grayscale brightness-75 group-hover:grayscale-0 group-hover:scale-105 transition-all duration-1000"
-                    alt="Nykaa Campaign"
-                  />
-                  <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity bg-black/40 backdrop-blur-sm">
-                    <button className="px-8 py-4 bg-white text-black text-xs font-black uppercase tracking-widest">View Deck</button>
-                  </div>
-               </div>
-               <div className="flex justify-between items-start">
-                  <div>
-                    <span className="text-[10px] font-black text-[#8b1d1d] tracking-widest uppercase mb-2 block">Campaign Strategy</span>
-                    <h3 className="font-serif text-4xl font-black mb-4">"Make Your Own Divine"</h3>
-                    <p className="text-white/50 max-w-md text-sm leading-relaxed mb-6">
-                      Independently conceptualized an inclusive beauty campaign positioning makeup as a choice. Strategic roadmap detailing film concept and digital deployment.
-                    </p>
-                    <div className="flex flex-wrap gap-2">
-                       {['Market Research', 'Social Listening', 'Gen Z Trends'].map(t => (
-                         <span key={t} className="px-3 py-1 border border-white/10 text-[10px] font-bold text-white/40 rounded-full">{t}</span>
-                       ))}
-                    </div>
-                  </div>
-               </div>
-            </div>
-
-            {/* Project: Orvana */}
-            <div className="group mt-12 lg:mt-32">
-               <div className="phone-frame aspect-[9/19] w-72 mx-auto overflow-hidden relative mb-8">
-                  <img 
-                    src="https://images.unsplash.com/photo-1611162617213-7d7a39e9b1d7?auto=format&fit=crop&q=80&w=800" 
-                    className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-1000"
-                    alt="Orvana Content"
-                  />
-                  <div className="absolute bottom-10 left-0 w-full px-8 text-center text-white">
-                     <p className="text-[10px] font-black uppercase tracking-[0.2em]">Shopify & IG Mgmt</p>
-                  </div>
-               </div>
-               <div className="text-center lg:text-left">
-                  <span className="text-[10px] font-black text-[#8b1d1d] tracking-widest uppercase mb-2 block">US Startup E-Commerce</span>
-                  <h3 className="font-serif text-4xl font-black mb-4">Orvana Collection</h3>
-                  <p className="text-white/50 max-w-md mx-auto lg:mx-0 text-sm leading-relaxed">
-                    Executing Instagram content strategy, designing visuals, and managing Shopify storefront to drive sales and optimize UX for a premium fashion brand.
-                  </p>
-               </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Visual Transformation Slider */}
-      <section className="py-32 bg-white">
-        <div className="max-w-[1200px] mx-auto px-8 grid grid-cols-1 lg:grid-cols-2 gap-20 items-center">
-           <div>
-              <span className="text-[#8b1d1d] text-xs font-black tracking-[0.4em] mb-6 block">03 / CAPABILITIES</span>
-              <h2 className="font-serif text-5xl md:text-7xl font-black mb-8 leading-tight tracking-tighter">Campaign <br /> Optimization.</h2>
-              <p className="text-lg text-[#1a1a1a]/60 mb-12">I specialize in visual storytelling that aligns with high-end luxury brand standards, transforming raw ideas into high-converting assets.</p>
-              
-              <div className="space-y-6">
-                 {['Data-Driven Design', 'High-Conversion Ads', 'Brand Consistency'].map(item => (
-                   <div key={item} className="flex items-center space-x-4">
-                      <div className="w-6 h-6 rounded-full bg-[#8b1d1d]/10 flex items-center justify-center text-[#8b1d1d]">
-                        <Sparkles size={12} fill="currentColor" />
-                      </div>
-                      <span className="text-xs font-black uppercase tracking-widest">{item}</span>
-                   </div>
-                 ))}
-              </div>
-           </div>
-
-           <div className="relative aspect-video rounded-3xl overflow-hidden group shadow-2xl cursor-ew-resize select-none border border-black/5"
-                onMouseMove={(e) => {
-                  const rect = e.currentTarget.getBoundingClientRect();
-                  const x = ((e.clientX - rect.left) / rect.width) * 100;
-                  setSliderPos(Math.min(100, Math.max(0, x)));
-                }}>
-              {/* After Image */}
-              <div className="absolute inset-0 grayscale-0">
-                <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&q=80&w=1200" alt="After Optimization" className="w-full h-full object-cover" />
-                <div className="absolute top-4 right-4 bg-black/60 px-3 py-1 text-[10px] font-bold text-white uppercase tracking-widest">Optimized</div>
-              </div>
-              {/* Before Image */}
-              <div className="absolute inset-0 overflow-hidden" style={{ width: `${sliderPos}%` }}>
-                <div className="w-[1200px] h-full absolute grayscale">
-                  <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&q=80&w=1200" alt="Before Optimization" className="w-full h-full object-cover" />
-                </div>
-                <div className="absolute top-4 left-4 bg-[#8b1d1d] px-3 py-1 text-[10px] font-bold text-white uppercase tracking-widest">Initial</div>
-              </div>
-              {/* Slider Line */}
-              <div className="absolute top-0 bottom-0 w-1 bg-white z-10" style={{ left: `${sliderPos}%` }}>
-                 <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-white shadow-xl flex items-center justify-center">
-                    <div className="w-4 h-0.5 bg-black rotate-90"></div>
-                 </div>
-              </div>
-           </div>
-        </div>
-      </section>
-
-      {/* Experience Timeline */}
-      <section id="experience" className="py-32 bg-[#fcfaf7] border-t border-black/5">
-        <div className="max-w-[1400px] mx-auto px-8">
-          <div className="text-center mb-24">
-            <h2 className="font-serif text-6xl md:text-8xl font-black tracking-tighter italic">Experience</h2>
-          </div>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-12">
-            {experience.map((exp, i) => {
-              const [ref, visible] = useReveal();
-              return (
-                <div 
-                  key={i} ref={ref}
-                  className={`relative p-12 bg-white border border-black/5 hover:border-[#8b1d1d] transition-all group reveal-hidden ${visible ? 'reveal-visible' : ''}`}
-                  style={{ transitionDelay: `${i * 150}ms` }}
-                >
-                  <div className="font-serif text-7xl font-black text-black/[0.03] absolute top-6 right-8 group-hover:text-[#8b1d1d]/10 transition-colors">{exp.year}</div>
-                  <h4 className="text-[10px] font-black uppercase tracking-[0.4em] text-[#8b1d1d] mb-6">{exp.company}</h4>
-                  <p className="font-serif italic text-3xl text-[#1a1a1a] mb-2">{exp.role}</p>
-                  <p className="text-xs font-bold opacity-30 uppercase tracking-widest">Brand Growth & Strategy</p>
-                </div>
-              );
-            })}
-          </div>
-        </div>
-      </section>
-
-      {/* Resume Section */}
-      <section className="py-32 bg-white">
-        <div className="max-w-4xl mx-auto px-8 text-center">
-           <div className="inline-block p-4 bg-[#8b1d1d]/5 rounded-3xl mb-8">
-              <FileText size={48} className="text-[#8b1d1d]" />
-           </div>
-           <h2 className="font-serif text-5xl font-black mb-8">Professional Credentials</h2>
-           <p className="text-[#1a1a1a]/60 text-lg mb-12">Download my full resume to see a detailed breakdown of my marketing impact and technical proficiencies.</p>
-           
-           <div className="relative group inline-block w-full max-w-2xl aspect-[3/4] md:aspect-[16/10] bg-slate-100 rounded-2xl overflow-hidden shadow-2xl mb-12 border border-black/5">
-              <iframe 
-                src="https://drive.google.com/file/d/1dCl9SPYe5xNA3dJsvLZiVwLAIPXQKOX9/preview"
-                className="w-full h-full border-0"
-              />
-              <div className="absolute inset-0 bg-black/10 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center pointer-events-none">
-                 <button className="px-10 py-5 bg-white text-black text-xs font-black uppercase tracking-widest shadow-2xl">Expand View</button>
-              </div>
-           </div>
-           
-           <br />
-           <a href="https://drive.google.com/uc?export=download&id=1dCl9SPYe5xNA3dJsvLZiVwLAIPXQKOX9" className="inline-flex items-center px-12 py-6 bg-[#8b1d1d] text-white text-sm font-black uppercase tracking-[0.4em] hover:bg-black transition-all shadow-xl shadow-[#8b1d1d]/20">
-              Download Full PDF <Download className="ml-4" size={18} />
-           </a>
-        </div>
-      </section>
-
-      {/* Contact Section */}
-      <section id="contact" className="py-40 bg-[#1a1a1a] text-white relative">
-        <div className="max-w-[1200px] mx-auto px-8 text-center relative z-10">
-           <h2 className="font-serif text-7xl md:text-[10vw] font-black tracking-tighter mb-16 leading-none animate-pulse">
-              Let's <br /><span className="text-[#8b1d1d]">Ignite.</span>
-           </h2>
-           
-           <div className="flex flex-col md:flex-row items-center justify-center gap-16 mb-24">
-              <div className="relative group">
-                 <div className="absolute -inset-4 border border-[#8b1d1d] opacity-40 group-hover:opacity-100 transition-opacity"></div>
-                 <div className="w-64 h-80 bg-slate-100 overflow-hidden shadow-2xl">
-                   <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&q=80&w=400" className="w-full h-full object-cover grayscale" alt="Natasha" />
-                 </div>
-              </div>
-              <div className="text-left space-y-8">
-                 <div>
-                    <p className="text-[10px] font-black uppercase tracking-[0.5em] text-[#8b1d1d] mb-2">Primary Inbox</p>
-                    <p className="text-3xl md:text-4xl font-serif italic">natashapandey2611@gmail.com</p>
-                 </div>
-                 <div className="flex space-x-12">
-                    {[{ label: 'INSTAGRAM', url: '#' }, { label: 'LINKEDIN', url: 'https://www.linkedin.com/in/natasha-pandey' }].map(s => (
-                      <a key={s.label} href={s.url} target="_blank" className="text-[10px] font-black tracking-[0.3em] hover:text-[#8b1d1d] transition-all underline decoration-[#8b1d1d]/40 underline-offset-8 decoration-2">{s.label}</a>
-                    ))}
-                 </div>
-              </div>
-           </div>
-
-           <a href="mailto:natashapandey2611@gmail.com" className="px-16 py-8 bg-[#8b1d1d] text-white text-[11px] font-black uppercase tracking-[0.5em] hover:bg-white hover:text-black transition-all shadow-[0_0_50px_rgba(139,29,29,0.3)]">
-              Send Inquiry
-           </a>
-        </div>
-        
-        <div className="absolute top-0 left-0 w-full h-full spotlight opacity-50 pointer-events-none"></div>
-      </section>
-
-      <footer className="py-12 bg-[#1a1a1a] text-center border-t border-white/5">
-        <p className="text-[10px] font-black uppercase tracking-[0.6em] text-white/20">© 2024 NATASHA PANDEY — STRATEGIST & CREATIVE</p>
-      </footer>
+      <!-- Iframe Container -->
+      <div class="flex-1 w-full bg-slate-100 dark:bg-slate-800">
+        <iframe 
+          src="https://drive.google.com/file/d/1dCl9SPYe5xNA3dJsvLZiVwLAIPXQKOX9/preview"
+          class="w-full h-full border-0"
+          allow="autoplay">
+        </iframe>
+      </div>
     </div>
-  );
-};
+  </div>
 
-export default App;
+  <!-- Interactivity Scripts -->
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
