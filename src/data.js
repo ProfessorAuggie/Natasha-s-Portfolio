@@ -1,3 +1,14 @@
+import profileImage from '../assets/images/profile.jpeg';
+import nykaaCampaignImage from '../assets/images/nykaa-make-your-own-divine-campaign-visual.png';
+import orvanaLogoImage from '../assets/images/orvana-logo.jpeg';
+import orvanaImageOne from '../assets/images/orvana-1.jpeg';
+import orvanaImageTwo from '../assets/images/orvana-2.jpeg';
+import orvanaImageThree from '../assets/images/orvana-3.jpeg';
+import orvanaImageFour from '../assets/images/orvana-4.png';
+import orvanaImageFive from '../assets/images/orvana-5.png';
+
+export { profileImage };
+
 export const rotatingTaglines = ['CONNECT.', 'ENGAGE.', 'DRIVE GROWTH.'];
 
 export const strengths = [
@@ -80,7 +91,7 @@ export const projects = [
     title: 'Make Your Own Divine',
     category: 'Brand Campaign',
     description: 'An inclusive beauty campaign positioning makeup as choice. Built from Gen Z trend research, social listening, and competitor analysis.',
-    image: 'https://images.unsplash.com/photo-1596462502278-27bfdc4033c8?auto=format&fit=crop&q=80&w=1200',
+    image: nykaaCampaignImage,
     tags: ['Campaign Strategy', 'Market Research', 'Notion & Canva'],
     cta: 'View Pitch Deck',
     href: '/assets/docs/nykaa-mock-campaign-idea.pptx',
@@ -89,7 +100,7 @@ export const projects = [
     title: 'Orvana Collection',
     category: 'E-commerce & Strategy',
     description: 'Managed a Shopify storefront and Instagram content strategy for a US-based e-commerce startup.',
-    image: 'https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&q=80&w=1200',
+    image: orvanaLogoImage,
     tags: ['Shopify', 'Content Strategy', 'Instagram Marketing'],
     cta: 'Visit Live Site',
     href: 'https://orvanacollection.com/',
@@ -98,10 +109,10 @@ export const projects = [
 ];
 
 export const gallery = [
-  'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&q=80&w=900',
-  'https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&q=80&w=900',
-  'https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&q=80&w=900',
-  'https://images.unsplash.com/photo-1496747611176-843222e1e57c?auto=format&fit=crop&q=80&w=900',
-  'https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&q=80&w=900',
-  'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&q=80&w=900',
+  profileImage,
+  orvanaImageOne,
+  orvanaImageTwo,
+  orvanaImageThree,
+  orvanaImageFour,
+  orvanaImageFive,
 ];

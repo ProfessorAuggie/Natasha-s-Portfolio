@@ -28,7 +28,7 @@ import SectionHeading from './components/SectionHeading';
 import TimelineItem from './components/TimelineItem';
 import ProjectCard from './components/ProjectCard';
 import Modal from './components/Modal';
-import { experience, gallery, projects, rotatingTaglines, strengths } from './data';
+import { profileImage, experience, gallery, projects, rotatingTaglines, strengths } from './data';
 
 const projectSlides = [
   {
@@ -272,7 +272,7 @@ export default function App() {
                 <span className="absolute top-3 right-3 text-4xl text-black/20 select-none font-display">✦</span>
                 <div className="absolute -inset-4 border border-cobalt/10 group-hover:inset-0 transition-all duration-700" />
                 <div className="aspect-[3/4] overflow-hidden relative shadow-2xl rounded-none border border-white/40 bg-slate-200">
-                  <img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&q=80&w=1200" alt="Natasha Pandey portrait" className="w-full h-full object-cover grayscale brightness-95 group-hover:grayscale-0 group-hover:scale-105 transition-all duration-1000" />
+                  <img src={profileImage} alt="Natasha Pandey portrait" className="w-full h-full object-cover grayscale brightness-95 group-hover:grayscale-0 group-hover:scale-105 transition-all duration-1000" />
                 </div>
                 <div className="absolute -top-6 -left-6 bg-black text-white px-5 py-4 shadow-xl border border-white/10 animate-float z-20">
                   <p className="text-2xl font-display font-black text-cobalt">140%</p>
@@ -431,9 +431,9 @@ export default function App() {
               const x = ((e.clientX - rect.left) / rect.width) * 100;
               setBeforeAfter(Math.min(100, Math.max(0, x)));
             }}>
-              <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&q=80&w=1200" alt="After" className="absolute inset-0 w-full h-full object-cover" />
+              <img src={projects[0].image} alt="After" className="absolute inset-0 w-full h-full object-cover" />
               <div className="absolute inset-0 overflow-hidden" style={{ width: `${beforeAfter}%` }}>
-                <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&q=80&w=1200" alt="Before" className="absolute inset-0 w-full h-full object-cover grayscale" />
+                <img src={projects[1].image} alt="Before" className="absolute inset-0 w-full h-full object-cover grayscale" />
               </div>
               <div className="absolute inset-y-0 w-1 bg-white" style={{ left: `${beforeAfter}%` }}>
                 <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-white shadow-xl flex items-center justify-center">
