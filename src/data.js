@@ -94,7 +94,7 @@ export const projects = [
     image: nykaaCampaignImage,
     tags: ['Campaign Strategy', 'Market Research', 'Notion & Canva'],
     cta: 'View Pitch Deck',
-    href: '/assets/docs/nykaa-mock-campaign-idea.pptx',
+    href: '/assets/docs/nykaa-pitch-deck.pptx',
   },
   {
     title: 'Orvana Collection',
