@@ -96,7 +96,6 @@ export default function App() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [theme, setTheme] = useState('light');
   const [taglineIndex, setTaglineIndex] = useState(0);
-  const [match, setMatch] = useState({ social: 85, analytics: 60, creative: 90 });
   const [activeExperience, setActiveExperience] = useState(0);
   const [sliderPosition, setSliderPosition] = useState(50);
   const [beforeAfter, setBeforeAfter] = useState(55);
@@ -105,8 +104,6 @@ export default function App() {
   const [projectSlide, setProjectSlide] = useState(0);
   const [resumeOpen, setResumeOpen] = useState(false);
   const [form, setForm] = useState({ name: '', email: '', message: '' });
-
-  const score = useMemo(() => Math.round((match.social + match.analytics + match.creative) / 3), [match]);
 
   useEffect(() => {
     const stored = localStorage.getItem('theme');
@@ -288,51 +285,6 @@ export default function App() {
                   </div>
                 </div>
               ))}
-            </div>
-          </div>
-        </section>
-
-        <section id="strengths" className="py-18 sm:py-24 px-4 sm:px-8 max-w-[1400px] mx-auto">
-          <SectionHeading eyebrow="Capability Matrix" title="Strengths" />
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6">
-            <div className="lg:col-span-5 bg-white/75 backdrop-blur-xl border border-black/5 p-6 sm:p-8 shadow-2xl reveal">
-              <p className="text-cobalt text-[10px] font-black uppercase tracking-[0.35em] mb-4">Recruiter Match Engine</p>
-              <h3 className="font-display text-2xl sm:text-3xl md:text-4xl font-black mb-4 tracking-tight">Match the dials to your role priorities.</h3>
-              <p className="text-slate-600 text-sm sm:text-base leading-relaxed mb-8">Tune the sliders and compare alignment across social, analytics, and creative depth in real time.</p>
-              {[
-                ['Social Curation Focus', 'social'],
-                ['Data Strategy & CRM Integration', 'analytics'],
-                ['Creative Styling & Design Direction', 'creative'],
-              ].map(([label, key]) => (
-                <div key={key} className="mb-6">
-                  <div className="flex justify-between items-center mb-2">
-                    <span className="text-[10px] font-black uppercase tracking-widest text-slate-500">{label}</span>
-                    <span className="text-xs font-bold text-cobalt">{match[key]}%</span>
-                  </div>
-                  <input type="range" min="10" max="100" value={match[key]} onChange={(e) => setMatch((prev) => ({ ...prev, [key]: Number(e.target.value) }))} className="w-full accent-cobalt" />
-                </div>
-              ))}
-            </div>
-
-            <div className="lg:col-span-7 bg-paper border border-black/5 p-6 sm:p-8 shadow-2xl flex flex-col md:flex-row gap-8 sm:gap-10 items-center justify-center reveal">
-              <div className="text-center relative">
-                <div className="w-36 h-36 sm:w-48 sm:h-48 rounded-full border-4 border-cobalt/10 flex flex-col justify-center items-center bg-white shadow-xl">
-                  <span className="text-[9px] font-black uppercase tracking-widest text-black/40 mb-1">ALIGNMENT</span>
-                  <span className="text-4xl sm:text-6xl font-display font-black text-cobalt leading-none">{score}%</span>
-                  <span className="text-[9px] font-black uppercase tracking-widest text-black/40 mt-1">COMPUTED</span>
-                </div>
-                <div className="absolute inset-0 border-4 border-cobalt rounded-full scale-105 animate-pulse opacity-20" />
-              </div>
-              <div className="flex-1 text-center md:text-left">
-                <div className="inline-flex items-center gap-2 px-3 py-1 bg-emerald-50 text-emerald-700 border border-emerald-100 rounded-full text-[10px] font-black mb-4">
-                  <Sparkles size={10} /> {score > 75 ? 'EXCELLENT MATCH CANDIDATE' : 'HIGH ALIGNMENT'}
-                </div>
-                <h4 className="font-display text-xl sm:text-2xl font-black mb-4">{score > 75 ? 'Optimal fit for e-commerce and growth teams.' : 'Strong fit for omnichannel and content roles.'}</h4>
-                <p className="text-sm text-slate-500 leading-relaxed mb-6">{score > 75 ? 'Natasha’s Shopify, brand storytelling, and lead gen foundations align with growth-minded teams.' : 'Natasha’s creative execution and structured marketing support align well with collaborative teams.'}</p>
-                <a href="mailto:natashapandey2611@gmail.com" className="inline-flex items-center px-6 py-3 bg-cobalt text-white font-black uppercase tracking-[0.25em] text-[10px]">
-                  Schedule Initial Callback
-                </a>
-              </div>
             </div>
           </div>
         </section>
