@@ -383,22 +383,17 @@ export default function App() {
             <div className="space-y-4">
               <div>
                 <p className="text-[9px] font-black uppercase tracking-widest text-black/30 mb-1">Email Inbox</p>
-                  <a
-                    href="mailto:natashapandey2611@gmail.com"
-                    className="inline-flex items-center justify-center w-14 h-14 bg-white text-cobalt border border-black/5 shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all"
-                    aria-label="Email Natasha Pandey"
-                    title="Email Natasha Pandey"
-                  >
-                    <Mail className="w-7 h-7" />
+                <div className="flex flex-wrap gap-6 pt-2">
+                  <a href="mailto:natashapandey2611@gmail.com" className="text-xs font-black uppercase tracking-widest text-black/40 hover:text-cobalt transition-colors inline-flex items-center gap-2">
+                    <Mail className="w-4 h-4" /> Email
                   </a>
-              </div>
-              <div className="flex gap-6 pt-2">
-                <a href="https://www.linkedin.com/in/natasha-pandey" target="_blank" rel="noreferrer" className="text-xs font-black uppercase tracking-widest text-black/40 hover:text-cobalt transition-colors inline-flex items-center gap-2">
-                  <Linkedin className="w-4 h-4" /> LinkedIn
-                </a>
-                <a href="https://www.instagram.com/orvanacollection/" target="_blank" rel="noreferrer" className="text-xs font-black uppercase tracking-widest text-black/40 hover:text-cobalt transition-colors inline-flex items-center gap-2">
-                  <Instagram className="w-4 h-4" /> Instagram
-                </a>
+                  <a href="https://www.linkedin.com/in/natasha-pandey" target="_blank" rel="noreferrer" className="text-xs font-black uppercase tracking-widest text-black/40 hover:text-cobalt transition-colors inline-flex items-center gap-2">
+                    <Linkedin className="w-4 h-4" /> LinkedIn
+                  </a>
+                  <a href="https://www.instagram.com/orvanacollection/" target="_blank" rel="noreferrer" className="text-xs font-black uppercase tracking-widest text-black/40 hover:text-cobalt transition-colors inline-flex items-center gap-2">
+                    <Instagram className="w-4 h-4" /> Instagram
+                  </a>
+                </div>
               </div>
             </div>
           </div>
