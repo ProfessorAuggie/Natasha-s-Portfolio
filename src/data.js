@@ -28,6 +28,14 @@ export const strengths = [
 ];
 
 export const experience = [
+   {
+    year: '2026',
+    role: 'Marketing Executive',
+    company: 'Ziply AI',
+    duration: 'Present',
+    color: 'rose',
+    body: 'Building brand presence through content, social media, and data-driven strategies.',
+  },
   {
     year: '2026',
     role: 'Freelance Marketer',
@@ -35,14 +43,6 @@ export const experience = [
     duration: 'Present',
     color: 'cobalt',
     body: 'Managing the Shopify storefront for a US e-commerce brand and executing Instagram strategy through visuals, scheduling, and caption systems.',
-  },
-  {
-    year: '2026',
-    role: 'Marketing Executive',
-    company: 'Ziply AI',
-    duration: 'Present',
-    color: 'rose',
-    body: 'Building brand presence through content, social media, and data-driven strategies.',
   },
   {
     year: '2025',
