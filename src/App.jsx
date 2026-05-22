@@ -227,12 +227,6 @@ export default function App() {
                 <span className="w-14 h-px bg-cobalt" />
                 <span className="text-[10px] font-black uppercase tracking-[0.45em] text-cobalt">Marketing Executive / Brand Strategy</span>
               </div>
-              <div className="relative mb-6 reveal">
-                <span className="font-script text-4xl sm:text-6xl md:text-8xl text-black/75 dark:text-white/50 absolute top-[-1.5rem] sm:top-[-2.2rem] left-0 select-none">Creative</span>
-                <h1 className="font-display text-[18vw] sm:text-[12vw] lg:text-[9.8vw] font-black uppercase leading-[0.82] tracking-tighter text-cobalt">
-                  PORTFOLIO
-                </h1>
-              </div>
               <div className="h-px w-full bg-black/10 my-6 sm:my-8 relative reveal">
                 <span className="absolute top-1/2 left-3 -translate-y-1/2 text-2xl font-black text-cobalt">✦</span>
                 <span className="absolute top-1/2 right-3 -translate-y-1/2 text-[10px] font-black uppercase tracking-[0.35em] text-black/35">Natasha Pandey</span>
@@ -262,10 +256,6 @@ export default function App() {
                 <div className="absolute -inset-4 border border-cobalt/10 group-hover:inset-0 transition-all duration-700" />
                 <div className="aspect-[3/4] overflow-hidden relative shadow-2xl rounded-none border border-white/40 bg-slate-200">
                   <img src={profileImage} alt="Natasha Pandey portrait" className="w-full h-full object-cover grayscale brightness-95 group-hover:grayscale-0 group-hover:scale-105 transition-all duration-1000" />
-                </div>
-                <div className="absolute -top-6 -left-6 bg-black text-white px-5 py-4 shadow-xl border border-white/10 animate-float z-20">
-                  <p className="text-2xl font-display font-black text-cobalt">140%</p>
-                  <p className="text-[8px] font-black uppercase tracking-widest text-white/50">Avg Campaign Growth</p>
                 </div>
               </div>
             </div>
