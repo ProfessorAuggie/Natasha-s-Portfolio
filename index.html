@@ -69,9 +69,9 @@
 
   <!-- Dynamic Ambient Background (Optimized for Mobile) -->
   <div class="fixed top-0 left-0 w-full h-full overflow-hidden -z-10 pointer-events-none">
-    <div class="absolute top-[-10%] left-[-10%] w-[20rem] h-[20rem] md:w-[40rem] md:h-[40rem] bg-violet-400/40 dark:bg-violet-900/20 rounded-full mix-blend-multiply dark:mix-blend-screen filter blur-[80px] md:blur-[120px] animate-blob"></div>
-    <div class="absolute top-[20%] right-[-10%] w-[18rem] h-[18rem] md:w-[35rem] md:h-[35rem] bg-fuchsia-400/30 dark:bg-fuchsia-900/20 rounded-full mix-blend-multiply dark:mix-blend-screen filter blur-[80px] md:blur-[120px] animate-blob animation-delay-2000"></div>
-    <div class="absolute bottom-[-20%] left-[20%] w-[25rem] h-[25rem] md:w-[45rem] md:h-[45rem] bg-indigo-400/30 dark:bg-indigo-900/20 rounded-full mix-blend-multiply dark:mix-blend-screen filter blur-[80px] md:blur-[120px] animate-blob animation-delay-4000"></div>
+    <div class="absolute top-[-10%] left-[-10%] w-[20rem] h-[20rem] md:w-[40rem] md:h-[40rem] bg-cobalt/25 dark:bg-cobalt/15 rounded-full mix-blend-multiply dark:mix-blend-screen filter blur-[80px] md:blur-[120px] animate-blob"></div>
+    <div class="absolute top-[20%] right-[-10%] w-[18rem] h-[18rem] md:w-[35rem] md:h-[35rem] bg-cobalt-deep/20 dark:bg-cobalt/10 rounded-full mix-blend-multiply dark:mix-blend-screen filter blur-[80px] md:blur-[120px] animate-blob animation-delay-2000"></div>
+    <div class="absolute bottom-[-20%] left-[20%] w-[25rem] h-[25rem] md:w-[45rem] md:h-[45rem] bg-slate-900/10 dark:bg-slate-50/5 rounded-full mix-blend-multiply dark:mix-blend-screen filter blur-[80px] md:blur-[120px] animate-blob animation-delay-4000"></div>
   </div>
 
   <!-- Navbar -->
@@ -436,155 +436,121 @@
     </section>
 
     <!-- Projects Section -->
-    <section id="projects" class="py-24 px-6 max-w-6xl mx-auto">
+    <section id="projects" class="py-24 px-6 max-w-[1400px] mx-auto">
+      <div class="reveal inline-flex items-center gap-3 mb-12">
+        <span class="w-14 h-px bg-cobalt"></span>
+        <span class="text-[10px] font-black uppercase tracking-[0.45em] text-cobalt">Portfolio</span>
+      </div>
       <div class="reveal flex items-center gap-4 md:gap-8 mb-16">
-        <h2 class="text-3xl md:text-4xl font-display font-extrabold text-slate-900 dark:text-white transition-colors duration-300">Creative Projects</h2>
+        <h2 class="text-3xl md:text-4xl font-display font-black text-slate-900 dark:text-white transition-colors duration-300 tracking-tight">Creative Projects</h2>
         <div class="flex-1 h-px bg-slate-200 dark:bg-slate-800 transition-colors duration-300"></div>
       </div>
       
-      <div class="space-y-16">
-        
-        <!-- Project 1 (Glass Panel style) -->
-        <div class="reveal group relative bg-white/60 dark:bg-slate-900/60 backdrop-blur-xl border border-slate-200/50 dark:border-slate-800/50 rounded-[2rem] overflow-hidden shadow-sm hover:shadow-2xl transition-all duration-500">
-          <div class="absolute inset-0 bg-gradient-to-r from-violet-500/5 to-fuchsia-500/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
-          
+      <div class="space-y-10">
+        <div class="reveal group relative bg-white/75 dark:bg-slate-900/75 backdrop-blur-xl border border-black/5 dark:border-white/10 rounded-none overflow-hidden shadow-2xl">
+          <div class="absolute inset-0 bg-gradient-to-r from-cobalt/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
           <div class="flex flex-col md:flex-row">
-            <!-- Image Area -->
-            <div class="w-full md:w-5/12 relative min-h-[300px] sm:min-h-[400px] md:min-h-full overflow-hidden bg-slate-100 dark:bg-slate-800/50 border-b md:border-b-0 md:border-r border-slate-200/50 dark:border-slate-800/50 flex items-center justify-center group/img">
-               <img 
-                 src="assets/images/nykaa-make-your-own-divine-campaign-visual.png" 
-                 alt="Make Your Own Divine Campaign Visual" 
-                 class="object-contain p-4 w-full h-full absolute inset-0 group-hover:scale-105 transition-transform duration-700 z-10"
-                 onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
-               />
-               <div class="hidden absolute inset-0 flex flex-col items-center justify-center text-violet-400 dark:text-violet-500/80 transition-all duration-700">
-                  <i data-lucide="sparkles" class="w-16 h-16 mb-4 drop-shadow-lg"></i>
-                  <span class="font-display font-bold text-xl tracking-tight">Campaign Visuals</span>
-               </div>
+            <div class="w-full md:w-5/12 relative min-h-[280px] sm:min-h-[380px] overflow-hidden bg-paper border-b md:border-b-0 md:border-r border-black/5 dark:border-white/10 flex items-center justify-center group/img">
+              <img
+                src="assets/images/nykaa-make-your-own-divine-campaign-visual.png"
+                alt="Make Your Own Divine Campaign Visual"
+                class="object-contain p-4 w-full h-full absolute inset-0 group-hover:scale-105 transition-transform duration-700 z-10"
+                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+              />
+              <div class="hidden absolute inset-0 flex flex-col items-center justify-center text-cobalt transition-all duration-700">
+                <i data-lucide="sparkles" class="w-16 h-16 mb-4 drop-shadow-lg"></i>
+                <span class="font-display font-bold text-xl tracking-tight">Campaign Visuals</span>
+              </div>
             </div>
-            
-            <!-- Content Area -->
             <div class="w-full md:w-7/12 p-6 sm:p-8 md:p-12 flex flex-col justify-center relative z-10">
               <div class="flex items-center gap-3 mb-4">
-                <span class="w-8 h-px bg-violet-500"></span>
-                <p class="uppercase tracking-widest text-xs font-bold text-violet-600 dark:text-violet-400">Brand Campaign</p>
+                <span class="w-8 h-px bg-cobalt"></span>
+                <p class="uppercase tracking-[0.35em] text-xs font-black text-cobalt">Brand Campaign</p>
               </div>
-              <h3 class="text-3xl md:text-4xl font-display font-bold text-slate-900 dark:text-white mb-6">Make Your Own Divine</h3>
+              <h3 class="text-3xl md:text-4xl font-display font-black text-slate-900 dark:text-white mb-6 tracking-tight">Make Your Own Divine</h3>
               <p class="text-slate-600 dark:text-slate-300 leading-relaxed mb-8">
-                Independently conceptualized an inclusive beauty campaign positioning makeup as a choice ("bare or bold, it's yours"). Derived insights through Gen Z trend studies, social listening, and competitor analysis to build a strategic 4-slide pitch deck detailing the film concept and digital roadmap.
+                Independently conceptualized an inclusive beauty campaign positioning makeup as a choice ("bare or bold, it's yours"). Derived insights through Gen Z trend studies, social listening, and competitor analysis to build a strategic pitch deck and digital roadmap.
               </p>
               <div class="flex flex-wrap gap-2 mb-8">
-                <span class="px-3 py-1 bg-violet-50 dark:bg-violet-900/20 text-violet-700 dark:text-violet-300 rounded-lg text-xs font-bold border border-violet-100 dark:border-violet-800/30">Campaign Strategy</span>
-                <span class="px-3 py-1 bg-violet-50 dark:bg-violet-900/20 text-violet-700 dark:text-violet-300 rounded-lg text-xs font-bold border border-violet-100 dark:border-violet-800/30">Market Research</span>
-                <span class="px-3 py-1 bg-violet-50 dark:bg-violet-900/20 text-violet-700 dark:text-violet-300 rounded-lg text-xs font-bold border border-violet-100 dark:border-violet-800/30">Notion & Canva</span>
+                <span class="px-3 py-1 bg-paper text-slate-700 dark:text-slate-200 rounded-none text-xs font-black border border-black/5 dark:border-white/10">Campaign Strategy</span>
+                <span class="px-3 py-1 bg-paper text-slate-700 dark:text-slate-200 rounded-none text-xs font-black border border-black/5 dark:border-white/10">Market Research</span>
+                <span class="px-3 py-1 bg-paper text-slate-700 dark:text-slate-200 rounded-none text-xs font-black border border-black/5 dark:border-white/10">Notion & Canva</span>
               </div>
-              <div>
-                <a href="assets/docs/nykaa-mock-campaign-idea.pptx" target="_blank" rel="noopener noreferrer" class="interactive-element inline-flex items-center text-slate-900 dark:text-white font-bold hover:text-violet-600 dark:hover:text-violet-400 transition-colors group/btn">
-                  View Pitch Deck <i data-lucide="arrow-up-right" class="ml-1 w-5 h-5 group-hover/btn:translate-x-1 group-hover/btn:-translate-y-1 transition-transform"></i>
-                </a>
-              </div>
+              <a href="assets/docs/nykaa-mock-campaign-idea.pptx" target="_blank" rel="noopener noreferrer" class="interactive-element inline-flex items-center text-cobalt font-bold hover:text-cobalt-deep transition-colors group/btn">
+                View Pitch Deck <i data-lucide="arrow-up-right" class="ml-1 w-5 h-5 group-hover/btn:translate-x-1 group-hover/btn:-translate-y-1 transition-transform"></i>
+              </a>
             </div>
           </div>
         </div>
 
-        <!-- Project 2 (Glass Panel style) -->
-        <div class="reveal group relative bg-white/60 dark:bg-slate-900/60 backdrop-blur-xl border border-slate-200/50 dark:border-slate-800/50 rounded-[2rem] overflow-hidden shadow-sm hover:shadow-2xl transition-all duration-500">
-          <div class="absolute inset-0 bg-gradient-to-r from-fuchsia-500/5 to-indigo-500/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
-          
+        <div class="reveal group relative bg-white/75 dark:bg-slate-900/75 backdrop-blur-xl border border-black/5 dark:border-white/10 rounded-none overflow-hidden shadow-2xl">
+          <div class="absolute inset-0 bg-gradient-to-r from-cobalt/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
           <div class="flex flex-col md:flex-row-reverse">
-            <!-- Image Area -->
-            <div class="w-full md:w-5/12 relative min-h-[300px] sm:min-h-[400px] md:min-h-full overflow-hidden bg-slate-100 dark:bg-slate-800/50 border-b md:border-b-0 md:border-l border-slate-200/50 dark:border-slate-800/50 flex items-center justify-center group/img">
-               <img 
-                 src="assets/images/orvana-logo.jpeg" 
-                 alt="Orvana Collection Logo" 
-                 class="object-contain p-8 w-full h-full absolute inset-0 group-hover:scale-105 transition-transform duration-700 z-10"
-                 onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
-               />
-               <div class="hidden absolute inset-0 flex flex-col items-center justify-center text-fuchsia-400 dark:text-fuchsia-500/80 transition-all duration-700">
-                  <i data-lucide="shopping-bag" class="w-16 h-16 mb-4 drop-shadow-lg"></i>
-                  <span class="font-display font-bold text-xl tracking-tight">Shopify Storefront</span>
-               </div>
-            </div>
-            
-            <!-- Content Area -->
-            <div class="w-full md:w-7/12 p-6 sm:p-8 md:p-12 flex flex-col justify-center relative z-10 w-full overflow-hidden">
-              <div class="flex items-center gap-3 mb-4">
-                <span class="w-8 h-px bg-fuchsia-500"></span>
-                <p class="uppercase tracking-widest text-xs font-bold text-fuchsia-600 dark:text-fuchsia-400">E-commerce & Strategy</p>
+            <div class="w-full md:w-5/12 relative min-h-[280px] sm:min-h-[380px] overflow-hidden bg-paper border-b md:border-b-0 md:border-l border-black/5 dark:border-white/10 flex items-center justify-center group/img">
+              <img
+                src="assets/images/orvana-logo.jpeg"
+                alt="Orvana Collection Logo"
+                class="object-contain p-8 w-full h-full absolute inset-0 group-hover:scale-105 transition-transform duration-700 z-10"
+                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+              />
+              <div class="hidden absolute inset-0 flex flex-col items-center justify-center text-cobalt transition-all duration-700">
+                <i data-lucide="shopping-bag" class="w-16 h-16 mb-4 drop-shadow-lg"></i>
+                <span class="font-display font-bold text-xl tracking-tight">Shopify Storefront</span>
               </div>
-              <h3 class="text-3xl md:text-4xl font-display font-bold text-slate-900 dark:text-white mb-6">Orvana Collection (US Startup)</h3>
+            </div>
+            <div class="w-full md:w-7/12 p-6 sm:p-8 md:p-12 flex flex-col justify-center relative z-10">
+              <div class="flex items-center gap-3 mb-4">
+                <span class="w-8 h-px bg-cobalt"></span>
+                <p class="uppercase tracking-[0.35em] text-xs font-black text-cobalt">E-commerce & Strategy</p>
+              </div>
+              <h3 class="text-3xl md:text-4xl font-display font-black text-slate-900 dark:text-white mb-6 tracking-tight">Orvana Collection (US Startup)</h3>
               <p class="text-slate-600 dark:text-slate-300 leading-relaxed mb-8">
                 Managing the Shopify storefront for this US-based e-commerce startup to drive sales and optimize the user experience. Simultaneously executing their Instagram content strategy by designing visuals, scheduling posts, and developing engaging captions consistent with the brand tone.
               </p>
               <div class="flex flex-wrap gap-2 mb-8">
-                <span class="px-3 py-1 bg-fuchsia-50 dark:bg-fuchsia-900/20 text-fuchsia-700 dark:text-fuchsia-300 rounded-lg text-xs font-bold border border-fuchsia-100 dark:border-fuchsia-800/30">Shopify</span>
-                <span class="px-3 py-1 bg-fuchsia-50 dark:bg-fuchsia-900/20 text-fuchsia-700 dark:text-fuchsia-300 rounded-lg text-xs font-bold border border-fuchsia-100 dark:border-fuchsia-800/30">Content Strategy</span>
-                <span class="px-3 py-1 bg-fuchsia-50 dark:bg-fuchsia-900/20 text-fuchsia-700 dark:text-fuchsia-300 rounded-lg text-xs font-bold border border-fuchsia-100 dark:border-fuchsia-800/30">Instagram Marketing</span>
+                <span class="px-3 py-1 bg-paper text-slate-700 dark:text-slate-200 rounded-none text-xs font-black border border-black/5 dark:border-white/10">Shopify</span>
+                <span class="px-3 py-1 bg-paper text-slate-700 dark:text-slate-200 rounded-none text-xs font-black border border-black/5 dark:border-white/10">Content Strategy</span>
+                <span class="px-3 py-1 bg-paper text-slate-700 dark:text-slate-200 rounded-none text-xs font-black border border-black/5 dark:border-white/10">Instagram Marketing</span>
               </div>
-              
-              <div class="flex flex-wrap gap-6 items-center mb-8">
-                <a href="https://orvanacollection.com/" target="_blank" rel="noopener noreferrer" class="interactive-element inline-flex items-center text-slate-900 dark:text-white font-bold hover:text-fuchsia-600 dark:hover:text-fuchsia-400 transition-colors group/link">
+              <div class="flex flex-wrap gap-6 items-center">
+                <a href="https://orvanacollection.com/" target="_blank" rel="noopener noreferrer" class="interactive-element inline-flex items-center text-cobalt font-bold hover:text-cobalt-deep transition-colors group/link">
                   Visit Live Site <i data-lucide="arrow-up-right" class="ml-1 w-5 h-5 group-hover/link:translate-x-1 group-hover/link:-translate-y-1 transition-transform"></i>
                 </a>
-                <a href="https://www.instagram.com/orvanacollection/" target="_blank" rel="noopener noreferrer" class="interactive-element inline-flex items-center text-slate-900 dark:text-white font-bold hover:text-fuchsia-600 dark:hover:text-fuchsia-400 transition-colors group/link">
+                <a href="https://www.instagram.com/orvanacollection/" target="_blank" rel="noopener noreferrer" class="interactive-element inline-flex items-center text-cobalt font-bold hover:text-cobalt-deep transition-colors group/link">
                   Instagram <i data-lucide="instagram" class="ml-1.5 w-4 h-4 group-hover/link:scale-110 transition-transform"></i>
                 </a>
               </div>
-
-              <!-- Instagram Screenshots Gallery Slider -->
-              <div class="pt-6 border-t border-slate-200/50 dark:border-slate-800/50 relative group/slider">
-                <p class="uppercase tracking-widest text-[10px] font-bold text-slate-400 dark:text-slate-500 mb-4">Instagram Visuals & Content <span class="normal-case opacity-70 font-normal ml-1">(Click to expand)</span></p>
-                
-                <!-- Left Navigation Arrow (Fixed positioning inside bounds) -->
-                <button id="slider-left" class="absolute left-2 top-[60%] -translate-y-1/2 z-20 bg-white dark:bg-slate-800 p-2 rounded-full shadow-lg text-slate-600 dark:text-slate-300 opacity-0 group-hover/slider:opacity-100 transition-opacity hover:text-fuchsia-500 focus:outline-none hidden sm:flex border border-slate-200 dark:border-slate-700" aria-label="Previous image">
-                  <i data-lucide="chevron-left" class="w-5 h-5"></i>
-                </button>
-
-                <!-- Scroll Container (Hardware Accelerated for Mobile) -->
-                <div id="slider-container" class="flex gap-4 overflow-x-auto pb-4 snap-x snap-mandatory hide-scrollbar w-full items-center scroll-smooth [-webkit-overflow-scrolling:touch]">
-                   <!-- Highlight Video/Reel -->
-                   <video src="assets/videos/orvana-sale-reel.mp4" autoplay loop muted playsinline controls class="h-56 sm:h-72 w-auto max-w-[85vw] md:max-w-none rounded-xl shadow-sm snap-center hover:scale-[1.02] transition-transform object-contain bg-slate-100 dark:bg-slate-800/50 border border-slate-200/50 dark:border-slate-700/50 shrink-0" title="Orvana Sale Reel" style="max-height: 100%;"></video>
-                   
-                   <img src="assets/images/orvana-1.jpeg" alt="Orvana Content 1" onclick="openModal(this.src, this.alt)" class="interactive-element cursor-pointer h-56 sm:h-72 w-auto max-w-[85vw] md:max-w-none rounded-xl shadow-sm snap-center hover:scale-[1.02] transition-transform object-contain bg-slate-100 dark:bg-slate-800/50 border border-slate-200/50 dark:border-slate-700/50 shrink-0" onerror="this.style.display='none'">
-                   <img src="assets/images/orvana-2.jpeg" alt="Orvana Content 2" onclick="openModal(this.src, this.alt)" class="interactive-element cursor-pointer h-56 sm:h-72 w-auto max-w-[85vw] md:max-w-none rounded-xl shadow-sm snap-center hover:scale-[1.02] transition-transform object-contain bg-slate-100 dark:bg-slate-800/50 border border-slate-200/50 dark:border-slate-700/50 shrink-0" onerror="this.style.display='none'">
-                   <img src="assets/images/orvana-3.jpeg" alt="Orvana Content 3" onclick="openModal(this.src, this.alt)" class="interactive-element cursor-pointer h-56 sm:h-72 w-auto max-w-[85vw] md:max-w-none rounded-xl shadow-sm snap-center hover:scale-[1.02] transition-transform object-contain bg-slate-100 dark:bg-slate-800/50 border border-slate-200/50 dark:border-slate-700/50 shrink-0" onerror="this.style.display='none'">
-                   <img src="assets/images/orvana-4.png" alt="Orvana Content 4" onclick="openModal(this.src, this.alt)" class="interactive-element cursor-pointer h-56 sm:h-72 w-auto max-w-[85vw] md:max-w-none rounded-xl shadow-sm snap-center hover:scale-[1.02] transition-transform object-contain bg-slate-100 dark:bg-slate-800/50 border border-slate-200/50 dark:border-slate-700/50 shrink-0" onerror="this.style.display='none'">
-                   <img src="assets/images/orvana-5.png" alt="Orvana Content 5" onclick="openModal(this.src, this.alt)" class="interactive-element cursor-pointer h-56 sm:h-72 w-auto max-w-[85vw] md:max-w-none rounded-xl shadow-sm snap-center hover:scale-[1.02] transition-transform object-contain bg-slate-100 dark:bg-slate-800/50 border border-slate-200/50 dark:border-slate-700/50 shrink-0" onerror="this.style.display='none'">
-                </div>
-
-                <!-- Right Navigation Arrow (Fixed positioning inside bounds) -->
-                <button id="slider-right" class="absolute right-2 top-[60%] -translate-y-1/2 z-20 bg-white dark:bg-slate-800 p-2 rounded-full shadow-lg text-slate-600 dark:text-slate-300 opacity-0 group-hover/slider:opacity-100 transition-opacity hover:text-fuchsia-500 focus:outline-none hidden sm:flex border border-slate-200 dark:border-slate-700" aria-label="Next image">
-                  <i data-lucide="chevron-right" class="w-5 h-5"></i>
-                </button>
-              </div>
-
             </div>
           </div>
         </div>
-
       </div>
     </section>
 
-    <!-- Resume Section (NEW) -->
-    <section id="resume" class="py-24 px-6 max-w-6xl mx-auto">
-      <div class="reveal flex flex-col items-center mb-16">
-        <h2 class="text-3xl md:text-4xl font-display font-extrabold text-slate-900 dark:text-white transition-colors duration-300">Resume</h2>
-        <div class="w-24 h-1 bg-violet-500 mt-4 rounded-full transition-colors duration-300"></div>
+    <!-- Resume Section -->
+    <section id="resume" class="py-24 px-6 max-w-[1400px] mx-auto">
+      <div class="reveal inline-flex items-center gap-3 mb-12">
+        <span class="w-14 h-px bg-cobalt"></span>
+        <span class="text-[10px] font-black uppercase tracking-[0.45em] text-cobalt">Resume</span>
       </div>
-      
-      <div class="reveal max-w-4xl mx-auto flex flex-col items-center w-full">
-        <!-- Google Drive Preview iframe -->
+      <div class="reveal flex items-center gap-4 md:gap-8 mb-16">
+        <h2 class="text-3xl md:text-4xl font-display font-black text-slate-900 dark:text-white transition-colors duration-300 tracking-tight">Resume</h2>
+        <div class="flex-1 h-px bg-slate-200 dark:bg-slate-800 transition-colors duration-300"></div>
+      </div>
+
+      <div class="reveal max-w-5xl mx-auto bg-white/75 dark:bg-slate-900/75 backdrop-blur-xl border border-black/5 dark:border-white/10 p-6 md:p-8 shadow-2xl">
         <iframe 
           src="https://drive.google.com/file/d/1dCl9SPYe5xNA3dJsvLZiVwLAIPXQKOX9/preview"
-          class="w-full h-[500px] md:h-[700px] rounded-[2rem] border border-slate-200 dark:border-slate-800 shadow-2xl bg-white/50 dark:bg-slate-900/50 backdrop-blur-xl"
+          class="w-full h-[500px] md:h-[700px] border border-black/5 dark:border-white/10 bg-paper"
           allow="autoplay">
         </iframe>
-        
-        <!-- Download Button -->
-        <a href="https://drive.google.com/uc?export=download&id=1dCl9SPYe5xNA3dJsvLZiVwLAIPXQKOX9"
-           class="mt-10 interactive-element inline-flex items-center px-8 py-4 bg-violet-600 text-white font-bold rounded-full hover:bg-violet-700 shadow-xl shadow-violet-500/20 hover:shadow-violet-500/40 transition-all duration-300 hover:-translate-y-1">
-           <i data-lucide="download" class="mr-2 w-5 h-5"></i> Download Resume
-        </a>
+        <div class="mt-8 flex flex-col sm:flex-row gap-4 items-start sm:items-center justify-between">
+          <p class="text-slate-600 dark:text-slate-300 text-sm max-w-2xl">
+            A concise view of my background, campaign work, and cross-functional marketing experience.
+          </p>
+          <a href="https://drive.google.com/uc?export=download&id=1dCl9SPYe5xNA3dJsvLZiVwLAIPXQKOX9" class="interactive-element inline-flex items-center px-8 py-4 bg-cobalt text-white font-bold rounded-none hover:bg-cobalt-deep transition-all duration-300">
+            <i data-lucide="download" class="mr-2 w-5 h-5"></i> Download Resume
+          </a>
+        </div>
       </div>
     </section>
 
@@ -651,7 +617,7 @@
       </a>
     </div>
     <p class="text-slate-500 dark:text-slate-500 font-sans font-medium text-sm transition-colors flex items-center justify-center gap-1">
-      Designed & Built with <i data-lucide="heart" class="w-4 h-4 text-violet-500 mx-1"></i> by Natasha Pandey
+      Designed & Built with <i data-lucide="heart" class="w-4 h-4 text-cobalt mx-1"></i> by Natasha Pandey
     </p>
   </footer>
 
@@ -670,10 +636,10 @@
       <!-- Modal Header -->
       <div class="flex justify-between items-center px-6 py-4 border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950/50">
         <h3 class="font-display font-bold text-xl text-slate-900 dark:text-white flex items-center gap-2">
-          <i data-lucide="file-text" class="w-5 h-5 text-violet-500"></i> Resume
+          <i data-lucide="file-text" class="w-5 h-5 text-cobalt"></i> Resume
         </h3>
         <div class="flex items-center gap-4">
-          <a href="https://drive.google.com/uc?export=download&id=1dCl9SPYe5xNA3dJsvLZiVwLAIPXQKOX9" class="text-sm font-bold text-violet-600 dark:text-violet-400 hover:underline flex items-center gap-1">
+          <a href="https://drive.google.com/uc?export=download&id=1dCl9SPYe5xNA3dJsvLZiVwLAIPXQKOX9" class="text-sm font-bold text-cobalt hover:underline flex items-center gap-1">
             <i data-lucide="download" class="w-4 h-4"></i> Download
           </a>
           <button id="close-resume-modal" class="text-slate-500 hover:text-slate-900 dark:hover:text-white focus:outline-none transition-colors" aria-label="Close resume">
