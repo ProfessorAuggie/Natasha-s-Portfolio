@@ -220,79 +220,81 @@
     </section>
 
     <!-- Bento Grid About Section -->
-    <section id="about" class="py-24 px-6 max-w-6xl mx-auto reveal">
-      <div class="flex items-center gap-4 md:gap-8 mb-12">
-        <h2 class="text-3xl md:text-4xl font-display font-extrabold text-slate-900 dark:text-white transition-colors duration-300">About Me</h2>
-        <div class="flex-1 h-px bg-slate-200 dark:bg-slate-800 transition-colors duration-300"></div>
+    <section id="about" class="py-24 px-6 max-w-[1400px] mx-auto reveal">
+      <div class="inline-flex items-center gap-3 mb-12">
+        <span class="w-14 h-px bg-cobalt"></span>
+        <span class="text-[10px] font-black uppercase tracking-[0.45em] text-cobalt">Introduction</span>
       </div>
-      
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-        
-        <!-- Bio Box (Full Width across the grid) -->
-        <div class="md:col-span-3 bg-white/60 dark:bg-slate-900/60 backdrop-blur-xl border border-slate-200/50 dark:border-slate-800/50 rounded-3xl p-8 lg:p-10 shadow-sm hover:shadow-md transition-shadow">
-          <div class="w-12 h-12 bg-violet-100 dark:bg-violet-900/30 text-violet-600 dark:text-violet-400 rounded-2xl flex items-center justify-center mb-6">
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-7 bg-white/75 dark:bg-slate-900/75 backdrop-blur-xl border border-black/5 dark:border-white/10 rounded-none p-8 lg:p-10 shadow-2xl relative overflow-hidden">
+          <span class="font-script text-5xl text-cobalt absolute top-[-26px] left-8 z-10 select-none">About</span>
+          <div class="w-12 h-12 bg-cobalt text-white rounded-none flex items-center justify-center mb-6 shadow-lg shadow-cobalt/20">
             <i data-lucide="user" class="w-6 h-6"></i>
           </div>
-          <h3 class="text-2xl font-display font-bold text-slate-900 dark:text-white mb-4">The Marketer Behind the Strategies</h3>
-          <p class="text-slate-600 dark:text-slate-300 leading-relaxed mb-4 max-w-4xl">
-            Hi! I’m a marketing professional with an MBA who leads bold, data-driven campaigns. I craft strategies that connect audiences and drive growth across digital channels.
+          <h3 class="text-3xl md:text-4xl font-display font-black text-slate-900 dark:text-white mb-4 tracking-tight">The Marketer Behind the Strategies</h3>
+          <p class="text-slate-600 dark:text-slate-300 leading-relaxed mb-4 max-w-3xl">
+            I’m a marketing professional with an MBA who leads bold, data-driven campaigns. I craft strategies that connect audiences and drive growth across digital channels.
           </p>
-          <p class="text-slate-600 dark:text-slate-300 leading-relaxed mb-6 max-w-4xl">
-            Outside of core marketing, I've honed my leadership and organizational skills by serving as Finance Coordinator & Outreach for C Square Club and Secretary for the Coding Ninjas Student Chapter.
+          <p class="text-slate-600 dark:text-slate-300 leading-relaxed mb-6 max-w-3xl">
+            Outside of core marketing, I’ve built leadership and organizational experience through roles in finance coordination, outreach, and event execution across student communities.
           </p>
-          <p class="text-slate-900 dark:text-white leading-relaxed font-bold text-lg">
-            Think big. Think creative. Think impact — that’s my vibe. Let’s build something amazing.
+          <p class="text-slate-900 dark:text-white leading-relaxed font-bold text-lg max-w-2xl">
+            Think big. Think creative. Think impact — that’s my approach.
           </p>
         </div>
 
-        <!-- Skills Box 1 -->
-        <div class="md:col-span-1 bg-white/60 dark:bg-slate-900/60 backdrop-blur-xl border border-slate-200/50 dark:border-slate-800/50 rounded-3xl p-6 shadow-sm flex flex-col justify-center">
-          <p class="text-xs uppercase tracking-widest font-bold text-violet-600 dark:text-violet-400 mb-3">Strategy</p>
-          <div class="flex flex-wrap gap-2">
-            <span class="px-3 py-1.5 bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 rounded-lg text-sm font-medium">Sales Strategy</span>
-            <span class="px-3 py-1.5 bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 rounded-lg text-sm font-medium">Go-to-Market</span>
-            <span class="px-3 py-1.5 bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 rounded-lg text-sm font-medium">Brand Positioning</span>
-          </div>
-        </div>
-
-        <!-- Skills Box 2 -->
-        <div class="md:col-span-1 bg-white/60 dark:bg-slate-900/60 backdrop-blur-xl border border-slate-200/50 dark:border-slate-800/50 rounded-3xl p-6 shadow-sm flex flex-col justify-center">
-          <p class="text-xs uppercase tracking-widest font-bold text-fuchsia-600 dark:text-fuchsia-400 mb-3">Analytics & Tools</p>
-          <div class="flex flex-wrap gap-2">
-            <span class="px-3 py-1.5 bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 rounded-lg text-sm font-medium">SEO/SEM</span>
-            <span class="px-3 py-1.5 bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 rounded-lg text-sm font-medium">Hubspot CRM</span>
-            <span class="px-3 py-1.5 bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 rounded-lg text-sm font-medium">Semrush</span>
-            <span class="px-3 py-1.5 bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 rounded-lg text-sm font-medium">Mailchimp</span>
-          </div>
-        </div>
-
-        <!-- Skills Box 3 (Highlight) -->
-        <div class="md:col-span-1 bg-gradient-to-br from-violet-500 to-fuchsia-500 rounded-3xl p-6 shadow-md flex flex-col justify-center relative overflow-hidden group">
-          <div class="absolute -right-4 -top-4 text-white/20 group-hover:scale-110 group-hover:rotate-12 transition-transform duration-500">
-            <i data-lucide="palette" class="w-32 h-32"></i>
-          </div>
-          <div class="relative z-10">
-            <p class="text-xs uppercase tracking-widest font-bold text-white/80 mb-3">Creative Setup</p>
+        <div class="lg:col-span-5 grid gap-6">
+          <div class="bg-white/75 dark:bg-slate-900/75 backdrop-blur-xl border border-black/5 dark:border-white/10 rounded-none p-6 shadow-2xl">
+            <p class="text-[10px] uppercase tracking-[0.35em] font-black text-cobalt mb-3">Strategy</p>
             <div class="flex flex-wrap gap-2">
-              <span class="px-3 py-1.5 bg-white/20 backdrop-blur-md text-white border border-white/30 rounded-lg text-sm font-bold">Campaign Concept</span>
-              <span class="px-3 py-1.5 bg-white/20 backdrop-blur-md text-white border border-white/30 rounded-lg text-sm font-bold">Canva</span>
-              <span class="px-3 py-1.5 bg-white/20 backdrop-blur-md text-white border border-white/30 rounded-lg text-sm font-bold">CapCut</span>
-              <span class="px-3 py-1.5 bg-white/20 backdrop-blur-md text-white border border-white/30 rounded-lg text-sm font-bold">Adobe Express</span>
-              <span class="px-3 py-1.5 bg-white/20 backdrop-blur-md text-white border border-white/30 rounded-lg text-sm font-bold">VN Editor</span>
+              <span class="px-3 py-1.5 bg-paper text-slate-700 dark:text-slate-200 border border-black/5 dark:border-white/10 rounded-none text-sm font-medium">Sales Strategy</span>
+              <span class="px-3 py-1.5 bg-paper text-slate-700 dark:text-slate-200 border border-black/5 dark:border-white/10 rounded-none text-sm font-medium">Go-to-Market</span>
+              <span class="px-3 py-1.5 bg-paper text-slate-700 dark:text-slate-200 border border-black/5 dark:border-white/10 rounded-none text-sm font-medium">Brand Positioning</span>
+            </div>
+          </div>
+
+          <div class="bg-white/75 dark:bg-slate-900/75 backdrop-blur-xl border border-black/5 dark:border-white/10 rounded-none p-6 shadow-2xl">
+            <p class="text-[10px] uppercase tracking-[0.35em] font-black text-cobalt mb-3">Analytics & Tools</p>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-3 py-1.5 bg-paper text-slate-700 dark:text-slate-200 border border-black/5 dark:border-white/10 rounded-none text-sm font-medium">SEO/SEM</span>
+              <span class="px-3 py-1.5 bg-paper text-slate-700 dark:text-slate-200 border border-black/5 dark:border-white/10 rounded-none text-sm font-medium">Hubspot CRM</span>
+              <span class="px-3 py-1.5 bg-paper text-slate-700 dark:text-slate-200 border border-black/5 dark:border-white/10 rounded-none text-sm font-medium">Semrush</span>
+              <span class="px-3 py-1.5 bg-paper text-slate-700 dark:text-slate-200 border border-black/5 dark:border-white/10 rounded-none text-sm font-medium">Mailchimp</span>
+            </div>
+          </div>
+
+          <div class="bg-black text-white rounded-none p-6 shadow-2xl relative overflow-hidden group">
+            <div class="absolute inset-0 bg-gradient-to-r from-cobalt/20 to-transparent opacity-60"></div>
+            <div class="absolute -right-4 -top-4 text-white/10 group-hover:scale-110 group-hover:rotate-12 transition-transform duration-500">
+              <i data-lucide="palette" class="w-32 h-32"></i>
+            </div>
+            <div class="relative z-10">
+              <p class="text-[10px] uppercase tracking-[0.35em] font-black text-white/70 mb-3">Creative Setup</p>
+              <div class="flex flex-wrap gap-2">
+                <span class="px-3 py-1.5 bg-white/10 backdrop-blur-md text-white border border-white/20 rounded-none text-sm font-bold">Campaign Concept</span>
+                <span class="px-3 py-1.5 bg-white/10 backdrop-blur-md text-white border border-white/20 rounded-none text-sm font-bold">Canva</span>
+                <span class="px-3 py-1.5 bg-white/10 backdrop-blur-md text-white border border-white/20 rounded-none text-sm font-bold">CapCut</span>
+                <span class="px-3 py-1.5 bg-white/10 backdrop-blur-md text-white border border-white/20 rounded-none text-sm font-bold">Adobe Express</span>
+                <span class="px-3 py-1.5 bg-white/10 backdrop-blur-md text-white border border-white/20 rounded-none text-sm font-bold">VN Editor</span>
+              </div>
             </div>
           </div>
         </div>
-
       </div>
     </section>
 
     <!-- Experience Section -->
-    <section id="experience" class="py-24 px-6 max-w-4xl mx-auto">
-      <div class="reveal flex items-center gap-4 md:gap-8 mb-16">
-         <h2 class="text-3xl md:text-4xl font-display font-extrabold text-slate-900 dark:text-white transition-colors duration-300">Where I've Worked</h2>
-         <div class="flex-1 h-px bg-slate-200 dark:bg-slate-800 transition-colors duration-300"></div>
+    <section id="experience" class="py-24 px-6 max-w-[1400px] mx-auto">
+      <div class="reveal inline-flex items-center gap-3 mb-12">
+        <span class="w-14 h-px bg-cobalt"></span>
+        <span class="text-[10px] font-black uppercase tracking-[0.45em] text-cobalt">Work</span>
       </div>
-      
+      <div class="reveal flex items-center gap-4 md:gap-8 mb-16">
+        <h2 class="text-3xl md:text-4xl font-display font-black text-slate-900 dark:text-white transition-colors duration-300 tracking-tight">Where I've Worked</h2>
+        <div class="flex-1 h-px bg-slate-200 dark:bg-slate-800 transition-colors duration-300"></div>
+      </div>
+
       <div class="relative space-y-8 before:absolute before:inset-0 before:ml-5 before:-translate-x-px md:before:mx-auto md:before:translate-x-0 before:h-full before:w-0.5 before:bg-gradient-to-b before:from-transparent before:via-slate-200 dark:before:via-slate-800 before:to-transparent">
         
         <!-- Ziply AI -->
@@ -314,8 +316,6 @@
           </div>
         </div>
 
-        <!-- InterviewVector -->
-        
         <!-- Orvana (Freelance Marketer) -->
         <div class="reveal relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group">
           <div class="flex items-center justify-center w-10 h-10 rounded-full border-4 border-bgLight dark:border-bgDark bg-violet-500 text-white shadow-lg shadow-violet-500/30 shrink-0 md:order-1 z-10 group-hover:scale-125 transition-all duration-300">
