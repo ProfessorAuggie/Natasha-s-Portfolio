@@ -152,7 +152,17 @@ export default function App() {
 
   const handleSubmit = (event) => {
     event.preventDefault();
-    alert('Thanks for reaching out. This demo form is wired for UI only.');
+    const formData = new FormData(event.currentTarget);
+    const name = String(formData.get('name') || '').trim();
+    const email = String(formData.get('email') || '').trim();
+    const message = String(formData.get('message') || '').trim();
+
+    const subject = encodeURIComponent(`Portfolio inquiry from ${name || 'Website visitor'}`);
+    const body = encodeURIComponent(
+      `Name: ${name || 'Not provided'}\nEmail: ${email || 'Not provided'}\n\nMessage:\n${message || 'Not provided'}`,
+    );
+
+    window.location.href = `mailto:natashapandey2611@gmail.com?subject=${subject}&body=${body}`;
   };
 
   const sections = [
@@ -489,9 +499,9 @@ export default function App() {
               </div>
               <p className="text-slate-600 text-sm leading-relaxed mb-6">Send a brief about the role, campaign, or collaboration and I’ll reply with a clear next step.</p>
               <div className="space-y-4">
-                <input value={form.name} onChange={(e) => setForm((prev) => ({ ...prev, name: e.target.value }))} placeholder="YOUR NAME" className="w-full bg-paper border border-black/10 px-4 py-3 text-xs tracking-widest font-bold outline-none focus:border-cobalt" />
-                <input value={form.email} onChange={(e) => setForm((prev) => ({ ...prev, email: e.target.value }))} placeholder="YOUR EMAIL" className="w-full bg-paper border border-black/10 px-4 py-3 text-xs tracking-widest font-bold outline-none focus:border-cobalt" />
-                <textarea value={form.message} onChange={(e) => setForm((prev) => ({ ...prev, message: e.target.value }))} rows="5" placeholder="HOW CAN WE COLLABORATE?" className="w-full bg-paper border border-black/10 px-4 py-3 text-xs tracking-widest font-bold outline-none focus:border-cobalt" />
+                <input name="name" value={form.name} onChange={(e) => setForm((prev) => ({ ...prev, name: e.target.value }))} placeholder="YOUR NAME" className="w-full bg-paper border border-black/10 px-4 py-3 text-xs tracking-widest font-bold outline-none focus:border-cobalt" required />
+                <input name="email" type="email" value={form.email} onChange={(e) => setForm((prev) => ({ ...prev, email: e.target.value }))} placeholder="YOUR EMAIL" className="w-full bg-paper border border-black/10 px-4 py-3 text-xs tracking-widest font-bold outline-none focus:border-cobalt" required />
+                <textarea name="message" value={form.message} onChange={(e) => setForm((prev) => ({ ...prev, message: e.target.value }))} rows="5" placeholder="HOW CAN WE COLLABORATE?" className="w-full bg-paper border border-black/10 px-4 py-3 text-xs tracking-widest font-bold outline-none focus:border-cobalt" required />
                 <button type="submit" className="w-full py-4 bg-cobalt hover:bg-cobaltDeep text-white text-xs font-black uppercase tracking-[0.3em] transition-all">
                   Send Inquiry
                 </button>
