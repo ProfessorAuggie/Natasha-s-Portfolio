@@ -45,37 +45,6 @@ body {
   transform: translateY(0);
 }
 
-.custom-cursor,
-.custom-cursor-follower {
-  position: fixed;
-  pointer-events: none;
-  z-index: 60;
-  transform: translate(-50%, -50%);
-}
-
-.custom-cursor {
-  width: 10px;
-  height: 10px;
-  border-radius: 999px;
-  background: #1338be;
-  box-shadow: 0 0 30px rgba(19, 56, 190, 0.35);
-}
-
-.custom-cursor-follower {
-  width: 56px;
-  height: 56px;
-  border-radius: 999px;
-  border: 1px solid rgba(19, 56, 190, 0.45);
-  background: rgba(19, 56, 190, 0.08);
-  backdrop-filter: blur(8px);
-}
-
-@media (pointer: fine) {
-  body {
-    cursor: none;
-  }
-}
-
 @keyframes float {
   0%,
   100% {
@@ -111,8 +80,6 @@ body {
 
   nav,
   footer,
-  .custom-cursor,
-  .custom-cursor-follower,
   button,
   .no-print {
     display: none !important;

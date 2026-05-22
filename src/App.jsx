@@ -95,8 +95,6 @@ export default function App() {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [theme, setTheme] = useState('light');
-  const [mouse, setMouse] = useState({ x: 0, y: 0 });
-  const [follower, setFollower] = useState({ x: 0, y: 0 });
   const [taglineIndex, setTaglineIndex] = useState(0);
   const [match, setMatch] = useState({ social: 85, analytics: 60, creative: 90 });
   const [activeExperience, setActiveExperience] = useState(0);
@@ -119,29 +117,13 @@ export default function App() {
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 40);
-    const onMove = (event) => setMouse({ x: event.clientX, y: event.clientY });
     window.addEventListener('scroll', onScroll);
-    window.addEventListener('mousemove', onMove);
     const taglineTimer = setInterval(() => setTaglineIndex((prev) => (prev + 1) % rotatingTaglines.length), 3000);
     return () => {
       window.removeEventListener('scroll', onScroll);
-      window.removeEventListener('mousemove', onMove);
       clearInterval(taglineTimer);
     };
   }, []);
-
-  useEffect(() => {
-    let frame;
-    const tick = () => {
-      setFollower((prev) => ({
-        x: prev.x + (mouse.x - prev.x) * 0.12,
-        y: prev.y + (mouse.y - prev.y) * 0.12,
-      }));
-      frame = requestAnimationFrame(tick);
-    };
-    frame = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(frame);
-  }, [mouse]);
 
   const toggleTheme = () => {
     const next = theme === 'dark' ? 'light' : 'dark';
@@ -184,9 +166,6 @@ export default function App() {
 
   return (
     <div className="min-h-screen bg-paper text-slate-900 font-sans relative overflow-x-hidden">
-      <div className="custom-cursor hidden md:block" style={{ left: mouse.x, top: mouse.y }} />
-      <div className="custom-cursor-follower hidden md:block" style={{ left: follower.x, top: follower.y }} />
-
       <div className="fixed inset-0 -z-10 pointer-events-none overflow-hidden">
         <div className="absolute top-[-10%] left-[-10%] w-[22rem] h-[22rem] md:w-[42rem] md:h-[42rem] bg-cobalt/20 rounded-full blur-[100px] animate-float" />
         <div className="absolute top-[15%] right-[-10%] w-[18rem] h-[18rem] md:w-[34rem] md:h-[34rem] bg-slate-900/10 rounded-full blur-[100px] animate-float" />
