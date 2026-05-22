@@ -6,10 +6,17 @@
   "scripts": {
     "start": "npx live-server --port=3000 --open=./index.html",
     "preview": "npx http-server -p 3000",
-    "build": "echo \"No build step configured. Add a bundler or static-site build if needed.\"",
-    "optimize-images": "echo \"Run image optimization tool here (e.g. imagemin).\""
+    "build": "mkdir -p dist && cp -R index.html assets dist/",
+    "lint": "eslint --ext .js,.html assets/js || true",
+    "format": "prettier --write \"**/*.{js,html,css,json,md}\" || true",
+    "optimize-images": "npx imagemin assets/images/* --out-dir=assets/images"
   },
   "keywords": ["portfolio", "marketing", "natasha"],
   "author": "Natasha Pandey",
-  "license": "MIT"
+  "license": "MIT",
+  "devDependencies": {
+    "eslint": "^8.0.0",
+    "prettier": "^2.0.0",
+    "imagemin-cli": "^7.0.0"
+  }
 }

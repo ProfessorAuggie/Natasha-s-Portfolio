@@ -46,3 +46,9 @@ To enable it:
 
 - This repo is static and intentionally lightweight — no bundler is configured by default. Add a build step if you want JS/CSS bundling or asset optimization.
 - Use `npm run optimize-images` as a placeholder to integrate image optimization tooling later.
+
+## Repo improvements added
+
+- `npm run build` now packages `index.html` and `assets/` into the `dist/` folder for deployment.
+- `npm run lint` and `npm run format` are available for code quality.
+- GitHub Actions: `ci.yml` (lint + build) and updated `pages.yml` deploy workflow that runs the build and publishes `dist/` to GitHub Pages.
