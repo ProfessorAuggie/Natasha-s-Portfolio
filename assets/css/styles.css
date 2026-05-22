@@ -347,4 +347,63 @@ main .interactive-element:hover {
   main [class*='bg-slate-900/'] {
     box-shadow: 0 16px 30px rgba(19, 56, 190, 0.08);
   }
+
+  section {
+    padding-top: 4rem !important;
+    padding-bottom: 4rem !important;
+  }
+
+  #about,
+  #experience,
+  #projects,
+  #resume,
+  #contact {
+    padding-left: 1.25rem !important;
+    padding-right: 1.25rem !important;
+  }
+
+  #about h3,
+  #experience h2,
+  #projects h2,
+  #resume h2,
+  #contact h2,
+  #contact h3 {
+    font-size: clamp(1.85rem, 8vw, 2.6rem) !important;
+    line-height: 1.05 !important;
+  }
+
+  main section h1 {
+    font-size: clamp(3.35rem, 17vw, 5rem) !important;
+    line-height: 0.88 !important;
+  }
+
+  main section h2 {
+    font-size: clamp(1.45rem, 5.5vw, 2rem) !important;
+  }
+
+  main section p {
+    font-size: 0.98rem !important;
+  }
+
+  #contact .grid {
+    gap: 2rem !important;
+  }
+
+  #contact .font-display.text-2xl {
+    font-size: 1.2rem !important;
+  }
+
+  #contact .grid.grid-cols-2 > div {
+    padding: 0.9rem !important;
+    letter-spacing: 0.18em !important;
+  }
+
+  #projects .w-full.md\:w-7\/12,
+  #projects .w-full.md\:w-5\/12 {
+    min-height: 220px !important;
+  }
+
+  #resume iframe {
+    height: 460px !important;
+  }
 }
