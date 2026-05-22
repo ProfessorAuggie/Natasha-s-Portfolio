@@ -106,3 +106,28 @@ html, body {
   -ms-overflow-style: none;
   scrollbar-width: none;
 }
+
+/* Experience section tweaks */
+#experience .interactive-element {
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+#experience .interactive-element:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 18px 40px rgba(99, 102, 241, 0.08);
+}
+
+#experience .reveal > .group {
+  align-items: flex-start;
+}
+
+/* Timeline icon scale on hover */
+#experience .group:hover > div:first-child {
+  transform: scale(1.12);
+}
+
+@media (max-width: 768px) {
+  #experience .interactive-element {
+    width: 100% !important;
+  }
+}
