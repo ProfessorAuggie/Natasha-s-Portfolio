@@ -396,9 +396,7 @@ export default function App() {
                 <a href="https://www.linkedin.com/in/natasha-pandey" target="_blank" rel="noreferrer" className="text-xs font-black uppercase tracking-widest text-black/40 hover:text-cobalt transition-colors inline-flex items-center gap-2">
                   <Linkedin className="w-4 h-4" /> LinkedIn
                 </a>
-                <a href="https://www.instagram.com/_iamnatashapandey_/" target="_blank" rel="noreferrer" className="text-xs font-black uppercase tracking-widest text-black/40 hover:text-cobalt transition-colors inline-flex items-center gap-2">
-                  <Instagram className="w-4 h-4" /> Instagram
-                </a>
+               
               </div>
             </div>
           </div>
