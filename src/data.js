@@ -88,7 +88,7 @@ export const experience = [
 
 export const projects = [
   {
-    //title: 'Make Your Own Divine',
+    title: 'Make Your Own Divine',
     description: 'An inclusive beauty campaign positioning makeup as choice. Built from Gen Z trend research, social listening, and competitor analysis.',
     image: nykaaCampaignImage,
     tags: ['Campaign Strategy', 'Market Research', 'Notion & Canva'],
@@ -96,7 +96,7 @@ export const projects = [
     href: '/assets/docs/nykaa-pitch-deck.pptx',
   },
   {
-    //title: 'Orvana Collection',
+    title: 'Orvana Collection',
    
     description: 'Managed a Shopify storefront and Instagram content strategy for a US-based e-commerce startup.',
     image: orvanaLogoImage,
