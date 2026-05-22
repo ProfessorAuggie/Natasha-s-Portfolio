@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   ArrowRight,
   ChevronLeft,
@@ -103,7 +103,6 @@ export default function App() {
   const [projectModal, setProjectModal] = useState(false);
   const [projectSlide, setProjectSlide] = useState(0);
   const [resumeOpen, setResumeOpen] = useState(false);
-  const [form, setForm] = useState({ name: '', email: '', message: '' });
 
   useEffect(() => {
     const stored = localStorage.getItem('theme');
@@ -127,21 +126,6 @@ export default function App() {
     setTheme(next);
     document.documentElement.classList.toggle('dark', next === 'dark');
     localStorage.setItem('theme', next);
-  };
-
-  const handleSubmit = (event) => {
-    event.preventDefault();
-    const formData = new FormData(event.currentTarget);
-    const name = String(formData.get('name') || '').trim();
-    const email = String(formData.get('email') || '').trim();
-    const message = String(formData.get('message') || '').trim();
-
-    const subject = encodeURIComponent(`Portfolio inquiry from ${name || 'Website visitor'}`);
-    const body = encodeURIComponent(
-      `Name: ${name || 'Not provided'}\nEmail: ${email || 'Not provided'}\n\nMessage:\n${message || 'Not provided'}`,
-    );
-
-    window.location.href = `mailto:natashapandey2611@gmail.com?subject=${subject}&body=${body}`;
   };
 
   const sections = [
@@ -389,45 +373,27 @@ export default function App() {
         </section>
 
         <section id="contact" className="py-20 sm:py-32 px-4 sm:px-8 max-w-[1400px] mx-auto">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 sm:gap-12 lg:gap-16 items-start text-left">
-            <div>
-              <div className="w-20 h-20 bg-black flex items-center justify-center shadow-2xl shadow-cobalt/20 mb-8">
-                <Mail className="w-10 h-10 text-cobalt" />
+          <div className="max-w-3xl">
+            <div className="w-20 h-20 bg-black flex items-center justify-center shadow-2xl shadow-cobalt/20 mb-8">
+              <Mail className="w-10 h-10 text-cobalt" />
+            </div>
+            <p className="uppercase tracking-widest text-sm font-black text-cobalt mb-4">What's Next?</p>
+            <h2 className="text-4xl sm:text-5xl md:text-7xl font-display font-black text-slate-900 mb-6 tracking-tight">Let's Connect.</h2>
+            <p className="text-slate-600 text-base sm:text-lg leading-relaxed mb-8 max-w-xl">I’m open to marketing roles, freelance projects, and brand collaborations where strategy and creative execution need to work together.</p>
+            <div className="space-y-4">
+              <div>
+                <p className="text-[9px] font-black uppercase tracking-widest text-black/30 mb-1">Email Inbox</p>
+                <a href="mailto:natashapandey2611@gmail.com" className="font-display text-2xl font-bold break-all text-slate-900 hover:text-cobalt transition-colors">natashapandey2611@gmail.com</a>
               </div>
-              <p className="uppercase tracking-widest text-sm font-black text-cobalt mb-4">What's Next?</p>
-              <h2 className="text-4xl sm:text-5xl md:text-7xl font-display font-black text-slate-900 mb-6 tracking-tight">Let's Connect.</h2>
-              <p className="text-slate-600 text-base sm:text-lg leading-relaxed mb-8 max-w-xl">I’m open to marketing roles, freelance projects, and brand collaborations where strategy and creative execution need to work together.</p>
-              <div className="space-y-4">
-                <div>
-                  <p className="text-[9px] font-black uppercase tracking-widest text-black/30 mb-1">Email Inbox</p>
-                  <p className="font-display text-2xl font-bold break-all text-slate-900">natashapandey2611@gmail.com</p>
-                </div>
-                <div className="flex gap-6 pt-2">
-                  <a href="https://www.linkedin.com/in/natasha-pandey" target="_blank" rel="noreferrer" className="text-xs font-black uppercase tracking-widest text-black/40 hover:text-cobalt transition-colors inline-flex items-center gap-2">
-                    <Linkedin className="w-4 h-4" /> LinkedIn
-                  </a>
-                  <a href="https://www.instagram.com/orvanacollection/" target="_blank" rel="noreferrer" className="text-xs font-black uppercase tracking-widest text-black/40 hover:text-cobalt transition-colors inline-flex items-center gap-2">
-                    <Instagram className="w-4 h-4" /> Instagram
-                  </a>
-                </div>
+              <div className="flex gap-6 pt-2">
+                <a href="https://www.linkedin.com/in/natasha-pandey" target="_blank" rel="noreferrer" className="text-xs font-black uppercase tracking-widest text-black/40 hover:text-cobalt transition-colors inline-flex items-center gap-2">
+                  <Linkedin className="w-4 h-4" /> LinkedIn
+                </a>
+                <a href="https://www.instagram.com/orvanacollection/" target="_blank" rel="noreferrer" className="text-xs font-black uppercase tracking-widest text-black/40 hover:text-cobalt transition-colors inline-flex items-center gap-2">
+                  <Instagram className="w-4 h-4" /> Instagram
+                </a>
               </div>
             </div>
-
-            <form onSubmit={handleSubmit} className="bg-white/80 backdrop-blur-xl p-6 sm:p-8 md:p-10 border border-black/5 shadow-2xl">
-              <div className="relative inline-block mb-10">
-                <span className="font-script text-4xl sm:text-6xl text-cobalt absolute top-[-26px] sm:top-[-34px] left-0 select-none">Let's work</span>
-                <h3 className="font-display text-3xl sm:text-4xl md:text-5xl font-black uppercase text-slate-900 tracking-tight">TOGETHER</h3>
-              </div>
-              <p className="text-slate-600 text-sm leading-relaxed mb-6">Send a brief about the role, campaign, or collaboration and I’ll reply with a clear next step.</p>
-              <div className="space-y-4">
-                <input name="name" value={form.name} onChange={(e) => setForm((prev) => ({ ...prev, name: e.target.value }))} placeholder="YOUR NAME" className="w-full bg-paper border border-black/10 px-4 py-3 text-xs tracking-widest font-bold outline-none focus:border-cobalt" required />
-                <input name="email" type="email" value={form.email} onChange={(e) => setForm((prev) => ({ ...prev, email: e.target.value }))} placeholder="YOUR EMAIL" className="w-full bg-paper border border-black/10 px-4 py-3 text-xs tracking-widest font-bold outline-none focus:border-cobalt" required />
-                <textarea name="message" value={form.message} onChange={(e) => setForm((prev) => ({ ...prev, message: e.target.value }))} rows="5" placeholder="HOW CAN WE COLLABORATE?" className="w-full bg-paper border border-black/10 px-4 py-3 text-xs tracking-widest font-bold outline-none focus:border-cobalt" required />
-                <button type="submit" className="w-full py-4 bg-cobalt hover:bg-cobaltDeep text-white text-xs font-black uppercase tracking-[0.3em] transition-all">
-                  Send Inquiry
-                </button>
-              </div>
-            </form>
           </div>
         </section>
       </main>
