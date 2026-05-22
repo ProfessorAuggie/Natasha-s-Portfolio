@@ -1,0 +1,29 @@
+# Node
+node_modules/
+npm-debug.log*
+package-lock.json
+yarn.lock
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDEs
+.vscode/
+.idea/
+
+# Build outputs
+dist/
+build/
+
+# Misc
+.env
+coverage/
+.parcel-cache/
+
+# Mac
+*.moved-aside
+
+# Logs
+logs/
+*.log

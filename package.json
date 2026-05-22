@@ -1,0 +1,15 @@
+{
+  "name": "natasha-portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Portfolio site for Natasha Pandey",
+  "scripts": {
+    "start": "npx live-server --port=3000 --open=./index.html",
+    "preview": "npx http-server -p 3000",
+    "build": "echo \"No build step configured. Add a bundler or static-site build if needed.\"",
+    "optimize-images": "echo \"Run image optimization tool here (e.g. imagemin).\""
+  },
+  "keywords": ["portfolio", "marketing", "natasha"],
+  "author": "Natasha Pandey",
+  "license": "MIT"
+}
