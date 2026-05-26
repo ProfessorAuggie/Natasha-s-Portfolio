@@ -1,5 +1,5 @@
 import profileImage from '../assets/images/profile.jpeg';
-import nykaaCampaignImage from '../assets/images/nykaa-make-your-own-divine-campaign-visual.png';
+import nykaaCampaignImage from '../assets/images/nykaa-pitch-deck-thumbnail.jpeg';
 import orvanaLogoImage from '../assets/images/orvana-logo.jpeg';
 import orvanaImageOne from '../assets/images/orvana-1.jpeg';
 import orvanaImageTwo from '../assets/images/orvana-2.jpeg';
