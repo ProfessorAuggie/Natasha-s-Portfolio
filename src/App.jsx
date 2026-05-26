@@ -146,11 +146,12 @@ export default function App() {
   ];
 
   return (
-    <div className="min-h-screen bg-paper text-slate-900 font-sans relative overflow-x-hidden">
+    <div className="min-h-screen bg-paper text-slate-900 font-sans relative overflow-x-hidden selection:bg-cobalt selection:text-white">
       <div className="fixed inset-0 -z-10 pointer-events-none overflow-hidden">
         <div className="absolute top-[-10%] left-[-10%] hidden sm:block w-[22rem] h-[22rem] md:w-[42rem] md:h-[42rem] bg-cobalt/20 rounded-full blur-[100px] animate-float" />
         <div className="absolute top-[15%] right-[-10%] hidden sm:block w-[18rem] h-[18rem] md:w-[34rem] md:h-[34rem] bg-slate-900/10 rounded-full blur-[100px] animate-float" />
         <div className="absolute bottom-[-18%] left-[18%] hidden sm:block w-[26rem] h-[26rem] md:w-[46rem] md:h-[46rem] bg-cobalt/10 rounded-full blur-[120px] animate-float" />
+        <div className="absolute inset-0 bg-[linear-gradient(rgba(19,56,190,0.04)_1px,transparent_1px),linear-gradient(90deg,rgba(19,56,190,0.04)_1px,transparent_1px)] bg-[size:96px_96px] opacity-25 hidden md:block" />
       </div>
 
       <nav className={`fixed top-0 inset-x-0 z-40 transition-all duration-500 ${scrolled ? 'bg-paper/85 backdrop-blur-2xl border-b border-black/5 shadow-sm py-4' : 'bg-transparent py-6'}`}>
@@ -204,20 +205,25 @@ export default function App() {
         <section className="min-h-screen flex items-center px-4 sm:px-8 max-w-[1400px] mx-auto py-14 sm:py-16">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-12 lg:gap-16 items-center w-full">
             <div className="lg:col-span-8 order-2 lg:order-1">
-              <div className="inline-flex items-center gap-3 mb-6 reveal">
-                <span className="w-14 h-px bg-cobalt" />
+              <div className="inline-flex items-center gap-3 mb-6 reveal rounded-full border border-cobalt/15 bg-white/75 px-4 py-2 shadow-sm backdrop-blur-md">
+                <span className="w-2 h-2 rounded-full bg-cobalt animate-pulse" />
                 <span className="text-[10px] font-black uppercase tracking-[0.45em] text-cobalt">Marketing Executive / Brand Strategy</span>
               </div>
-              <div className="h-px w-full bg-black/10 my-6 sm:my-8 relative reveal">
+              <div className="h-px w-full bg-gradient-to-r from-cobalt/0 via-cobalt/25 to-cobalt/0 my-6 sm:my-8 relative reveal">
                 <span className="absolute top-1/2 left-3 -translate-y-1/2 text-2xl font-black text-cobalt">✦</span>
-                <span className="absolute top-1/2 right-3 -translate-y-1/2 text-[10px] font-black uppercase tracking-[0.35em] text-black/35">Natasha Pandey</span>
+                <span className="absolute top-1/2 right-3 -translate-y-1/2 text-[10px] font-black uppercase tracking-[0.35em] text-black/35 dark:text-white/35">Natasha Pandey</span>
               </div>
-              <h2 className="text-xl sm:text-3xl lg:text-4xl font-display font-bold text-slate-700 leading-tight max-w-3xl mb-6 sm:mb-8 reveal">
-                I build campaigns that <span className="text-cobalt italic inline-block min-w-[210px]">{rotatingTaglines[taglineIndex].toLowerCase()}</span>
+              <h2 className="text-4xl sm:text-5xl lg:text-7xl font-display font-black text-slate-900 dark:text-white leading-[0.95] max-w-4xl mb-6 sm:mb-8 reveal tracking-tight">
+                I build campaigns that feel <span className="text-cobalt italic inline-block">alive</span>, precise, and memorable.
               </h2>
-              <p className="max-w-2xl text-slate-600 text-sm sm:text-lg leading-relaxed mb-8 sm:mb-10 reveal">
+              <p className="max-w-2xl text-slate-600 dark:text-slate-300 text-sm sm:text-lg leading-relaxed mb-4 sm:mb-6 reveal">
                 Hey, I’m Natasha, a creative marketing mind whose world revolves around ideas, scroll-stopping content, eye-catching creatives, and managing social platforms. Constantly experimenting with AI and trends to enhance brands' digital visibility.
               </p>
+              <div className="flex flex-wrap gap-3 sm:gap-4 mb-8 sm:mb-10 reveal">
+                <span className="px-4 py-2 rounded-full bg-white/75 border border-black/5 text-[10px] font-black uppercase tracking-[0.35em] text-slate-600">Brand Strategy</span>
+                <span className="px-4 py-2 rounded-full bg-white/75 border border-black/5 text-[10px] font-black uppercase tracking-[0.35em] text-slate-600">Creative Content</span>
+                <span className="px-4 py-2 rounded-full bg-white/75 border border-black/5 text-[10px] font-black uppercase tracking-[0.35em] text-slate-600">Social Growth</span>
+              </div>
               <div className="flex flex-col sm:flex-row flex-wrap gap-3 sm:gap-4 reveal">
                 <a href="#projects" className="inline-flex items-center justify-center px-6 sm:px-7 py-4 bg-cobalt text-white font-black uppercase tracking-[0.22em] text-[10px] shadow-xl shadow-cobalt/20 hover:bg-slate-900 hover:-translate-y-1 transition-all duration-300">
                   Explore Work <MoveRight className="ml-2 w-4 h-4" />
@@ -229,14 +235,31 @@ export default function App() {
                   <FileText className="mr-2 w-4 h-4" /> Resume
                 </button>
               </div>
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-10 reveal">
+                {[
+                  { value: '5+', label: 'Marketing roles and internships' },
+                  { value: '2', label: 'Featured case studies' },
+                  { value: '100%', label: 'Story-first creative mindset' },
+                ].map((stat) => (
+                  <div key={stat.label} className="rounded-2xl border border-black/5 bg-white/70 backdrop-blur-md p-4 shadow-sm">
+                    <div className="text-2xl font-display font-black text-slate-900">{stat.value}</div>
+                    <div className="text-[10px] uppercase tracking-[0.28em] font-black text-slate-500 mt-2 leading-5">{stat.label}</div>
+                  </div>
+                ))}
+              </div>
             </div>
 
             <div className="lg:col-span-4 flex justify-center lg:justify-end reveal order-1 lg:order-2">
               <div className="relative w-full max-w-[18rem] sm:max-w-sm group">
                 <span className="absolute top-3 right-3 text-4xl text-black/20 select-none font-display">✦</span>
-                <div className="absolute -inset-4 border border-cobalt/10 group-hover:inset-0 transition-all duration-700" />
-                <div className="aspect-[3/4] overflow-hidden relative shadow-2xl rounded-none border border-white/40 bg-slate-200">
+                <div className="absolute -inset-4 border border-cobalt/10 group-hover:inset-0 transition-all duration-700 rounded-[2rem]" />
+                <div className="aspect-[3/4] overflow-hidden relative shadow-2xl rounded-[2rem] border border-white/40 bg-slate-200">
                   <img src={profileImage} alt="Natasha Pandey portrait" className="w-full h-full object-cover grayscale brightness-95 group-hover:grayscale-0 group-hover:scale-105 transition-all duration-1000" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/20 via-transparent to-transparent" />
+                  <div className="absolute bottom-4 left-4 right-4 rounded-2xl bg-white/80 backdrop-blur-md p-4 border border-white/40 shadow-lg">
+                    <p className="text-[10px] uppercase tracking-[0.35em] font-black text-cobalt">Available for</p>
+                    <p className="mt-2 text-sm font-display font-black text-slate-900">Brand strategy, content systems, and campaign storytelling.</p>
+                  </div>
                 </div>
               </div>
             </div>
@@ -246,9 +269,9 @@ export default function App() {
         <section id="about" className="py-18 sm:py-24 px-4 sm:px-8 max-w-[1400px] mx-auto">
           <SectionHeading eyebrow="Introduction" title="About Me" />
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6">
-            <div className="lg:col-span-7 bg-white/75 backdrop-blur-xl border border-black/5 p-6 sm:p-8 lg:p-10 shadow-2xl relative overflow-hidden reveal">
+            <div className="lg:col-span-7 bg-white/78 backdrop-blur-xl border border-black/5 p-6 sm:p-8 lg:p-10 shadow-2xl relative overflow-hidden reveal rounded-[2rem]">
               <span className="font-script text-5xl text-cobalt absolute top-[-26px] left-8 select-none">About</span>
-              <div className="w-12 h-12 bg-cobalt text-white flex items-center justify-center mb-6 shadow-lg shadow-cobalt/20">
+              <div className="w-12 h-12 bg-cobalt text-white flex items-center justify-center mb-6 shadow-lg shadow-cobalt/20 rounded-2xl">
                 <Users className="w-6 h-6" />
               </div>
               <h3 className="text-2xl sm:text-3xl md:text-4xl font-display font-black text-slate-900 mb-4 tracking-tight">The Marketer Behind the Strategies</h3>
@@ -258,11 +281,11 @@ export default function App() {
             </div>
             <div className="lg:col-span-5 grid gap-4 sm:gap-6">
               {strengths.map((strength) => (
-                <div key={strength.title} className={`backdrop-blur-xl border border-black/5 p-6 shadow-2xl reveal ${strength.accent ? 'bg-black text-white' : 'bg-white/75'}`}>
+                <div key={strength.title} className={`backdrop-blur-xl border border-black/5 p-6 shadow-2xl reveal rounded-[1.75rem] ${strength.accent ? 'bg-black text-white' : 'bg-white/78'}`}>
                   <p className={`text-[10px] uppercase tracking-[0.35em] font-black mb-3 ${strength.accent ? 'text-white/70' : 'text-cobalt'}`}>{strength.title}</p>
                   <div className="flex flex-wrap gap-2">
                     {strength.items.map((item) => (
-                      <span key={item} className={`px-3 py-1.5 rounded-none text-sm font-medium border ${strength.accent ? 'bg-white/10 border-white/20 text-white' : 'bg-paper border-black/5 text-slate-700'}`}>
+                      <span key={item} className={`px-3 py-1.5 rounded-full text-sm font-medium border ${strength.accent ? 'bg-white/10 border-white/20 text-white' : 'bg-paper border-black/5 text-slate-700'}`}>
                         {item}
                       </span>
                     ))}
@@ -341,7 +364,7 @@ export default function App() {
                 ))}
               </div>
             </div>
-            <div className="relative aspect-video overflow-hidden shadow-2xl border border-black/5 cursor-ew-resize select-none" onMouseMove={(e) => {
+            <div className="relative aspect-video overflow-hidden shadow-2xl border border-black/5 cursor-ew-resize select-none rounded-[1.75rem]" onMouseMove={(e) => {
               const rect = e.currentTarget.getBoundingClientRect();
               const x = ((e.clientX - rect.left) / rect.width) * 100;
               setBeforeAfter(Math.min(100, Math.max(0, x)));
@@ -361,11 +384,11 @@ export default function App() {
 
         <section id="resume" className="py-18 sm:py-24 px-4 sm:px-8 max-w-[1400px] mx-auto">
           <SectionHeading eyebrow="Resume" title="Resume" />
-          <div className="max-w-5xl mx-auto bg-white/75 backdrop-blur-xl border border-black/5 p-4 sm:p-6 md:p-8 shadow-2xl reveal">
-            <iframe src="https://drive.google.com/file/d/1dCl9SPYe5xNA3dJsvLZiVwLAIPXQKOX9/preview" className="w-full h-[360px] sm:h-[580px] md:h-[720px] border border-black/5 bg-paper" title="Resume preview" />
+          <div className="max-w-5xl mx-auto bg-white/78 backdrop-blur-xl border border-black/5 p-4 sm:p-6 md:p-8 shadow-2xl reveal rounded-[2rem]">
+            <iframe src="https://drive.google.com/file/d/1dCl9SPYe5xNA3dJsvLZiVwLAIPXQKOX9/preview" className="w-full h-[360px] sm:h-[580px] md:h-[720px] border border-black/5 bg-paper rounded-[1.25rem]" title="Resume preview" />
             <div className="mt-6 sm:mt-8 flex flex-col sm:flex-row gap-4 items-start sm:items-center justify-between">
-              <p className="text-slate-600 text-sm max-w-2xl">A concise view of my background, campaign work, and cross-functional marketing experience.</p>
-              <button onClick={() => window.print()} className="inline-flex items-center px-8 py-4 bg-cobalt text-white font-black uppercase tracking-[0.25em] text-[10px]">
+              <p className="text-slate-600 dark:text-slate-300 text-sm max-w-2xl">A concise view of my background, campaign work, and cross-functional marketing experience.</p>
+              <button onClick={() => window.print()} className="inline-flex items-center px-8 py-4 bg-cobalt text-white font-black uppercase tracking-[0.25em] text-[10px] rounded-full shadow-lg shadow-cobalt/20">
                 <Printer className="mr-2 w-4 h-4" /> Print / Download
               </button>
             </div>
@@ -373,19 +396,19 @@ export default function App() {
         </section>
 
         <section id="contact" className="py-20 sm:py-32 px-4 sm:px-8 max-w-[1400px] mx-auto">
-          <div className="max-w-3xl">
-            <div className="w-20 h-20 bg-black flex items-center justify-center shadow-2xl shadow-cobalt/20 mb-8">
+          <div className="max-w-3xl rounded-[2rem] border border-black/5 bg-white/70 backdrop-blur-xl shadow-2xl p-8 sm:p-10 md:p-12">
+            <div className="w-20 h-20 bg-black flex items-center justify-center shadow-2xl shadow-cobalt/20 mb-8 rounded-2xl">
               <Mail className="w-10 h-10 text-cobalt" />
             </div>
             <p className="uppercase tracking-widest text-sm font-black text-cobalt mb-4">What's Next?</p>
             <h2 className="text-4xl sm:text-5xl md:text-7xl font-display font-black text-slate-900 mb-6 tracking-tight">Let's Connect.</h2>
-            <p className="text-slate-600 text-base sm:text-lg leading-relaxed mb-8 max-w-xl">I’m open to marketing roles, freelance projects, and brand collaborations where strategy and creative execution need to work together.</p>
+            <p className="text-slate-600 dark:text-slate-300 text-base sm:text-lg leading-relaxed mb-8 max-w-xl">I’m open to marketing roles, freelance projects, and brand collaborations where strategy and creative execution need to work together.</p>
             <div className="space-y-4">
               <div>
                 <p className="text-[9px] font-black uppercase tracking-widest text-black/30 mb-1">Email Inbox</p>
                   <a
                     href="mailto:natashapandey2611@gmail.com"
-                    className="inline-flex items-center justify-center w-14 h-14 bg-white text-cobalt border border-black/5 shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all"
+                    className="inline-flex items-center justify-center w-14 h-14 bg-white text-cobalt border border-black/5 shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all rounded-full"
                     aria-label="Email Natasha Pandey"
                     title="Email Natasha Pandey"
                   >

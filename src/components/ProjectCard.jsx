@@ -3,15 +3,19 @@ import { ArrowUpRight, Instagram } from 'lucide-react';
 
 export default function ProjectCard({ project, reverse = false, onOpen }) {
   return (
-    <div className="reveal group relative bg-white/75 dark:bg-slate-900/75 backdrop-blur-xl border border-black/5 dark:border-white/10 rounded-none overflow-hidden shadow-2xl">
-      <div className="absolute inset-0 bg-gradient-to-r from-cobalt/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+    <div className="reveal group relative overflow-hidden border border-black/5 dark:border-white/10 bg-white/80 dark:bg-slate-950/75 backdrop-blur-xl shadow-2xl transition-all duration-500 hover:-translate-y-1 hover:shadow-glow">
+      <div className="absolute inset-0 bg-gradient-to-br from-cobalt/10 via-transparent to-ink/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
       <div className={`flex flex-col ${reverse ? 'md:flex-row-reverse' : 'md:flex-row'}`}>
         <div className="w-full md:w-5/12 relative min-h-[280px] sm:min-h-[380px] overflow-hidden bg-paper border-b md:border-b-0 md:border-r md:border-l-0 border-black/5 dark:border-white/10 flex items-center justify-center group/img">
-          <img src={project.image} alt={project.title} className="object-cover w-full h-full absolute inset-0 grayscale group-hover:grayscale-0 group-hover:scale-105 transition-all duration-700" />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/35 to-transparent" />
+          <img src={project.image} alt={project.title} className="object-cover w-full h-full absolute inset-0 grayscale-[65%] group-hover:grayscale-0 group-hover:scale-105 transition-all duration-700" />
+          <div className="absolute inset-0 bg-gradient-to-t from-black/45 via-black/10 to-transparent" />
+          <div className="absolute top-4 left-4 inline-flex items-center gap-2 rounded-full bg-white/90 px-3 py-1 text-[10px] font-black uppercase tracking-[0.35em] text-cobalt shadow-lg backdrop-blur-md">
+            <span className="w-1.5 h-1.5 rounded-full bg-cobalt" />
+            {project.category}
+          </div>
           <div className="relative z-10 text-white text-center px-4">
-            <p className="text-[10px] uppercase tracking-[0.4em] font-black mb-3">{project.category}</p>
-            <h4 className="font-display text-2xl font-bold">{project.title}</h4>
+            <p className="text-[10px] uppercase tracking-[0.4em] font-black mb-3 text-white/80">Selected Case Study</p>
+            <h4 className="font-display text-2xl sm:text-3xl font-black tracking-tight">{project.title}</h4>
           </div>
         </div>
         <div className="w-full md:w-7/12 p-6 sm:p-8 md:p-12 flex flex-col justify-center relative z-10">

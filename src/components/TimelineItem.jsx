@@ -13,11 +13,11 @@ const colorMap = {
 
 export default function TimelineItem({ item, index, active, onClick }) {
   return (
-    <div className="reveal relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group" onClick={onClick}>
+    <div className="reveal relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group cursor-pointer" onClick={onClick} role="button" tabIndex={0}>
       <div className={`flex items-center justify-center w-10 h-10 rounded-full border-4 border-paper dark:border-slate-950 shrink-0 md:order-1 z-10 group-hover:scale-125 transition-all duration-300 ${colorMap[item.color] || colorMap.cobalt}`}>
         {index === 0 ? <Briefcase className="w-4 h-4" /> : <span className="text-[10px] font-black">{item.year}</span>}
       </div>
-      <div className={`interactive-element w-[calc(100%-4rem)] md:w-[calc(50%-3rem)] backdrop-blur-xl p-6 md:p-8 rounded-none shadow-sm border transition-all duration-300 ${active ? 'bg-white/90 dark:bg-slate-900/90 border-cobalt/20 shadow-glow -translate-y-1' : 'bg-white/75 dark:bg-slate-900/75 border-black/5 dark:border-white/10 hover:shadow-glow hover:-translate-y-1'}`}>
+      <div className={`interactive-element w-[calc(100%-4rem)] md:w-[calc(50%-3rem)] backdrop-blur-xl p-6 md:p-8 shadow-sm border transition-all duration-300 ${active ? 'bg-white/92 dark:bg-slate-900/92 border-cobalt/20 shadow-glow -translate-y-1' : 'bg-white/78 dark:bg-slate-900/75 border-black/5 dark:border-white/10 hover:shadow-glow hover:-translate-y-1'}`}>
         <div className="flex flex-col md:flex-row md:justify-between md:items-start mb-4 gap-2">
           <div>
             <h3 className="text-xl font-display font-bold text-slate-900 dark:text-white">{item.role}</h3>

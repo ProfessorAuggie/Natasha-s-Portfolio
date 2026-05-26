@@ -4,6 +4,7 @@
 
 :root {
   color-scheme: light;
+  scroll-behavior: smooth;
 }
 
 html,
@@ -15,16 +16,18 @@ body,
 
 body {
   background:
-    radial-gradient(circle at top left, rgba(19, 56, 190, 0.08), transparent 28%),
-    radial-gradient(circle at 82% 10%, rgba(15, 45, 147, 0.08), transparent 24%),
-    linear-gradient(180deg, #f7f9fc 0%, #f2f4f7 45%, #e9eef5 100%);
+    radial-gradient(circle at 14% 18%, rgba(19, 56, 190, 0.1), transparent 24%),
+    radial-gradient(circle at 82% 10%, rgba(15, 45, 147, 0.08), transparent 22%),
+    radial-gradient(circle at 55% 78%, rgba(10, 10, 10, 0.05), transparent 28%),
+    linear-gradient(180deg, #f8fafc 0%, #f3f5f9 42%, #e7edf4 100%);
   color: #111827;
 }
 
 .dark body {
   background:
-    radial-gradient(circle at top left, rgba(19, 56, 190, 0.18), transparent 30%),
-    radial-gradient(circle at 82% 10%, rgba(15, 45, 147, 0.12), transparent 24%),
+    radial-gradient(circle at 14% 18%, rgba(19, 56, 190, 0.22), transparent 24%),
+    radial-gradient(circle at 82% 10%, rgba(15, 45, 147, 0.14), transparent 22%),
+    radial-gradient(circle at 55% 78%, rgba(255, 255, 255, 0.04), transparent 28%),
     linear-gradient(180deg, #020617 0%, #08111f 100%);
   color: #e5e7eb;
 }
@@ -72,6 +75,25 @@ body {
   animation: marquee 30s linear infinite;
 }
 
+.interactive-element {
+  transform: translateZ(0);
+}
+
+button,
+a {
+  transition-property: transform, color, background-color, border-color, box-shadow, opacity;
+}
+
+button:hover,
+a:hover {
+  transform: translateY(-1px);
+}
+
+img {
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
 @media print {
   body {
     background: #fff !important;
@@ -87,6 +109,10 @@ body {
 }
 
 @media (max-width: 768px) {
+  html {
+    scroll-padding-top: 5rem;
+  }
+
   section {
     padding-top: 4rem !important;
     padding-bottom: 4rem !important;
