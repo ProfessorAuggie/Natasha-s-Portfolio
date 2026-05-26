@@ -2,6 +2,8 @@ import React from 'react';
 import { ArrowUpRight, Instagram } from 'lucide-react';
 
 export default function ProjectCard({ project, reverse = false, onOpen }) {
+  const isDirectDocumentLink = /\.(pptx?|pdf)$/i.test(project.href);
+
   return (
     <div className="reveal group relative overflow-hidden border border-black/5 dark:border-white/10 bg-white/80 dark:bg-slate-950/75 backdrop-blur-xl shadow-2xl transition-all duration-500 hover:-translate-y-1 hover:shadow-glow">
       <div className="absolute inset-0 bg-gradient-to-br from-cobalt/10 via-transparent to-ink/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
@@ -27,7 +29,7 @@ export default function ProjectCard({ project, reverse = false, onOpen }) {
             ))}
           </div>
           <div className="flex flex-wrap gap-6 items-center">
-            {project.href.startsWith('http') ? (
+            {project.href.startsWith('http') || isDirectDocumentLink ? (
               <a href={project.href} target="_blank" rel="noreferrer" className="inline-flex items-center text-cobalt font-bold hover:text-cobaltDeep transition-colors">
                 {project.cta} <ArrowUpRight className="ml-1 w-5 h-5" />
               </a>
