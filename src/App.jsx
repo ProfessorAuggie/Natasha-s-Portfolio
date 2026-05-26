@@ -277,7 +277,6 @@ export default function App() {
           <SectionHeading eyebrow="Introduction" title="About Me" />
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6">
             <div className="lg:col-span-7 bg-white/78 backdrop-blur-xl border border-black/5 p-6 sm:p-8 lg:p-10 shadow-2xl relative overflow-hidden reveal rounded-[2rem]">
-              <span className="font-script text-5xl text-cobalt absolute top-[-26px] left-8 select-none">About</span>
               <div className="w-12 h-12 bg-cobalt text-white flex items-center justify-center mb-6 shadow-lg shadow-cobalt/20 rounded-2xl">
                 <Users className="w-6 h-6" />
               </div>

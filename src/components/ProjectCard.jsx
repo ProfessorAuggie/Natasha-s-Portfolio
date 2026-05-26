@@ -14,7 +14,6 @@ export default function ProjectCard({ project, reverse = false, onOpen }) {
             {project.category}
           </div>
           <div className="relative z-10 text-white text-center px-4">
-            <p className="text-[10px] uppercase tracking-[0.4em] font-black mb-3 text-white/80">Selected Case Study</p>
             <h4 className="font-display text-2xl sm:text-3xl font-black tracking-tight">{project.title}</h4>
           </div>
         </div>
