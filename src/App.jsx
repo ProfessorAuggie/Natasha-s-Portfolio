@@ -22,7 +22,6 @@ import {
   Target,
   Briefcase,
   Users,
-  Printer,
 } from 'lucide-react';
 import SectionHeading from './components/SectionHeading';
 import TimelineItem from './components/TimelineItem';
@@ -47,6 +46,9 @@ const projectSlides = [
     metric: 'Projected Impression Run: 4.5M',
   },
 ];
+
+const resumePreviewUrl = 'https://drive.google.com/file/d/1dCl9SPYe5xNA3dJsvLZiVwLAIPXQKOX9/preview';
+const resumeDownloadUrl = 'https://drive.google.com/uc?export=download&id=1dCl9SPYe5xNA3dJsvLZiVwLAIPXQKOX9';
 
 function useReveal() {
   const [active, setActive] = useState(false);
@@ -225,15 +227,20 @@ export default function App() {
                 <span className="px-4 py-2 rounded-full bg-white/75 border border-black/5 text-[10px] font-black uppercase tracking-[0.35em] text-slate-600">Social Growth</span>
               </div>
               <div className="flex flex-col sm:flex-row flex-wrap gap-3 sm:gap-4 reveal">
+                <button onClick={() => setResumeOpen(true)} className="inline-flex items-center justify-center px-6 sm:px-7 py-4 bg-cobalt text-white font-black uppercase tracking-[0.22em] text-[10px] shadow-xl shadow-cobalt/20 hover:bg-slate-900 hover:-translate-y-1 transition-all duration-300">
+                  <Eye className="mr-2 w-4 h-4" /> View Resume
+                </button>
+                <a href={resumeDownloadUrl} target="_blank" rel="noreferrer" className="inline-flex items-center justify-center px-6 sm:px-7 py-4 bg-white/75 border border-black/5 font-black uppercase tracking-[0.22em] text-[10px] hover:-translate-y-1 transition-all duration-300">
+                  <Download className="mr-2 w-4 h-4" /> Download Resume
+                </a>
+              </div>
+              <div className="flex flex-col sm:flex-row flex-wrap gap-3 sm:gap-4 reveal mt-3">
                 <a href="#projects" className="inline-flex items-center justify-center px-6 sm:px-7 py-4 bg-cobalt text-white font-black uppercase tracking-[0.22em] text-[10px] shadow-xl shadow-cobalt/20 hover:bg-slate-900 hover:-translate-y-1 transition-all duration-300">
                   Explore Work <MoveRight className="ml-2 w-4 h-4" />
                 </a>
                 <a href="#contact" className="inline-flex items-center justify-center px-6 sm:px-7 py-4 bg-white/75 border border-black/5 font-black uppercase tracking-[0.22em] text-[10px] hover:-translate-y-1 transition-all duration-300">
                   Contact
                 </a>
-                <button onClick={() => setResumeOpen(true)} className="inline-flex items-center justify-center px-6 sm:px-7 py-4 bg-transparent border-2 border-cobalt text-cobalt font-black uppercase tracking-[0.22em] text-[10px] hover:bg-cobalt hover:text-white hover:-translate-y-1 transition-all duration-300">
-                  <FileText className="mr-2 w-4 h-4" /> Resume
-                </button>
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-10 reveal">
                 {[
@@ -382,19 +389,6 @@ export default function App() {
           </div>
         </section>
 
-        <section id="resume" className="py-18 sm:py-24 px-4 sm:px-8 max-w-[1400px] mx-auto">
-          <SectionHeading eyebrow="Resume" title="Resume" />
-          <div className="max-w-5xl mx-auto bg-white/78 backdrop-blur-xl border border-black/5 p-4 sm:p-6 md:p-8 shadow-2xl reveal rounded-[2rem]">
-            <iframe src="https://drive.google.com/file/d/1dCl9SPYe5xNA3dJsvLZiVwLAIPXQKOX9/preview" className="w-full h-[360px] sm:h-[580px] md:h-[720px] border border-black/5 bg-paper rounded-[1.25rem]" title="Resume preview" />
-            <div className="mt-6 sm:mt-8 flex flex-col sm:flex-row gap-4 items-start sm:items-center justify-between">
-              <p className="text-slate-600 dark:text-slate-300 text-sm max-w-2xl">A concise view of my background, campaign work, and cross-functional marketing experience.</p>
-              <button onClick={() => window.print()} className="inline-flex items-center px-8 py-4 bg-cobalt text-white font-black uppercase tracking-[0.25em] text-[10px] rounded-full shadow-lg shadow-cobalt/20">
-                <Printer className="mr-2 w-4 h-4" /> Print / Download
-              </button>
-            </div>
-          </div>
-        </section>
-
         <section id="contact" className="py-20 sm:py-32 px-4 sm:px-8 max-w-[1400px] mx-auto">
           <div className="max-w-3xl rounded-[2rem] border border-black/5 bg-white/70 backdrop-blur-xl shadow-2xl p-8 sm:p-10 md:p-12">
             <div className="w-20 h-20 bg-black flex items-center justify-center shadow-2xl shadow-cobalt/20 mb-8 rounded-2xl">
@@ -478,7 +472,7 @@ export default function App() {
       </Modal>
 
       <Modal open={resumeOpen} title="Resume" onClose={() => setResumeOpen(false)} maxWidth="max-w-5xl">
-        <iframe src="https://drive.google.com/file/d/1dCl9SPYe5xNA3dJsvLZiVwLAIPXQKOX9/preview" className="w-full h-[70vh] border-0" title="Resume preview" />
+        <iframe src={resumePreviewUrl} className="w-full h-[70vh] border-0" title="Resume preview" />
       </Modal>
     </div>
   );
