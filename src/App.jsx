@@ -216,7 +216,7 @@ export default function App() {
                 I build campaigns that <span className="text-cobalt italic inline-block min-w-[210px]">{rotatingTaglines[taglineIndex].toLowerCase()}</span>
               </h2>
               <p className="max-w-2xl text-slate-600 text-sm sm:text-lg leading-relaxed mb-8 sm:mb-10 reveal">
-                I’m a marketing professional focused on content strategy, social media, brand positioning, and growth execution. My work blends creative direction with data-led decision making.
+                Hey, I’m Natasha, a creative marketing mind whose world revolves around ideas, scroll-stopping content, eye-catching creatives, and managing social platforms. Constantly experimenting with AI and trends to enhance brands' digital visibility.
               </p>
               <div className="flex flex-col sm:flex-row flex-wrap gap-3 sm:gap-4 reveal">
                 <a href="#projects" className="inline-flex items-center justify-center px-6 sm:px-7 py-4 bg-cobalt text-white font-black uppercase tracking-[0.22em] text-[10px] shadow-xl shadow-cobalt/20 hover:bg-slate-900 hover:-translate-y-1 transition-all duration-300">

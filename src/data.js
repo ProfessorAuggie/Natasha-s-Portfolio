@@ -9,16 +9,27 @@ import orvanaImageFive from '../assets/images/orvana-5.png';
 
 export { profileImage };
 
-export const rotatingTaglines = ['CONNECT.', 'ENGAGE.', 'DRIVE GROWTH.'];
+export const rotatingTaglines = [
+  'Simplifying technical content creatively',
+  'Editing videos that engage audiences',
+  'Planning social media strategies',
+];
 
 export const strengths = [
   {
-    title: 'Strategy',
-    items: ['Sales Strategy', 'Go-to-Market', 'Brand Positioning'],
+    title: 'Skills',
+    items: [
+      'Content Creation',
+      'Go-To-Market Strategy',
+      'Social Media Planning',
+      'UGC & Video Content',
+      'AI-Led Content Strategy',
+      'Copywriting',
+    ],
   },
   {
     title: 'Analytics & Tools',
-    items: ['SEO/SEM', 'HubSpot CRM', 'Semrush', 'Mailchimp'],
+    items: ['Canva', 'CapCut', 'Adobe Express', 'VN Editor', 'HubSpot CRM', 'Notion'],
   },
   {
     title: 'Creative Setup',
