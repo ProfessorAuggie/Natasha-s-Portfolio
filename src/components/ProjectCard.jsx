@@ -13,9 +13,6 @@ export default function ProjectCard({ project, reverse = false, onOpen }) {
             <span className="w-1.5 h-1.5 rounded-full bg-cobalt" />
             {project.category}
           </div>
-          <div className="relative z-10 text-white text-center px-4">
-            <h4 className="font-display text-2xl sm:text-3xl font-black tracking-tight">{project.title}</h4>
-          </div>
         </div>
         <div className="w-full md:w-7/12 p-6 sm:p-8 md:p-12 flex flex-col justify-center relative z-10">
           <div className="flex items-center gap-3 mb-4">
