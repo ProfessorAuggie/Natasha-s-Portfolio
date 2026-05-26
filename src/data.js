@@ -105,7 +105,7 @@ export const projects = [
     image: nykaaCampaignImage,
     tags: ['Campaign Strategy', 'Market Research', 'Notion & Canva'],
     cta: 'View Pitch Deck',
-    href: '/assets/docs/nykaa-pitch-deck.pptx',
+    href: 'https://github.com/ProfessorAuggie/Natasha-s-Portfolio/blob/main/assets/docs/nykaa-pitch-deck.pptx',
   },
   {
     category: 'Brand Commerce',
