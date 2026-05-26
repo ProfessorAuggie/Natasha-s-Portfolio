@@ -139,7 +139,6 @@ export default function App() {
   ];
 
   const galleryData = [
-    { src: gallery[0], alt: 'Editorial portrait' },
     { src: gallery[1], alt: 'Campaign moodboard' },
     { src: gallery[2], alt: 'Creative styling' },
     { src: gallery[3], alt: 'Luxury campaign frame' },
