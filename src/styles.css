@@ -5,9 +5,6 @@
 :root {
   color-scheme: light;
   scroll-behavior: smooth;
-  --accent-1: 19,56,190; /* cobalt */
-  --accent-2: 15,45,147; /* cobaltDeep */
-  --accent-glow: 19,56,190,0.12;
 }
 
 .dark {
@@ -145,42 +142,6 @@ body::after {
   animation: marquee 30s linear infinite;
 }
 
-.nested-projects {
-  --gap: 1.5rem;
-}
-
-.nested-projects > div {
-  transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1), opacity 420ms ease;
-}
-
-.nested-projects .reveal {
-  transform: translateY(8px);
-}
-
-/* collapse/expand animation */
-.nested-projects {
-  max-height: 0;
-  opacity: 0;
-  overflow: hidden;
-  transition: max-height 420ms cubic-bezier(0.22, 1, 0.36, 1), opacity 300ms ease;
-}
-
-.nested-projects.open {
-  max-height: 2000px; /* large enough for content */
-  opacity: 1;
-}
-
-/* stronger backdrop and gradients */
-.interactive-element.open {
-  background: rgba(var(--accent-1),0.96);
-}
-
-/* project card micro-interactions */
-.group:hover .group-hover\\:scale-105 { transform: scale(1.05); }
-.project-action-hover:hover { transform: translateY(-4px) scale(1.02); }
-
-
-
 .interactive-element {
   transform: translateZ(0);
 }
@@ -234,4 +195,3 @@ img {
     padding-right: 1.25rem !important;
   }
 }
-
