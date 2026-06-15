@@ -50,23 +50,10 @@ export const experience = [
   {
     year: '2026',
     role: 'Freelance Marketer',
-    company: 'Freelance',
+    company: 'Orvana (US Startup)',
     duration: 'Present',
     color: 'cobalt',
-    body: 'Managing Shopify storefronts and executing Instagram strategy for startups and small brands.',
-    projects: [
-      {
-        category: 'Brand Commerce',
-        title: 'Orvana Collection',
-        description: 'Managed a Shopify storefront and Instagram content strategy for a US-based e-commerce startup.',
-        image: orvanaLogoImage,
-        images: [orvanaImageOne, orvanaImageTwo, orvanaImageThree, orvanaImageFour, orvanaImageFive],
-        tags: ['Shopify', 'Content Strategy', 'Instagram Marketing'],
-        cta: 'Visit Live Site',
-        href: 'https://orvanacollection.com/',
-        secondaryHref: 'https://www.instagram.com/orvanacollection/',
-      },
-    ],
+    body: 'Managing the Shopify storefront for a US e-commerce brand and executing Instagram strategy through visuals, scheduling, and caption systems.',
   },
   {
     year: '2025',
@@ -119,6 +106,16 @@ export const projects = [
     tags: ['Campaign Strategy', 'Market Research', 'Notion & Canva'],
     cta: 'View Pitch Deck',
     href: 'https://github.com/ProfessorAuggie/Natasha-s-Portfolio/blob/main/assets/docs/nykaa-pitch-deck.pptx',
+  },
+  {
+    category: 'Brand Commerce',
+    title: 'Orvana Collection',
+    description: 'Managed a Shopify storefront and Instagram content strategy for a US-based e-commerce startup.',
+    image: orvanaLogoImage,
+    tags: ['Shopify', 'Content Strategy', 'Instagram Marketing'],
+    cta: 'Visit Live Site',
+    href: 'https://orvanacollection.com/',
+    secondaryHref: 'https://www.instagram.com/orvanacollection/',
   },
 ];
 
