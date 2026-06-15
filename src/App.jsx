@@ -531,6 +531,39 @@ export default function App() {
           Designed & Built with <span className="text-cobalt dark:text-indigo-450">♥</span> by Natasha Pandey
         </p>
       </footer>
+
+<<<<<<< HEAD
+      <Modal open={projectModal} title="Campaign Presentation" onClose={() => setProjectModal(false)} maxWidth="max-w-3xl">
+        <div className="flex items-start justify-between gap-4 mb-8 border-b border-black/5 dark:border-white/5 pb-4">
+          <div>
+            <p className="text-[10px] uppercase tracking-[0.35em] font-black text-cobalt dark:text-indigo-400 mb-2">Nykaa Pitch Deck</p>
+            <h3 className="font-display text-3xl md:text-4xl font-black text-slate-900 dark:text-white">{projectSlides[projectSlide].title}</h3>
+          </div>
+          <div className="text-right text-xs font-black uppercase tracking-[0.3em] text-slate-400 dark:text-slate-500">Slide {projectSlide + 1} of {projectSlides.length}</div>
+        </div>
+        
+        <p className="text-slate-600 dark:text-slate-350 leading-relaxed text-base md:text-lg mb-6">{projectSlides[projectSlide].body}</p>
+        
+        <div className="p-4 bg-cobalt/5 dark:bg-indigo-500/5 border-l-4 border-cobalt dark:border-indigo-400">
+          <p className="text-xs font-black uppercase tracking-[0.25em] text-cobalt dark:text-indigo-400">Metric Accent: {projectSlides[projectSlide].metric}</p>
+        </div>
+        
+        <div className="mt-8 pt-6 border-t border-black/5 dark:border-white/5 flex items-center justify-between">
+          <div className="flex gap-2">
+            {projectSlides.map((_, idx) => (
+              <button key={idx} onClick={() => setProjectSlide(idx)} className={`h-2.5 rounded-full transition-all ${projectSlide === idx ? 'w-8 bg-cobalt dark:bg-indigo-400' : 'w-2.5 bg-black/10 dark:bg-white/10'}`} />
+            ))}
+          </div>
+          <div className="flex gap-3">
+            <button disabled={projectSlide === 0} onClick={() => setProjectSlide((prev) => prev - 1)} className="p-3 border border-black/10 dark:border-white/10 disabled:opacity-30 text-slate-700 dark:text-slate-350">
+              <ChevronLeft className="w-4 h-4" />
+            </button>
+            <button disabled={projectSlide === projectSlides.length - 1} onClick={() => setProjectSlide((prev) => prev + 1)} className="p-3 border border-black/10 dark:border-white/10 disabled:opacity-30 text-slate-700 dark:text-slate-350">
+              <ChevronRight className="w-4 h-4" />
+            </button>
+          </div>
+        </div>
+=======
       <Modal open={projectModal} title={selectedProject ? selectedProject.title : 'Campaign Presentation'} onClose={() => { setProjectModal(false); setSelectedProject(null); }} maxWidth="max-w-3xl">
         {selectedProject ? (
           <div>
@@ -603,6 +636,7 @@ export default function App() {
             </div>
           </>
         )}
+>>>>>>> a86842c (feat: nest Orvana under Freelance; add nested projects, modal carousel, and UI polish)
       </Modal>
 
       <Modal open={Boolean(lightbox)} title={lightbox?.alt || ''} onClose={() => setLightbox(null)} maxWidth="max-w-4xl">
