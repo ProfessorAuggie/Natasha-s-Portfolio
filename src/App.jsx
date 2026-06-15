@@ -80,6 +80,7 @@ export default function App() {
   const [lightbox, setLightbox] = useState(null);
   const [projectModal, setProjectModal] = useState(false);
   const [projectSlide, setProjectSlide] = useState(0);
+  const [selectedProject, setSelectedProject] = useState(null);
   const [resumeOpen, setResumeOpen] = useState(false);
 
   useEffect(() => {
@@ -352,7 +353,18 @@ export default function App() {
           <SectionHeading eyebrow="Work" title="Where I've Worked" />
           <div className="relative space-y-8 before:absolute before:inset-0 before:ml-5 before:-translate-x-px md:before:mx-auto md:before:translate-x-0 before:h-full before:w-0.5 before:bg-gradient-to-b before:from-transparent before:via-slate-200 dark:before:via-slate-800 before:to-transparent">
             {experience.map((item, index) => (
-              <TimelineItem key={`${item.company}-${item.role}`} item={item} index={index} active={activeExperience === index} onClick={() => setActiveExperience(index)} />
+              <TimelineItem
+                key={`${item.company}-${item.role}`}
+                item={item}
+                index={index}
+                active={activeExperience === index}
+                onClick={() => setActiveExperience(index)}
+                onOpenProject={(project) => {
+                  setSelectedProject(project);
+                  setProjectSlide(0);
+                  setProjectModal(true);
+                }}
+              />
             ))}
           </div>
         </section>
@@ -365,7 +377,11 @@ export default function App() {
                 key={project.title}
                 project={project}
                 reverse={index % 2 === 1}
-                onOpen={() => setProjectModal(true)}
+                onOpen={(p) => {
+                  setSelectedProject(p || project);
+                  setProjectSlide(0);
+                  setProjectModal(true);
+                }}
               />
             ))}
           </div>
@@ -515,37 +531,78 @@ export default function App() {
           Designed & Built with <span className="text-cobalt dark:text-indigo-450">♥</span> by Natasha Pandey
         </p>
       </footer>
-
-      <Modal open={projectModal} title="Campaign Presentation" onClose={() => setProjectModal(false)} maxWidth="max-w-3xl">
-        <div className="flex items-start justify-between gap-4 mb-8 border-b border-black/5 dark:border-white/5 pb-4">
+      <Modal open={projectModal} title={selectedProject ? selectedProject.title : 'Campaign Presentation'} onClose={() => { setProjectModal(false); setSelectedProject(null); }} maxWidth="max-w-3xl">
+        {selectedProject ? (
           <div>
-            <p className="text-[10px] uppercase tracking-[0.35em] font-black text-cobalt dark:text-indigo-400 mb-2">Nykaa Pitch Deck</p>
-            <h3 className="font-display text-3xl md:text-4xl font-black text-slate-900 dark:text-white">{projectSlides[projectSlide].title}</h3>
+            <div className="flex items-start justify-between gap-4 mb-6 border-b border-black/5 pb-4">
+              <div>
+                <p className="text-[10px] uppercase tracking-[0.35em] font-black text-cobalt mb-2">{selectedProject.category}</p>
+                <h3 className="font-display text-3xl md:text-4xl font-black">{selectedProject.title}</h3>
+                <p className="text-slate-600 mt-2">{selectedProject.description}</p>
+              </div>
+              <div className="text-right text-xs font-black uppercase tracking-[0.3em] text-slate-400">{selectedProject.images ? `Image ${projectSlide + 1} of ${selectedProject.images.length}` : ''}</div>
+            </div>
+
+            <div className="relative">
+              <div className="overflow-hidden rounded-lg">
+                <img src={(selectedProject.images && selectedProject.images[projectSlide]) || selectedProject.image} alt={selectedProject.title} className="w-full h-[50vh] object-cover" />
+              </div>
+              {selectedProject.images && selectedProject.images.length > 1 ? (
+                <>
+                  <button onClick={() => setProjectSlide((s) => Math.max(0, s - 1))} className="absolute left-3 top-1/2 -translate-y-1/2 p-3 bg-white/80 rounded-full shadow-lg">
+                    <ChevronLeft className="w-5 h-5" />
+                  </button>
+                  <button onClick={() => setProjectSlide((s) => Math.min(selectedProject.images.length - 1, s + 1))} className="absolute right-3 top-1/2 -translate-y-1/2 p-3 bg-white/80 rounded-full shadow-lg">
+                    <ChevronRight className="w-5 h-5" />
+                  </button>
+                </>
+              ) : null}
+            </div>
+
+            <div className="flex items-center justify-between mt-6">
+              <div className="flex gap-2">{(selectedProject.tags || []).map((t) => (
+                <span key={t} className="px-3 py-1 bg-paper text-slate-700 rounded-none text-xs font-black border border-black/5">{t}</span>
+              ))}</div>
+              <div className="flex gap-3">
+                {selectedProject.href ? (
+                  <a href={selectedProject.href} target="_blank" rel="noreferrer" className="px-4 py-2 bg-cobalt text-white font-bold rounded">{selectedProject.cta || 'View'}</a>
+                ) : null}
+                {selectedProject.secondaryHref ? (
+                  <a href={selectedProject.secondaryHref} target="_blank" rel="noreferrer" className="px-4 py-2 border border-black/5 font-bold rounded">External</a>
+                ) : null}
+              </div>
+            </div>
           </div>
-          <div className="text-right text-xs font-black uppercase tracking-[0.3em] text-slate-400 dark:text-slate-500">Slide {projectSlide + 1} of {projectSlides.length}</div>
-        </div>
-        
-        <p className="text-slate-600 dark:text-slate-350 leading-relaxed text-base md:text-lg mb-6">{projectSlides[projectSlide].body}</p>
-        
-        <div className="p-4 bg-cobalt/5 dark:bg-indigo-500/5 border-l-4 border-cobalt dark:border-indigo-400">
-          <p className="text-xs font-black uppercase tracking-[0.25em] text-cobalt dark:text-indigo-400">Metric Accent: {projectSlides[projectSlide].metric}</p>
-        </div>
-        
-        <div className="mt-8 pt-6 border-t border-black/5 dark:border-white/5 flex items-center justify-between">
-          <div className="flex gap-2">
-            {projectSlides.map((_, idx) => (
-              <button key={idx} onClick={() => setProjectSlide(idx)} className={`h-2.5 rounded-full transition-all ${projectSlide === idx ? 'w-8 bg-cobalt dark:bg-indigo-400' : 'w-2.5 bg-black/10 dark:bg-white/10'}`} />
-            ))}
-          </div>
-          <div className="flex gap-3">
-            <button disabled={projectSlide === 0} onClick={() => setProjectSlide((prev) => prev - 1)} className="p-3 border border-black/10 dark:border-white/10 disabled:opacity-30 text-slate-700 dark:text-slate-350">
-              <ChevronLeft className="w-4 h-4" />
-            </button>
-            <button disabled={projectSlide === projectSlides.length - 1} onClick={() => setProjectSlide((prev) => prev + 1)} className="p-3 border border-black/10 dark:border-white/10 disabled:opacity-30 text-slate-700 dark:text-slate-350">
-              <ChevronRight className="w-4 h-4" />
-            </button>
-          </div>
-        </div>
+        ) : (
+          <>
+            <div className="flex items-start justify-between gap-4 mb-8 border-b border-black/5 pb-4">
+              <div>
+                <p className="text-[10px] uppercase tracking-[0.35em] font-black text-cobalt mb-2">Nykaa Pitch Deck</p>
+                <h3 className="font-display text-3xl md:text-4xl font-black">{projectSlides[projectSlide].title}</h3>
+              </div>
+              <div className="text-right text-xs font-black uppercase tracking-[0.3em] text-slate-400">Slide {projectSlide + 1} of {projectSlides.length}</div>
+            </div>
+            <p className="text-slate-600 leading-relaxed text-base md:text-lg mb-6">{projectSlides[projectSlide].body}</p>
+            <div className="p-4 bg-cobalt/5 border-l-4 border-cobalt">
+              <p className="text-xs font-black uppercase tracking-[0.25em] text-cobalt">Metric Accent: {projectSlides[projectSlide].metric}</p>
+            </div>
+            <div className="mt-8 pt-6 border-t border-black/5 flex items-center justify-between">
+              <div className="flex gap-2">
+                {projectSlides.map((_, idx) => (
+                  <button key={idx} onClick={() => setProjectSlide(idx)} className={`h-2.5 rounded-full transition-all ${projectSlide === idx ? 'w-8 bg-cobalt' : 'w-2.5 bg-black/10'}`} />
+                ))}
+              </div>
+              <div className="flex gap-3">
+                <button disabled={projectSlide === 0} onClick={() => setProjectSlide((prev) => prev - 1)} className="p-3 border border-black/10 disabled:opacity-30">
+                  <ChevronLeft className="w-4 h-4" />
+                </button>
+                <button disabled={projectSlide === projectSlides.length - 1} onClick={() => setProjectSlide((prev) => prev + 1)} className="p-3 border border-black/10 disabled:opacity-30">
+                  <ChevronRight className="w-4 h-4" />
+                </button>
+              </div>
+            </div>
+          </>
+        )}
       </Modal>
 
       <Modal open={Boolean(lightbox)} title={lightbox?.alt || ''} onClose={() => setLightbox(null)} maxWidth="max-w-4xl">

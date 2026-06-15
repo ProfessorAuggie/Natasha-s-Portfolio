@@ -9,11 +9,11 @@ export default function ProjectCard({ project, reverse = false, onOpen }) {
     <motion.div
       initial={{ opacity: 0, y: 40 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-100px" }}
-      transition={{ duration: 0.8, ease: [0.215, 0.61, 0.355, 1] }}
-      className="group relative overflow-hidden border border-black/5 dark:border-white/10 bg-white/70 dark:bg-slate-900/60 backdrop-blur-md shadow-2xl transition-all duration-500 hover:shadow-glow dark:hover:shadow-[0_24px_55px_rgba(99,102,241,0.1)] rounded-[1.75rem]"
+      viewport={{ once: true, margin: '-100px' }}
+      transition={{ duration: 0.7, ease: [0.215, 0.61, 0.355, 1] }}
+      className="reveal group project-action-hover relative overflow-hidden border border-black/5 dark:border-white/10 bg-white/80 dark:bg-slate-950/75 backdrop-blur-xl shadow-2xl transition-all duration-500 hover:-translate-y-1 hover:shadow-glow rounded-[1.75rem]"
     >
-      <div className="absolute inset-0 bg-gradient-to-br from-cobalt/5 via-transparent to-transparent dark:from-indigo-500/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+      <div className="absolute inset-0 bg-gradient-to-br from-cobalt/10 via-transparent to-ink/5 dark:from-indigo-500/6 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
       <div className={`flex flex-col ${reverse ? 'md:flex-row-reverse' : 'md:flex-row'}`}>
         <div className="w-full md:w-5/12 relative min-h-[300px] sm:min-h-[400px] overflow-hidden bg-slate-100 dark:bg-slate-950 border-b md:border-b-0 md:border-r md:border-l-0 border-black/5 dark:border-white/10 flex items-center justify-center">
           <img
@@ -27,7 +27,7 @@ export default function ProjectCard({ project, reverse = false, onOpen }) {
             {project.category}
           </div>
         </div>
-        
+
         <div className="w-full md:w-7/12 p-6 sm:p-8 md:p-12 flex flex-col justify-center relative z-10">
           <div className="flex items-center gap-3 mb-4">
             <span className="w-8 h-px bg-cobalt dark:bg-indigo-400" />
@@ -50,34 +50,21 @@ export default function ProjectCard({ project, reverse = false, onOpen }) {
             ))}
           </div>
           <div className="flex flex-wrap gap-6 items-center">
-            {project.href.startsWith('http') || isDirectDocumentLink ? (
-              <a
-                href={project.href}
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex items-center text-cobalt dark:text-indigo-400 font-bold hover:text-cobaltDeep dark:hover:text-indigo-300 transition-colors group/link"
-              >
+            {project.href && (project.href.startsWith('http') || isDirectDocumentLink) ? (
+              <a href={project.href} target="_blank" rel="noreferrer" className="inline-flex items-center text-cobalt dark:text-indigo-400 font-bold hover:text-cobaltDeep dark:hover:text-indigo-300 transition-colors group/link">
                 {project.cta}{' '}
-                <ArrowUpRight className="ml-1 w-5 h-5 transform group-hover/link:translate-x-1 group-hover/link:-translate-y-1 transition-transform duration-300" />
+                <ArrowUpRight className="ml-1 w-5 h-5 transform transition-transform duration-300 group-hover:translate-x-1" />
               </a>
             ) : (
-              <button
-                onClick={onOpen}
-                className="inline-flex items-center text-cobalt dark:text-indigo-400 font-bold hover:text-cobaltDeep dark:hover:text-indigo-300 transition-colors group/link"
-              >
+              <button onClick={() => onOpen && onOpen(project)} className="inline-flex items-center text-cobalt dark:text-indigo-400 font-bold hover:text-cobaltDeep dark:hover:text-indigo-300 transition-colors group/link">
                 {project.cta}{' '}
-                <ArrowUpRight className="ml-1 w-5 h-5 transform group-hover/link:translate-x-1 group-hover/link:-translate-y-1 transition-transform duration-300" />
+                <ArrowUpRight className="ml-1 w-5 h-5 transform transition-transform duration-300 group-hover:translate-x-1" />
               </button>
             )}
             {project.secondaryHref ? (
-              <a
-                href={project.secondaryHref}
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex items-center text-cobalt dark:text-indigo-400 font-bold hover:text-cobaltDeep dark:hover:text-indigo-300 transition-colors group/link"
-              >
+              <a href={project.secondaryHref} target="_blank" rel="noreferrer" className="inline-flex items-center text-cobalt dark:text-indigo-400 font-bold hover:text-cobaltDeep dark:hover:text-indigo-300 transition-colors group/link">
                 Instagram{' '}
-                <Instagram className="ml-1.5 w-4 h-4 transform group-hover/link:scale-110 transition-transform duration-300" />
+                <Instagram className="ml-1.5 w-4 h-4 transform transition-transform duration-300 group-hover:scale-110" />
               </a>
             ) : null}
           </div>
@@ -86,4 +73,3 @@ export default function ProjectCard({ project, reverse = false, onOpen }) {
     </motion.div>
   );
 }
-
