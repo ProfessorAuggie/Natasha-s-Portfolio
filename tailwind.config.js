@@ -10,13 +10,13 @@ export default {
         cobaltDeep: '#0f2d93',
         ink: '#0a0a0a',
         toon: {
-          yellow: '#FFDE59',
-          pink: '#FF61A6',
-          blue: '#38B6FF',
+          yellow: '#FFDE00',
+          pink: '#FF3864',
+          blue: '#00C3FF',
           green: '#00E676',
-          purple: '#9D4EDD',
+          purple: '#B388FF',
           dark: '#1A1A1A',
-          light: '#F8F9FA',
+          light: '#F4F4F0',
           orange: '#FF914D'
         }
       },
@@ -25,7 +25,7 @@ export default {
         display: ['Syne', 'sans-serif'],
         script: ['Pinyon Script', 'cursive'],
         heading: ['"Fredoka One"', 'cursive'],
-        body: ['Nunito', 'sans-serif'],
+        body: ['"Space Mono"', 'monospace'],
       },
       boxShadow: {
         glow: '0 24px 55px rgba(19,56,190,.14)',

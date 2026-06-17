@@ -19,21 +19,27 @@ body,
 }
 
 body {
-  background-color: #F8F9FA;
+  background-color: #F4F4F0;
   color: #1A1A1A;
-  font-family: 'Nunito', sans-serif;
+  font-family: 'Space Mono', monospace;
   overflow-x: hidden;
+  cursor: crosshair;
   /* Dot grid background for comic book feel */
-  background-image: radial-gradient(#1A1A1A 2px, transparent 2px);
-  background-size: 40px 40px;
+  background-image: radial-gradient(rgba(26, 26, 26, 0.2) 1.5px, transparent 1.5px);
+  background-size: 24px 24px;
   background-position: 0 0;
   transition: background-color 0.5s ease, color 0.5s ease;
 }
 
+/* Retain standard pointer cursor on interactive elements */
+a, button, input, textarea, select, [role="button"], .interactive-element {
+  cursor: pointer;
+}
+
 .dark body {
   background-color: #1A1A1A;
-  color: #F8F9FA;
-  background-image: radial-gradient(#F8F9FA 2px, transparent 2px);
+  color: #F4F4F0;
+  background-image: radial-gradient(rgba(244, 244, 240, 0.15) 1.5px, transparent 1.5px);
 }
 
 /* Subtle editorial paper noise overlay */
@@ -55,40 +61,41 @@ body::after {
 
 /* Custom premium scrollbar */
 ::-webkit-scrollbar {
-  width: 14px;
+  width: 12px;
 }
 ::-webkit-scrollbar-track {
-  background: #F8F9FA;
-  border-left: 4px solid #1A1A1A;
+  background: #F4F4F0;
+  border-left: 2px solid #1A1A1A;
 }
 ::-webkit-scrollbar-thumb {
-  background: #FFDE59;
-  border: 4px solid #1A1A1A;
-  border-radius: 10px;
+  background: #FFDE00;
+  border: 2px solid #1A1A1A;
+  border-radius: 6px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #FF61A6;
+  background: #FF3864;
 }
 
 .dark ::-webkit-scrollbar-track {
   background: #1A1A1A;
-  border-left: 4px solid #F8F9FA;
+  border-left: 2px solid #F4F4F0;
 }
 .dark ::-webkit-scrollbar-thumb {
-  background: #FF61A6;
-  border: 4px solid #F8F9FA;
+  background: #FF3864;
+  border: 2px solid #F4F4F0;
+  border-radius: 6px;
 }
 .dark ::-webkit-scrollbar-thumb:hover {
-  background: #FFDE59;
+  background: #FFDE00;
 }
 
 ::selection {
-  background: #FF61A6;
+  background: #FF3864;
   color: #fff;
 }
 
 .dark ::selection {
-  background: #FFDE59;
+  background: #FFDE00;
   color: #1A1A1A;
 }
 
@@ -97,14 +104,14 @@ body::after {
   border: 4px solid #1A1A1A;
 }
 .dark .border-comic {
-  border: 4px solid #F8F9FA;
+  border: 4px solid #F4F4F0;
 }
 
 .border-comic-2 {
   border: 2px solid #1A1A1A;
 }
 .dark .border-comic-2 {
-  border: 2px solid #F8F9FA;
+  border: 2px solid #F4F4F0;
 }
 
 /* Continuous Animations */
@@ -133,25 +140,39 @@ body::after {
 
 /* Interactive Hover Animations */
 .btn-comic {
-  transition: all 0.25s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+  transition: all 0.2s cubic-bezier(0.25, 0.8, 0.25, 1);
 }
 .btn-comic:hover {
-  transform: translate(4px, 4px);
-  box-shadow: 2px 2px 0px 0px rgba(26, 26, 26, 1) !important;
+  transform: translate(-3px, -3px);
+  box-shadow: 9px 9px 0px 0px rgba(26, 26, 26, 1) !important;
 }
 .dark .btn-comic:hover {
-  box-shadow: 2px 2px 0px 0px rgba(248, 249, 250, 1) !important;
+  box-shadow: 9px 9px 0px 0px rgba(244, 244, 240, 1) !important;
+}
+.btn-comic:active {
+  transform: translate(3px, 3px);
+  box-shadow: 0px 0px 0px 0px rgba(26, 26, 26, 1) !important;
+}
+.dark .btn-comic:active {
+  box-shadow: 0px 0px 0px 0px rgba(244, 244, 240, 1) !important;
 }
 
 .card-comic {
-  transition: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+  transition: all 0.2s cubic-bezier(0.25, 0.8, 0.25, 1);
 }
 .card-comic:hover {
-  transform: translateY(-10px) scale(1.02);
-  box-shadow: 12px 12px 0px 0px rgba(26, 26, 26, 1);
+  transform: translate(-4px, -4px) scale(1.01);
+  box-shadow: 12px 12px 0px 0px rgba(26, 26, 26, 1) !important;
 }
 .dark .card-comic:hover {
-  box-shadow: 12px 12px 0px 0px rgba(248, 249, 250, 1);
+  box-shadow: 12px 12px 0px 0px rgba(244, 244, 240, 1) !important;
+}
+.card-comic:active {
+  transform: translate(2px, 2px);
+  box-shadow: 4px 4px 0px 0px rgba(26, 26, 26, 1) !important;
+}
+.dark .card-comic:active {
+  box-shadow: 4px 4px 0px 0px rgba(244, 244, 240, 1) !important;
 }
 
 /* Bouncy Scroll Reveal */

@@ -64,6 +64,8 @@ export default function App() {
   const [resumeOpen, setResumeOpen] = useState(false);
   const [resumeTab, setResumeTab] = useState('superpowers');
 
+  const heroVisualRef = React.useRef(null);
+
   const openResumeModal = (tabName = 'superpowers') => {
     setResumeTab(tabName);
     setResumeOpen(true);
@@ -83,6 +85,72 @@ export default function App() {
     return () => {
       window.removeEventListener('scroll', onScroll);
       clearInterval(taglineTimer);
+    };
+  }, []);
+
+  useEffect(() => {
+    // 3D Parallax effect for desktop
+    const handleMouseMove = (e) => {
+      if (heroVisualRef.current) {
+        const x = (e.clientX / window.innerWidth - 0.5) * 25;
+        const y = (e.clientY / window.innerHeight - 0.5) * 25;
+        heroVisualRef.current.style.transform = `translate(${x}px, ${y}px)`;
+      }
+    };
+
+    // Click emoji burst effect
+    const handleClick = (e) => {
+      // Don't trigger on interactive elements
+      if (
+        e.target.closest('button') ||
+        e.target.closest('a') ||
+        e.target.closest('input') ||
+        e.target.closest('textarea') ||
+        e.target.closest('select') ||
+        e.target.closest('[role="button"]') ||
+        e.target.closest('.interactive-element')
+      ) {
+        return;
+      }
+
+      const x = e.clientX;
+      const y = e.clientY + window.scrollY;
+
+      const emojis = ['💥', 'POW!', 'ZAP!', '✨', '🎬', '🚀', '🎯', '💸', '📈', '🛍️', '👾', '🔥'];
+      const text = emojis[Math.floor(Math.random() * emojis.length)];
+
+      const elem = document.createElement('div');
+      elem.innerText = text;
+      elem.style.position = 'absolute';
+      elem.style.left = `${x}px`;
+      elem.style.top = `${y}px`;
+      elem.style.transform = 'translate(-50%, -50%)';
+      elem.style.fontFamily = '"Fredoka One", cursive';
+      elem.style.fontSize = Math.random() > 0.5 ? '24px' : '36px';
+      elem.style.color = ['#FF3864', '#FFDE00', '#00C3FF', '#00E676', '#B388FF'][Math.floor(Math.random() * 5)];
+      elem.style.textShadow = '2px 2px 0px black';
+      elem.style.pointerEvents = 'none';
+      elem.style.zIndex = '9999';
+      elem.style.transition = 'all 0.6s cubic-bezier(0.215, 0.610, 0.355, 1)';
+
+      document.body.appendChild(elem);
+
+      requestAnimationFrame(() => {
+        elem.style.transform = `translate(-50%, -100px) rotate(${Math.random() * 40 - 20}deg) scale(1.4)`;
+        elem.style.opacity = '0';
+      });
+
+      setTimeout(() => {
+        elem.remove();
+      }, 600);
+    };
+
+    window.addEventListener('mousemove', handleMouseMove);
+    document.addEventListener('click', handleClick);
+
+    return () => {
+      window.removeEventListener('mousemove', handleMouseMove);
+      document.removeEventListener('click', handleClick);
     };
   }, []);
 
@@ -189,7 +257,7 @@ export default function App() {
               </svg>
 
               <div className="space-y-4">
-                <div className="inline-flex items-center px-4 py-2 rounded-full border-comic bg-white dark:bg-toon-dark text-toon-dark dark:text-white font-extrabold shadow-[4px_4px_0px_0px_rgba(26,26,26,1)] dark:shadow-[4px_4px_0px_0px_rgba(248,249,250,1)] transform -rotate-2 hover:rotate-0 transition-transform">
+                <div className="inline-flex items-center px-4 py-2 rounded-full border-comic bg-white dark:bg-toon-dark text-toon-dark dark:text-white font-extrabold shadow-[4px_4px_0px_0px_rgba(26,26,26,1)] dark:shadow-[4px_4px_0px_0px_rgba(244,244,240,1)] transform -rotate-2 hover:rotate-0 transition-transform">
                   <span className="w-3 h-3 bg-toon-green rounded-full mr-2 animate-ping" />
                   MARKETING EXECUTIVE ON DUTY
                 </div>
@@ -240,7 +308,7 @@ export default function App() {
             </div>
 
             {/* Dynamic Floating Hero Visual (Matches Magnet layout) */}
-            <div className="relative h-[600px] hidden lg:flex justify-center items-center">
+            <div ref={heroVisualRef} className="relative h-[600px] hidden lg:flex justify-center items-center transition-transform duration-300 ease-out">
               
               {/* Central Portrait Panel */}
               <div className="relative z-20 w-48 h-48 bg-white dark:bg-toon-dark border-comic rounded-3xl shadow-comic-lg flex items-center justify-center overflow-hidden group transform rotate-2 hover:rotate-0 transition-transform duration-500">
