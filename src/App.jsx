@@ -1,26 +1,13 @@
 import React, { useEffect, useState } from 'react';
 import {
-  ArrowRight,
   ChevronLeft,
   ChevronRight,
   Download,
-  ExternalLink,
   Eye,
-  FileText,
-  Instagram,
   Linkedin,
   Mail,
   Menu,
-  MoveRight,
-  Pause,
-  Play,
-  Send,
   Sparkles,
-  Star,
-  X,
-  ShoppingBag,
-  Target,
-  Briefcase,
   Users,
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';

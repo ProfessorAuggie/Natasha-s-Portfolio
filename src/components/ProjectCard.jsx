@@ -1,5 +1,4 @@
 import React from 'react';
-import { ArrowUpRight, Instagram } from 'lucide-react';
 import { motion } from 'framer-motion';
 
 export default function ProjectCard({ project, reverse = false, onOpen }) {

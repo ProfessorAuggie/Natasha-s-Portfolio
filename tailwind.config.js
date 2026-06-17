@@ -21,9 +21,6 @@ export default {
         }
       },
       fontFamily: {
-        sans: ['Inter', 'sans-serif'],
-        display: ['Syne', 'sans-serif'],
-        script: ['Pinyon Script', 'cursive'],
         heading: ['"Fredoka One"', 'cursive'],
         body: ['"Space Mono"', 'monospace'],
       },
