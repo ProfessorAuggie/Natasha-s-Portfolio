@@ -295,7 +295,7 @@ export default function App() {
             </div>
 
             {/* Dynamic Floating Hero Visual (Matches Magnet layout) */}
-            <div ref={heroVisualRef} className="relative h-[600px] hidden lg:flex justify-center items-center transition-transform duration-300 ease-out">
+            <div ref={heroVisualRef} className="relative w-[500px] h-[600px] hidden lg:flex justify-center items-center mx-auto transition-transform duration-300 ease-out">
               
               {/* Central Portrait Panel */}
               <div className="relative z-20 w-48 h-48 bg-white dark:bg-toon-dark border-comic rounded-3xl shadow-comic-lg flex items-center justify-center overflow-hidden group transform rotate-2 hover:rotate-0 transition-transform duration-500">
@@ -323,8 +323,8 @@ export default function App() {
               
               {/* Connection lines (SVG) */}
               <svg className="absolute inset-0 w-full h-full z-10 pointer-events-none" style={{ filter: 'drop-shadow(4px 4px 0px #1a1a1a)' }}>
-                <path d="M150,150 Q250,300 400,200" fill="none" stroke="#FFDE59" strokeWidth="8" strokeDasharray="10,10" className="animate-pulse" />
-                <path d="M450,450 Q300,300 100,400" fill="none" stroke="#38B6FF" strokeWidth="8" strokeDasharray="10,10" />
+                <path d="M80,130 Q250,300 430,200" fill="none" stroke="#FFDE00" strokeWidth="8" strokeDasharray="10,10" className="animate-pulse" />
+                <path d="M396,480 Q300,300 48,424" fill="none" stroke="#00C3FF" strokeWidth="8" strokeDasharray="10,10" />
               </svg>
             </div>
 
