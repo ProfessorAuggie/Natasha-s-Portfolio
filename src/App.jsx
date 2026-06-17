@@ -62,6 +62,12 @@ export default function App() {
   const [projectModal, setProjectModal] = useState(false);
   const [projectSlide, setProjectSlide] = useState(0);
   const [resumeOpen, setResumeOpen] = useState(false);
+  const [resumeTab, setResumeTab] = useState('superpowers');
+
+  const openResumeModal = (tabName = 'superpowers') => {
+    setResumeTab(tabName);
+    setResumeOpen(true);
+  };
 
   useEffect(() => {
     const stored = localStorage.getItem('theme');
@@ -135,7 +141,7 @@ export default function App() {
             <button onClick={toggleTheme} className="text-toon-dark dark:text-white hover:text-toon-pink dark:hover:text-toon-yellow hover:scale-110 transition-all duration-300 flex items-center justify-center p-2 rounded-full border-comic-2 bg-white dark:bg-toon-dark shadow-comic-hover" aria-label="Toggle theme">
               <Sparkles className={`w-5 h-5 transition-colors ${theme === 'dark' ? 'text-toon-yellow fill-toon-yellow/20' : 'text-toon-dark'}`} />
             </button>
-            <button onClick={() => setResumeOpen(true)} className="px-6 py-2 rounded-xl border-comic bg-toon-pink text-white font-heading text-xl shadow-comic btn-comic">
+            <button onClick={() => openResumeModal('superpowers')} className="px-6 py-2 rounded-xl border-comic bg-toon-pink text-white font-heading text-xl shadow-comic btn-comic">
               HIRE ME! <i className="fas fa-bolt ml-1 text-toon-yellow"></i>
             </button>
           </div>
@@ -161,7 +167,7 @@ export default function App() {
               <button
                 onClick={() => {
                   setMenuOpen(false);
-                  setResumeOpen(true);
+                  openResumeModal('superpowers');
                 }}
                 className="w-full text-center mt-2 px-4 py-3 rounded-xl border-comic bg-toon-pink text-white font-heading text-lg shadow-comic btn-comic flex items-center justify-center gap-2"
               >
@@ -207,7 +213,7 @@ export default function App() {
               </div>
 
               <div className="flex flex-wrap gap-6 pt-4 font-heading text-xl">
-                <button onClick={() => setResumeOpen(true)} className="bg-toon-blue text-white px-8 py-4 rounded-2xl border-comic shadow-comic btn-comic flex items-center">
+                <button onClick={() => openResumeModal('resume')} className="bg-toon-blue text-white px-8 py-4 rounded-2xl border-comic shadow-comic btn-comic flex items-center">
                   VIEW RESUME <i className="fas fa-eye ml-2"></i>
                 </button>
                 <a href={resumeDownloadUrl} target="_blank" rel="noreferrer" className="bg-white dark:bg-toon-dark text-toon-dark dark:text-white px-8 py-4 rounded-2xl border-comic shadow-comic btn-comic flex items-center">
@@ -697,21 +703,109 @@ export default function App() {
         ) : null}
       </Modal>
 
-      <Modal open={resumeOpen} title="Resume Preview" onClose={() => setResumeOpen(false)} maxWidth="max-w-5xl">
-        <div className="flex flex-col sm:flex-row justify-between items-center gap-4 mb-6">
-          <p className="text-toon-dark dark:text-slate-200 font-extrabold text-sm sm:text-base">
-            Click the download button to grab the offline PDF version!
-          </p>
-          <a
-            href={resumeDownloadUrl}
-            target="_blank"
-            rel="noreferrer"
-            className="w-full sm:w-auto text-center bg-toon-pink text-white px-6 py-3 rounded-2xl border-comic shadow-comic btn-comic font-heading text-lg flex items-center justify-center gap-2"
+      <Modal open={resumeOpen} title="Work with Natasha Pandey" onClose={() => setResumeOpen(false)} maxWidth="max-w-5xl">
+        {/* Tab Switcher */}
+        <div className="flex gap-4 border-b-4 border-toon-dark dark:border-white pb-4 mb-6">
+          <button
+            onClick={() => setResumeTab('superpowers')}
+            className={`px-5 py-2.5 rounded-xl border-comic font-heading text-lg transition-all shadow-comic-hover ${
+              resumeTab === 'superpowers'
+                ? 'bg-toon-yellow text-toon-dark shadow-comic translate-y-0.5'
+                : 'bg-white dark:bg-toon-dark text-toon-dark dark:text-white'
+            }`}
           >
-            DOWNLOAD PDF <Download className="w-5 h-5 text-toon-yellow" />
-          </a>
+            My Arsenal ⚡
+          </button>
+          <button
+            onClick={() => setResumeTab('resume')}
+            className={`px-5 py-2.5 rounded-xl border-comic font-heading text-lg transition-all shadow-comic-hover ${
+              resumeTab === 'resume'
+                ? 'bg-toon-yellow text-toon-dark shadow-comic translate-y-0.5'
+                : 'bg-white dark:bg-toon-dark text-toon-dark dark:text-white'
+            }`}
+          >
+            Resume PDF 📄
+          </button>
         </div>
-        <iframe src={resumePreviewUrl} className="w-full h-[65vh] border-comic rounded-2xl bg-paper dark:bg-slate-950" title="Resume preview" />
+
+        {resumeTab === 'superpowers' ? (
+          <div className="space-y-6">
+            <p className="text-xl text-toon-dark dark:text-white font-extrabold text-center mb-6">
+              Here is a snapshot of my marketing arsenal! Feel free to switch to the Resume tab to download my full PDF.
+            </p>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+              {/* Power 1: Skills */}
+              <div className="bg-toon-yellow p-6 rounded-3xl border-comic relative shadow-comic text-toon-dark transform rotate-1">
+                <div className="absolute -top-4 -right-4 w-12 h-12 bg-white border-comic rounded-full flex items-center justify-center shadow-comic transform rotate-12">
+                  <i className="fas fa-crosshairs text-xl"></i>
+                </div>
+                <h4 className="text-2xl font-heading mb-3">{strengths[0].title}</h4>
+                <div className="flex flex-wrap gap-2">
+                  {strengths[0].items.map((item) => (
+                    <span key={item} className="bg-white px-2.5 py-1 border-2 border-toon-dark rounded-xl text-xs font-black shadow-comic-hover">
+                      {item}
+                    </span>
+                  ))}
+                </div>
+              </div>
+
+              {/* Power 2: Tools */}
+              <div className="bg-toon-blue p-6 rounded-3xl border-comic relative shadow-comic text-toon-dark transform -rotate-1">
+                <div className="absolute -top-4 -right-4 w-12 h-12 bg-white border-comic rounded-full flex items-center justify-center shadow-comic transform -rotate-12">
+                  <i className="fas fa-tools text-xl"></i>
+                </div>
+                <h4 className="text-2xl font-heading mb-3">{strengths[1].title}</h4>
+                <div className="flex flex-wrap gap-2">
+                  {strengths[1].items.map((item) => (
+                    <span key={item} className="bg-white px-2.5 py-1 border-2 border-toon-dark rounded-xl text-xs font-black shadow-comic-hover">
+                      {item}
+                    </span>
+                  ))}
+                </div>
+              </div>
+
+              {/* Power 3: Creative Setup */}
+              <div className="bg-toon-green p-6 rounded-3xl border-comic relative shadow-comic text-toon-dark transform rotate-1">
+                <div className="absolute -top-4 -right-4 w-12 h-12 bg-white border-comic rounded-full flex items-center justify-center shadow-comic transform rotate-6">
+                  <i className="fas fa-magic text-xl"></i>
+                </div>
+                <h4 className="text-2xl font-heading mb-3">{strengths[2].title}</h4>
+                <div className="flex flex-wrap gap-2">
+                  {strengths[2].items.map((item) => (
+                    <span key={item} className="bg-white px-2.5 py-1 border-2 border-toon-dark rounded-xl text-xs font-black shadow-comic-hover">
+                      {item}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            </div>
+            <div className="text-center pt-6">
+              <button
+                onClick={() => setResumeTab('resume')}
+                className="bg-toon-pink text-white px-8 py-3.5 rounded-2xl border-comic shadow-comic btn-comic font-heading text-lg inline-flex items-center gap-2"
+              >
+                VIEW & DOWNLOAD RESUME <i className="fas fa-arrow-right"></i>
+              </button>
+            </div>
+          </div>
+        ) : (
+          <div>
+            <div className="flex flex-col sm:flex-row justify-between items-center gap-4 mb-6">
+              <p className="text-toon-dark dark:text-slate-200 font-extrabold text-sm sm:text-base">
+                Click the download button to grab the offline PDF version!
+              </p>
+              <a
+                href={resumeDownloadUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="w-full sm:w-auto text-center bg-toon-pink text-white px-6 py-3 rounded-2xl border-comic shadow-comic btn-comic font-heading text-lg flex items-center justify-center gap-2"
+              >
+                DOWNLOAD PDF <Download className="w-5 h-5 text-toon-yellow" />
+              </a>
+            </div>
+            <iframe src={resumePreviewUrl} className="w-full h-[60vh] border-comic rounded-2xl bg-paper dark:bg-slate-950" title="Resume preview" />
+          </div>
+        )}
       </Modal>
 
     </div>
