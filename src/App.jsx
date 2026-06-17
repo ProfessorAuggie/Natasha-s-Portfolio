@@ -584,25 +584,25 @@ export default function App() {
               Let's Make <br /> <span className="text-toon-yellow">Waves!</span> 🌊
             </h2>
             <p className="text-xl md:text-2xl text-toon-dark font-extrabold mb-10 max-w-2xl mx-auto bg-white/70 dark:bg-toon-dark/70 p-4 rounded-2xl border-comic text-toon-dark dark:text-white">
-              Ready to collaborate? Fill this out and I'll send you a custom brand battle plan! Or email me directly.
+              Ready to collaborate? Reach out directly via email or LinkedIn to coordinate campaigns, consult on UGC content, or chat brand growth!
             </p>
             
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-start text-left max-w-3xl mx-auto">
+            <div className="max-w-md mx-auto text-left">
               {/* Inbox Card */}
-              <div className="bg-white dark:bg-toon-dark p-6 rounded-3xl border-comic shadow-comic transform rotate-1">
+              <div className="bg-white dark:bg-toon-dark p-8 rounded-3xl border-comic shadow-comic transform rotate-1 hover:rotate-0 transition-transform">
                 <div className="w-16 h-16 bg-toon-yellow border-comic rounded-2xl flex items-center justify-center mb-6 shadow-comic">
                   <Mail className="w-8 h-8 text-toon-dark" />
                 </div>
                 <h3 className="text-2xl font-heading text-toon-dark dark:text-white mb-2">Direct Channel</h3>
-                <p className="text-toon-dark dark:text-slate-355 font-bold mb-6">Drop a direct message to coordinate campaigns, consult on UGC content, or chat brand growth.</p>
+                <p className="text-toon-dark dark:text-slate-200 font-bold mb-6">Drop a direct message to coordinate campaigns, consult on UGC content, or chat brand growth.</p>
                 <a
                   href="mailto:natashapandey2611@gmail.com"
-                  className="inline-flex items-center gap-2 bg-toon-pink text-white px-5 py-3 rounded-2xl border-comic shadow-comic btn-comic font-heading text-lg"
+                  className="inline-flex w-full items-center justify-center gap-2 bg-toon-pink text-white px-5 py-3 rounded-2xl border-comic shadow-comic btn-comic font-heading text-xl"
                 >
                   EMAIL ME <Mail className="w-5 h-5" />
                 </a>
                 
-                <div className="mt-8 pt-6 border-t-2 border-dashed border-toon-dark dark:border-white">
+                <div className="mt-8 pt-6 border-t-2 border-dashed border-toon-dark dark:border-white text-center">
                   <a
                     href="https://www.linkedin.com/in/natasha-pandey"
                     target="_blank"
@@ -613,39 +613,6 @@ export default function App() {
                   </a>
                 </div>
               </div>
-
-              {/* Bat Signal Form */}
-              <form 
-                onSubmit={(e) => {
-                  e.preventDefault();
-                  window.location.href = `mailto:natashapandey2611@gmail.com?subject=Portfolio Inquiry&body=Hi Natasha, my name is ${e.target.elements.name.value}. Let's collaborate.`;
-                }}
-                className="bg-white dark:bg-toon-dark p-8 rounded-3xl border-comic shadow-comic-lg text-left transform rotate-1 hover:rotate-0 transition-transform"
-              >
-                <div className="mb-6">
-                  <label className="block text-xl font-heading text-toon-dark dark:text-white mb-2">Your Name</label>
-                  <input required name="name" type="text" placeholder="Clark Kent" className="w-full bg-toon-light dark:bg-slate-900 border-comic rounded-xl px-4 py-3 text-toon-dark dark:text-white font-bold text-lg focus:outline-none focus:bg-white focus:dark:bg-slate-800 transition-colors shadow-[inset_2px_2px_0px_rgba(0,0,0,0.1)]" />
-                </div>
-                <div className="mb-6">
-                  <label className="block text-xl font-heading text-toon-dark dark:text-white mb-2">Secret Base Email</label>
-                  <input required name="email" type="email" placeholder="clark@dailyplanet.com" className="w-full bg-toon-light dark:bg-slate-900 border-comic rounded-xl px-4 py-3 text-toon-dark dark:text-white font-bold text-lg focus:outline-none focus:bg-white focus:dark:bg-slate-800 transition-colors shadow-[inset_2px_2px_0px_rgba(0,0,0,0.1)]" />
-                </div>
-                <div className="mb-8">
-                  <label className="block text-xl font-heading text-toon-dark dark:text-white mb-2">Project Budget</label>
-                  <div className="relative">
-                    <select className="w-full bg-toon-light dark:bg-slate-900 border-comic rounded-xl px-4 py-3 text-toon-dark dark:text-white font-bold text-lg focus:outline-none cursor-pointer appearance-none">
-                      <option>Consulting/Growth Strategy</option>
-                      <option>UGC & Video Curation</option>
-                      <option>Social Content System Launch</option>
-                      <option>Full Campaign Execution</option>
-                    </select>
-                    <i className="fas fa-chevron-down absolute right-4 top-1/2 transform -translate-y-1/2 text-toon-dark dark:text-white pointer-events-none"></i>
-                  </div>
-                </div>
-                <button type="submit" className="w-full bg-toon-pink text-white font-heading text-2xl py-4 rounded-xl border-comic shadow-comic btn-comic flex items-center justify-center group">
-                  SEND BAT-SIGNAL! <i className="fas fa-rocket ml-3 transform group-hover:-translate-y-2 group-hover:translate-x-2 transition-transform"></i>
-                </button>
-              </form>
             </div>
           </div>
         </section>
