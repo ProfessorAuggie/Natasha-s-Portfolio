@@ -45,11 +45,11 @@ export default function ProjectCard({ project, reverse = false, onOpen }) {
         </div>
         
         <div className="w-full md:w-7/12 p-6 sm:p-8 md:p-12 flex flex-col justify-center relative z-10">
-          <div className="absolute -top-4 left-8 bg-toon-dark dark:bg-white text-white dark:text-toon-dark font-heading text-sm px-4 py-1.5 rounded-full border-2 border-white dark:border-toon-dark shadow-comic-hover">
+          <div className="self-start bg-toon-dark dark:bg-white text-white dark:text-toon-dark font-heading text-sm px-4 py-1.5 rounded-full border-2 border-toon-dark dark:border-white shadow-comic-hover mb-4">
             {project.category}
           </div>
           
-          <h3 className="text-3xl md:text-4xl font-heading text-toon-dark dark:text-white mb-6 mt-4 tracking-wide group-hover:text-toon-pink dark:group-hover:text-toon-yellow transition-colors duration-300">
+          <h3 className="text-3xl md:text-4xl font-heading text-toon-dark dark:text-white mb-6 mt-0 tracking-wide group-hover:text-toon-pink dark:group-hover:text-toon-yellow transition-colors duration-300">
             {project.title}
           </h3>
           <p className="text-toon-dark dark:text-slate-200 font-bold text-lg mb-8 leading-relaxed">

@@ -120,9 +120,10 @@ export default function App() {
 
       <nav className={`fixed w-full z-50 bg-toon-light dark:bg-toon-dark border-b-4 border-toon-dark dark:border-white py-3 transition-all duration-300 ${scrolled ? 'shadow-comic' : ''}`} id="navbar">
         <div className="max-w-7xl mx-auto px-6 flex justify-between items-center">
-          <a href="#" className="text-3xl font-heading text-toon-dark dark:text-white tracking-wider flex items-center group">
+          <a href="#" className="text-2xl md:text-3xl font-heading text-toon-dark dark:text-white tracking-wider flex items-center group">
             <span className="bg-toon-yellow border-comic rounded-full w-10 h-10 flex items-center justify-center mr-2 group-hover:animate-wobble text-toon-dark">N</span>
-            PANDEY
+            <span className="hidden sm:inline">NATASHA PANDEY</span>
+            <span className="sm:hidden">N. PANDEY</span>
           </a>
 
           <div className="hidden md:flex space-x-8 text-lg font-extrabold items-center">
@@ -134,9 +135,9 @@ export default function App() {
             <button onClick={toggleTheme} className="text-toon-dark dark:text-white hover:text-toon-pink dark:hover:text-toon-yellow hover:scale-110 transition-all duration-300 flex items-center justify-center p-2 rounded-full border-comic-2 bg-white dark:bg-toon-dark shadow-comic-hover" aria-label="Toggle theme">
               <Sparkles className={`w-5 h-5 transition-colors ${theme === 'dark' ? 'text-toon-yellow fill-toon-yellow/20' : 'text-toon-dark'}`} />
             </button>
-            <a href="mailto:natashapandey2611@gmail.com" className="px-6 py-2 rounded-xl border-comic bg-toon-pink text-white font-heading text-xl shadow-comic btn-comic">
+            <button onClick={() => setResumeOpen(true)} className="px-6 py-2 rounded-xl border-comic bg-toon-pink text-white font-heading text-xl shadow-comic btn-comic">
               HIRE ME! <i className="fas fa-bolt ml-1 text-toon-yellow"></i>
-            </a>
+            </button>
           </div>
 
           <div className="flex items-center gap-3 md:hidden">
@@ -157,6 +158,15 @@ export default function App() {
                   {item.label}
                 </a>
               ))}
+              <button
+                onClick={() => {
+                  setMenuOpen(false);
+                  setResumeOpen(true);
+                }}
+                className="w-full text-center mt-2 px-4 py-3 rounded-xl border-comic bg-toon-pink text-white font-heading text-lg shadow-comic btn-comic flex items-center justify-center gap-2"
+              >
+                HIRE ME! <i className="fas fa-bolt text-toon-yellow"></i>
+              </button>
             </div>
           </div>
         ) : null}
@@ -172,9 +182,14 @@ export default function App() {
                 <polyline points="10,50 30,20 50,80 70,20 90,50" />
               </svg>
 
-              <div className="inline-flex items-center px-4 py-2 rounded-full border-comic bg-white dark:bg-toon-dark text-toon-dark dark:text-white font-extrabold shadow-[4px_4px_0px_0px_rgba(26,26,26,1)] dark:shadow-[4px_4px_0px_0px_rgba(248,249,250,1)] transform -rotate-2 hover:rotate-0 transition-transform">
-                <span className="w-3 h-3 bg-toon-green rounded-full mr-2 animate-ping" />
-                MARKETING EXECUTIVE ON DUTY
+              <div className="space-y-4">
+                <div className="inline-flex items-center px-4 py-2 rounded-full border-comic bg-white dark:bg-toon-dark text-toon-dark dark:text-white font-extrabold shadow-[4px_4px_0px_0px_rgba(26,26,26,1)] dark:shadow-[4px_4px_0px_0px_rgba(248,249,250,1)] transform -rotate-2 hover:rotate-0 transition-transform">
+                  <span className="w-3 h-3 bg-toon-green rounded-full mr-2 animate-ping" />
+                  MARKETING EXECUTIVE ON DUTY
+                </div>
+                <div className="text-4xl md:text-5xl font-heading text-toon-pink dark:text-toon-yellow tracking-wide uppercase drop-shadow-[2px_2px_0px_#1A1A1A]">
+                  Natasha Pandey
+                </div>
               </div>
 
               <h1 className="text-6xl md:text-8xl font-heading text-toon-dark dark:text-white leading-tight relative">
@@ -682,8 +697,21 @@ export default function App() {
         ) : null}
       </Modal>
 
-      <Modal open={resumeOpen} title="Resume" onClose={() => setResumeOpen(false)} maxWidth="max-w-5xl">
-        <iframe src={resumePreviewUrl} className="w-full h-[70vh] border-comic rounded-2xl bg-paper dark:bg-slate-950" title="Resume preview" />
+      <Modal open={resumeOpen} title="Resume Preview" onClose={() => setResumeOpen(false)} maxWidth="max-w-5xl">
+        <div className="flex flex-col sm:flex-row justify-between items-center gap-4 mb-6">
+          <p className="text-toon-dark dark:text-slate-200 font-extrabold text-sm sm:text-base">
+            Click the download button to grab the offline PDF version!
+          </p>
+          <a
+            href={resumeDownloadUrl}
+            target="_blank"
+            rel="noreferrer"
+            className="w-full sm:w-auto text-center bg-toon-pink text-white px-6 py-3 rounded-2xl border-comic shadow-comic btn-comic font-heading text-lg flex items-center justify-center gap-2"
+          >
+            DOWNLOAD PDF <Download className="w-5 h-5 text-toon-yellow" />
+          </a>
+        </div>
+        <iframe src={resumePreviewUrl} className="w-full h-[65vh] border-comic rounded-2xl bg-paper dark:bg-slate-950" title="Resume preview" />
       </Modal>
 
     </div>
