@@ -3,16 +3,19 @@ import { Briefcase } from 'lucide-react';
 import { motion } from 'framer-motion';
 
 const colorMap = {
-  cobalt: 'bg-cobalt shadow-cobalt/30 text-white',
-  rose: 'bg-rose-500 shadow-rose-500/30 text-white',
-  fuchsia: 'bg-fuchsia-600 shadow-fuchsia-500/30 text-white',
-  indigo: 'bg-indigo-600 shadow-indigo-500/30 text-white',
-  emerald: 'bg-emerald-600 shadow-emerald-500/30 text-white',
-  yellow: 'bg-yellow-500 shadow-yellow-500/30 text-white',
-  slate: 'bg-slate-700 shadow-slate-500/30 text-white',
+  cobalt: 'bg-toon-blue text-white border-toon-dark',
+  rose: 'bg-toon-pink text-white border-toon-dark',
+  fuchsia: 'bg-toon-purple text-white border-toon-dark',
+  indigo: 'bg-toon-blue text-white border-toon-dark',
+  emerald: 'bg-toon-green text-toon-dark border-toon-dark',
+  yellow: 'bg-toon-yellow text-toon-dark border-toon-dark',
+  slate: 'bg-toon-orange text-white border-toon-dark',
 };
 
 export default function TimelineItem({ item, index, active, onClick }) {
+  // Stagger rotation of cards to look hand-drawn and playful
+  const rotateClass = index % 2 === 0 ? 'transform rotate-1' : 'transform -rotate-1';
+
   return (
     <motion.div
       initial={{ opacity: 0, y: 30 }}
@@ -24,27 +27,28 @@ export default function TimelineItem({ item, index, active, onClick }) {
       role="button"
       tabIndex={0}
     >
-      <div className={`flex items-center justify-center w-10 h-10 rounded-full border-4 border-paper dark:border-slate-950 shrink-0 md:order-1 z-10 group-hover:scale-125 transition-all duration-300 ${colorMap[item.color] || colorMap.cobalt}`}>
-        {index === 0 ? <Briefcase className="w-4 h-4" /> : <span className="text-[10px] font-black">{item.year}</span>}
+      <div className={`flex items-center justify-center w-12 h-12 rounded-full border-4 border-toon-dark dark:border-white shrink-0 md:order-1 z-10 group-hover:scale-110 transition-all duration-300 shadow-comic ${colorMap[item.color] || colorMap.cobalt}`}>
+        {index === 0 ? <Briefcase className="w-5 h-5" /> : <span className="text-xs font-black">{item.year}</span>}
       </div>
       <div
-        className={`interactive-element w-[calc(100%-4rem)] md:w-[calc(50%-3rem)] backdrop-blur-md p-6 md:p-8 rounded-[1.75rem] border transition-all duration-500 ${
+        className={`interactive-element w-[calc(100%-4rem)] md:w-[calc(50%-3rem)] bg-white dark:bg-toon-dark p-6 md:p-8 rounded-3xl border-comic shadow-comic transition-all duration-300 card-comic ${rotateClass} ${
           active
-            ? 'bg-white/90 dark:bg-slate-900/90 border-cobalt/30 dark:border-indigo-500/30 shadow-glow dark:shadow-[0_20px_50px_rgba(99,102,241,0.15)] -translate-y-1.5'
-            : 'bg-white/60 dark:bg-slate-900/50 border-black/5 dark:border-white/5 hover:shadow-glow hover:-translate-y-1 hover:bg-white/80 dark:hover:bg-slate-900/70 hover:border-black/10 dark:hover:border-white/10'
+            ? 'bg-toon-yellow/10 dark:bg-toon-purple/10 border-comic shadow-comic-lg -translate-y-2'
+            : ''
         }`}
       >
         <div className="flex flex-col sm:flex-row sm:justify-between sm:items-start mb-4 gap-2">
           <div>
-            <h3 className="text-xl font-display font-bold text-slate-900 dark:text-white group-hover:text-cobalt dark:group-hover:text-indigo-400 transition-colors duration-300">{item.role}</h3>
-            <span className="text-sm mt-1 inline-block font-bold text-cobalt dark:text-indigo-400">· {item.company}</span>
+            <h3 className="text-xl md:text-2xl font-heading text-toon-dark dark:text-white transition-colors duration-300">{item.role}</h3>
+            <span className="text-base font-extrabold text-toon-pink dark:text-toon-yellow">· {item.company}</span>
           </div>
-          <div className="bg-paper dark:bg-slate-800/80 px-3 py-1.5 rounded-none text-xs font-black text-slate-500 dark:text-slate-400 whitespace-nowrap border border-black/5 dark:border-white/10 self-start sm:self-auto">
-            {item.year} <span className="ml-1 text-cobalt dark:text-indigo-400">· {item.duration}</span>
+          <div className="bg-white dark:bg-toon-dark px-3 py-1.5 border-2 border-toon-dark dark:border-white rounded-xl text-xs font-black text-toon-dark dark:text-white whitespace-nowrap self-start sm:self-auto shadow-comic-hover">
+            {item.year} <span className="ml-1 text-toon-pink dark:text-toon-yellow">· {item.duration}</span>
           </div>
         </div>
-        <p className="text-slate-600 dark:text-slate-350 leading-relaxed text-sm md:text-base">{item.body}</p>
+        <p className="text-toon-dark dark:text-slate-200 font-bold text-base leading-relaxed">{item.body}</p>
       </div>
     </motion.div>
   );
 }
+

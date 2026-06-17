@@ -4,6 +4,26 @@ import { motion } from 'framer-motion';
 
 export default function ProjectCard({ project, reverse = false, onOpen }) {
   const isDirectDocumentLink = /\.(pptx?|pdf)$/i.test(project.href);
+  const isNykaa = project.title.toLowerCase().includes('divine') || project.title.toLowerCase().includes('nykaa');
+
+  // Determine floating comic star graphic details
+  const floatingBadge = isNykaa ? (
+    <div className="absolute top-4 right-4 bg-toon-yellow border-comic rounded-full w-20 h-20 flex flex-col items-center justify-center shadow-comic transform rotate-12 z-10 font-heading text-lg text-toon-dark">
+      <span>3X</span>
+      <span className="text-xs">ROI</span>
+    </div>
+  ) : (
+    <div className="absolute top-4 right-4 bg-toon-green border-comic rounded-full w-20 h-20 flex flex-col items-center justify-center shadow-comic transform -rotate-12 z-10 font-heading text-sm text-toon-dark leading-tight text-center">
+      <span>+200%</span>
+      <span className="text-[10px]">LEADS</span>
+    </div>
+  );
+
+  const borderLayout = reverse
+    ? 'md:border-l-4 md:border-r-0 border-b-4 md:border-b-0 border-toon-dark dark:border-white'
+    : 'md:border-r-4 md:border-l-0 border-b-4 md:border-b-0 border-toon-dark dark:border-white';
+
+  const bgContainer = isNykaa ? 'bg-toon-pink' : 'bg-toon-blue';
 
   return (
     <motion.div
@@ -11,73 +31,66 @@ export default function ProjectCard({ project, reverse = false, onOpen }) {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-100px" }}
       transition={{ duration: 0.8, ease: [0.215, 0.61, 0.355, 1] }}
-      className="group relative overflow-hidden border border-black/5 dark:border-white/10 bg-white/70 dark:bg-slate-900/60 backdrop-blur-md shadow-2xl transition-all duration-500 hover:shadow-glow dark:hover:shadow-[0_24px_55px_rgba(99,102,241,0.1)] rounded-[1.75rem]"
+      className="group relative overflow-hidden bg-white dark:bg-toon-dark border-comic rounded-3xl shadow-comic transition-all duration-300 card-comic"
     >
-      <div className="absolute inset-0 bg-gradient-to-br from-cobalt/5 via-transparent to-transparent dark:from-indigo-500/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
       <div className={`flex flex-col ${reverse ? 'md:flex-row-reverse' : 'md:flex-row'}`}>
-        <div className="w-full md:w-5/12 relative min-h-[300px] sm:min-h-[400px] overflow-hidden bg-slate-100 dark:bg-slate-950 border-b md:border-b-0 md:border-r md:border-l-0 border-black/5 dark:border-white/10 flex items-center justify-center">
+        <div className={`w-full md:w-5/12 relative min-h-[300px] sm:min-h-[400px] overflow-hidden flex items-center justify-center ${bgContainer} ${borderLayout}`}>
           <img
             src={project.image}
             alt={project.title}
-            className="object-cover w-full h-full absolute inset-0 grayscale-[65%] group-hover:grayscale-0 group-hover:scale-105 transition-all duration-1000 ease-out"
+            className="object-cover w-full h-full absolute inset-0 grayscale-[40%] group-hover:grayscale-0 group-hover:scale-105 transition-all duration-1000 ease-out"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-black/10 to-transparent group-hover:from-black/60 transition-all duration-700" />
-          <div className="absolute top-4 left-4 inline-flex items-center gap-2 rounded-full bg-white/90 dark:bg-slate-900/90 px-3 py-1 text-[10px] font-black uppercase tracking-[0.35em] text-cobalt dark:text-indigo-400 shadow-lg backdrop-blur-md border border-black/5 dark:border-white/5 z-10">
-            <span className="w-1.5 h-1.5 rounded-full bg-cobalt dark:bg-indigo-400 animate-pulse" />
-            {project.category}
-          </div>
+          {floatingBadge}
         </div>
         
         <div className="w-full md:w-7/12 p-6 sm:p-8 md:p-12 flex flex-col justify-center relative z-10">
-          <div className="flex items-center gap-3 mb-4">
-            <span className="w-8 h-px bg-cobalt dark:bg-indigo-400" />
-            <p className="uppercase tracking-[0.35em] text-xs font-black text-cobalt dark:text-indigo-400">{project.category}</p>
+          <div className="absolute -top-4 left-8 bg-toon-dark dark:bg-white text-white dark:text-toon-dark font-heading text-sm px-4 py-1.5 rounded-full border-2 border-white dark:border-toon-dark shadow-comic-hover">
+            {project.category}
           </div>
-          <h3 className="text-3xl md:text-4xl font-display font-black text-slate-900 dark:text-white mb-6 tracking-tight group-hover:text-cobalt dark:group-hover:text-indigo-400 transition-colors duration-300">
+          
+          <h3 className="text-3xl md:text-4xl font-heading text-toon-dark dark:text-white mb-6 mt-4 tracking-wide group-hover:text-toon-pink dark:group-hover:text-toon-yellow transition-colors duration-300">
             {project.title}
           </h3>
-          <p className="text-slate-600 dark:text-slate-355 leading-relaxed mb-8 text-sm sm:text-base">
+          <p className="text-toon-dark dark:text-slate-200 font-bold text-lg mb-8 leading-relaxed">
             {project.description}
           </p>
           <div className="flex flex-wrap gap-2 mb-8">
             {project.tags.map((tag) => (
               <span
                 key={tag}
-                className="px-3 py-1.5 bg-paper dark:bg-slate-800 text-slate-700 dark:text-slate-300 rounded-full text-xs font-black border border-black/5 dark:border-white/10 hover:border-cobalt/20 dark:hover:border-indigo-400/20 transition-colors duration-300"
+                className="px-3 py-1.5 bg-white dark:bg-toon-dark text-toon-dark dark:text-white border-2 border-toon-dark dark:border-white rounded-xl text-xs font-black shadow-comic-hover"
               >
                 {tag}
               </span>
             ))}
           </div>
-          <div className="flex flex-wrap gap-6 items-center">
-            {project.href.startsWith('http') || isDirectDocumentLink ? (
+          <div className="flex flex-col sm:flex-row gap-4 w-full">
+            {isNykaa ? (
+              <button
+                onClick={onOpen}
+                className="flex-1 py-3 text-center bg-white dark:bg-toon-dark text-toon-dark dark:text-white border-comic rounded-xl font-heading text-xl shadow-comic btn-comic hover:bg-toon-yellow dark:hover:bg-toon-pink flex items-center justify-center"
+              >
+                {project.cta} <i className="fas fa-book-open ml-2"></i>
+              </button>
+            ) : (
               <a
                 href={project.href}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center text-cobalt dark:text-indigo-400 font-bold hover:text-cobaltDeep dark:hover:text-indigo-300 transition-colors group/link"
+                className="flex-1 py-3 text-center bg-white dark:bg-toon-dark text-toon-dark dark:text-white border-comic rounded-xl font-heading text-xl shadow-comic btn-comic hover:bg-toon-yellow dark:hover:bg-toon-pink flex items-center justify-center"
               >
-                {project.cta}{' '}
-                <ArrowUpRight className="ml-1 w-5 h-5 transform group-hover/link:translate-x-1 group-hover/link:-translate-y-1 transition-transform duration-300" />
+                {project.cta} <i className="fas fa-book-open ml-2"></i>
               </a>
-            ) : (
-              <button
-                onClick={onOpen}
-                className="inline-flex items-center text-cobalt dark:text-indigo-400 font-bold hover:text-cobaltDeep dark:hover:text-indigo-300 transition-colors group/link"
-              >
-                {project.cta}{' '}
-                <ArrowUpRight className="ml-1 w-5 h-5 transform group-hover/link:translate-x-1 group-hover/link:-translate-y-1 transition-transform duration-300" />
-              </button>
             )}
             {project.secondaryHref ? (
               <a
                 href={project.secondaryHref}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center text-cobalt dark:text-indigo-400 font-bold hover:text-cobaltDeep dark:hover:text-indigo-300 transition-colors group/link"
+                className="flex-1 py-3 text-center bg-toon-pink text-white border-comic rounded-xl font-heading text-xl shadow-comic btn-comic hover:bg-toon-yellow flex items-center justify-center"
               >
-                Instagram{' '}
-                <Instagram className="ml-1.5 w-4 h-4 transform group-hover/link:scale-110 transition-transform duration-300" />
+                Instagram <i className="fab fa-instagram ml-2 text-white"></i>
               </a>
             ) : null}
           </div>
@@ -86,3 +99,4 @@ export default function ProjectCard({ project, reverse = false, onOpen }) {
     </motion.div>
   );
 }
+

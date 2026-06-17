@@ -32,8 +32,8 @@ export const strengths = [
     items: ['Canva', 'CapCut', 'Adobe Express', 'VN Editor', 'HubSpot CRM', 'Notion'],
   },
   {
-    title: 'Creative Setup',
-    items: ['Campaign Concept', 'Canva', 'CapCut', 'Adobe Express', 'VN Editor'],
+    title: 'Creative Direction',
+    items: ['Campaign Concepting', 'Brand Alignment', 'Aesthetic Curation', 'Social Content Mapping', 'Community Engagement'],
     accent: true,
   },
 ];

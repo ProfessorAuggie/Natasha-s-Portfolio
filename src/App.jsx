@@ -51,25 +51,6 @@ const projectSlides = [
 const resumePreviewUrl = 'https://drive.google.com/file/d/1dCl9SPYe5xNA3dJsvLZiVwLAIPXQKOX9/preview';
 const resumeDownloadUrl = 'https://drive.google.com/uc?export=download&id=1dCl9SPYe5xNA3dJsvLZiVwLAIPXQKOX9';
 
-function colorClass(color) {
-  switch (color) {
-    case 'rose':
-      return 'from-rose-500 to-rose-600';
-    case 'fuchsia':
-      return 'from-fuchsia-500 to-fuchsia-700';
-    case 'indigo':
-      return 'from-indigo-500 to-indigo-700';
-    case 'emerald':
-      return 'from-emerald-500 to-emerald-700';
-    case 'yellow':
-      return 'from-yellow-400 to-yellow-600';
-    case 'slate':
-      return 'from-slate-600 to-slate-800';
-    default:
-      return 'from-cobalt to-slate-900';
-  }
-}
-
 export default function App() {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
@@ -90,7 +71,7 @@ export default function App() {
   }, []);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 40);
+    const onScroll = () => setScrolled(window.scrollY > 10);
     window.addEventListener('scroll', onScroll);
     const taglineTimer = setInterval(() => setTaglineIndex((prev) => (prev + 1) % rotatingTaglines.length), 3200);
     return () => {
@@ -107,11 +88,11 @@ export default function App() {
   };
 
   const sections = [
-    { label: 'About', href: '#about' },
-    { label: 'Strengths', href: '#strengths' },
-    { label: 'Experience', href: '#experience' },
-    { label: 'Projects', href: '#projects' },
-    { label: 'Contact', href: '#contact' },
+    { label: 'About', href: '#about', hoverColor: 'hover:text-toon-pink' },
+    { label: 'Superpowers', href: '#strengths', hoverColor: 'hover:text-toon-blue' },
+    { label: 'Experience', href: '#experience', hoverColor: 'hover:text-toon-purple' },
+    { label: 'Wins', href: '#projects', hoverColor: 'hover:text-toon-green' },
+    { label: 'Contact', href: '#contact', hoverColor: 'hover:text-toon-orange' },
   ];
 
   const galleryData = [
@@ -123,53 +104,56 @@ export default function App() {
   ];
 
   return (
-    <div className="min-h-screen bg-paper dark:bg-slate-950 text-slate-900 dark:text-slate-100 font-sans relative overflow-x-hidden transition-colors-theme duration-500">
-      <div className="fixed inset-0 -z-10 pointer-events-none overflow-hidden">
-        <div className="absolute top-[-10%] left-[-10%] hidden sm:block w-[22rem] h-[22rem] md:w-[42rem] md:h-[42rem] bg-cobalt/15 dark:bg-indigo-600/10 rounded-full blur-[100px] animate-float" />
-        <div className="absolute top-[15%] right-[-10%] hidden sm:block w-[18rem] h-[18rem] md:w-[34rem] md:h-[34rem] bg-slate-900/5 dark:bg-purple-600/5 rounded-full blur-[100px] animate-float" style={{ animationDelay: '-2s' }} />
-        <div className="absolute bottom-[-18%] left-[18%] hidden sm:block w-[26rem] h-[26rem] md:w-[46rem] md:h-[46rem] bg-cobalt/8 dark:bg-pink-600/5 rounded-full blur-[120px] animate-float" style={{ animationDelay: '-4s' }} />
-        <div className="absolute inset-0 bg-[linear-gradient(rgba(19,56,190,0.03)_1px,transparent_1px),linear-gradient(90deg,rgba(19,56,190,0.03)_1px,transparent_1px)] bg-[size:96px_96px] opacity-25 hidden md:block" />
+    <div className="min-h-screen bg-toon-light dark:bg-toon-dark text-toon-dark dark:text-white font-body relative overflow-x-hidden transition-colors duration-500">
+      
+      {/* Animated Background Decor from Template */}
+      <div className="absolute top-32 left-10 text-5xl text-toon-pink float-1 animate-spin-slow pointer-events-none select-none">
+        <i className="fas fa-asterisk"></i>
+      </div>
+      <div className="absolute bottom-32 right-20 text-6xl text-toon-blue float-2 opacity-80 pointer-events-none select-none">
+        <i className="fas fa-cloud"></i>
+      </div>
+      <div className="absolute top-1/4 right-1/4 w-16 h-16 bg-toon-green border-comic rounded-full float-3 pointer-events-none select-none"></div>
+      <div className="absolute bottom-1/4 left-1/4 text-5xl text-toon-orange float-1 pointer-events-none select-none">
+        <i className="fas fa-bolt"></i>
       </div>
 
-      <nav className={`fixed top-0 inset-x-0 z-40 transition-all duration-500 ${scrolled ? 'bg-white/80 dark:bg-slate-950/80 backdrop-blur-2xl border-b border-black/5 dark:border-white/5 shadow-sm py-4' : 'bg-transparent py-6'}`}>
-        <div className="max-w-[1400px] mx-auto px-5 sm:px-8 flex items-center justify-between gap-4">
-          <a href="#top" className="flex items-center gap-3 group">
-            <div className="w-10 h-10 bg-cobalt dark:bg-indigo-650 text-white flex items-center justify-center font-display font-black rounded-none shadow-lg shadow-cobalt/20 dark:shadow-indigo-500/20">N</div>
-            <div className="leading-tight hidden sm:block">
-              <div className="font-display font-black tracking-tight text-lg uppercase text-slate-900 dark:text-white">Natasha <span className="text-cobalt dark:text-indigo-400">Pandey</span></div>
-              <div className="text-[9px] uppercase tracking-[0.3em] text-slate-500 dark:text-slate-400 font-black">Marketing Executive</div>
-            </div>
+      <nav className={`fixed w-full z-50 bg-toon-light dark:bg-toon-dark border-b-4 border-toon-dark dark:border-white py-3 transition-all duration-300 ${scrolled ? 'shadow-comic' : ''}`} id="navbar">
+        <div className="max-w-7xl mx-auto px-6 flex justify-between items-center">
+          <a href="#" className="text-3xl font-heading text-toon-dark dark:text-white tracking-wider flex items-center group">
+            <span className="bg-toon-yellow border-comic rounded-full w-10 h-10 flex items-center justify-center mr-2 group-hover:animate-wobble text-toon-dark">N</span>
+            PANDEY
           </a>
 
-          <div className="hidden lg:flex items-center gap-8">
+          <div className="hidden md:flex space-x-8 text-lg font-extrabold items-center">
             {sections.map((item) => (
-              <a key={item.label} href={item.href} className="text-[10px] font-black uppercase tracking-[0.35em] text-slate-600 dark:text-slate-300 hover:text-cobalt dark:hover:text-indigo-400 transition-colors">
+              <a key={item.label} href={item.href} className={`text-toon-dark dark:text-white ${item.hoverColor} hover:-translate-y-1 transition-transform`}>
                 {item.label}
               </a>
             ))}
-            <button onClick={toggleTheme} className="text-slate-600 dark:text-slate-300 hover:text-cobalt dark:hover:text-indigo-400 transition-transform duration-350 hover:scale-110" aria-label="Toggle theme">
-              <Sparkles className={`w-5 h-5 transition-colors ${theme === 'dark' ? 'text-indigo-400 fill-indigo-400/20' : 'text-slate-600'}`} />
+            <button onClick={toggleTheme} className="text-toon-dark dark:text-white hover:text-toon-pink dark:hover:text-toon-yellow hover:scale-110 transition-all duration-300 flex items-center justify-center p-2 rounded-full border-comic-2 bg-white dark:bg-toon-dark shadow-comic-hover" aria-label="Toggle theme">
+              <Sparkles className={`w-5 h-5 transition-colors ${theme === 'dark' ? 'text-toon-yellow fill-toon-yellow/20' : 'text-toon-dark'}`} />
             </button>
-            <a href="mailto:natashapandey2611@gmail.com" className="px-6 py-3 bg-cobalt dark:bg-indigo-600 text-white font-black uppercase tracking-[0.25em] text-[10px] hover:bg-slate-900 dark:hover:bg-white dark:hover:text-slate-950 transition-colors">
-              Say Hi
+            <a href="mailto:natashapandey2611@gmail.com" className="px-6 py-2 rounded-xl border-comic bg-toon-pink text-white font-heading text-xl shadow-comic btn-comic">
+              HIRE ME! <i className="fas fa-bolt ml-1 text-toon-yellow"></i>
             </a>
           </div>
 
-          <div className="flex items-center gap-3 lg:hidden">
-            <button onClick={toggleTheme} className="w-10 h-10 bg-white/70 dark:bg-slate-900/75 border border-black/5 dark:border-white/5 flex items-center justify-center">
-              <Sparkles className={`w-5 h-5 ${theme === 'dark' ? 'text-indigo-400 fill-indigo-400/20' : 'text-cobalt'}`} />
+          <div className="flex items-center gap-3 md:hidden">
+            <button onClick={toggleTheme} className="w-10 h-10 bg-white dark:bg-toon-dark border-comic rounded-xl flex items-center justify-center text-toon-dark dark:text-white shadow-comic-hover">
+              <Sparkles className={`w-5 h-5 ${theme === 'dark' ? 'text-toon-yellow fill-toon-yellow/20' : 'text-toon-dark'}`} />
             </button>
-            <button onClick={() => setMenuOpen((prev) => !prev)} className="w-10 h-10 bg-white/70 dark:bg-slate-900/75 border border-black/5 dark:border-white/5 flex items-center justify-center text-slate-900 dark:text-white">
+            <button onClick={() => setMenuOpen((prev) => !prev)} className="w-10 h-10 bg-white dark:bg-toon-dark border-comic rounded-xl flex items-center justify-center text-toon-dark dark:text-white shadow-comic-hover">
               <Menu className="w-5 h-5" />
             </button>
           </div>
         </div>
 
         {menuOpen ? (
-          <div className="lg:hidden mx-4 mt-3 bg-white/95 dark:bg-slate-900/95 backdrop-blur-2xl border border-black/5 dark:border-white/5 shadow-2xl">
-            <div className="p-4 flex flex-col gap-2">
+          <div className="md:hidden mx-4 mt-3 bg-white dark:bg-toon-dark border-comic shadow-comic rounded-2xl">
+            <div className="p-4 flex flex-col gap-2 font-heading text-xl">
               {sections.map((item) => (
-                <a key={item.label} href={item.href} onClick={() => setMenuOpen(false)} className="px-4 py-3 border-b border-black/5 dark:border-white/5 text-sm font-black uppercase tracking-[0.28em] text-slate-700 dark:text-slate-200 last:border-b-0">
+                <a key={item.label} href={item.href} onClick={() => setMenuOpen(false)} className={`px-4 py-3 border-b-2 border-toon-dark dark:border-white text-toon-dark dark:text-white ${item.hoverColor} last:border-b-0`}>
                   {item.label}
                 </a>
               ))}
@@ -178,253 +162,343 @@ export default function App() {
         ) : null}
       </nav>
 
-      <main id="top" className="pt-24">
-        <section className="min-h-screen flex items-center px-4 sm:px-8 max-w-[1400px] mx-auto py-14 sm:py-16">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-12 lg:gap-16 items-center w-full">
-            <div className="lg:col-span-8 order-2 lg:order-1">
-              <motion.div
-                initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6 }}
-                className="inline-flex items-center gap-3 mb-6 rounded-full border border-cobalt/15 dark:border-white/10 bg-white/75 dark:bg-slate-900/60 px-4 py-2 shadow-sm backdrop-blur-md"
-              >
-                <span className="w-2 h-2 rounded-full bg-cobalt dark:bg-indigo-400 animate-pulse" />
-                <span className="text-[10px] font-black uppercase tracking-[0.45em] text-cobalt dark:text-indigo-400">Marketing Executive / Brand Strategy</span>
-              </motion.div>
-              
-              <motion.div
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ duration: 0.6, delay: 0.15 }}
-                className="h-px w-full bg-gradient-to-r from-cobalt/0 via-cobalt/25 to-cobalt/0 dark:via-indigo-500/25 my-6 sm:my-8 relative"
-              >
-                <span className="absolute top-1/2 left-3 -translate-y-1/2 text-2xl font-black text-cobalt dark:text-indigo-400">✦</span>
-                <span className="absolute top-1/2 right-3 -translate-y-1/2 text-[10px] font-black uppercase tracking-[0.35em] text-black/35 dark:text-white/35">Natasha Pandey</span>
-              </motion.div>
+      <main id="top" className="pt-28">
+        <section className="min-h-screen flex items-center justify-center relative pt-20 overflow-hidden px-6 max-w-7xl mx-auto">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center w-full z-10">
+            
+            <div className="space-y-8 relative">
+              {/* Decorative ZigZag from Template */}
+              <svg className="absolute -top-10 -left-10 w-20 h-20 text-toon-yellow animate-pulse" viewBox="0 0 100 100" fill="none" stroke="currentColor" strokeWidth="8" strokeLinecap="round" strokeLinejoin="round">
+                <polyline points="10,50 30,20 50,80 70,20 90,50" />
+              </svg>
 
-              <motion.h2
-                initial={{ opacity: 0, y: 30 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.7, delay: 0.3 }}
-                className="text-4xl sm:text-5xl lg:text-7xl font-display font-black text-slate-900 dark:text-white leading-[0.95] max-w-4xl mb-6 sm:mb-8 tracking-tight"
-              >
-                I build campaigns that feel <span className="text-cobalt dark:text-indigo-400 italic inline-block">alive</span>, precise, and memorable.
-              </motion.h2>
+              <div className="inline-flex items-center px-4 py-2 rounded-full border-comic bg-white dark:bg-toon-dark text-toon-dark dark:text-white font-extrabold shadow-[4px_4px_0px_0px_rgba(26,26,26,1)] dark:shadow-[4px_4px_0px_0px_rgba(248,249,250,1)] transform -rotate-2 hover:rotate-0 transition-transform">
+                <span className="w-3 h-3 bg-toon-green rounded-full mr-2 animate-ping" />
+                MARKETING EXECUTIVE ON DUTY
+              </div>
 
-              <motion.p
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.7, delay: 0.4 }}
-                className="max-w-2xl text-slate-650 dark:text-slate-300 text-sm sm:text-lg leading-relaxed mb-4 sm:mb-6"
-              >
-                Hey, I’m Natasha, a creative marketing mind whose world revolves around ideas, scroll-stopping content, eye-catching creatives, and managing social platforms. Constantly experimenting with AI and trends to enhance brands' digital visibility.
-              </motion.p>
+              <h1 className="text-6xl md:text-8xl font-heading text-toon-dark dark:text-white leading-tight relative">
+                I Build Campaigns <br />
+                That Go <span className="inline-block bg-toon-yellow px-4 border-comic transform -rotate-3 hover:rotate-2 transition-transform shadow-comic text-toon-dark mt-2">BOOM! 💥</span>
+              </h1>
 
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.7, delay: 0.45 }}
-                className="flex flex-wrap gap-3 sm:gap-4 mb-8 sm:mb-10"
-              >
-                <span className="px-4 py-2 rounded-full bg-white/75 dark:bg-slate-900/60 border border-black/5 dark:border-white/5 text-[10px] font-black uppercase tracking-[0.35em] text-slate-650 dark:text-slate-300">Brand Strategy</span>
-                <span className="px-4 py-2 rounded-full bg-white/75 dark:bg-slate-900/60 border border-black/5 dark:border-white/5 text-[10px] font-black uppercase tracking-[0.35em] text-slate-650 dark:text-slate-300">Creative Content</span>
-                <span className="px-4 py-2 rounded-full bg-white/75 dark:bg-slate-900/60 border border-black/5 dark:border-white/5 text-[10px] font-black uppercase tracking-[0.35em] text-slate-650 dark:text-slate-300">Social Growth</span>
-              </motion.div>
+              <p className="text-xl md:text-2xl text-toon-dark dark:text-white font-extrabold max-w-lg leading-relaxed bg-white/80 dark:bg-toon-dark/80 p-4 rounded-2xl border-comic shadow-comic">
+                Hey, I’m Natasha, a creative marketing mind whose world revolves around ideas, scroll-stopping content, eye-catching creatives, and social planning. Constantly leveraging trends to boost brand visibility. 💸
+              </p>
 
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.7, delay: 0.5 }}
-                className="flex flex-col sm:flex-row flex-wrap gap-3 sm:gap-4"
-              >
-                <button onClick={() => setResumeOpen(true)} className="inline-flex items-center justify-center px-6 sm:px-7 py-4 bg-cobalt dark:bg-indigo-650 text-white font-black uppercase tracking-[0.22em] text-[10px] shadow-xl shadow-cobalt/20 dark:shadow-indigo-500/20 hover:bg-slate-900 dark:hover:bg-white dark:hover:text-slate-950 hover:-translate-y-1 transition-all duration-300 rounded-[1.25rem] font-bold">
-                  <Eye className="mr-2 w-4 h-4" /> View Resume
+              {/* Tagline Rotation Display */}
+              <div className="inline-block bg-toon-purple text-white px-5 py-2.5 rounded-2xl border-comic shadow-comic font-heading text-base md:text-lg transform rotate-1">
+                {rotatingTaglines[taglineIndex]} ✨
+              </div>
+
+              <div className="flex flex-wrap gap-6 pt-4 font-heading text-xl">
+                <button onClick={() => setResumeOpen(true)} className="bg-toon-blue text-white px-8 py-4 rounded-2xl border-comic shadow-comic btn-comic flex items-center">
+                  VIEW RESUME <i className="fas fa-eye ml-2"></i>
                 </button>
-                <a href={resumeDownloadUrl} target="_blank" rel="noreferrer" className="inline-flex items-center justify-center px-6 sm:px-7 py-4 bg-white/75 dark:bg-slate-900/60 border border-black/5 dark:border-white/10 font-black uppercase tracking-[0.22em] text-[10px] hover:bg-slate-900 dark:hover:bg-white hover:text-white dark:hover:text-slate-950 hover:-translate-y-1 transition-all duration-300 rounded-[1.25rem] font-bold text-slate-905 dark:text-white">
-                  <Download className="mr-2 w-4 h-4" /> Download Resume
+                <a href={resumeDownloadUrl} target="_blank" rel="noreferrer" className="bg-white dark:bg-toon-dark text-toon-dark dark:text-white px-8 py-4 rounded-2xl border-comic shadow-comic btn-comic flex items-center">
+                  DOWNLOAD <i className="fas fa-download ml-2 text-toon-yellow"></i>
                 </a>
-              </motion.div>
-              
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.7, delay: 0.55 }}
-                className="flex flex-col sm:flex-row flex-wrap gap-3 sm:gap-4 mt-3"
-              >
-                <a href="#projects" className="inline-flex items-center justify-center px-6 sm:px-7 py-4 bg-cobalt dark:bg-indigo-650 text-white font-black uppercase tracking-[0.22em] text-[10px] shadow-xl shadow-cobalt/20 dark:shadow-indigo-500/20 hover:bg-slate-900 dark:hover:bg-white dark:hover:text-slate-950 hover:-translate-y-1 transition-all duration-300 rounded-[1.25rem] font-bold">
-                  Explore Work <MoveRight className="ml-2 w-4 h-4" />
-                </a>
-                <a href="#contact" className="inline-flex items-center justify-center px-6 sm:px-7 py-4 bg-white/75 dark:bg-slate-900/60 border border-black/5 dark:border-white/10 font-black uppercase tracking-[0.22em] text-[10px] hover:bg-slate-900 dark:hover:bg-white hover:text-white dark:hover:text-slate-950 hover:-translate-y-1 transition-all duration-300 rounded-[1.25rem] font-bold text-slate-905 dark:text-white">
-                  Contact
-                </a>
-              </motion.div>
+              </div>
 
-              <motion.div
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ duration: 0.8, delay: 0.65 }}
-                className="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-10"
-              >
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 mt-10">
                 {[
-                  { value: '5+', label: 'Marketing roles and internships' },
-                  { value: '2', label: 'Featured case studies' },
-                  { value: '100%', label: 'Story-first creative mindset' },
-                ].map((stat) => (
-                  <div key={stat.label} className="rounded-[1.5rem] border border-black/5 dark:border-white/5 bg-white/70 dark:bg-slate-900/50 backdrop-blur-md p-4 shadow-sm hover:scale-102 transition-transform duration-350">
-                    <div className="text-2xl font-display font-black text-slate-900 dark:text-white">{stat.value}</div>
-                    <div className="text-[10px] uppercase tracking-[0.28em] font-black text-slate-500 dark:text-slate-400 mt-2 leading-5">{stat.label}</div>
-                  </div>
-                ))}
-              </motion.div>
+                  { value: '5+', label: 'MARKETING ROLES' },
+                  { value: '2', label: 'CASE STUDIES' },
+                  { value: '100%', label: 'STORY-FIRST FOCUS' },
+                ].map((stat, idx) => {
+                  const rotations = ['rotate-1', '-rotate-2', 'rotate-2'];
+                  const bgColors = ['bg-toon-yellow', 'bg-toon-blue', 'bg-toon-green'];
+                  return (
+                    <div key={stat.label} className={`rounded-2xl border-comic ${bgColors[idx]} p-5 shadow-comic transform ${rotations[idx]} hover:rotate-0 transition-transform duration-300 text-toon-dark`}>
+                      <div className="text-3xl font-heading">{stat.value}</div>
+                      <div className="text-xs uppercase tracking-wider font-extrabold mt-2 leading-5">{stat.label}</div>
+                    </div>
+                  );
+                })}
+              </div>
             </div>
 
-            <motion.div
-              initial={{ opacity: 0, scale: 0.95 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.8, delay: 0.4 }}
-              className="lg:col-span-4 flex justify-center lg:justify-end order-1 lg:order-2"
-            >
-              <div className="relative w-full max-w-[18rem] sm:max-w-sm group">
-                <span className="absolute top-3 right-3 text-4xl text-black/20 dark:text-white/20 select-none font-display">✦</span>
-                <div className="absolute -inset-4 border border-cobalt/10 dark:border-indigo-500/10 group-hover:inset-0 transition-all duration-700 rounded-[2rem]" />
-                <div className="aspect-[3/4] overflow-hidden relative shadow-2xl rounded-[2rem] border border-white/40 dark:border-white/10 bg-slate-200 dark:bg-slate-900">
-                  <img src={profileImage} alt="Natasha Pandey portrait" className="w-full h-full object-cover grayscale brightness-95 group-hover:grayscale-0 group-hover:scale-105 transition-all duration-1000" />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/20 via-transparent to-transparent" />
-                  <div className="absolute bottom-4 left-4 right-4 rounded-[1.25rem] bg-white/80 dark:bg-slate-900/80 backdrop-blur-md p-4 border border-white/40 dark:border-white/5 shadow-lg">
-                    <p className="text-[10px] uppercase tracking-[0.35em] font-black text-cobalt dark:text-indigo-400">Available for</p>
-                    <p className="mt-2 text-sm font-display font-black text-slate-900 dark:text-white">Brand strategy, content systems, and campaign storytelling.</p>
-                  </div>
-                </div>
+            {/* Dynamic Floating Hero Visual (Matches Magnet layout) */}
+            <div className="relative h-[600px] hidden lg:flex justify-center items-center">
+              
+              {/* Central Portrait Panel */}
+              <div className="relative z-20 w-48 h-48 bg-white dark:bg-toon-dark border-comic rounded-3xl shadow-comic-lg flex items-center justify-center overflow-hidden group transform rotate-2 hover:rotate-0 transition-transform duration-500">
+                <img src={profileImage} alt="Natasha Pandey portrait" className="w-full h-full object-cover grayscale-[20%] group-hover:grayscale-0 group-hover:scale-105 transition-all duration-1000" />
               </div>
-            </motion.div>
+
+              {/* Floating Stats/Icons around Portrait */}
+              <div className="absolute top-20 left-10 bg-white border-comic rounded-xl p-4 shadow-comic float-1 flex flex-col items-center">
+                <i className="fas fa-arrow-trend-up text-3xl text-toon-green mb-2"></i>
+                <span className="font-heading text-2xl text-toon-dark">+300% ROI</span>
+              </div>
+
+              <div className="absolute bottom-32 left-0 bg-toon-yellow border-comic rounded-full w-24 h-24 shadow-comic float-2 flex items-center justify-center text-3xl text-toon-dark">
+                💰
+              </div>
+
+              <div className="absolute top-1/4 right-0 bg-white border-comic rounded-xl p-4 shadow-comic float-3 flex flex-col items-center transform rotate-6">
+                <i className="fas fa-users text-3xl text-toon-blue mb-2"></i>
+                <span className="font-heading text-xl text-toon-dark">1M+ Leads</span>
+              </div>
+              
+              <div className="absolute bottom-20 right-16 bg-toon-purple border-comic rounded-full w-20 h-20 shadow-comic float-1 flex items-center justify-center text-4xl text-white">
+                🚀
+              </div>
+              
+              {/* Connection lines (SVG) */}
+              <svg className="absolute inset-0 w-full h-full z-10 pointer-events-none" style={{ filter: 'drop-shadow(4px 4px 0px #1a1a1a)' }}>
+                <path d="M150,150 Q250,300 400,200" fill="none" stroke="#FFDE59" strokeWidth="8" strokeDasharray="10,10" className="animate-pulse" />
+                <path d="M450,450 Q300,300 100,400" fill="none" stroke="#38B6FF" strokeWidth="8" strokeDasharray="10,10" />
+              </svg>
+            </div>
+
           </div>
         </section>
 
-        <section id="about" className="py-18 sm:py-24 px-4 sm:px-8 max-w-[1400px] mx-auto">
-          <SectionHeading eyebrow="Introduction" title="About Me" />
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6">
+        {/* Marquee Ticker */}
+        <div className="w-full bg-toon-dark py-4 border-y-4 border-toon-dark dark:border-white overflow-hidden transform -rotate-1 relative z-20">
+          <div className="flex animate-marquee whitespace-nowrap text-toon-yellow font-heading text-3xl tracking-widest">
+            {Array.from({ length: 4 }).map((_, index) => (
+              <div key={index} className="flex items-center">
+                <span className="mx-8 uppercase">DATA DRIVEN 📈</span>
+                <span className="mx-8 text-white">•</span>
+                <span className="mx-8 text-toon-pink uppercase">Shopify Conversions 🛍️</span>
+                <span className="mx-8 text-white">•</span>
+                <span className="mx-8 text-toon-green uppercase">UGC Content 🎬</span>
+                <span className="mx-8 text-white">•</span>
+                <span className="mx-8 text-toon-blue uppercase">Growth Hacking 🚀</span>
+                <span className="mx-8 text-white">•</span>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* About Section */}
+        <section id="about" className="py-24 px-6 max-w-7xl mx-auto">
+          {/* Custom Header Layout */}
+          <div className="text-center mb-20">
+            <div className="inline-block bg-white dark:bg-toon-dark border-comic px-6 py-2 rounded-xl transform rotate-2 shadow-comic mb-6">
+              <h2 className="text-xl font-extrabold text-toon-dark dark:text-toon-yellow uppercase tracking-widest">My Story</h2>
+            </div>
+            <h3 className="text-5xl md:text-7xl text-toon-dark dark:text-white font-heading">
+              The Marketer Behind the <span className="text-toon-blue inline-block animate-wobble">Strategies</span>
+            </h3>
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
             <motion.div
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.8 }}
-              className="lg:col-span-7 bg-white/70 dark:bg-slate-900/60 backdrop-blur-md border border-black/5 dark:border-white/10 p-6 sm:p-8 lg:p-10 shadow-2xl relative overflow-hidden rounded-[2rem]"
+              className="lg:col-span-7 bg-white dark:bg-toon-dark p-6 sm:p-8 lg:p-10 border-comic shadow-comic rounded-3xl relative overflow-hidden transform -rotate-1"
             >
-              <span className="font-script text-5xl text-cobalt dark:text-indigo-400 absolute top-[-26px] left-8 select-none">About</span>
-              <div className="w-12 h-12 bg-cobalt dark:bg-indigo-650 text-white flex items-center justify-center mb-6 shadow-lg shadow-cobalt/20 dark:shadow-indigo-500/25 rounded-2xl">
-                <Users className="w-6 h-6" />
+              <div className="w-16 h-16 bg-toon-pink border-comic rounded-2xl flex items-center justify-center mb-6 shadow-comic">
+                <Users className="w-8 h-8 text-white" />
               </div>
-              <h3 className="text-2xl sm:text-3xl md:text-4xl font-display font-black text-slate-900 dark:text-white mb-4 tracking-tight">The Marketer Behind the Strategies</h3>
-              <p className="text-slate-650 dark:text-slate-300 text-sm sm:text-base leading-relaxed mb-4 max-w-3xl">I’m a marketing professional with an MBA who leads bold, data-driven campaigns. I craft strategies that connect audiences and drive growth across digital channels.</p>
-              <p className="text-slate-650 dark:text-slate-300 text-sm sm:text-base leading-relaxed mb-6 max-w-3xl">Outside of core marketing, I’ve built leadership and organizational experience through roles in finance coordination, outreach, and event execution across student communities.</p>
-              <p className="text-slate-900 dark:text-white text-sm sm:text-lg leading-relaxed font-bold max-w-2xl">Think big. Think creative. Think impact — that’s my approach.</p>
+              <p className="text-toon-dark dark:text-slate-200 font-bold text-lg leading-relaxed mb-6">
+                I’m a marketing professional with an MBA who leads bold, data-driven campaigns. I craft strategies that connect audiences and drive growth across digital channels.
+              </p>
+              <p className="text-toon-dark dark:text-slate-200 font-bold text-lg leading-relaxed mb-6">
+                Outside of core marketing, I’ve built leadership and organizational experience through roles in finance coordination, outreach, and event execution across student communities.
+              </p>
+              <p className="text-toon-pink dark:text-toon-yellow font-heading text-2xl">
+                Think big. Think creative. Think impact — that’s my approach! 💥
+              </p>
             </motion.div>
 
-            <div id="strengths" className="lg:col-span-5 grid gap-4 sm:gap-6">
-              {strengths.map((strength, index) => (
-                <motion.div
-                  key={strength.title}
-                  initial={{ opacity: 0, x: 25 }}
-                  whileInView={{ opacity: 1, x: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.6, delay: index * 0.1 }}
-                  className={`backdrop-blur-md border p-6 shadow-2xl transition-all duration-300 rounded-[1.75rem] ${
-                    strength.accent
-                      ? 'bg-black dark:bg-white text-white dark:text-black border-black dark:border-white'
-                      : 'bg-white/70 dark:bg-slate-900/60 border-black/5 dark:border-white/10 text-slate-900 dark:text-white'
-                  }`}
-                >
-                  <p className={`text-[10px] uppercase tracking-[0.35em] font-black mb-3 ${strength.accent ? 'text-white/70 dark:text-black/70' : 'text-cobalt dark:text-indigo-400'}`}>{strength.title}</p>
-                  <div className="flex flex-wrap gap-2">
-                    {strength.items.map((item) => (
-                      <span key={item} className={`px-3 py-1.5 rounded-full text-sm font-medium border transition-colors duration-350 ${strength.accent ? 'bg-white/10 dark:bg-black/10 border-white/20 dark:border-black/20 text-white dark:text-black hover:bg-white/25 dark:hover:bg-black/25' : 'bg-paper dark:bg-slate-800 border-black/5 dark:border-white/5 text-slate-750 dark:text-slate-300 hover:border-cobalt/20 dark:hover:border-indigo-400/20'}`}>
-                        {item}
-                      </span>
-                    ))}
-                  </div>
-                </motion.div>
-              ))}
+            {/* Philosophy & Toolkit Goals Panel Block */}
+            <div className="lg:col-span-5 grid gap-6">
+              <motion.div
+                initial={{ opacity: 0, scale: 0.95 }}
+                whileInView={{ opacity: 1, scale: 1 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.6 }}
+                className="bg-white dark:bg-toon-dark p-6 rounded-3xl border-comic shadow-comic transform rotate-1 flex flex-col justify-between"
+              >
+                <div>
+                  <div className="font-heading text-2xl text-toon-pink dark:text-toon-yellow mb-3">My Philosophy 💡</div>
+                  <p className="text-toon-dark dark:text-slate-200 font-bold text-base leading-relaxed">
+                    "Marketing isn't about shouting louder. It's about telling a story so compelling that people can't look away."
+                  </p>
+                </div>
+              </motion.div>
+
+              <motion.div
+                initial={{ opacity: 0, scale: 0.95 }}
+                whileInView={{ opacity: 1, scale: 1 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.6, delay: 0.1 }}
+                className="bg-toon-pink p-6 rounded-3xl border-comic shadow-comic transform -rotate-1 text-white flex flex-col justify-between"
+              >
+                <div>
+                  <div className="font-heading text-2xl mb-3 text-white">The Toolkit Goal 🎯</div>
+                  <p className="font-bold text-base leading-relaxed">
+                    From Canva aesthetics to CapCut cuts, I package complex ideas into punchy, scroll-stopping content that drives real brand growth.
+                  </p>
+                </div>
+              </motion.div>
             </div>
           </div>
         </section>
 
-        <section id="experience" className="py-18 sm:py-24 px-4 sm:px-8 max-w-[1400px] mx-auto">
-          <SectionHeading eyebrow="Work" title="Where I've Worked" />
-          <div className="relative space-y-8 before:absolute before:inset-0 before:ml-5 before:-translate-x-px md:before:mx-auto md:before:translate-x-0 before:h-full before:w-0.5 before:bg-gradient-to-b before:from-transparent before:via-slate-200 dark:before:via-slate-800 before:to-transparent">
+        {/* Powers Section */}
+        <section id="strengths" className="py-24 px-6 max-w-7xl mx-auto relative overflow-hidden">
+          {/* Background Decor from template */}
+          <div className="absolute top-10 right-10 w-24 h-24 bg-toon-yellow/20 dark:bg-toon-yellow/5 rounded-full mix-blend-multiply opacity-50 animate-ping pointer-events-none select-none"></div>
+
+          {/* Custom Header Layout */}
+          <div className="text-center mb-20">
+            <div className="inline-block bg-white dark:bg-toon-dark border-comic px-6 py-2 rounded-xl transform -rotate-1 shadow-comic mb-6">
+              <h2 className="text-xl font-extrabold text-toon-dark dark:text-toon-yellow uppercase tracking-widest">My Arsenal</h2>
+            </div>
+            <h3 className="text-5xl md:text-7xl text-toon-dark dark:text-white font-heading">
+              Marketing <span className="text-toon-pink inline-block animate-bounce-slow">Superpowers</span>
+            </h3>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-10">
+            {/* Power 1: Skills */}
+            <motion.div
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6 }}
+              className="bg-toon-yellow p-8 rounded-3xl border-comic card-comic relative shadow-comic transform rotate-1 text-toon-dark"
+            >
+              <div className="absolute -top-6 -right-6 w-16 h-16 bg-white border-comic rounded-full flex items-center justify-center shadow-comic transform rotate-12 text-toon-dark">
+                <i className="fas fa-crosshairs text-2xl"></i>
+              </div>
+              <h4 className="text-3xl font-heading mb-4">{strengths[0].title}</h4>
+              <div className="flex flex-wrap gap-2">
+                {strengths[0].items.map((item) => (
+                  <span key={item} className="bg-white px-3 py-1.5 border-2 border-toon-dark rounded-xl text-sm font-extrabold text-toon-dark shadow-comic-hover">
+                    {item}
+                  </span>
+                ))}
+              </div>
+            </motion.div>
+
+            {/* Power 2: Tools */}
+            <motion.div
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6, delay: 0.1 }}
+              className="bg-toon-blue p-8 rounded-3xl border-comic card-comic relative shadow-comic transform -rotate-1 text-toon-dark"
+            >
+              <div className="absolute -top-6 -right-6 w-16 h-16 bg-white border-comic rounded-full flex items-center justify-center shadow-comic transform -rotate-12">
+                <i className="fas fa-tools text-2xl"></i>
+              </div>
+              <h4 className="text-3xl font-heading mb-4">{strengths[1].title}</h4>
+              <div className="flex flex-wrap gap-2">
+                {strengths[1].items.map((item) => (
+                  <span key={item} className="bg-white px-3 py-1.5 border-2 border-toon-dark rounded-xl text-sm font-extrabold text-toon-dark shadow-comic-hover">
+                    {item}
+                  </span>
+                ))}
+              </div>
+            </motion.div>
+
+            {/* Power 3: Creative Setup */}
+            <motion.div
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6, delay: 0.2 }}
+              className="bg-toon-green p-8 rounded-3xl border-comic card-comic relative shadow-comic transform rotate-2 text-toon-dark"
+            >
+              <div className="absolute -top-6 -right-6 w-16 h-16 bg-white border-comic rounded-full flex items-center justify-center shadow-comic transform rotate-6">
+                <i className="fas fa-magic text-2xl"></i>
+              </div>
+              <h4 className="text-3xl font-heading mb-4">{strengths[2].title}</h4>
+              <div className="flex flex-wrap gap-2">
+                {strengths[2].items.map((item) => (
+                  <span key={item} className="bg-white px-3 py-1.5 border-2 border-toon-dark rounded-xl text-sm font-extrabold text-toon-dark shadow-comic-hover">
+                    {item}
+                  </span>
+                ))}
+              </div>
+            </motion.div>
+          </div>
+        </section>
+
+        {/* Experience Timeline Section */}
+        <section id="experience" className="py-24 px-6 max-w-7xl mx-auto">
+          {/* Custom Header Layout */}
+          <div className="text-center mb-20">
+            <div className="inline-block bg-white dark:bg-toon-dark border-comic px-6 py-2 rounded-xl transform rotate-1 shadow-comic mb-6">
+              <h2 className="text-xl font-extrabold text-toon-dark dark:text-toon-yellow uppercase tracking-widest">Career Timeline</h2>
+            </div>
+            <h3 className="text-5xl md:text-7xl text-toon-dark dark:text-white font-heading">
+              Where I've <span className="text-toon-purple inline-block animate-bounce-slow">Worked</span>
+            </h3>
+          </div>
+
+          <div className="relative space-y-12 before:absolute before:inset-0 before:ml-6 before:-translate-x-px md:before:mx-auto md:before:translate-x-0 before:h-full before:w-1 before:bg-toon-dark dark:before:bg-white">
             {experience.map((item, index) => (
               <TimelineItem key={`${item.company}-${item.role}`} item={item} index={index} active={activeExperience === index} onClick={() => setActiveExperience(index)} />
             ))}
           </div>
         </section>
 
-        <section id="projects" className="py-18 sm:py-24 px-4 sm:px-8 max-w-[1400px] mx-auto">
-          <SectionHeading eyebrow="Portfolio" title="Creative Projects" />
-          <div className="space-y-10">
-            {projects.map((project, index) => (
-              <ProjectCard
-                key={project.title}
-                project={project}
-                reverse={index % 2 === 1}
-                onOpen={() => setProjectModal(true)}
-              />
-            ))}
+        {/* Wins / Projects Section */}
+        <section id="projects" className="py-24 bg-toon-purple/10 border-y-4 border-toon-dark dark:border-white relative my-16 shadow-[inset_0_4px_0_rgba(0,0,0,0.05)]">
+          <div className="max-w-7xl mx-auto px-6">
+            {/* Custom Header Layout */}
+            <div className="mb-16">
+              <h2 className="text-xl font-extrabold text-toon-purple uppercase tracking-widest mb-2 border-b-4 border-toon-purple inline-block pb-1">
+                The Proof
+              </h2>
+              <h3 className="text-5xl md:text-7xl font-heading text-toon-dark dark:text-white mt-4">
+                Big <span className="bg-white border-comic px-4 shadow-comic transform rotate-2 inline-block text-toon-dark">Wins</span>
+              </h3>
+            </div>
+
+            <div className="space-y-16">
+              {projects.map((project, index) => (
+                <ProjectCard
+                  key={project.title}
+                  project={project}
+                  reverse={index % 2 === 1}
+                  onOpen={() => setProjectModal(true)}
+                />
+              ))}
+            </div>
           </div>
         </section>
 
-        <section className="py-10 bg-black dark:bg-slate-950 overflow-hidden border-y border-white/5 dark:border-white/10">
-          <div className="flex animate-marquee whitespace-nowrap">
-            {Array.from({ length: 8 }).map((_, index) => (
-              <div key={index} className="flex items-center gap-10 px-10 text-white/70 dark:text-white/80 font-display uppercase tracking-widest text-xl">
-                <span>Shopify Conversions</span>
-                <Star className="w-3 h-3 text-cobalt dark:text-indigo-400 fill-cobalt dark:fill-indigo-400" />
-                <span>UGC Video Planning</span>
-                <Star className="w-3 h-3 text-cobalt dark:text-indigo-400 fill-cobalt dark:fill-indigo-400" />
-                <span>Sales Lead Generation</span>
-              </div>
-            ))}
+        {/* Before / After Slider Section */}
+        <section className="py-24 px-6 max-w-7xl mx-auto">
+          {/* Custom Header Layout */}
+          <div className="text-center mb-20">
+            <div className="inline-block bg-white dark:bg-toon-dark border-comic px-6 py-2 rounded-xl transform -rotate-2 shadow-comic mb-6">
+              <h2 className="text-xl font-extrabold text-toon-dark dark:text-toon-yellow uppercase tracking-widest">Before / After</h2>
+            </div>
+            <h3 className="text-4xl sm:text-5xl md:text-7xl text-toon-dark dark:text-white font-heading">
+              Campaign Creative <span className="text-toon-orange inline-block animate-wobble">Polish</span>
+            </h3>
           </div>
-        </section>
 
-        <section className="py-18 sm:py-24 px-4 sm:px-8 max-w-[1400px] mx-auto">
-          <SectionHeading eyebrow="Gallery" title="Instagram Grid" />
-          <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
-            {galleryData.map((image, idx) => (
-              <motion.button
-                key={image.src}
-                initial={{ opacity: 0, scale: 0.92 }}
-                whileInView={{ opacity: 1, scale: 1 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: idx * 0.05 }}
-                onClick={() => setLightbox(image)}
-                className="group relative aspect-square overflow-hidden border border-black/5 dark:border-white/10 shadow-2xl bg-white dark:bg-slate-900 rounded-[1.75rem]"
-              >
-                <img src={image.src} alt={image.alt} className="w-full h-full object-cover grayscale group-hover:grayscale-0 group-hover:scale-105 transition-all duration-700" />
-                <div className="absolute inset-0 bg-black/35 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
-                  <Eye className="w-6 h-6 text-white" />
-                </div>
-              </motion.button>
-            ))}
-          </div>
-        </section>
-
-        <section className="py-18 sm:py-24 px-4 sm:px-8 max-w-[1400px] mx-auto">
-          <SectionHeading eyebrow="Motion" title="Before / After" />
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             <motion.div
               initial={{ opacity: 0, x: -30 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.7 }}
+              className="bg-white dark:bg-toon-dark border-comic p-6 sm:p-8 rounded-3xl shadow-comic transform rotate-1"
             >
-              <h3 className="font-display text-4xl md:text-5xl font-black mb-6 tracking-tight text-slate-900 dark:text-white">Campaign Curation Precision.</h3>
-              <p className="text-slate-600 dark:text-slate-350 leading-relaxed mb-6">High-contrast imagery, careful cropping, and controlled color use create a scroll-stopping luxury feel.</p>
+              <h3 className="font-heading text-3xl md:text-4xl mb-6 text-toon-dark dark:text-white">Visual Refinements</h3>
+              <p className="text-toon-dark dark:text-slate-200 font-bold text-lg mb-6 leading-relaxed">
+                Careful visual curation, color balancing, and thumb-stopping edits make D2C creatives perform at their absolute peak.
+              </p>
               <div className="space-y-4">
-                {['Data-Led Styling', 'Conversion Aesthetics', 'Color Palette Discipline'].map((item, idx) => (
+                {['Data-Led Styling 🎨', 'Conversion Aesthetics 📈', 'Brand Discipline 💎'].map((item) => (
                   <div key={item} className="flex items-center gap-3">
-                    <div className="w-6 h-6 rounded-full bg-cobalt/10 dark:bg-indigo-400/10 flex items-center justify-center text-cobalt dark:text-indigo-400">
-                      <Sparkles className="w-3 h-3 fill-current" />
+                    <div className="w-8 h-8 rounded-full bg-toon-yellow border-2 border-toon-dark dark:border-white flex items-center justify-center text-toon-dark">
+                      <Sparkles className="w-4 h-4 fill-current text-toon-dark" />
                     </div>
-                    <span className="text-xs font-black uppercase tracking-widest text-slate-700 dark:text-slate-300">{item}</span>
+                    <span className="text-base font-extrabold text-toon-dark dark:text-white">{item}</span>
                   </div>
                 ))}
               </div>
@@ -435,7 +509,7 @@ export default function App() {
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.7 }}
-              className="relative aspect-video overflow-hidden shadow-2xl border border-black/5 dark:border-white/10 cursor-ew-resize select-none group rounded-[1.75rem]"
+              className="relative aspect-video overflow-hidden border-comic shadow-comic cursor-ew-resize select-none group rounded-3xl"
               onMouseMove={(e) => {
                 const rect = e.currentTarget.getBoundingClientRect();
                 setBeforeAfter(Math.min(100, Math.max(0, ((e.clientX - rect.left) / rect.width) * 100)));
@@ -451,98 +525,183 @@ export default function App() {
               <div className="absolute inset-0 overflow-hidden" style={{ width: `${beforeAfter}%` }}>
                 <img src={projects[1].image} alt="Before" className="absolute inset-0 w-full h-full object-cover grayscale" />
               </div>
-              <div className="absolute inset-y-0 w-1 bg-white" style={{ left: `${beforeAfter}%` }}>
-                <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white dark:bg-slate-900 border border-black/10 dark:border-white/20 shadow-2xl flex items-center justify-center group-hover:scale-110 transition-all duration-300">
-                  <ChevronLeft className="w-3.5 h-3.5 text-cobalt dark:text-indigo-400 absolute left-1" />
-                  <ChevronRight className="w-3.5 h-3.5 text-cobalt dark:text-indigo-400 absolute right-1" />
+              <div className="absolute inset-y-0 w-1.5 bg-toon-dark dark:bg-white" style={{ left: `${beforeAfter}%` }}>
+                <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-toon-yellow border-comic flex items-center justify-center shadow-comic group-hover:scale-110 transition-all duration-300 cursor-pointer text-toon-dark">
+                  <ChevronLeft className="w-5 h-5 absolute left-1 stroke-[3]" />
+                  <ChevronRight className="w-5 h-5 absolute right-1 stroke-[3]" />
                 </div>
               </div>
             </motion.div>
           </div>
         </section>
 
-        <section id="contact" className="py-20 sm:py-32 px-4 sm:px-8 max-w-[1400px] mx-auto">
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.7 }}
-            className="max-w-3xl rounded-[2rem] border border-black/5 dark:border-white/10 bg-white/70 dark:bg-slate-900/50 backdrop-blur-xl shadow-2xl p-8 sm:p-10 md:p-12 text-slate-900 dark:text-white"
-          >
-            <div className="w-20 h-20 bg-black dark:bg-slate-900 border border-white/5 flex items-center justify-center shadow-2xl shadow-cobalt/20 dark:shadow-indigo-500/10 mb-8 rounded-2xl">
-              <Mail className="w-10 h-10 text-cobalt dark:text-indigo-400" />
+        {/* Gallery / Instagram Section */}
+        <section className="py-24 px-6 max-w-7xl mx-auto">
+          {/* Custom Header Layout */}
+          <div className="text-center mb-20">
+            <div className="inline-block bg-white dark:bg-toon-dark border-comic px-6 py-2 rounded-xl transform rotate-2 shadow-comic mb-6">
+              <h2 className="text-xl font-extrabold text-toon-dark dark:text-toon-yellow uppercase tracking-widest">Gallery</h2>
             </div>
+            <h3 className="text-5xl md:text-7xl text-toon-dark dark:text-white font-heading">
+              Visual <span className="text-toon-pink inline-block animate-bounce-slow">Curation</span> Grid
+            </h3>
+          </div>
+
+          <div className="grid grid-cols-2 md:grid-cols-3 gap-6">
+            {galleryData.map((image, idx) => {
+              const rotations = ['rotate-1', '-rotate-2', 'rotate-2', '-rotate-1', 'rotate-3'];
+              const rot = rotations[idx % rotations.length];
+              return (
+                <motion.button
+                  key={image.src}
+                  initial={{ opacity: 0, scale: 0.92 }}
+                  whileInView={{ opacity: 1, scale: 1 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.5, delay: idx * 0.05 }}
+                  onClick={() => setLightbox(image)}
+                  className={`group relative aspect-square overflow-hidden border-comic bg-white dark:bg-toon-dark shadow-comic card-comic rounded-3xl transform ${rot}`}
+                >
+                  <img src={image.src} alt={image.alt} className="w-full h-full object-cover grayscale-[30%] group-hover:grayscale-0 group-hover:scale-105 transition-all duration-700" />
+                  <div className="absolute inset-0 bg-toon-dark/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                    <span className="bg-toon-yellow border-comic rounded-full p-4 text-toon-dark shadow-comic transform scale-75 group-hover:scale-100 transition-transform">
+                      <Eye className="w-8 h-8 stroke-[3]" />
+                    </span>
+                  </div>
+                </motion.button>
+              );
+            })}
+          </div>
+        </section>
+
+        {/* Contact Section */}
+        <section id="contact" className="py-24 px-6 relative overflow-hidden bg-toon-orange border-y-4 border-toon-dark dark:border-white my-10 rounded-[2.5rem] shadow-comic">
+          {/* Floating background elements */}
+          <i className="fas fa-envelope text-6xl text-white/30 absolute top-20 left-20 float-1 transform -rotate-12 pointer-events-none"></i>
+          <i className="fas fa-paper-plane text-7xl text-white/30 absolute bottom-20 right-20 float-2 transform rotate-12 pointer-events-none"></i>
+
+          <div className="max-w-4xl mx-auto relative z-10 text-center">
+            <h2 className="text-5xl md:text-7xl font-heading text-white mb-6 drop-shadow-[4px_4px_0px_#1A1A1A]">
+              Let's Make <br /> <span className="text-toon-yellow">Waves!</span> 🌊
+            </h2>
+            <p className="text-xl md:text-2xl text-toon-dark font-extrabold mb-10 max-w-2xl mx-auto bg-white/70 dark:bg-toon-dark/70 p-4 rounded-2xl border-comic text-toon-dark dark:text-white">
+              Ready to collaborate? Fill this out and I'll send you a custom brand battle plan! Or email me directly.
+            </p>
             
-            <p className="uppercase tracking-widest text-sm font-black text-cobalt dark:text-indigo-400 mb-4">What's Next?</p>
-            
-            <h2 className="text-4xl sm:text-5xl md:text-7xl font-display font-black text-slate-900 dark:text-white mb-6 tracking-tight">Let's Connect.</h2>
-            
-            <p className="text-slate-650 dark:text-slate-350 text-base sm:text-lg leading-relaxed mb-8 max-w-xl">I’m open to marketing roles, freelance projects, and brand collaborations where strategy and creative execution need to work together.</p>
-            
-            <div className="space-y-4">
-              <div>
-                <p className="text-[9px] font-black uppercase tracking-widest text-black/30 dark:text-white/30 mb-1">Email Inbox</p>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-start text-left max-w-3xl mx-auto">
+              {/* Inbox Card */}
+              <div className="bg-white dark:bg-toon-dark p-6 rounded-3xl border-comic shadow-comic transform rotate-1">
+                <div className="w-16 h-16 bg-toon-yellow border-comic rounded-2xl flex items-center justify-center mb-6 shadow-comic">
+                  <Mail className="w-8 h-8 text-toon-dark" />
+                </div>
+                <h3 className="text-2xl font-heading text-toon-dark dark:text-white mb-2">Direct Channel</h3>
+                <p className="text-toon-dark dark:text-slate-355 font-bold mb-6">Drop a direct message to coordinate campaigns, consult on UGC content, or chat brand growth.</p>
                 <a
                   href="mailto:natashapandey2611@gmail.com"
-                  className="inline-flex items-center justify-center w-14 h-14 bg-white dark:bg-slate-900 text-cobalt dark:text-indigo-400 border border-black/5 dark:border-white/5 shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all rounded-full"
-                  aria-label="Email Natasha Pandey"
-                  title="Email Natasha Pandey"
+                  className="inline-flex items-center gap-2 bg-toon-pink text-white px-5 py-3 rounded-2xl border-comic shadow-comic btn-comic font-heading text-lg"
                 >
-                  <Mail className="w-7 h-7" />
+                  EMAIL ME <Mail className="w-5 h-5" />
                 </a>
+                
+                <div className="mt-8 pt-6 border-t-2 border-dashed border-toon-dark dark:border-white">
+                  <a
+                    href="https://www.linkedin.com/in/natasha-pandey"
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-2 text-toon-dark dark:text-white font-heading text-lg hover:text-toon-pink dark:hover:text-toon-yellow transition-colors"
+                  >
+                    <Linkedin className="w-5 h-5 text-toon-blue" /> LINKEDIN PROFILE
+                  </a>
+                </div>
               </div>
-              
-              <div className="flex gap-6 pt-2">
-                <a href="https://www.linkedin.com/in/natasha-pandey" target="_blank" rel="noreferrer" className="text-xs font-black uppercase tracking-widest text-black/45 hover:text-cobalt dark:text-white/45 dark:hover:text-indigo-400 transition-colors inline-flex items-center gap-2">
-                  <Linkedin className="w-4 h-4" /> LinkedIn
-                </a>
-              </div>
+
+              {/* Bat Signal Form */}
+              <form 
+                onSubmit={(e) => {
+                  e.preventDefault();
+                  window.location.href = `mailto:natashapandey2611@gmail.com?subject=Portfolio Inquiry&body=Hi Natasha, my name is ${e.target.elements.name.value}. Let's collaborate.`;
+                }}
+                className="bg-white dark:bg-toon-dark p-8 rounded-3xl border-comic shadow-comic-lg text-left transform rotate-1 hover:rotate-0 transition-transform"
+              >
+                <div className="mb-6">
+                  <label className="block text-xl font-heading text-toon-dark dark:text-white mb-2">Your Name</label>
+                  <input required name="name" type="text" placeholder="Clark Kent" className="w-full bg-toon-light dark:bg-slate-900 border-comic rounded-xl px-4 py-3 text-toon-dark dark:text-white font-bold text-lg focus:outline-none focus:bg-white focus:dark:bg-slate-800 transition-colors shadow-[inset_2px_2px_0px_rgba(0,0,0,0.1)]" />
+                </div>
+                <div className="mb-6">
+                  <label className="block text-xl font-heading text-toon-dark dark:text-white mb-2">Secret Base Email</label>
+                  <input required name="email" type="email" placeholder="clark@dailyplanet.com" className="w-full bg-toon-light dark:bg-slate-900 border-comic rounded-xl px-4 py-3 text-toon-dark dark:text-white font-bold text-lg focus:outline-none focus:bg-white focus:dark:bg-slate-800 transition-colors shadow-[inset_2px_2px_0px_rgba(0,0,0,0.1)]" />
+                </div>
+                <div className="mb-8">
+                  <label className="block text-xl font-heading text-toon-dark dark:text-white mb-2">Project Budget</label>
+                  <div className="relative">
+                    <select className="w-full bg-toon-light dark:bg-slate-900 border-comic rounded-xl px-4 py-3 text-toon-dark dark:text-white font-bold text-lg focus:outline-none cursor-pointer appearance-none">
+                      <option>Consulting/Growth Strategy</option>
+                      <option>UGC & Video Curation</option>
+                      <option>Social Content System Launch</option>
+                      <option>Full Campaign Execution</option>
+                    </select>
+                    <i className="fas fa-chevron-down absolute right-4 top-1/2 transform -translate-y-1/2 text-toon-dark dark:text-white pointer-events-none"></i>
+                  </div>
+                </div>
+                <button type="submit" className="w-full bg-toon-pink text-white font-heading text-2xl py-4 rounded-xl border-comic shadow-comic btn-comic flex items-center justify-center group">
+                  SEND BAT-SIGNAL! <i className="fas fa-rocket ml-3 transform group-hover:-translate-y-2 group-hover:translate-x-2 transition-transform"></i>
+                </button>
+              </form>
             </div>
-          </motion.div>
+          </div>
         </section>
+
       </main>
 
-      <footer className="py-8 px-4 text-center bg-white/50 dark:bg-slate-950/50 backdrop-blur-md border-t border-slate-200/50 dark:border-white/5">
-        <div className="flex justify-center gap-6 mb-6 md:hidden">
-          <a href="mailto:natashapandey2611@gmail.com" className="text-slate-500 dark:text-slate-400 hover:text-cobalt dark:hover:text-indigo-400 bg-white dark:bg-slate-900 p-3 border border-black/5 dark:border-white/5 rounded-full shadow-sm">
-            <Mail className="w-5 h-5" />
-          </a>
-          <a href="https://www.linkedin.com/in/natasha-pandey" target="_blank" rel="noreferrer" className="text-slate-500 dark:text-slate-400 hover:text-cobalt dark:hover:text-indigo-400 bg-white dark:bg-slate-900 p-3 border border-black/5 dark:border-white/5 rounded-full shadow-sm">
-            <Linkedin className="w-5 h-5" />
-          </a>
+      {/* Footer */}
+      <footer className="bg-toon-dark dark:bg-black border-t-4 border-toon-dark dark:border-white py-12 text-center relative z-20">
+        <div className="max-w-[1400px] mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-4">
+          <p className="text-white font-bold text-lg">
+            © 2026 Natasha Pandey. Built with <i className="fas fa-heart text-toon-pink animate-pulse"></i> and lots of caffeine.
+          </p>
+          <div className="flex space-x-6">
+            <a href="mailto:natashapandey2611@gmail.com" className="w-12 h-12 bg-white rounded-full border-comic flex items-center justify-center text-toon-dark text-2xl hover:-translate-y-2 transition-transform shadow-comic">
+              <i className="fas fa-envelope text-toon-pink"></i>
+            </a>
+            <a href="https://www.linkedin.com/in/natasha-pandey" target="_blank" rel="noreferrer" className="w-12 h-12 bg-white rounded-full border-comic flex items-center justify-center text-toon-dark text-2xl hover:-translate-y-2 transition-transform shadow-comic">
+              <i className="fab fa-linkedin-in text-toon-blue"></i>
+            </a>
+          </div>
         </div>
-        <p className="text-slate-500 dark:text-slate-400 font-medium text-sm flex items-center justify-center gap-1">
-          Designed & Built with <span className="text-cobalt dark:text-indigo-450">♥</span> by Natasha Pandey
-        </p>
       </footer>
 
+      {/* Modals & Popups */}
       <Modal open={projectModal} title="Campaign Presentation" onClose={() => setProjectModal(false)} maxWidth="max-w-3xl">
-        <div className="flex items-start justify-between gap-4 mb-8 border-b border-black/5 dark:border-white/5 pb-4">
+        <div className="flex items-start justify-between gap-4 mb-8 border-b-2 border-dashed border-toon-dark dark:border-white pb-4">
           <div>
-            <p className="text-[10px] uppercase tracking-[0.35em] font-black text-cobalt dark:text-indigo-400 mb-2">Nykaa Pitch Deck</p>
-            <h3 className="font-display text-3xl md:text-4xl font-black text-slate-900 dark:text-white">{projectSlides[projectSlide].title}</h3>
+            <p className="text-xs uppercase tracking-widest font-heading text-toon-pink dark:text-toon-yellow mb-2">Nykaa Pitch Deck</p>
+            <h3 className="font-heading text-2xl md:text-3xl text-toon-dark dark:text-white">{projectSlides[projectSlide].title}</h3>
           </div>
-          <div className="text-right text-xs font-black uppercase tracking-[0.3em] text-slate-400 dark:text-slate-500">Slide {projectSlide + 1} of {projectSlides.length}</div>
+          <div className="flex flex-col items-end gap-1">
+            <div className="text-right text-sm font-extrabold text-slate-400 dark:text-slate-500 whitespace-nowrap">Slide {projectSlide + 1} of {projectSlides.length}</div>
+            <a href="/assets/docs/nykaa-pitch-deck.pptx" download className="text-xs font-heading text-toon-pink dark:text-toon-yellow hover:underline flex items-center gap-1 mt-1">
+              <Download className="w-3.5 h-3.5" /> Download PPTX
+            </a>
+          </div>
         </div>
         
-        <p className="text-slate-600 dark:text-slate-350 leading-relaxed text-base md:text-lg mb-6">{projectSlides[projectSlide].body}</p>
+        <p className="text-toon-dark dark:text-slate-200 font-bold text-lg mb-6 leading-relaxed">{projectSlides[projectSlide].body}</p>
         
-        <div className="p-4 bg-cobalt/5 dark:bg-indigo-500/5 border-l-4 border-cobalt dark:border-indigo-400">
-          <p className="text-xs font-black uppercase tracking-[0.25em] text-cobalt dark:text-indigo-400">Metric Accent: {projectSlides[projectSlide].metric}</p>
+        <div className="p-4 bg-toon-yellow/20 dark:bg-toon-purple/20 border-l-4 border-toon-yellow dark:border-toon-purple rounded-r-xl">
+          <p className="text-sm font-extrabold text-toon-dark dark:text-white">Metric Accent: {projectSlides[projectSlide].metric}</p>
         </div>
         
-        <div className="mt-8 pt-6 border-t border-black/5 dark:border-white/5 flex items-center justify-between">
+        <div className="mt-8 pt-6 border-t-2 border-dashed border-toon-dark dark:border-white flex items-center justify-between">
           <div className="flex gap-2">
             {projectSlides.map((_, idx) => (
-              <button key={idx} onClick={() => setProjectSlide(idx)} className={`h-2.5 rounded-full transition-all ${projectSlide === idx ? 'w-8 bg-cobalt dark:bg-indigo-400' : 'w-2.5 bg-black/10 dark:bg-white/10'}`} />
+              <button key={idx} onClick={() => setProjectSlide(idx)} className={`h-3 rounded-full border border-toon-dark dark:border-white transition-all ${projectSlide === idx ? 'w-8 bg-toon-pink' : 'w-3 bg-white dark:bg-slate-700'}`} />
             ))}
           </div>
           <div className="flex gap-3">
-            <button disabled={projectSlide === 0} onClick={() => setProjectSlide((prev) => prev - 1)} className="p-3 border border-black/10 dark:border-white/10 disabled:opacity-30 text-slate-700 dark:text-slate-350">
-              <ChevronLeft className="w-4 h-4" />
+            <button disabled={projectSlide === 0} onClick={() => setProjectSlide((prev) => prev - 1)} className="p-2 border-2 border-toon-dark dark:border-white rounded-xl bg-white dark:bg-slate-800 disabled:opacity-30 text-toon-dark dark:text-white shadow-comic-hover">
+              <ChevronLeft className="w-5 h-5 stroke-[3]" />
             </button>
-            <button disabled={projectSlide === projectSlides.length - 1} onClick={() => setProjectSlide((prev) => prev + 1)} className="p-3 border border-black/10 dark:border-white/10 disabled:opacity-30 text-slate-700 dark:text-slate-350">
-              <ChevronRight className="w-4 h-4" />
+            <button disabled={projectSlide === projectSlides.length - 1} onClick={() => setProjectSlide((prev) => prev + 1)} className="p-2 border-2 border-toon-dark dark:border-white rounded-xl bg-white dark:bg-slate-800 disabled:opacity-30 text-toon-dark dark:text-white shadow-comic-hover">
+              <ChevronRight className="w-5 h-5 stroke-[3]" />
             </button>
           </div>
         </div>
@@ -550,15 +709,16 @@ export default function App() {
 
       <Modal open={Boolean(lightbox)} title={lightbox?.alt || ''} onClose={() => setLightbox(null)} maxWidth="max-w-4xl">
         {lightbox ? (
-          <div className="flex items-center justify-center bg-slate-950 p-2">
-            <img src={lightbox.src} alt={lightbox.alt} className="w-full max-h-[75vh] object-contain" />
+          <div className="flex items-center justify-center bg-slate-950 p-2 border-comic rounded-2xl overflow-hidden">
+            <img src={lightbox.src} alt={lightbox.alt} className="w-full max-h-[75vh] object-contain rounded-xl" />
           </div>
         ) : null}
       </Modal>
 
       <Modal open={resumeOpen} title="Resume" onClose={() => setResumeOpen(false)} maxWidth="max-w-5xl">
-        <iframe src={resumePreviewUrl} className="w-full h-[70vh] border-0 bg-paper dark:bg-slate-950" title="Resume preview" />
+        <iframe src={resumePreviewUrl} className="w-full h-[70vh] border-comic rounded-2xl bg-paper dark:bg-slate-950" title="Resume preview" />
       </Modal>
+
     </div>
   );
 }
