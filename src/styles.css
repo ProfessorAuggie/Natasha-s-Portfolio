@@ -27,6 +27,7 @@ body {
   background-image: radial-gradient(#1A1A1A 2px, transparent 2px);
   background-size: 40px 40px;
   background-position: 0 0;
+  transition: background-color 0.5s ease, color 0.5s ease;
 }
 
 .dark body {

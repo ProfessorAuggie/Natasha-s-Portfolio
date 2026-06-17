@@ -110,7 +110,7 @@ export default function App() {
   ];
 
   return (
-    <div className="min-h-screen bg-toon-light dark:bg-toon-dark text-toon-dark dark:text-white font-body relative overflow-x-hidden transition-colors duration-500">
+    <div className="min-h-screen text-toon-dark dark:text-white font-body relative overflow-x-hidden transition-colors duration-500">
       
       {/* Animated Background Decor from Template */}
       <div className="absolute top-32 left-10 text-5xl text-toon-pink float-1 animate-spin-slow pointer-events-none select-none">
