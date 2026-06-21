@@ -55,7 +55,14 @@ export const experience = [
     company: 'Freelance',
     duration: 'Present',
     color: 'cobalt',
-    body: 'Project - Orvana (US Startup): Managing the Shopify storefront and executing Instagram strategy through visuals, scheduling, and caption systems.',
+    body: 'Working independently on client projects, managing digital storefronts and social media strategies for growing brands.',
+    projects: [
+      {
+        name: 'Orvana (US Startup)',
+        detail: 'Managing the Shopify storefront and executing Instagram strategy through visuals, scheduling, and caption systems.',
+        link: 'https://orvanacollection.com/',
+      },
+    ],
   },
   {
     year: '2025',

@@ -1,6 +1,6 @@
 import React from 'react';
-import { Briefcase } from 'lucide-react';
-import { motion } from 'framer-motion';
+import { Briefcase, ChevronDown, ExternalLink } from 'lucide-react';
+import { motion, AnimatePresence } from 'framer-motion';
 
 const colorMap = {
   cobalt: 'bg-toon-blue text-white border-toon-dark',
@@ -13,8 +13,8 @@ const colorMap = {
 };
 
 export default function TimelineItem({ item, index, active, onClick }) {
-  // Stagger rotation of cards to look hand-drawn and playful
   const rotateClass = index % 2 === 0 ? 'transform rotate-1' : 'transform -rotate-1';
+  const hasProjects = item.projects && item.projects.length > 0;
 
   return (
     <motion.div
@@ -47,8 +47,51 @@ export default function TimelineItem({ item, index, active, onClick }) {
           </div>
         </div>
         <p className="text-toon-dark dark:text-slate-200 font-bold text-base leading-relaxed">{item.body}</p>
+
+        {/* Expandable Projects section — only shown when card is active */}
+        {hasProjects && (
+          <div className="mt-3 flex items-center gap-1.5 text-toon-blue dark:text-toon-blue text-xs font-black uppercase tracking-wider select-none">
+            <ChevronDown className={`w-4 h-4 transition-transform duration-300 ${active ? 'rotate-180' : ''}`} />
+            {active ? 'Hide Projects' : 'View Projects'}
+          </div>
+        )}
+
+        <AnimatePresence>
+          {active && hasProjects && (
+            <motion.div
+              key="projects"
+              initial={{ opacity: 0, height: 0, marginTop: 0 }}
+              animate={{ opacity: 1, height: 'auto', marginTop: 16 }}
+              exit={{ opacity: 0, height: 0, marginTop: 0 }}
+              transition={{ duration: 0.4, ease: [0.215, 0.61, 0.355, 1] }}
+              className="overflow-hidden"
+            >
+              <div className="border-t-2 border-dashed border-toon-dark dark:border-white pt-4 space-y-3">
+                <p className="text-xs uppercase tracking-widest font-black text-toon-dark dark:text-toon-yellow mb-2">📁 Client Projects</p>
+                {item.projects.map((proj) => (
+                  <div key={proj.name} className="bg-toon-blue/10 dark:bg-toon-blue/20 border-2 border-toon-blue rounded-2xl p-4">
+                    <div className="flex items-center justify-between gap-2 mb-1">
+                      <span className="font-heading text-base text-toon-dark dark:text-white">{proj.name}</span>
+                      {proj.link && (
+                        <a
+                          href={proj.link}
+                          target="_blank"
+                          rel="noreferrer"
+                          onClick={(e) => e.stopPropagation()}
+                          className="flex items-center gap-1 text-xs font-black text-toon-blue hover:text-toon-pink dark:hover:text-toon-yellow transition-colors whitespace-nowrap"
+                        >
+                          Visit <ExternalLink className="w-3.5 h-3.5" />
+                        </a>
+                      )}
+                    </div>
+                    <p className="text-toon-dark dark:text-slate-300 font-bold text-sm leading-relaxed">{proj.detail}</p>
+                  </div>
+                ))}
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
       </div>
     </motion.div>
   );
 }
-
