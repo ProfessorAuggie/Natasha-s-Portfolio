@@ -52,10 +52,10 @@ export const experience = [
     year: '2026',
     timeline: 'Feb 2026 - Present',
     role: 'Freelance Marketer',
-    company: 'Orvana (US Startup)',
+    company: 'Freelance',
     duration: 'Present',
     color: 'cobalt',
-    body: 'Managing the Shopify storefront for a US e-commerce brand and executing Instagram strategy through visuals, scheduling, and caption systems.',
+    body: 'Project - Orvana (US Startup): Managing the Shopify storefront and executing Instagram strategy through visuals, scheduling, and caption systems.',
   },
   {
     year: '2025',
