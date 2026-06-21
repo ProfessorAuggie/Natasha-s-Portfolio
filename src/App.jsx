@@ -3,7 +3,6 @@ import {
   ChevronLeft,
   ChevronRight,
   Download,
-  Eye,
   Linkedin,
   Mail,
   Menu,
@@ -15,7 +14,7 @@ import SectionHeading from './components/SectionHeading';
 import TimelineItem from './components/TimelineItem';
 import ProjectCard from './components/ProjectCard';
 import Modal from './components/Modal';
-import { profileImage, experience, gallery, projects, rotatingTaglines, strengths } from './data';
+import { profileImage, experience, projects, rotatingTaglines, strengths } from './data';
 
 const projectSlides = [
   {
@@ -156,13 +155,7 @@ export default function App() {
     { label: 'Contact', href: '#contact', hoverColor: 'hover:text-toon-orange' },
   ];
 
-  const galleryData = [
-    { src: gallery[1], alt: 'Campaign moodboard' },
-    { src: gallery[2], alt: 'Creative styling' },
-    { src: gallery[3], alt: 'Luxury campaign frame' },
-    { src: gallery[4], alt: 'Shopify detail shot' },
-    { src: gallery[5], alt: 'Curation board' },
-  ];
+
 
   return (
     <div className="min-h-screen text-toon-dark dark:text-white font-body relative overflow-x-hidden transition-colors duration-500">
@@ -618,43 +611,7 @@ export default function App() {
           </div>
         </section>
 
-        {/* Gallery / Instagram Section */}
-        <section className="py-24 px-6 max-w-7xl mx-auto">
-          {/* Custom Header Layout */}
-          <div className="text-center mb-20">
-            <div className="inline-block bg-white dark:bg-toon-dark border-comic px-6 py-2 rounded-xl transform rotate-2 shadow-comic mb-6">
-              <h2 className="text-xl font-extrabold text-toon-dark dark:text-toon-yellow uppercase tracking-widest">Gallery</h2>
-            </div>
-            <h3 className="text-3xl sm:text-4xl md:text-6xl lg:text-7xl text-toon-dark dark:text-white font-heading">
-              Visual <span className="text-toon-pink inline-block animate-bounce-slow">Curation</span> Grid
-            </h3>
-          </div>
 
-          <div className="grid grid-cols-2 md:grid-cols-3 gap-6">
-            {galleryData.map((image, idx) => {
-              const rotations = ['rotate-1', '-rotate-2', 'rotate-2', '-rotate-1', 'rotate-3'];
-              const rot = rotations[idx % rotations.length];
-              return (
-                <motion.button
-                  key={image.src}
-                  initial={{ opacity: 0, scale: 0.92 }}
-                  whileInView={{ opacity: 1, scale: 1 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.5, delay: idx * 0.05 }}
-                  onClick={() => setLightbox(image)}
-                  className={`group relative aspect-square overflow-hidden border-comic bg-white dark:bg-toon-dark shadow-comic card-comic rounded-3xl transform ${rot}`}
-                >
-                  <img src={image.src} alt={image.alt} className="w-full h-full object-cover grayscale-[30%] group-hover:grayscale-0 group-hover:scale-105 transition-all duration-700" />
-                  <div className="absolute inset-0 bg-toon-dark/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
-                    <span className="bg-toon-yellow border-comic rounded-full p-4 text-toon-dark shadow-comic transform scale-75 group-hover:scale-100 transition-transform">
-                      <Eye className="w-8 h-8 stroke-[3]" />
-                    </span>
-                  </div>
-                </motion.button>
-              );
-            })}
-          </div>
-        </section>
 
         {/* Contact Section */}
         <section id="contact" className="py-24 px-6 relative overflow-hidden bg-toon-orange border-y-4 border-toon-dark dark:border-white my-10 rounded-[2.5rem] shadow-comic">
