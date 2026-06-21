@@ -61,6 +61,8 @@ export const experience = [
         name: 'Orvana (US Startup)',
         detail: 'Managing the Shopify storefront and executing Instagram strategy through visuals, scheduling, and caption systems.',
         link: 'https://orvanacollection.com/',
+        instagram: 'https://www.instagram.com/orvanacollection/',
+        gallery: [orvanaImageOne, orvanaImageTwo, orvanaImageThree, orvanaImageFour, orvanaImageFive],
       },
     ],
   },
