@@ -41,14 +41,16 @@ export const strengths = [
 export const experience = [
    {
     year: '2026',
+    timeline: 'Mar 2026 - Present',
     role: 'Marketing Executive',
     company: 'Ziply AI',
-    duration: 'Present',
+    duration: '4 mos',
     color: 'rose',
     body: 'Building brand presence through content, social media, and data-driven strategies.',
   },
   {
     year: '2026',
+    timeline: 'Feb 2026 - Present',
     role: 'Freelance Marketer',
     company: 'Orvana (US Startup)',
     duration: 'Present',
@@ -57,6 +59,7 @@ export const experience = [
   },
   {
     year: '2025',
+    timeline: 'Mar 2025 - Jun 2025',
     role: 'Management Trainee',
     company: 'InterviewVector',
     duration: '4 mos',
@@ -65,6 +68,7 @@ export const experience = [
   },
   {
     year: '2025',
+    timeline: 'Aug 2023 - Jun 2025',
     role: 'Finance Coordinator',
     company: 'C SQUARE CLUB',
     duration: '1 yr 11 mos',
@@ -73,6 +77,7 @@ export const experience = [
   },
   {
     year: '2024',
+    timeline: 'Jan 2024 - Mar 2025',
     role: 'Event Organizer',
     company: 'Coding Ninjas',
     duration: '1 yr 3 mos',
@@ -81,6 +86,7 @@ export const experience = [
   },
   {
     year: '2024',
+    timeline: 'Jun 2024 - Aug 2024',
     role: 'Finance Intern',
     company: 'National Fertilizers Limited',
     duration: '3 mos',
@@ -89,6 +95,7 @@ export const experience = [
   },
   {
     year: '2022',
+    timeline: 'May 2022 - Jul 2022',
     role: 'Human Resources Intern',
     company: 'National Fertilizers Limited',
     duration: '3 mos',

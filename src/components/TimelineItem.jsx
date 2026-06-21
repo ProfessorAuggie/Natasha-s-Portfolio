@@ -43,7 +43,7 @@ export default function TimelineItem({ item, index, active, onClick }) {
             <span className="text-base font-extrabold text-toon-pink dark:text-toon-yellow">· {item.company}</span>
           </div>
           <div className="bg-white dark:bg-toon-dark px-3 py-1.5 border-2 border-toon-dark dark:border-white rounded-xl text-xs font-black text-toon-dark dark:text-white whitespace-nowrap self-start sm:self-auto shadow-comic-hover">
-            {item.year} <span className="ml-1 text-toon-pink dark:text-toon-yellow">· {item.duration}</span>
+            {item.timeline || item.year} <span className="ml-1 text-toon-pink dark:text-toon-yellow">· {item.duration}</span>
           </div>
         </div>
         <p className="text-toon-dark dark:text-slate-200 font-bold text-base leading-relaxed">{item.body}</p>
