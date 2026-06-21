@@ -187,16 +187,16 @@ export default function App() {
             <span className="sm:hidden">N. PANDEY</span>
           </a>
 
-          <div className="hidden md:flex space-x-8 text-lg font-extrabold items-center">
+          <div className="hidden md:flex space-x-4 lg:space-x-6 xl:space-x-8 text-sm lg:text-base xl:text-lg font-extrabold items-center">
             {sections.map((item) => (
-              <a key={item.label} href={item.href} className={`text-toon-dark dark:text-white ${item.hoverColor} hover:-translate-y-1 transition-transform`}>
+              <a key={item.label} href={item.href} className={`text-toon-dark dark:text-white ${item.hoverColor} hover:-translate-y-1 transition-transform whitespace-nowrap`}>
                 {item.label}
               </a>
             ))}
-            <button onClick={toggleTheme} className="text-toon-dark dark:text-white hover:text-toon-pink dark:hover:text-toon-yellow hover:scale-110 transition-all duration-300 flex items-center justify-center p-2 rounded-full border-comic-2 bg-white dark:bg-toon-dark shadow-comic-hover" aria-label="Toggle theme">
-              <Sparkles className={`w-5 h-5 transition-colors ${theme === 'dark' ? 'text-toon-yellow fill-toon-yellow/20' : 'text-toon-dark'}`} />
+            <button onClick={toggleTheme} className="text-toon-dark dark:text-white hover:text-toon-pink dark:hover:text-toon-yellow hover:scale-110 transition-all duration-300 flex items-center justify-center p-2 rounded-full border-comic-2 bg-white dark:bg-toon-dark shadow-comic-hover shrink-0" aria-label="Toggle theme">
+              <Sparkles className={`w-4 h-4 lg:w-5 lg:h-5 transition-colors ${theme === 'dark' ? 'text-toon-yellow fill-toon-yellow/20' : 'text-toon-dark'}`} />
             </button>
-            <button onClick={() => openResumeModal('superpowers')} className="px-6 py-2 rounded-xl border-comic bg-toon-pink text-white font-heading text-xl shadow-comic btn-comic">
+            <button onClick={() => openResumeModal('superpowers')} className="px-3 py-1.5 md:px-4 md:py-2 lg:px-6 rounded-xl border-comic bg-toon-pink text-white font-heading text-base md:text-lg lg:text-xl shadow-comic btn-comic whitespace-nowrap">
               HIRE ME! <i className="fas fa-bolt ml-1 text-toon-yellow"></i>
             </button>
           </div>
@@ -253,9 +253,9 @@ export default function App() {
                 </div>
               </div>
 
-              <h1 className="text-6xl md:text-8xl font-heading text-toon-dark dark:text-white leading-tight relative">
+              <h1 className="text-4xl sm:text-5xl md:text-7xl lg:text-8xl font-heading text-toon-dark dark:text-white leading-tight relative">
                 I Build Campaigns <br />
-                That Go <span className="inline-block bg-toon-yellow px-4 border-comic transform -rotate-3 hover:rotate-2 transition-transform shadow-comic text-toon-dark mt-2">BOOM! 💥</span>
+                That Go <span className="inline-block bg-toon-yellow px-3 sm:px-4 border-comic transform -rotate-3 hover:rotate-2 transition-transform shadow-comic text-toon-dark mt-2">BOOM! 💥</span>
               </h1>
 
               <p className="text-xl md:text-2xl text-toon-dark dark:text-white font-extrabold max-w-lg leading-relaxed bg-white/80 dark:bg-toon-dark/80 p-4 rounded-2xl border-comic shadow-comic">
@@ -295,37 +295,41 @@ export default function App() {
             </div>
 
             {/* Dynamic Floating Hero Visual (Matches Magnet layout) */}
-            <div ref={heroVisualRef} className="relative w-[500px] h-[600px] hidden lg:flex justify-center items-center mx-auto transition-transform duration-300 ease-out">
-              
-              {/* Central Portrait Panel */}
-              <div className="relative z-20 w-48 h-48 bg-white dark:bg-toon-dark border-comic rounded-3xl shadow-comic-lg flex items-center justify-center overflow-hidden group transform rotate-2 hover:rotate-0 transition-transform duration-500">
-                <img src={profileImage} alt="Natasha Pandey portrait" className="w-full h-full object-cover grayscale-[20%] group-hover:grayscale-0 group-hover:scale-105 transition-all duration-1000" />
-              </div>
+            <div className="hidden lg:flex items-center justify-center w-full overflow-visible">
+              <div className="origin-center scale-[0.8] xl:scale-100 transition-transform duration-300">
+                <div ref={heroVisualRef} className="relative w-[500px] h-[600px] flex justify-center items-center mx-auto transition-transform duration-300 ease-out">
+                  
+                  {/* Central Portrait Panel */}
+                  <div className="relative z-20 w-48 h-48 bg-white dark:bg-toon-dark border-comic rounded-3xl shadow-comic-lg flex items-center justify-center overflow-hidden group transform rotate-2 hover:rotate-0 transition-transform duration-500">
+                    <img src={profileImage} alt="Natasha Pandey portrait" className="w-full h-full object-cover grayscale-[20%] group-hover:grayscale-0 group-hover:scale-105 transition-all duration-1000" />
+                  </div>
 
-              {/* Floating Stats/Icons around Portrait */}
-              <div className="absolute top-20 left-10 bg-white border-comic rounded-xl p-4 shadow-comic float-1 flex flex-col items-center">
-                <i className="fas fa-arrow-trend-up text-3xl text-toon-green mb-2"></i>
-                <span className="font-heading text-2xl text-toon-dark">+300% ROI</span>
-              </div>
+                  {/* Floating Stats/Icons around Portrait */}
+                  <div className="absolute top-20 left-10 bg-white border-comic rounded-xl p-4 shadow-comic float-1 flex flex-col items-center">
+                    <i className="fas fa-arrow-trend-up text-3xl text-toon-green mb-2"></i>
+                    <span className="font-heading text-2xl text-toon-dark">+300% ROI</span>
+                  </div>
 
-              <div className="absolute bottom-32 left-0 bg-toon-yellow border-comic rounded-full w-24 h-24 shadow-comic float-2 flex items-center justify-center text-3xl text-toon-dark">
-                💰
-              </div>
+                  <div className="absolute bottom-32 left-0 bg-toon-yellow border-comic rounded-full w-24 h-24 shadow-comic float-2 flex items-center justify-center text-3xl text-toon-dark">
+                    💰
+                  </div>
 
-              <div className="absolute top-1/4 right-0 bg-white border-comic rounded-xl p-4 shadow-comic float-3 flex flex-col items-center transform rotate-6">
-                <i className="fas fa-users text-3xl text-toon-blue mb-2"></i>
-                <span className="font-heading text-xl text-toon-dark">1M+ Leads</span>
+                  <div className="absolute top-1/4 right-0 bg-white border-comic rounded-xl p-4 shadow-comic float-3 flex flex-col items-center transform rotate-6">
+                    <i className="fas fa-users text-3xl text-toon-blue mb-2"></i>
+                    <span className="font-heading text-xl text-toon-dark">1M+ Leads</span>
+                  </div>
+                  
+                  <div className="absolute bottom-20 right-16 bg-toon-purple border-comic rounded-full w-20 h-20 shadow-comic float-1 flex items-center justify-center text-4xl text-white">
+                    🚀
+                  </div>
+                  
+                  {/* Connection lines (SVG) */}
+                  <svg className="absolute inset-0 w-full h-full z-10 pointer-events-none" style={{ filter: 'drop-shadow(4px 4px 0px #1a1a1a)' }}>
+                    <path d="M80,130 Q250,300 430,200" fill="none" stroke="#FFDE00" strokeWidth="8" strokeDasharray="10,10" className="animate-pulse" />
+                    <path d="M396,480 Q300,300 48,424" fill="none" stroke="#00C3FF" strokeWidth="8" strokeDasharray="10,10" />
+                  </svg>
+                </div>
               </div>
-              
-              <div className="absolute bottom-20 right-16 bg-toon-purple border-comic rounded-full w-20 h-20 shadow-comic float-1 flex items-center justify-center text-4xl text-white">
-                🚀
-              </div>
-              
-              {/* Connection lines (SVG) */}
-              <svg className="absolute inset-0 w-full h-full z-10 pointer-events-none" style={{ filter: 'drop-shadow(4px 4px 0px #1a1a1a)' }}>
-                <path d="M80,130 Q250,300 430,200" fill="none" stroke="#FFDE00" strokeWidth="8" strokeDasharray="10,10" className="animate-pulse" />
-                <path d="M396,480 Q300,300 48,424" fill="none" stroke="#00C3FF" strokeWidth="8" strokeDasharray="10,10" />
-              </svg>
             </div>
 
           </div>
@@ -356,7 +360,7 @@ export default function App() {
             <div className="inline-block bg-white dark:bg-toon-dark border-comic px-6 py-2 rounded-xl transform rotate-2 shadow-comic mb-6">
               <h2 className="text-xl font-extrabold text-toon-dark dark:text-toon-yellow uppercase tracking-widest">My Story</h2>
             </div>
-            <h3 className="text-5xl md:text-7xl text-toon-dark dark:text-white font-heading">
+            <h3 className="text-3xl sm:text-4xl md:text-6xl lg:text-7xl text-toon-dark dark:text-white font-heading">
               The Marketer Behind the <span className="text-toon-blue inline-block animate-wobble">Strategies</span>
             </h3>
           </div>
@@ -428,7 +432,7 @@ export default function App() {
             <div className="inline-block bg-white dark:bg-toon-dark border-comic px-6 py-2 rounded-xl transform -rotate-1 shadow-comic mb-6">
               <h2 className="text-xl font-extrabold text-toon-dark dark:text-toon-yellow uppercase tracking-widest">My Arsenal</h2>
             </div>
-            <h3 className="text-5xl md:text-7xl text-toon-dark dark:text-white font-heading">
+            <h3 className="text-3xl sm:text-4xl md:text-6xl lg:text-7xl text-toon-dark dark:text-white font-heading">
               Marketing <span className="text-toon-pink inline-block animate-bounce-slow">Superpowers</span>
             </h3>
           </div>
@@ -506,7 +510,7 @@ export default function App() {
             <div className="inline-block bg-white dark:bg-toon-dark border-comic px-6 py-2 rounded-xl transform rotate-1 shadow-comic mb-6">
               <h2 className="text-xl font-extrabold text-toon-dark dark:text-toon-yellow uppercase tracking-widest">Career Timeline</h2>
             </div>
-            <h3 className="text-5xl md:text-7xl text-toon-dark dark:text-white font-heading">
+            <h3 className="text-3xl sm:text-4xl md:text-6xl lg:text-7xl text-toon-dark dark:text-white font-heading">
               Where I've <span className="text-toon-purple inline-block animate-bounce-slow">Worked</span>
             </h3>
           </div>
@@ -526,7 +530,7 @@ export default function App() {
               <h2 className="text-xl font-extrabold text-toon-purple uppercase tracking-widest mb-2 border-b-4 border-toon-purple inline-block pb-1">
                 The Proof
               </h2>
-              <h3 className="text-5xl md:text-7xl font-heading text-toon-dark dark:text-white mt-4">
+              <h3 className="text-3xl sm:text-4xl md:text-6xl lg:text-7xl font-heading text-toon-dark dark:text-white mt-4">
                 Big <span className="bg-white border-comic px-4 shadow-comic transform rotate-2 inline-block text-toon-dark">Wins</span>
               </h3>
             </div>
@@ -551,7 +555,7 @@ export default function App() {
             <div className="inline-block bg-white dark:bg-toon-dark border-comic px-6 py-2 rounded-xl transform -rotate-2 shadow-comic mb-6">
               <h2 className="text-xl font-extrabold text-toon-dark dark:text-toon-yellow uppercase tracking-widest">Before / After</h2>
             </div>
-            <h3 className="text-4xl sm:text-5xl md:text-7xl text-toon-dark dark:text-white font-heading">
+            <h3 className="text-3xl sm:text-4xl md:text-6xl lg:text-7xl text-toon-dark dark:text-white font-heading">
               Campaign Creative <span className="text-toon-orange inline-block animate-wobble">Polish</span>
             </h3>
           </div>
@@ -585,7 +589,7 @@ export default function App() {
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.7 }}
-              className="relative aspect-video overflow-hidden border-comic shadow-comic cursor-ew-resize select-none group rounded-3xl"
+              className="relative aspect-video overflow-hidden border-comic shadow-comic cursor-ew-resize select-none group rounded-3xl touch-none"
               onMouseMove={(e) => {
                 const rect = e.currentTarget.getBoundingClientRect();
                 setBeforeAfter(Math.min(100, Math.max(0, ((e.clientX - rect.left) / rect.width) * 100)));
@@ -598,9 +602,12 @@ export default function App() {
               }}
             >
               <img src={projects[0].image} alt="After" className="absolute inset-0 w-full h-full object-cover" />
-              <div className="absolute inset-0 overflow-hidden" style={{ width: `${beforeAfter}%` }}>
-                <img src={projects[1].image} alt="Before" className="absolute inset-0 w-full h-full object-cover grayscale" />
-              </div>
+              <img
+                src={projects[1].image}
+                alt="Before"
+                className="absolute inset-0 w-full h-full object-cover grayscale"
+                style={{ clipPath: `polygon(0 0, ${beforeAfter}% 0, ${beforeAfter}% 100%, 0 100%)` }}
+              />
               <div className="absolute inset-y-0 w-1.5 bg-toon-dark dark:bg-white" style={{ left: `${beforeAfter}%` }}>
                 <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-toon-yellow border-comic flex items-center justify-center shadow-comic group-hover:scale-110 transition-all duration-300 cursor-pointer text-toon-dark">
                   <ChevronLeft className="w-5 h-5 absolute left-1 stroke-[3]" />
@@ -618,7 +625,7 @@ export default function App() {
             <div className="inline-block bg-white dark:bg-toon-dark border-comic px-6 py-2 rounded-xl transform rotate-2 shadow-comic mb-6">
               <h2 className="text-xl font-extrabold text-toon-dark dark:text-toon-yellow uppercase tracking-widest">Gallery</h2>
             </div>
-            <h3 className="text-5xl md:text-7xl text-toon-dark dark:text-white font-heading">
+            <h3 className="text-3xl sm:text-4xl md:text-6xl lg:text-7xl text-toon-dark dark:text-white font-heading">
               Visual <span className="text-toon-pink inline-block animate-bounce-slow">Curation</span> Grid
             </h3>
           </div>
@@ -656,7 +663,7 @@ export default function App() {
           <i className="fas fa-paper-plane text-7xl text-white/30 absolute bottom-20 right-20 float-2 transform rotate-12 pointer-events-none"></i>
 
           <div className="max-w-4xl mx-auto relative z-10 text-center">
-            <h2 className="text-5xl md:text-7xl font-heading text-white mb-6 drop-shadow-[4px_4px_0px_#1A1A1A]">
+            <h2 className="text-3xl sm:text-5xl md:text-7xl font-heading text-white mb-6 drop-shadow-[4px_4px_0px_#1A1A1A]">
               Let's Make <br /> <span className="text-toon-yellow">Waves!</span> 🌊
             </h2>
             <p className="text-xl md:text-2xl text-toon-dark font-extrabold mb-10 max-w-2xl mx-auto bg-white/70 dark:bg-toon-dark/70 p-4 rounded-2xl border-comic text-toon-dark dark:text-white">
@@ -760,10 +767,10 @@ export default function App() {
 
       <Modal open={resumeOpen} title="Work with Natasha Pandey" onClose={() => setResumeOpen(false)} maxWidth="max-w-5xl">
         {/* Tab Switcher */}
-        <div className="flex gap-4 border-b-4 border-toon-dark dark:border-white pb-4 mb-6">
+        <div className="flex flex-wrap sm:flex-nowrap gap-2 sm:gap-4 border-b-4 border-toon-dark dark:border-white pb-4 mb-6">
           <button
             onClick={() => setResumeTab('superpowers')}
-            className={`px-5 py-2.5 rounded-xl border-comic font-heading text-lg transition-all shadow-comic-hover ${
+            className={`flex-1 sm:flex-initial px-3 py-2 sm:px-5 sm:py-2.5 rounded-xl border-comic font-heading text-sm sm:text-base md:text-lg transition-all shadow-comic-hover whitespace-nowrap ${
               resumeTab === 'superpowers'
                 ? 'bg-toon-yellow text-toon-dark shadow-comic translate-y-0.5'
                 : 'bg-white dark:bg-toon-dark text-toon-dark dark:text-white'
@@ -773,7 +780,7 @@ export default function App() {
           </button>
           <button
             onClick={() => setResumeTab('resume')}
-            className={`px-5 py-2.5 rounded-xl border-comic font-heading text-lg transition-all shadow-comic-hover ${
+            className={`flex-1 sm:flex-initial px-3 py-2 sm:px-5 sm:py-2.5 rounded-xl border-comic font-heading text-sm sm:text-base md:text-lg transition-all shadow-comic-hover whitespace-nowrap ${
               resumeTab === 'resume'
                 ? 'bg-toon-yellow text-toon-dark shadow-comic translate-y-0.5'
                 : 'bg-white dark:bg-toon-dark text-toon-dark dark:text-white'

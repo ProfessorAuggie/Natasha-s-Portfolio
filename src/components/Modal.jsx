@@ -21,7 +21,7 @@ export default function Modal({ open, title, children, onClose, maxWidth = 'max-
             className={`w-full ${maxWidth} bg-white dark:bg-toon-dark border-comic shadow-comic-lg overflow-hidden relative rounded-3xl`}
           >
             <div className="flex items-center justify-between px-5 sm:px-6 py-4 border-b-4 border-toon-dark dark:border-white bg-toon-yellow text-toon-dark">
-              <div className="font-heading text-xl md:text-2xl tracking-wide">{title}</div>
+              <div className="font-heading text-lg sm:text-xl md:text-2xl tracking-wide">{title}</div>
               <button
                 onClick={onClose}
                 className="p-2 text-toon-dark hover:text-toon-pink hover:rotate-90 transition-all duration-300 rounded-full hover:bg-black/10 flex items-center justify-center"
