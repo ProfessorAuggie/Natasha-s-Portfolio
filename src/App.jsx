@@ -159,7 +159,7 @@ export default function App() {
 
   return (
     <div className="min-h-screen text-toon-dark dark:text-white font-body relative overflow-x-hidden transition-colors duration-500">
-      
+
       {/* Animated Background Decor from Template */}
       <div className="absolute top-32 left-10 text-5xl text-toon-pink float-1 animate-spin-slow pointer-events-none select-none">
         <i className="fas fa-asterisk"></i>
@@ -229,7 +229,7 @@ export default function App() {
       <main id="top" className="pt-28">
         <section className="min-h-screen flex items-center justify-center relative pt-20 overflow-hidden px-6 max-w-7xl mx-auto">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center w-full z-10">
-            
+
             <div className="space-y-8 relative">
               {/* Decorative ZigZag from Template */}
               <svg className="absolute -top-10 -left-10 w-20 h-20 text-toon-yellow animate-pulse" viewBox="0 0 100 100" fill="none" stroke="currentColor" strokeWidth="8" strokeLinecap="round" strokeLinejoin="round">
@@ -247,7 +247,7 @@ export default function App() {
               </div>
 
               <h1 className="text-4xl sm:text-5xl md:text-7xl lg:text-8xl font-heading text-toon-dark dark:text-white leading-tight relative">
-                I Build Campaigns <br />
+                I Build Content <br />
                 That Go <span className="inline-block bg-toon-yellow px-3 sm:px-4 border-comic transform -rotate-3 hover:rotate-2 transition-transform shadow-comic text-toon-dark mt-2">BOOM! 💥</span>
               </h1>
 
@@ -269,58 +269,17 @@ export default function App() {
                 </a>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 mt-10">
-                {[
-                  { value: '5+', label: 'MARKETING ROLES' },
-                  { value: '2', label: 'CASE STUDIES' },
-                  { value: '100%', label: 'STORY-FIRST FOCUS' },
-                ].map((stat, idx) => {
-                  const rotations = ['rotate-1', '-rotate-2', 'rotate-2'];
-                  const bgColors = ['bg-toon-yellow', 'bg-toon-blue', 'bg-toon-green'];
-                  return (
-                    <div key={stat.label} className={`rounded-2xl border-comic ${bgColors[idx]} p-5 shadow-comic transform ${rotations[idx]} hover:rotate-0 transition-transform duration-300 text-toon-dark`}>
-                      <div className="text-3xl font-heading">{stat.value}</div>
-                      <div className="text-xs uppercase tracking-wider font-extrabold mt-2 leading-5">{stat.label}</div>
-                    </div>
-                  );
-                })}
-              </div>
             </div>
 
             {/* Dynamic Floating Hero Visual (Matches Magnet layout) */}
             <div className="hidden lg:flex items-center justify-center w-full overflow-visible">
               <div className="origin-center scale-[0.8] xl:scale-100 transition-transform duration-300">
                 <div ref={heroVisualRef} className="relative w-[500px] h-[600px] flex justify-center items-center mx-auto transition-transform duration-300 ease-out">
-                  
+
                   {/* Central Portrait Panel */}
-                  <div className="relative z-20 w-48 h-48 bg-white dark:bg-toon-dark border-comic rounded-3xl shadow-comic-lg flex items-center justify-center overflow-hidden group transform rotate-2 hover:rotate-0 transition-transform duration-500">
+                  <div className="relative z-20 w-80 h-80 bg-white dark:bg-toon-dark border-comic rounded-3xl shadow-comic-lg flex items-center justify-center overflow-hidden group transform rotate-2 hover:rotate-0 transition-transform duration-500">
                     <img src={profileImage} alt="Natasha Pandey portrait" className="w-full h-full object-cover grayscale-[20%] group-hover:grayscale-0 group-hover:scale-105 transition-all duration-1000" />
                   </div>
-
-                  {/* Floating Stats/Icons around Portrait */}
-                  <div className="absolute top-20 left-10 bg-white border-comic rounded-xl p-4 shadow-comic float-1 flex flex-col items-center">
-                    <i className="fas fa-arrow-trend-up text-3xl text-toon-green mb-2"></i>
-                    <span className="font-heading text-2xl text-toon-dark">+300% ROI</span>
-                  </div>
-
-                  <div className="absolute bottom-32 left-0 bg-toon-yellow border-comic rounded-full w-24 h-24 shadow-comic float-2 flex items-center justify-center text-3xl text-toon-dark">
-                    💰
-                  </div>
-
-                  <div className="absolute top-1/4 right-0 bg-white border-comic rounded-xl p-4 shadow-comic float-3 flex flex-col items-center transform rotate-6">
-                    <i className="fas fa-users text-3xl text-toon-blue mb-2"></i>
-                    <span className="font-heading text-xl text-toon-dark">1M+ Leads</span>
-                  </div>
-                  
-                  <div className="absolute bottom-20 right-16 bg-toon-purple border-comic rounded-full w-20 h-20 shadow-comic float-1 flex items-center justify-center text-4xl text-white">
-                    🚀
-                  </div>
-                  
-                  {/* Connection lines (SVG) */}
-                  <svg className="absolute inset-0 w-full h-full z-10 pointer-events-none" style={{ filter: 'drop-shadow(4px 4px 0px #1a1a1a)' }}>
-                    <path d="M80,130 Q250,300 430,200" fill="none" stroke="#FFDE00" strokeWidth="8" strokeDasharray="10,10" className="animate-pulse" />
-                    <path d="M396,480 Q300,300 48,424" fill="none" stroke="#00C3FF" strokeWidth="8" strokeDasharray="10,10" />
-                  </svg>
                 </div>
               </div>
             </div>
@@ -626,7 +585,7 @@ export default function App() {
             <p className="text-xl md:text-2xl text-toon-dark font-extrabold mb-10 max-w-2xl mx-auto bg-white/70 dark:bg-toon-dark/70 p-4 rounded-2xl border-comic text-toon-dark dark:text-white">
               Ready to collaborate? Reach out directly via email or LinkedIn to coordinate campaigns, consult on UGC content, or chat brand growth!
             </p>
-            
+
             <div className="max-w-md mx-auto text-left">
               {/* Inbox Card */}
               <div className="bg-white dark:bg-toon-dark p-8 rounded-3xl border-comic shadow-comic transform rotate-1 hover:rotate-0 transition-transform">
@@ -641,7 +600,7 @@ export default function App() {
                 >
                   EMAIL ME <Mail className="w-5 h-5" />
                 </a>
-                
+
                 <div className="mt-8 pt-6 border-t-2 border-dashed border-toon-dark dark:border-white text-center">
                   <a
                     href="https://www.linkedin.com/in/natasha-pandey"
@@ -690,13 +649,13 @@ export default function App() {
             </a>
           </div>
         </div>
-        
+
         <p className="text-toon-dark dark:text-slate-200 font-bold text-lg mb-6 leading-relaxed">{projectSlides[projectSlide].body}</p>
-        
+
         <div className="p-4 bg-toon-yellow/20 dark:bg-toon-purple/20 border-l-4 border-toon-yellow dark:border-toon-purple rounded-r-xl">
           <p className="text-sm font-extrabold text-toon-dark dark:text-white">Metric Accent: {projectSlides[projectSlide].metric}</p>
         </div>
-        
+
         <div className="mt-8 pt-6 border-t-2 border-dashed border-toon-dark dark:border-white flex items-center justify-between">
           <div className="flex gap-2">
             {projectSlides.map((_, idx) => (
@@ -727,21 +686,19 @@ export default function App() {
         <div className="flex flex-wrap sm:flex-nowrap gap-2 sm:gap-4 border-b-4 border-toon-dark dark:border-white pb-4 mb-6">
           <button
             onClick={() => setResumeTab('superpowers')}
-            className={`flex-1 sm:flex-initial px-3 py-2 sm:px-5 sm:py-2.5 rounded-xl border-comic font-heading text-sm sm:text-base md:text-lg transition-all shadow-comic-hover whitespace-nowrap ${
-              resumeTab === 'superpowers'
+            className={`flex-1 sm:flex-initial px-3 py-2 sm:px-5 sm:py-2.5 rounded-xl border-comic font-heading text-sm sm:text-base md:text-lg transition-all shadow-comic-hover whitespace-nowrap ${resumeTab === 'superpowers'
                 ? 'bg-toon-yellow text-toon-dark shadow-comic translate-y-0.5'
                 : 'bg-white dark:bg-toon-dark text-toon-dark dark:text-white'
-            }`}
+              }`}
           >
             My Arsenal ⚡
           </button>
           <button
             onClick={() => setResumeTab('resume')}
-            className={`flex-1 sm:flex-initial px-3 py-2 sm:px-5 sm:py-2.5 rounded-xl border-comic font-heading text-sm sm:text-base md:text-lg transition-all shadow-comic-hover whitespace-nowrap ${
-              resumeTab === 'resume'
+            className={`flex-1 sm:flex-initial px-3 py-2 sm:px-5 sm:py-2.5 rounded-xl border-comic font-heading text-sm sm:text-base md:text-lg transition-all shadow-comic-hover whitespace-nowrap ${resumeTab === 'resume'
                 ? 'bg-toon-yellow text-toon-dark shadow-comic translate-y-0.5'
                 : 'bg-white dark:bg-toon-dark text-toon-dark dark:text-white'
-            }`}
+              }`}
           >
             Resume PDF 📄
           </button>
