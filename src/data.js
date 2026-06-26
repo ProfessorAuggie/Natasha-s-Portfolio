@@ -1,4 +1,5 @@
 import profileImage from '../assets/images/profile.jpeg';
+import doodleImage from '../assets/images/doodle.png';
 import nykaaCampaignImage from '../assets/images/nykaa-make-your-own-divine-campaign-visual.png';
 import orvanaLogoImage from '../assets/images/orvana-logo.jpeg';
 import orvanaImageOne from '../assets/images/orvana-1.jpeg';
@@ -7,7 +8,7 @@ import orvanaImageThree from '../assets/images/orvana-3.jpeg';
 import orvanaImageFour from '../assets/images/orvana-4.png';
 import orvanaImageFive from '../assets/images/orvana-5.png';
 
-export { profileImage };
+export { profileImage, doodleImage };
 
 export const rotatingTaglines = [
   'Simplifying technical content creatively',

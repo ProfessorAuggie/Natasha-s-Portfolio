@@ -14,7 +14,7 @@ import SectionHeading from './components/SectionHeading';
 import TimelineItem from './components/TimelineItem';
 import ProjectCard from './components/ProjectCard';
 import Modal from './components/Modal';
-import { profileImage, experience, projects, rotatingTaglines, strengths } from './data';
+import { profileImage, doodleImage, experience, projects, rotatingTaglines, strengths } from './data';
 
 const projectSlides = [
   {
@@ -48,6 +48,7 @@ export default function App() {
   const [projectSlide, setProjectSlide] = useState(0);
   const [resumeOpen, setResumeOpen] = useState(false);
   const [resumeTab, setResumeTab] = useState('superpowers');
+  const [profileRevealed, setProfileRevealed] = useState(false);
 
   const heroVisualRef = React.useRef(null);
 
@@ -259,9 +260,30 @@ export default function App() {
               </div>
 
               {/* Mobile Profile Image */}
-              <div className="block lg:hidden my-6">
-                <div className="relative z-20 w-full max-w-[280px] sm:max-w-[320px] aspect-square bg-white dark:bg-toon-dark border-comic rounded-3xl shadow-comic-lg flex items-center justify-center overflow-hidden mx-auto transform rotate-2 hover:rotate-0 transition-transform duration-500">
-                  <img src={profileImage} alt="Natasha Pandey portrait" className="w-full h-full object-cover grayscale-[20%] hover:grayscale-0 hover:scale-105 transition-all duration-1000" />
+              <div className="block lg:hidden my-6 group">
+                <div
+                  className="relative z-20 w-full max-w-[280px] sm:max-w-[320px] aspect-square bg-white dark:bg-toon-dark border-comic rounded-3xl shadow-comic-lg flex items-center justify-center overflow-hidden mx-auto cursor-pointer transform rotate-2 hover:rotate-0 transition-transform duration-500 select-none"
+                  onClick={() => setProfileRevealed(!profileRevealed)}
+                >
+                  <img
+                    src={doodleImage}
+                    alt="Natasha Pandey doodle sketch"
+                    className={`absolute inset-0 w-full h-full object-cover transition-all duration-700 ${profileRevealed ? 'opacity-0 scale-95 pointer-events-none' : 'opacity-100 scale-100 group-hover:opacity-0 group-hover:scale-95'}`}
+                  />
+                  <img
+                    src={profileImage}
+                    alt="Natasha Pandey portrait"
+                    className={`absolute inset-0 w-full h-full object-cover transition-all duration-700 ${profileRevealed ? 'opacity-100 scale-100' : 'opacity-0 scale-105 pointer-events-none group-hover:opacity-100 group-hover:scale-100'}`}
+                  />
+                </div>
+                {/* Quirky line for mobile */}
+                <div className="mt-4 text-center max-w-[280px] sm:max-w-[320px] mx-auto transition-all duration-300">
+                  <p className={`font-heading text-xs sm:text-sm text-toon-pink dark:text-toon-yellow bg-white dark:bg-toon-dark px-3 py-1.5 border-comic shadow-comic rounded-xl ${profileRevealed ? 'hidden' : 'block group-hover:hidden'}`}>
+                    Warning: Tap or hover to reveal the human behind the doodle! 🎨
+                  </p>
+                  <p className={`font-heading text-xs sm:text-sm text-toon-pink dark:text-toon-yellow bg-white dark:bg-toon-dark px-3 py-1.5 border-comic shadow-comic rounded-xl ${profileRevealed ? 'block' : 'hidden group-hover:block'}`}>
+                    Tada! The real me. Tap again to doodle sketch! 🤫
+                  </p>
                 </div>
               </div>
 
@@ -279,11 +301,33 @@ export default function App() {
             {/* Dynamic Floating Hero Visual (Matches Magnet layout) */}
             <div className="hidden lg:flex items-center justify-center w-full overflow-visible">
               <div className="origin-center scale-[0.8] xl:scale-100 transition-transform duration-300">
-                <div ref={heroVisualRef} className="relative w-[500px] h-[600px] flex justify-center items-center mx-auto transition-transform duration-300 ease-out">
+                <div ref={heroVisualRef} className="relative w-[500px] h-[600px] flex flex-col justify-center items-center mx-auto transition-transform duration-300 ease-out group">
 
                   {/* Central Portrait Panel */}
-                  <div className="relative z-20 w-80 h-80 bg-white dark:bg-toon-dark border-comic rounded-3xl shadow-comic-lg flex items-center justify-center overflow-hidden group transform rotate-2 hover:rotate-0 transition-transform duration-500">
-                    <img src={profileImage} alt="Natasha Pandey portrait" className="w-full h-full object-cover grayscale-[20%] group-hover:grayscale-0 group-hover:scale-105 transition-all duration-1000" />
+                  <div
+                    className="relative z-20 w-80 h-80 bg-white dark:bg-toon-dark border-comic rounded-3xl shadow-comic-lg flex items-center justify-center overflow-hidden cursor-pointer transform rotate-2 hover:rotate-0 transition-all duration-500 select-none"
+                    onClick={() => setProfileRevealed(!profileRevealed)}
+                  >
+                    <img
+                      src={doodleImage}
+                      alt="Natasha Pandey doodle sketch"
+                      className={`absolute inset-0 w-full h-full object-cover transition-all duration-700 ${profileRevealed ? 'opacity-0 scale-95 pointer-events-none' : 'opacity-100 scale-100 group-hover:opacity-0 group-hover:scale-95'}`}
+                    />
+                    <img
+                      src={profileImage}
+                      alt="Natasha Pandey portrait"
+                      className={`absolute inset-0 w-full h-full object-cover transition-all duration-700 ${profileRevealed ? 'opacity-100 scale-100' : 'opacity-0 scale-105 pointer-events-none group-hover:opacity-100 group-hover:scale-100'}`}
+                    />
+                  </div>
+
+                  {/* Quirky line for desktop */}
+                  <div className="mt-6 text-center max-w-xs transition-all duration-300 transform -rotate-1 z-30">
+                    <p className={`font-heading text-sm sm:text-base text-toon-pink dark:text-toon-yellow bg-white dark:bg-toon-dark px-4 py-2 border-comic shadow-comic rounded-2xl animate-wobble ${profileRevealed ? 'hidden' : 'block group-hover:hidden'}`}>
+                      Wait, who let me doodle on my own portfolio? Hover or click to see the real me! 🎨
+                    </p>
+                    <p className={`font-heading text-sm sm:text-base text-toon-pink dark:text-toon-yellow bg-white dark:bg-toon-dark px-4 py-2 border-comic shadow-comic rounded-2xl animate-wobble ${profileRevealed ? 'block' : 'hidden group-hover:block'}`}>
+                      Tada! The actual human behind all these doodles. Click again to sketch! 🤫
+                    </p>
                   </div>
                 </div>
               </div>
