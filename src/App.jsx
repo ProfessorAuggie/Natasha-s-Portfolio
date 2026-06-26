@@ -1,7 +1,5 @@
 import React, { useEffect, useState } from 'react';
 import {
-  ChevronLeft,
-  ChevronRight,
   Download,
   Linkedin,
   Mail,
@@ -43,7 +41,6 @@ export default function App() {
   const [theme, setTheme] = useState('light');
   const [taglineIndex, setTaglineIndex] = useState(0);
   const [activeExperience, setActiveExperience] = useState(0);
-  const [beforeAfter, setBeforeAfter] = useState(55);
   const [lightbox, setLightbox] = useState(null);
   const [projectModal, setProjectModal] = useState(false);
   const [projectSlide, setProjectSlide] = useState(0);
@@ -488,75 +485,6 @@ export default function App() {
           </div>
         </section>
 
-        {/* Before / After Slider Section */}
-        <section className="py-24 px-6 max-w-7xl mx-auto">
-          {/* Custom Header Layout */}
-          <div className="text-center mb-20">
-            <div className="inline-block bg-white dark:bg-toon-dark border-comic px-6 py-2 rounded-xl transform -rotate-2 shadow-comic mb-6">
-              <h2 className="text-xl font-extrabold text-toon-dark dark:text-toon-yellow uppercase tracking-widest">Before / After</h2>
-            </div>
-            <h3 className="text-3xl sm:text-4xl md:text-6xl lg:text-7xl text-toon-dark dark:text-white font-heading">
-              Campaign Creative <span className="text-toon-orange inline-block animate-wobble">Polish</span>
-            </h3>
-          </div>
-
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-            <motion.div
-              initial={{ opacity: 0, x: -30 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.7 }}
-              className="bg-white dark:bg-toon-dark border-comic p-6 sm:p-8 rounded-3xl shadow-comic transform rotate-1"
-            >
-              <h3 className="font-heading text-3xl md:text-4xl mb-6 text-toon-dark dark:text-white">Visual Refinements</h3>
-              <p className="text-toon-dark dark:text-slate-200 font-bold text-lg mb-6 leading-relaxed">
-                Careful visual curation, color balancing, and thumb-stopping edits make D2C creatives perform at their absolute peak.
-              </p>
-              <div className="space-y-4">
-                {['Data-Led Styling 🎨', 'Conversion Aesthetics 📈', 'Brand Discipline 💎'].map((item) => (
-                  <div key={item} className="flex items-center gap-3">
-                    <div className="w-8 h-8 rounded-full bg-toon-yellow border-2 border-toon-dark dark:border-white flex items-center justify-center text-toon-dark">
-                      <Sparkles className="w-4 h-4 fill-current text-toon-dark" />
-                    </div>
-                    <span className="text-base font-extrabold text-toon-dark dark:text-white">{item}</span>
-                  </div>
-                ))}
-              </div>
-            </motion.div>
-
-            <motion.div
-              initial={{ opacity: 0, x: 30 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.7 }}
-              className="relative aspect-video overflow-hidden border-comic shadow-comic cursor-ew-resize select-none group rounded-3xl touch-none"
-              onMouseMove={(e) => {
-                const rect = e.currentTarget.getBoundingClientRect();
-                setBeforeAfter(Math.min(100, Math.max(0, ((e.clientX - rect.left) / rect.width) * 100)));
-              }}
-              onTouchMove={(e) => {
-                if (e.touches && e.touches[0]) {
-                  const rect = e.currentTarget.getBoundingClientRect();
-                  setBeforeAfter(Math.min(100, Math.max(0, ((e.touches[0].clientX - rect.left) / rect.width) * 100)));
-                }
-              }}
-            >
-              <img src={projects[0].image} alt="After" className="absolute inset-0 w-full h-full object-cover" />
-              <img
-                src={projects[1].image}
-                alt="Before"
-                className="absolute inset-0 w-full h-full object-cover grayscale"
-                style={{ clipPath: `polygon(0 0, ${beforeAfter}% 0, ${beforeAfter}% 100%, 0 100%)` }}
-              />
-              <div className="absolute inset-y-0 w-1.5 bg-toon-dark dark:bg-white" style={{ left: `${beforeAfter}%` }}>
-                <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-toon-yellow border-comic flex items-center justify-center shadow-comic group-hover:scale-110 transition-all duration-300 cursor-pointer text-toon-dark">
-                  <ChevronLeft className="w-5 h-5 absolute left-1 stroke-[3]" />
-                  <ChevronRight className="w-5 h-5 absolute right-1 stroke-[3]" />
-                </div>
-              </div>
-            </motion.div>
-          </div>
-        </section>
 
 
 
