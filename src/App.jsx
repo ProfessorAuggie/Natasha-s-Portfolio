@@ -1,5 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import {
+  ChevronLeft,
+  ChevronRight,
   Download,
   Linkedin,
   Mail,
@@ -484,6 +486,7 @@ export default function App() {
             </div>
           </div>
         </section>
+
 
 
 
