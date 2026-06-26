@@ -11,7 +11,6 @@ export { profileImage };
 
 export const rotatingTaglines = [
   'Simplifying technical content creatively',
-  'Editing videos that engage audiences',
   'Planning social media strategies',
 ];
 
@@ -22,7 +21,6 @@ export const strengths = [
       'Content Creation',
       'Go-To-Market Strategy',
       'Social Media Planning',
-      'UGC & Video Content',
       'AI-Led Content Strategy',
       'Copywriting',
     ],

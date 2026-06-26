@@ -24,7 +24,7 @@ const projectSlides = [
   },
   {
     title: 'Audience Deep Dive',
-    body: 'A launch framework built around UGC, comparative polls, and raw creator storytelling that feels native to the feed.',
+    body: 'A launch framework built around interactive polls and raw creator storytelling that feels native to the feed.',
     metric: 'Social sentiment focus: 89%',
   },
   {
@@ -167,7 +167,6 @@ export default function App() {
       <div className="absolute bottom-32 right-20 text-6xl text-toon-blue float-2 opacity-80 pointer-events-none select-none">
         <i className="fas fa-cloud"></i>
       </div>
-      <div className="absolute top-1/4 right-1/4 w-16 h-16 bg-toon-green border-comic rounded-full float-3 pointer-events-none select-none"></div>
       <div className="absolute bottom-1/4 left-1/4 text-5xl text-toon-orange float-1 pointer-events-none select-none">
         <i className="fas fa-bolt"></i>
       </div>
@@ -260,6 +259,13 @@ export default function App() {
                 {rotatingTaglines[taglineIndex]} ✨
               </div>
 
+              {/* Mobile Profile Image */}
+              <div className="block lg:hidden my-6">
+                <div className="relative z-20 w-full max-w-[280px] sm:max-w-[320px] aspect-square bg-white dark:bg-toon-dark border-comic rounded-3xl shadow-comic-lg flex items-center justify-center overflow-hidden mx-auto transform rotate-2 hover:rotate-0 transition-transform duration-500">
+                  <img src={profileImage} alt="Natasha Pandey portrait" className="w-full h-full object-cover grayscale-[20%] hover:grayscale-0 hover:scale-105 transition-all duration-1000" />
+                </div>
+              </div>
+
               <div className="flex flex-wrap gap-6 pt-4 font-heading text-xl">
                 <button onClick={() => openResumeModal('resume')} className="bg-toon-blue text-white px-8 py-4 rounded-2xl border-comic shadow-comic btn-comic flex items-center">
                   VIEW RESUME <i className="fas fa-eye ml-2"></i>
@@ -286,24 +292,6 @@ export default function App() {
 
           </div>
         </section>
-
-        {/* Marquee Ticker */}
-        <div className="w-full bg-toon-dark py-4 border-y-4 border-toon-dark dark:border-white overflow-hidden transform -rotate-1 relative z-20">
-          <div className="flex animate-marquee whitespace-nowrap text-toon-yellow font-heading text-3xl tracking-widest">
-            {Array.from({ length: 4 }).map((_, index) => (
-              <div key={index} className="flex items-center">
-                <span className="mx-8 uppercase">DATA DRIVEN 📈</span>
-                <span className="mx-8 text-white">•</span>
-                <span className="mx-8 text-toon-pink uppercase">Shopify Conversions 🛍️</span>
-                <span className="mx-8 text-white">•</span>
-                <span className="mx-8 text-toon-green uppercase">UGC Content 🎬</span>
-                <span className="mx-8 text-white">•</span>
-                <span className="mx-8 text-toon-blue uppercase">Growth Hacking 🚀</span>
-                <span className="mx-8 text-white">•</span>
-              </div>
-            ))}
-          </div>
-        </div>
 
         {/* About Section */}
         <section id="about" className="py-24 px-6 max-w-7xl mx-auto">
@@ -583,7 +571,7 @@ export default function App() {
               Let's Make <br /> <span className="text-toon-yellow">Waves!</span> 🌊
             </h2>
             <p className="text-xl md:text-2xl text-toon-dark font-extrabold mb-10 max-w-2xl mx-auto bg-white/70 dark:bg-toon-dark/70 p-4 rounded-2xl border-comic text-toon-dark dark:text-white">
-              Ready to collaborate? Reach out directly via email or LinkedIn to coordinate campaigns, consult on UGC content, or chat brand growth!
+              Ready to collaborate? Reach out directly via email or LinkedIn to coordinate campaigns or chat brand growth!
             </p>
 
             <div className="max-w-md mx-auto text-left">
@@ -593,7 +581,7 @@ export default function App() {
                   <Mail className="w-8 h-8 text-toon-dark" />
                 </div>
                 <h3 className="text-2xl font-heading text-toon-dark dark:text-white mb-2">Direct Channel</h3>
-                <p className="text-toon-dark dark:text-slate-200 font-bold mb-6">Drop a direct message to coordinate campaigns, consult on UGC content, or chat brand growth.</p>
+                <p className="text-toon-dark dark:text-slate-200 font-bold mb-6">Drop a direct message to coordinate campaigns or chat brand growth.</p>
                 <a
                   href="mailto:natashapandey2611@gmail.com"
                   className="inline-flex w-full items-center justify-center gap-2 bg-toon-pink text-white px-5 py-3 rounded-2xl border-comic shadow-comic btn-comic font-heading text-xl"
