@@ -43,14 +43,44 @@ export const strengths = [
 ];
 
 export const experience = [
-   {
+  {
     year: '2026',
     timeline: 'Mar 2026 - Present',
     role: 'Marketing Executive',
     company: 'Ziply AI',
     duration: '4 mos',
     color: 'rose',
-    body: 'Basically, I took complicated tech stuff and turned it into fun LinkedIn posts, engaging blogs, and snappy newsletters. Handled all things social media, tested out new marketing tricks, and convinced B2B tech companies that they actually have what it takes to market themselves without sounding like a corporate robot.',
+    body: 'Managed content and digital marketing initiatives across 2–3 B2B clients, including Ziply AI, Traction Layer AI, and Grafiti, working across AI, technology, and SaaS.',
+    contributions: [
+      {
+        title: 'LinkedIn Growth & Brand Presence',
+        detail: "Managed LinkedIn content strategy and brand presence for multiple clients. Grew Ziply AI's LinkedIn following from approximately 200 to 1,000+ through consistent content planning and audience engagement.",
+      },
+      {
+        title: 'AI Brand Visibility',
+        detail: 'Developed content strategies for Traction Layer AI that helped strengthen its visibility across AI-powered platforms, contributing to mentions and coverage across AI-focused news and discovery platforms.',
+      },
+      {
+        title: 'Reddit Marketing & Community Building',
+        detail: "Developed and executed Grafiti's Reddit presence-building strategy, focusing on organic community engagement, account credibility, and non-promotional discussions. Generated 216K views and 415+ comments on a community discussion, alongside building account karma and engagement.",
+      },
+      {
+        title: 'Content Creation & Design',
+        detail: 'Created LinkedIn newsletters, website blogs, eBooks, pitch decks, infographics, social media creatives, and other marketing collateral.',
+      },
+      {
+        title: 'Founder-Led Marketing',
+        detail: 'Worked on building founder-led LinkedIn presence through thought leadership content, industry insights, and strategic content positioning.',
+      },
+      {
+        title: 'Demand Generation & Automation',
+        detail: 'Managed automated outreach campaigns using Smartlead and worked with n8n workflows to streamline lead generation and marketing processes.',
+      },
+      {
+        title: 'Content & Creative Strategy',
+        detail: 'Translated complex AI and technology offerings into accessible, engaging content tailored to B2B audiences.',
+      },
+    ],
   },
   {
     year: '2026',

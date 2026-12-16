@@ -50,6 +50,25 @@ export default function TimelineItem({ item, index, active, onClick }) {
           </div>
           <p className="text-toon-dark dark:text-slate-200 font-bold text-base leading-relaxed">{item.body}</p>
 
+          {item.contributions && item.contributions.length > 0 && (
+            <div className="mt-5 pt-4 border-t-2 border-dashed border-toon-dark/30 dark:border-white/30">
+              <h4 className="text-xs uppercase tracking-widest font-black text-toon-pink dark:text-toon-yellow mb-3">
+                Key Contributions &amp; Achievements
+              </h4>
+              <ul className="space-y-2.5 text-sm leading-relaxed text-toon-dark dark:text-slate-200">
+                {item.contributions.map((entry) => (
+                  <li key={entry.title} className="flex items-start gap-2.5">
+                    <span className="mt-2 w-2 h-2 rounded-full bg-toon-pink dark:bg-toon-yellow shrink-0" />
+                    <span>
+                      <strong className="font-extrabold text-toon-dark dark:text-white">{entry.title}:</strong>{' '}
+                      <span className="font-bold">{entry.detail}</span>
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+
           {/* Expand/collapse hint */}
           {hasProjects && (
             <div className="mt-3 flex items-center gap-1.5 text-toon-blue dark:text-toon-blue text-xs font-black uppercase tracking-wider select-none">

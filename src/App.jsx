@@ -272,8 +272,8 @@ export default function App() {
                 That Go <span className="inline-block bg-toon-yellow px-3 sm:px-4 border-comic transform -rotate-3 hover:rotate-2 transition-transform shadow-comic text-toon-dark mt-2">BOOM! 💥</span>
               </h1>
 
-              <p className="text-xl md:text-2xl text-toon-dark dark:text-white font-extrabold max-w-lg leading-relaxed bg-white/80 dark:bg-toon-dark/80 p-4 rounded-2xl border-comic shadow-comic">
-                Hey, I’m Natasha, a creative marketing mind whose world revolves around ideas, scroll-stopping content, eye-catching creatives, and social planning. Constantly leveraging trends to boost brand visibility. 💸
+              <p className="text-lg md:text-xl text-toon-dark dark:text-white font-extrabold max-w-xl leading-relaxed bg-white/80 dark:bg-toon-dark/80 p-4 rounded-2xl border-comic shadow-comic">
+                B2B Content Marketer with experience in content strategy, market research, competitor analysis, and digital marketing. Skilled in creating industry-relevant content, developing LinkedIn marketing strategies, and translating complex business offerings into clear, engaging communication.
               </p>
 
               {/* Tagline Rotation Display */}
@@ -383,39 +383,33 @@ export default function App() {
               <div className="w-16 h-16 bg-toon-pink border-comic rounded-2xl flex items-center justify-center mb-6 shadow-comic">
                 <Users className="w-8 h-8 text-white" />
               </div>
-              <p className="text-toon-dark dark:text-slate-200 font-bold text-lg leading-relaxed mb-6">
-                Hey, I’m Natasha! I’m a strategic content writer helping B2B SaaS brands stop sounding like corporations and start genuinely connecting with their audience. From running the show on social media to writing SEO blogs and designing creatives, I bring products to life.
+              <p className="text-toon-pink dark:text-toon-yellow font-heading text-2xl mb-5">
+                I make B2B brands sound less like B2B brands. That's kind of my thing.
               </p>
-              <p className="text-toon-dark dark:text-slate-200 font-bold text-lg leading-relaxed mb-6">
-                I also believe AI is the heartbeat of modern marketing, so I spend my time building content that gets brands surfaced in AI search engines.
+              <p className="text-toon-dark dark:text-slate-200 font-bold text-base sm:text-lg leading-relaxed mb-4">
+                I've worked across B2B tech, AI, and fashion, turning complicated ideas, products, and business offerings into stories people actually want to stop and read.
               </p>
-              <p className="text-toon-pink dark:text-toon-yellow font-heading text-2xl">
-                Still learning the ropes every day, but loving the ride.
+              <p className="text-toon-dark dark:text-slate-200 font-bold text-base sm:text-lg leading-relaxed mb-4">
+                My world includes social media marketing, content that doesn't sound like a sales pitch, founder-led LinkedIn presence, newsletters, website blogs, Reddit community engagement, pitch decks, eBooks, infographics, and pretty much anything that needs a good story and a good visual.
+              </p>
+              <p className="text-toon-dark dark:text-slate-200 font-bold text-base sm:text-lg leading-relaxed mb-4">
+                I'm also exploring the intersection of content and AI visibility, creating strategies that help brands show up where people are searching for answers, including ChatGPT and other AI-powered platforms.
+              </p>
+              <p className="text-toon-dark dark:text-slate-200 font-bold text-base sm:text-lg leading-relaxed mb-4">
+                I've also worked on automated demand generation, Smartlead campaigns, and n8n workflows to make outreach and marketing processes smarter and more efficient.
+              </p>
+              <p className="text-toon-dark dark:text-slate-200 font-bold text-base sm:text-lg leading-relaxed">
+                Basically, I like good ideas, clever storytelling, creative experiments, and making technology easier to understand. If it involves content, creativity, or figuring out how to make a brand more visible, I'm probably interested.
               </p>
             </motion.div>
 
-            {/* Philosophy & Toolkit Goals Panel Block */}
+            {/* Toolkit Goals Panel Block */}
             <div className="lg:col-span-5 grid gap-6">
               <motion.div
                 initial={{ opacity: 0, scale: 0.95 }}
                 whileInView={{ opacity: 1, scale: 1 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.6 }}
-                className="bg-white dark:bg-toon-dark p-6 rounded-3xl border-comic shadow-comic transform rotate-1 flex flex-col justify-between"
-              >
-                <div>
-                  <div className="font-heading text-2xl text-toon-pink dark:text-toon-yellow mb-3">My Philosophy 💡</div>
-                  <p className="text-toon-dark dark:text-slate-200 font-bold text-base leading-relaxed">
-                    "Marketing isn't about shouting louder. It's about telling a story so compelling that people can't look away."
-                  </p>
-                </div>
-              </motion.div>
-
-              <motion.div
-                initial={{ opacity: 0, scale: 0.95 }}
-                whileInView={{ opacity: 1, scale: 1 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.6, delay: 0.1 }}
                 className="bg-toon-pink p-6 rounded-3xl border-comic shadow-comic transform -rotate-1 text-white flex flex-col justify-between"
               >
                 <div>
@@ -567,7 +561,7 @@ export default function App() {
 
           <div className="max-w-4xl mx-auto relative z-10 text-center">
             <h2 className="text-3xl sm:text-5xl md:text-7xl font-heading text-white mb-6 drop-shadow-[4px_4px_0px_#1A1A1A]">
-              Let's Make <br /> <span className="text-toon-yellow">Waves!</span> 🌊
+              Let's <span className="text-toon-yellow">Connect</span>
             </h2>
             <p className="text-xl md:text-2xl text-toon-dark font-extrabold mb-10 max-w-2xl mx-auto bg-white/70 dark:bg-toon-dark/70 p-4 rounded-2xl border-comic text-toon-dark dark:text-white">
               Ready to collaborate? Reach out directly via email or LinkedIn to coordinate campaigns or chat brand growth!
