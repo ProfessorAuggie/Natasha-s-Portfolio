@@ -384,13 +384,13 @@ export default function App() {
                 <Users className="w-8 h-8 text-white" />
               </div>
               <p className="text-toon-dark dark:text-slate-200 font-bold text-lg leading-relaxed mb-6">
-                I’m a marketing professional with an MBA who leads bold, data-driven campaigns. I craft strategies that connect audiences and drive growth across digital channels.
+                Hey, I’m Natasha! I’m a strategic content writer helping B2B SaaS brands stop sounding like corporations and start genuinely connecting with their audience. From running the show on social media to writing SEO blogs and designing creatives, I bring products to life.
               </p>
               <p className="text-toon-dark dark:text-slate-200 font-bold text-lg leading-relaxed mb-6">
-                Outside of core marketing, I’ve built leadership and organizational experience through roles in finance coordination, outreach, and event execution across student communities.
+                I also believe AI is the heartbeat of modern marketing, so I spend my time building content that gets brands surfaced in AI search engines.
               </p>
               <p className="text-toon-pink dark:text-toon-yellow font-heading text-2xl">
-                Think big. Think creative. Think impact — that’s my approach! 💥
+                Still learning the ropes every day, but loving the ride.
               </p>
             </motion.div>
 

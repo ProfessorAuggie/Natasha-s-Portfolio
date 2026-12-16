@@ -24,6 +24,11 @@ export const strengths = [
       'Social Media Planning',
       'AI-Led Content Strategy',
       'Copywriting',
+      'Reddit Marketing',
+      'Market Research',
+      'B2B Copywriting',
+      'Brand Positioning',
+      'Marketing Automation (HubSpot, Webflow)',
     ],
   },
   {
@@ -45,7 +50,7 @@ export const experience = [
     company: 'Ziply AI',
     duration: '4 mos',
     color: 'rose',
-    body: 'Building brand presence through content, social media, and data-driven strategies.',
+    body: 'Basically, I took complicated tech stuff and turned it into fun LinkedIn posts, engaging blogs, and snappy newsletters. Handled all things social media, tested out new marketing tricks, and convinced B2B tech companies that they actually have what it takes to market themselves without sounding like a corporate robot.',
   },
   {
     year: '2026',
@@ -58,7 +63,7 @@ export const experience = [
     projects: [
       {
         name: 'Orvana (US Startup)',
-        detail: 'Managing the Shopify storefront and executing Instagram strategy through visuals, scheduling, and caption systems.',
+        detail: "Because B2B tech wasn't enough, I have been working for a US-based slow fashion store. I went from AI jargon to writing heart-tugging, emotional copy that makes you want to buy sustainable clothes. I managed their Shopify, ran the socials, forced the founder to make UGC reels, and casually became a volunteer creative director and photoshoot assistant because apparently, I can't sit still.",
         link: 'https://orvanacollection.com/',
         instagram: 'https://www.instagram.com/orvanacollection/',
         gallery: [orvanaImageOne, orvanaImageTwo, orvanaImageThree, orvanaImageFour, orvanaImageFive],
@@ -72,7 +77,7 @@ export const experience = [
     company: 'InterviewVector',
     duration: '4 mos',
     color: 'fuchsia',
-    body: 'Performed market research, supported campaign execution, and engaged clients to refine negotiation tactics.',
+    body: 'The title was Management Trainee, but the reality was doing all the gloriously boring stuff that keeps a company running. I lived in market research, propped up email marketing campaigns, and kept clients engaged and happy.',
   },
   {
     year: '2025',
@@ -81,7 +86,7 @@ export const experience = [
     company: 'C SQUARE CLUB',
     duration: '1 yr 11 mos',
     color: 'indigo',
-    body: 'Coordinated finance and outreach responsibilities for the Mohali chapter with on-site event support.',
+    body: "I'm not sure if this counts as experience, but for me, it was an amazing one. I ran student events, organized workshops, kept the community engaged, and dabbled in just enough budgeting to make sure we didn't bankrupt the club.",
   },
   {
     year: '2024',
@@ -125,7 +130,7 @@ export const projects = [
   {
     category: 'Brand Commerce',
     title: 'Orvana Collection',
-    description: 'Managed a Shopify storefront and Instagram content strategy for a US-based e-commerce startup.',
+    description: "Because B2B tech wasn't enough, I have been working for a US-based slow fashion store. I went from AI jargon to writing heart-tugging, emotional copy that makes you want to buy sustainable clothes. I managed their Shopify, ran the socials, forced the founder to make UGC reels, and casually became a volunteer creative director and photoshoot assistant because apparently, I can't sit still.",
     image: orvanaLogoImage,
     tags: ['Shopify', 'Content Strategy', 'Instagram Marketing'],
     cta: 'Visit Live Site',
