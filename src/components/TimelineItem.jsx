@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
-import { Briefcase, ChevronDown, ExternalLink, X } from 'lucide-react';
+import React, { useEffect, useState } from 'react';
+import { Briefcase, ChevronDown, ExternalLink, Instagram, X } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 
 const colorMap = {
@@ -17,6 +17,22 @@ export default function TimelineItem({ item, index, active, onClick }) {
   const hasProjects = item.projects && item.projects.length > 0;
   const [lightbox, setLightbox] = useState(null);
 
+  useEffect(() => {
+    if (!lightbox) return undefined;
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') setLightbox(null);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [lightbox]);
+
+  const handleKeyDown = (e) => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      onClick();
+    }
+  };
+
   return (
     <>
       <motion.div
@@ -26,6 +42,7 @@ export default function TimelineItem({ item, index, active, onClick }) {
         transition={{ duration: 0.6, delay: index * 0.05, ease: [0.215, 0.61, 0.355, 1] }}
         className="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group cursor-pointer"
         onClick={onClick}
+        onKeyDown={handleKeyDown}
         role="button"
         tabIndex={0}
       >
@@ -106,7 +123,7 @@ export default function TimelineItem({ item, index, active, onClick }) {
                             onClick={(e) => e.stopPropagation()}
                             className="flex items-center gap-1 text-xs font-black px-3 py-1.5 rounded-xl border-2 border-toon-pink text-toon-pink hover:bg-toon-pink hover:text-white transition-all"
                           >
-                            <i className="fab fa-instagram text-sm"></i> Instagram
+                            <Instagram className="w-3.5 h-3.5" /> Instagram
                           </a>
                         )}
                         {proj.link && (
@@ -140,6 +157,8 @@ export default function TimelineItem({ item, index, active, onClick }) {
                             <img
                               src={img}
                               alt={`${proj.name} work ${i + 1}`}
+                              loading="lazy"
+                              decoding="async"
                               className="w-full h-full object-cover grayscale-[20%] group-hover:grayscale-0 group-hover:scale-110 transition-all duration-500"
                             />
                             <div className="absolute inset-0 bg-toon-dark/50 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">

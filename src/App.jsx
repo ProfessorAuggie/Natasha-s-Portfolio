@@ -1,20 +1,27 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import {
+  ArrowRight,
+  Asterisk,
   ChevronLeft,
   ChevronRight,
+  Cloud,
   Download,
+  Eye,
+  Heart,
   Linkedin,
   Mail,
   Menu,
+  Send,
   Sparkles,
   Users,
+  Zap,
 } from 'lucide-react';
-import { motion, AnimatePresence } from 'framer-motion';
-import SectionHeading from './components/SectionHeading';
+import { motion } from 'framer-motion';
 import TimelineItem from './components/TimelineItem';
 import ProjectCard from './components/ProjectCard';
 import Modal from './components/Modal';
-import { profileImage, doodleImage, experience, projects, rotatingTaglines, strengths } from './data';
+import StrengthGrid from './components/StrengthGrid';
+import { profileImage, doodleImage, nykaaPitchDeckUrl, experience, projects, rotatingTaglines, strengths } from './data';
 
 const projectSlides = [
   {
@@ -43,7 +50,6 @@ export default function App() {
   const [theme, setTheme] = useState('light');
   const [taglineIndex, setTaglineIndex] = useState(0);
   const [activeExperience, setActiveExperience] = useState(0);
-  const [lightbox, setLightbox] = useState(null);
   const [projectModal, setProjectModal] = useState(false);
   const [projectSlide, setProjectSlide] = useState(0);
   const [resumeOpen, setResumeOpen] = useState(false);
@@ -72,7 +78,7 @@ export default function App() {
     setHoverDisabled(false);
   };
 
-  const heroVisualRef = React.useRef(null);
+  const heroVisualRef = useRef(null);
 
   const openResumeModal = (tabName = 'superpowers') => {
     setResumeTab(tabName);
@@ -88,7 +94,8 @@ export default function App() {
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 10);
-    window.addEventListener('scroll', onScroll);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
     const taglineTimer = setInterval(() => setTaglineIndex((prev) => (prev + 1) % rotatingTaglines.length), 3200);
     return () => {
       window.removeEventListener('scroll', onScroll);
@@ -97,18 +104,24 @@ export default function App() {
   }, []);
 
   useEffect(() => {
-    // 3D Parallax effect for desktop
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const isFinePointer = window.matchMedia('(pointer: fine)').matches;
+
+    let rafId = null;
     const handleMouseMove = (e) => {
-      if (heroVisualRef.current) {
-        const x = (e.clientX / window.innerWidth - 0.5) * 25;
-        const y = (e.clientY / window.innerHeight - 0.5) * 25;
-        heroVisualRef.current.style.transform = `translate(${x}px, ${y}px)`;
-      }
+      if (prefersReducedMotion || !isFinePointer || !heroVisualRef.current) return;
+      const x = (e.clientX / window.innerWidth - 0.5) * 25;
+      const y = (e.clientY / window.innerHeight - 0.5) * 25;
+      if (rafId) cancelAnimationFrame(rafId);
+      rafId = requestAnimationFrame(() => {
+        if (heroVisualRef.current) {
+          heroVisualRef.current.style.transform = `translate(${x}px, ${y}px)`;
+        }
+      });
     };
 
-    // Click emoji burst effect
     const handleClick = (e) => {
-      // Don't trigger on interactive elements
+      if (prefersReducedMotion) return;
       if (
         e.target.closest('button') ||
         e.target.closest('a') ||
@@ -153,10 +166,13 @@ export default function App() {
       }, 600);
     };
 
-    window.addEventListener('mousemove', handleMouseMove);
+    if (!prefersReducedMotion && isFinePointer) {
+      window.addEventListener('mousemove', handleMouseMove, { passive: true });
+    }
     document.addEventListener('click', handleClick);
 
     return () => {
+      if (rafId) cancelAnimationFrame(rafId);
       window.removeEventListener('mousemove', handleMouseMove);
       document.removeEventListener('click', handleClick);
     };
@@ -182,15 +198,15 @@ export default function App() {
   return (
     <div className="min-h-screen text-toon-dark dark:text-white font-body relative overflow-x-hidden transition-colors duration-500">
 
-      {/* Animated Background Decor from Template */}
-      <div className="absolute top-32 left-10 text-5xl text-toon-pink float-1 animate-spin-slow pointer-events-none select-none">
-        <i className="fas fa-asterisk"></i>
+      {/* Animated Background Decor */}
+      <div className="absolute top-32 left-10 text-toon-pink float-1 animate-spin-slow pointer-events-none select-none" aria-hidden="true">
+        <Asterisk className="w-12 h-12 stroke-[3]" />
       </div>
-      <div className="absolute bottom-32 right-20 text-6xl text-toon-blue float-2 opacity-80 pointer-events-none select-none">
-        <i className="fas fa-cloud"></i>
+      <div className="absolute bottom-32 right-20 text-toon-blue float-2 opacity-80 pointer-events-none select-none" aria-hidden="true">
+        <Cloud className="w-14 h-14 fill-current" />
       </div>
-      <div className="absolute bottom-1/4 left-1/4 text-5xl text-toon-orange float-1 pointer-events-none select-none">
-        <i className="fas fa-bolt"></i>
+      <div className="absolute bottom-1/4 left-1/4 text-toon-orange float-1 pointer-events-none select-none" aria-hidden="true">
+        <Zap className="w-12 h-12 fill-current" />
       </div>
 
       <nav className={`fixed w-full z-50 bg-toon-light dark:bg-toon-dark border-b-4 border-toon-dark dark:border-white py-3 transition-all duration-300 ${scrolled ? 'shadow-comic' : ''}`} id="navbar">
@@ -210,8 +226,8 @@ export default function App() {
             <button onClick={toggleTheme} className="text-toon-dark dark:text-white hover:text-toon-pink dark:hover:text-toon-yellow hover:scale-110 transition-all duration-300 flex items-center justify-center p-2 rounded-full border-comic-2 bg-white dark:bg-toon-dark shadow-comic-hover shrink-0" aria-label="Toggle theme">
               <Sparkles className={`w-4 h-4 lg:w-5 lg:h-5 transition-colors ${theme === 'dark' ? 'text-toon-yellow fill-toon-yellow/20' : 'text-toon-dark'}`} />
             </button>
-            <button onClick={() => openResumeModal('superpowers')} className="px-3 py-1.5 md:px-4 md:py-2 lg:px-6 rounded-xl border-comic bg-toon-pink text-white font-heading text-base md:text-lg lg:text-xl shadow-comic btn-comic whitespace-nowrap">
-              HIRE ME! <i className="fas fa-bolt ml-1 text-toon-yellow"></i>
+            <button onClick={() => openResumeModal('superpowers')} className="px-3 py-1.5 md:px-4 md:py-2 lg:px-6 rounded-xl border-comic bg-toon-pink text-white font-heading text-base md:text-lg lg:text-xl shadow-comic btn-comic whitespace-nowrap inline-flex items-center gap-1.5">
+              HIRE ME! <Zap className="w-4 h-4 text-toon-yellow fill-toon-yellow" />
             </button>
           </div>
 
@@ -240,7 +256,7 @@ export default function App() {
                 }}
                 className="w-full text-center mt-2 px-4 py-3 rounded-xl border-comic bg-toon-pink text-white font-heading text-lg shadow-comic btn-comic flex items-center justify-center gap-2"
               >
-                HIRE ME! <i className="fas fa-bolt text-toon-yellow"></i>
+                HIRE ME! <Zap className="w-4 h-4 text-toon-yellow fill-toon-yellow" />
               </button>
             </div>
           </div>
@@ -292,11 +308,14 @@ export default function App() {
                   <img
                     src={doodleImage}
                     alt="Natasha Pandey doodle sketch"
+                    decoding="async"
                     className={`absolute inset-0 w-full h-full object-cover transition-all duration-700 ${showRealProfile ? 'opacity-0 scale-95 pointer-events-none' : 'opacity-100 scale-100'}`}
                   />
                   <img
                     src={profileImage}
                     alt="Natasha Pandey portrait"
+                    loading="lazy"
+                    decoding="async"
                     className={`absolute inset-0 w-full h-full object-cover transition-all duration-700 ${showRealProfile ? 'opacity-100 scale-100' : 'opacity-0 scale-105 pointer-events-none'}`}
                   />
                 </div>
@@ -311,11 +330,11 @@ export default function App() {
               </div>
 
               <div className="flex flex-wrap gap-6 pt-4 font-heading text-xl">
-                <button onClick={() => openResumeModal('resume')} className="bg-toon-blue text-white px-8 py-4 rounded-2xl border-comic shadow-comic btn-comic flex items-center">
-                  VIEW RESUME <i className="fas fa-eye ml-2"></i>
+                <button onClick={() => openResumeModal('resume')} className="bg-toon-blue text-white px-8 py-4 rounded-2xl border-comic shadow-comic btn-comic flex items-center gap-2">
+                  VIEW RESUME <Eye className="w-5 h-5" />
                 </button>
-                <a href={resumeDownloadUrl} target="_blank" rel="noreferrer" className="bg-white dark:bg-toon-dark text-toon-dark dark:text-white px-8 py-4 rounded-2xl border-comic shadow-comic btn-comic flex items-center">
-                  DOWNLOAD <i className="fas fa-download ml-2 text-toon-yellow"></i>
+                <a href={resumeDownloadUrl} target="_blank" rel="noreferrer" className="bg-white dark:bg-toon-dark text-toon-dark dark:text-white px-8 py-4 rounded-2xl border-comic shadow-comic btn-comic flex items-center gap-2">
+                  DOWNLOAD <Download className="w-5 h-5 text-toon-yellow" />
                 </a>
               </div>
 
@@ -336,11 +355,15 @@ export default function App() {
                     <img
                       src={doodleImage}
                       alt="Natasha Pandey doodle sketch"
+                      fetchPriority="high"
+                      decoding="async"
                       className={`absolute inset-0 w-full h-full object-cover transition-all duration-700 ${showRealProfile ? 'opacity-0 scale-95 pointer-events-none' : 'opacity-100 scale-100'}`}
                     />
                     <img
                       src={profileImage}
                       alt="Natasha Pandey portrait"
+                      loading="lazy"
+                      decoding="async"
                       className={`absolute inset-0 w-full h-full object-cover transition-all duration-700 ${showRealProfile ? 'opacity-100 scale-100' : 'opacity-0 scale-105 pointer-events-none'}`}
                     />
                   </div>
@@ -404,7 +427,7 @@ export default function App() {
             </motion.div>
 
             {/* Toolkit Goals Panel Block */}
-            <div className="lg:col-span-5 grid gap-6">
+            <div className="lg:col-span-5 lg:sticky lg:top-28 grid gap-6">
               <motion.div
                 initial={{ opacity: 0, scale: 0.95 }}
                 whileInView={{ opacity: 1, scale: 1 }}
@@ -438,70 +461,7 @@ export default function App() {
             </h3>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-10">
-            {/* Power 1: Skills */}
-            <motion.div
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6 }}
-              className="bg-toon-yellow p-8 rounded-3xl border-comic card-comic relative shadow-comic transform rotate-1 text-toon-dark"
-            >
-              <div className="absolute -top-6 -right-6 w-16 h-16 bg-white border-comic rounded-full flex items-center justify-center shadow-comic transform rotate-12 text-toon-dark">
-                <i className="fas fa-crosshairs text-2xl"></i>
-              </div>
-              <h4 className="text-3xl font-heading mb-4">{strengths[0].title}</h4>
-              <div className="flex flex-wrap gap-2">
-                {strengths[0].items.map((item) => (
-                  <span key={item} className="bg-white px-3 py-1.5 border-2 border-toon-dark rounded-xl text-sm font-extrabold text-toon-dark shadow-comic-hover">
-                    {item}
-                  </span>
-                ))}
-              </div>
-            </motion.div>
-
-            {/* Power 2: Tools */}
-            <motion.div
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6, delay: 0.1 }}
-              className="bg-toon-blue p-8 rounded-3xl border-comic card-comic relative shadow-comic transform -rotate-1 text-toon-dark"
-            >
-              <div className="absolute -top-6 -right-6 w-16 h-16 bg-white border-comic rounded-full flex items-center justify-center shadow-comic transform -rotate-12">
-                <i className="fas fa-tools text-2xl"></i>
-              </div>
-              <h4 className="text-3xl font-heading mb-4">{strengths[1].title}</h4>
-              <div className="flex flex-wrap gap-2">
-                {strengths[1].items.map((item) => (
-                  <span key={item} className="bg-white px-3 py-1.5 border-2 border-toon-dark rounded-xl text-sm font-extrabold text-toon-dark shadow-comic-hover">
-                    {item}
-                  </span>
-                ))}
-              </div>
-            </motion.div>
-
-            {/* Power 3: Creative Setup */}
-            <motion.div
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6, delay: 0.2 }}
-              className="bg-toon-green p-8 rounded-3xl border-comic card-comic relative shadow-comic transform rotate-2 text-toon-dark"
-            >
-              <div className="absolute -top-6 -right-6 w-16 h-16 bg-white border-comic rounded-full flex items-center justify-center shadow-comic transform rotate-6">
-                <i className="fas fa-magic text-2xl"></i>
-              </div>
-              <h4 className="text-3xl font-heading mb-4">{strengths[2].title}</h4>
-              <div className="flex flex-wrap gap-2">
-                {strengths[2].items.map((item) => (
-                  <span key={item} className="bg-white px-3 py-1.5 border-2 border-toon-dark rounded-xl text-sm font-extrabold text-toon-dark shadow-comic-hover">
-                    {item}
-                  </span>
-                ))}
-              </div>
-            </motion.div>
-          </div>
+          <StrengthGrid items={strengths} />
         </section>
 
         {/* Experience Timeline Section */}
@@ -556,14 +516,14 @@ export default function App() {
         {/* Contact Section */}
         <section id="contact" className="py-24 px-6 relative overflow-hidden bg-toon-orange border-y-4 border-toon-dark dark:border-white my-10 rounded-[2.5rem] shadow-comic">
           {/* Floating background elements */}
-          <i className="fas fa-envelope text-6xl text-white/30 absolute top-20 left-20 float-1 transform -rotate-12 pointer-events-none"></i>
-          <i className="fas fa-paper-plane text-7xl text-white/30 absolute bottom-20 right-20 float-2 transform rotate-12 pointer-events-none"></i>
+          <Mail className="w-16 h-16 text-white/30 absolute top-20 left-20 float-1 transform -rotate-12 pointer-events-none" aria-hidden="true" />
+          <Send className="w-16 h-16 text-white/30 absolute bottom-20 right-20 float-2 transform rotate-12 pointer-events-none" aria-hidden="true" />
 
           <div className="max-w-4xl mx-auto relative z-10 text-center">
             <h2 className="text-3xl sm:text-5xl md:text-7xl font-heading text-white mb-6 drop-shadow-[4px_4px_0px_#1A1A1A]">
               Let's <span className="text-toon-yellow">Connect</span>
             </h2>
-            <p className="text-xl md:text-2xl text-toon-dark font-extrabold mb-10 max-w-2xl mx-auto bg-white/70 dark:bg-toon-dark/70 p-4 rounded-2xl border-comic text-toon-dark dark:text-white">
+            <p className="text-xl md:text-2xl font-extrabold mb-10 max-w-2xl mx-auto bg-white/70 dark:bg-toon-dark/70 p-4 rounded-2xl border-comic text-toon-dark dark:text-white">
               Ready to collaborate? Reach out directly via email or LinkedIn to coordinate campaigns or chat brand growth!
             </p>
 
@@ -602,15 +562,15 @@ export default function App() {
       {/* Footer */}
       <footer className="bg-toon-dark dark:bg-black border-t-4 border-toon-dark dark:border-white py-12 text-center relative z-20">
         <div className="max-w-[1400px] mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-4">
-          <p className="text-white font-bold text-lg">
-            © 2026 Natasha Pandey. Built with <i className="fas fa-heart text-toon-pink animate-pulse"></i> and lots of caffeine.
+          <p className="text-white font-bold text-lg flex items-center gap-1.5">
+            © 2026 Natasha Pandey. Built with <Heart className="w-5 h-5 text-toon-pink fill-toon-pink animate-pulse" aria-label="love" /> and lots of caffeine.
           </p>
           <div className="flex space-x-6">
-            <a href="mailto:natashapandey2611@gmail.com" className="w-12 h-12 bg-white rounded-full border-comic flex items-center justify-center text-toon-dark text-2xl hover:-translate-y-2 transition-transform shadow-comic">
-              <i className="fas fa-envelope text-toon-pink"></i>
+            <a href="mailto:natashapandey2611@gmail.com" aria-label="Email Natasha" className="w-12 h-12 bg-white rounded-full border-comic flex items-center justify-center text-toon-dark hover:-translate-y-2 transition-transform shadow-comic">
+              <Mail className="w-6 h-6 text-toon-pink" />
             </a>
-            <a href="https://www.linkedin.com/in/natasha-pandey" target="_blank" rel="noreferrer" className="w-12 h-12 bg-white rounded-full border-comic flex items-center justify-center text-toon-dark text-2xl hover:-translate-y-2 transition-transform shadow-comic">
-              <i className="fab fa-linkedin-in text-toon-blue"></i>
+            <a href="https://www.linkedin.com/in/natasha-pandey" target="_blank" rel="noreferrer" aria-label="Natasha's LinkedIn" className="w-12 h-12 bg-white rounded-full border-comic flex items-center justify-center text-toon-dark hover:-translate-y-2 transition-transform shadow-comic">
+              <Linkedin className="w-6 h-6 text-toon-blue" />
             </a>
           </div>
         </div>
@@ -625,7 +585,7 @@ export default function App() {
           </div>
           <div className="flex flex-col items-end gap-1">
             <div className="text-right text-sm font-extrabold text-slate-400 dark:text-slate-500 whitespace-nowrap">Slide {projectSlide + 1} of {projectSlides.length}</div>
-            <a href="/assets/docs/nykaa-pitch-deck.pptx" download className="text-xs font-heading text-toon-pink dark:text-toon-yellow hover:underline flex items-center gap-1 mt-1">
+            <a href={nykaaPitchDeckUrl} download="nykaa-pitch-deck.pptx" className="text-xs font-heading text-toon-pink dark:text-toon-yellow hover:underline flex items-center gap-1 mt-1">
               <Download className="w-3.5 h-3.5" /> Download PPTX
             </a>
           </div>
@@ -652,14 +612,6 @@ export default function App() {
             </button>
           </div>
         </div>
-      </Modal>
-
-      <Modal open={Boolean(lightbox)} title={lightbox?.alt || ''} onClose={() => setLightbox(null)} maxWidth="max-w-4xl">
-        {lightbox ? (
-          <div className="flex items-center justify-center bg-slate-950 p-2 border-comic rounded-2xl overflow-hidden">
-            <img src={lightbox.src} alt={lightbox.alt} className="w-full max-h-[75vh] object-contain rounded-xl" />
-          </div>
-        ) : null}
       </Modal>
 
       <Modal open={resumeOpen} title="Work with Natasha Pandey" onClose={() => setResumeOpen(false)} maxWidth="max-w-5xl">
@@ -690,58 +642,13 @@ export default function App() {
             <p className="text-xl text-toon-dark dark:text-white font-extrabold text-center mb-6">
               Here is a snapshot of my marketing arsenal! Feel free to switch to the Resume tab to download my full PDF.
             </p>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-              {/* Power 1: Skills */}
-              <div className="bg-toon-yellow p-6 rounded-3xl border-comic relative shadow-comic text-toon-dark transform rotate-1">
-                <div className="absolute -top-4 -right-4 w-12 h-12 bg-white border-comic rounded-full flex items-center justify-center shadow-comic transform rotate-12">
-                  <i className="fas fa-crosshairs text-xl"></i>
-                </div>
-                <h4 className="text-2xl font-heading mb-3">{strengths[0].title}</h4>
-                <div className="flex flex-wrap gap-2">
-                  {strengths[0].items.map((item) => (
-                    <span key={item} className="bg-white px-2.5 py-1 border-2 border-toon-dark rounded-xl text-xs font-black shadow-comic-hover">
-                      {item}
-                    </span>
-                  ))}
-                </div>
-              </div>
-
-              {/* Power 2: Tools */}
-              <div className="bg-toon-blue p-6 rounded-3xl border-comic relative shadow-comic text-toon-dark transform -rotate-1">
-                <div className="absolute -top-4 -right-4 w-12 h-12 bg-white border-comic rounded-full flex items-center justify-center shadow-comic transform -rotate-12">
-                  <i className="fas fa-tools text-xl"></i>
-                </div>
-                <h4 className="text-2xl font-heading mb-3">{strengths[1].title}</h4>
-                <div className="flex flex-wrap gap-2">
-                  {strengths[1].items.map((item) => (
-                    <span key={item} className="bg-white px-2.5 py-1 border-2 border-toon-dark rounded-xl text-xs font-black shadow-comic-hover">
-                      {item}
-                    </span>
-                  ))}
-                </div>
-              </div>
-
-              {/* Power 3: Creative Setup */}
-              <div className="bg-toon-green p-6 rounded-3xl border-comic relative shadow-comic text-toon-dark transform rotate-1">
-                <div className="absolute -top-4 -right-4 w-12 h-12 bg-white border-comic rounded-full flex items-center justify-center shadow-comic transform rotate-6">
-                  <i className="fas fa-magic text-xl"></i>
-                </div>
-                <h4 className="text-2xl font-heading mb-3">{strengths[2].title}</h4>
-                <div className="flex flex-wrap gap-2">
-                  {strengths[2].items.map((item) => (
-                    <span key={item} className="bg-white px-2.5 py-1 border-2 border-toon-dark rounded-xl text-xs font-black shadow-comic-hover">
-                      {item}
-                    </span>
-                  ))}
-                </div>
-              </div>
-            </div>
+            <StrengthGrid items={strengths} compact />
             <div className="text-center pt-6">
               <button
                 onClick={() => setResumeTab('resume')}
                 className="bg-toon-pink text-white px-8 py-3.5 rounded-2xl border-comic shadow-comic btn-comic font-heading text-lg inline-flex items-center gap-2"
               >
-                VIEW & DOWNLOAD RESUME <i className="fas fa-arrow-right"></i>
+                VIEW &amp; DOWNLOAD RESUME <ArrowRight className="w-5 h-5" />
               </button>
             </div>
           </div>

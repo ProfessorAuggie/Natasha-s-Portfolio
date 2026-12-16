@@ -1,8 +1,8 @@
 import React from 'react';
+import { BookOpen, Instagram } from 'lucide-react';
 import { motion } from 'framer-motion';
 
 export default function ProjectCard({ project, reverse = false, onOpen }) {
-  const isDirectDocumentLink = /\.(pptx?|pdf)$/i.test(project.href);
   const isNykaa = project.title.toLowerCase().includes('divine') || project.title.toLowerCase().includes('nykaa');
 
   // Determine floating comic star graphic details
@@ -37,6 +37,8 @@ export default function ProjectCard({ project, reverse = false, onOpen }) {
           <img
             src={project.image}
             alt={project.title}
+            loading="lazy"
+            decoding="async"
             className="object-cover w-full h-full absolute inset-0 grayscale-[40%] group-hover:grayscale-0 group-hover:scale-105 transition-all duration-1000 ease-out"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-black/10 to-transparent group-hover:from-black/60 transition-all duration-700" />
@@ -68,18 +70,18 @@ export default function ProjectCard({ project, reverse = false, onOpen }) {
             {isNykaa ? (
               <button
                 onClick={onOpen}
-                className="flex-1 py-3 text-center bg-white dark:bg-toon-dark text-toon-dark dark:text-white border-comic rounded-xl font-heading text-xl shadow-comic btn-comic hover:bg-toon-yellow dark:hover:bg-toon-pink flex items-center justify-center"
+                className="flex-1 py-3 text-center bg-white dark:bg-toon-dark text-toon-dark dark:text-white border-comic rounded-xl font-heading text-xl shadow-comic btn-comic hover:bg-toon-yellow dark:hover:bg-toon-pink flex items-center justify-center gap-2"
               >
-                {project.cta} <i className="fas fa-book-open ml-2"></i>
+                {project.cta} <BookOpen className="w-5 h-5" />
               </button>
             ) : (
               <a
                 href={project.href}
                 target="_blank"
                 rel="noreferrer"
-                className="flex-1 py-3 text-center bg-white dark:bg-toon-dark text-toon-dark dark:text-white border-comic rounded-xl font-heading text-xl shadow-comic btn-comic hover:bg-toon-yellow dark:hover:bg-toon-pink flex items-center justify-center"
+                className="flex-1 py-3 text-center bg-white dark:bg-toon-dark text-toon-dark dark:text-white border-comic rounded-xl font-heading text-xl shadow-comic btn-comic hover:bg-toon-yellow dark:hover:bg-toon-pink flex items-center justify-center gap-2"
               >
-                {project.cta} <i className="fas fa-book-open ml-2"></i>
+                {project.cta} <BookOpen className="w-5 h-5" />
               </a>
             )}
             {project.secondaryHref ? (
@@ -87,9 +89,9 @@ export default function ProjectCard({ project, reverse = false, onOpen }) {
                 href={project.secondaryHref}
                 target="_blank"
                 rel="noreferrer"
-                className="flex-1 py-3 text-center bg-toon-pink text-white border-comic rounded-xl font-heading text-xl shadow-comic btn-comic hover:bg-toon-yellow flex items-center justify-center"
+                className="flex-1 py-3 text-center bg-toon-pink text-white border-comic rounded-xl font-heading text-xl shadow-comic btn-comic hover:bg-toon-yellow flex items-center justify-center gap-2"
               >
-                Instagram <i className="fab fa-instagram ml-2 text-white"></i>
+                Instagram <Instagram className="w-5 h-5" />
               </a>
             ) : null}
           </div>

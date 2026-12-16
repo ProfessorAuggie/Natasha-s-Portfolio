@@ -1,14 +1,15 @@
 import profileImage from '../assets/images/profile.jpeg';
-import doodleImage from '../assets/images/doodle.png';
-import nykaaCampaignImage from '../assets/images/nykaa-make-your-own-divine-campaign-visual.png';
+import doodleImage from '../assets/images/doodle.jpeg';
+import nykaaCampaignImage from '../assets/images/nykaa-make-your-own-divine-campaign-visual.jpeg';
 import orvanaLogoImage from '../assets/images/orvana-logo.jpeg';
 import orvanaImageOne from '../assets/images/orvana-1.jpeg';
 import orvanaImageTwo from '../assets/images/orvana-2.jpeg';
 import orvanaImageThree from '../assets/images/orvana-3.jpeg';
-import orvanaImageFour from '../assets/images/orvana-4.png';
-import orvanaImageFive from '../assets/images/orvana-5.png';
+import orvanaImageFour from '../assets/images/orvana-4.jpeg';
+import orvanaImageFive from '../assets/images/orvana-5.jpeg';
+import nykaaPitchDeckUrl from '../assets/docs/nykaa-pitch-deck.pptx?url';
 
-export { profileImage, doodleImage };
+export { profileImage, doodleImage, nykaaPitchDeckUrl };
 
 export const rotatingTaglines = [
   'Simplifying technical content creatively',
@@ -167,13 +168,4 @@ export const projects = [
     href: 'https://orvanacollection.com/',
     secondaryHref: 'https://www.instagram.com/orvanacollection/',
   },
-];
-
-export const gallery = [
-  profileImage,
-  orvanaImageOne,
-  orvanaImageTwo,
-  orvanaImageThree,
-  orvanaImageFour,
-  orvanaImageFive,
 ];

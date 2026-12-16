@@ -173,27 +173,17 @@ body::after {
   box-shadow: 4px 4px 0px 0px rgba(244, 244, 240, 1) !important;
 }
 
-/* Bouncy Scroll Reveal */
-.reveal {
-  opacity: 0;
-  transform: translateY(60px) scale(0.9);
-  transition: all 0.7s cubic-bezier(0.68, -0.55, 0.265, 1.55);
-}
-.reveal.active {
-  opacity: 1;
-  transform: translateY(0) scale(1);
-}
-
-.text-gradient-cobalt {
-  background: linear-gradient(135deg, #FF61A6 0%, #9D4EDD 50%, #38B6FF 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-
-.dark .text-gradient-cobalt {
-  background: linear-gradient(135deg, #FFDE59 0%, #FF61A6 50%, #00E676 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
 
 @media print {
