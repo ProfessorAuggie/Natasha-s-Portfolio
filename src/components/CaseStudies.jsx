@@ -18,6 +18,7 @@ export default function CaseStudies() {
               <div><h3 className="font-bold mb-2">Approach</h3><ul className="list-disc pl-5 space-y-2">{study.approach.map(item => <li key={item}>{item}</li>)}</ul></div>
               <div><h3 className="font-bold mb-2">Outcome</h3><p>{study.outcome}</p></div>
             </div>
+            <a href={`/work/${study.slug}`} className="inline-block mx-6 mb-6 font-bold underline">Read full case study</a>
           </details>
         ))}
       </div>
