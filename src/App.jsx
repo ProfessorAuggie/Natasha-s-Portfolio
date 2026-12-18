@@ -20,6 +20,7 @@ import { motion } from 'framer-motion';
 import TimelineItem from './components/TimelineItem';
 import ProjectShowcase from './components/ProjectShowcase';
 import CreativeGallery from './components/CreativeGallery';
+import CaseStudies from './components/CaseStudies';
 import Modal from './components/Modal';
 import StrengthGrid from './components/StrengthGrid';
 import { profileImage, doodleImage, nykaaPitchDeckUrl, experience, projects, rotatingTaglines, strengths, creativeSamples } from './data';
@@ -420,6 +421,7 @@ export default function App() {
           </div>
         </section>
 
+        <CaseStudies />
         <CreativeGallery samples={creativeSamples} />
 
         {/* About Section */}
