@@ -36,3 +36,6 @@
 - [x] Remove obsolete Vite entry files and update README
 - [x] Type case study content and add sitemap/robots
 - [x] Refine hero, navigation and decorative motion
+
+- [x] Replace legacy hero with editorial portrait-first layout
+- [x] Refine shared visual surfaces and primary CTAs
