@@ -32,12 +32,12 @@ const projectSlides = [
   {
     title: 'Audience Deep Dive',
     body: 'A launch framework built around interactive polls and raw creator storytelling that feels native to the feed.',
-    metric: 'Social sentiment focus: 89%',
+    metric: 'Social sentiment research',
   },
   {
     title: 'Rollout & Metrics',
     body: 'A 90-day plan pairing Reels, TikTok, retail activations, and measurable content KPIs for momentum.',
-    metric: 'Projected Impression Run: 4.5M',
+    metric: 'Proposed reach target: 4.5M impressions',
   },
 ];
 
@@ -232,10 +232,10 @@ export default function App() {
           </div>
 
           <div className="flex items-center gap-3 md:hidden">
-            <button onClick={toggleTheme} className="w-10 h-10 bg-white dark:bg-toon-dark border-comic rounded-xl flex items-center justify-center text-toon-dark dark:text-white shadow-comic-hover">
+            <button onClick={toggleTheme} aria-label="Toggle theme" className="w-10 h-10 bg-white dark:bg-toon-dark border-comic rounded-xl flex items-center justify-center text-toon-dark dark:text-white shadow-comic-hover">
               <Sparkles className={`w-5 h-5 ${theme === 'dark' ? 'text-toon-yellow fill-toon-yellow/20' : 'text-toon-dark'}`} />
             </button>
-            <button onClick={() => setMenuOpen((prev) => !prev)} className="w-10 h-10 bg-white dark:bg-toon-dark border-comic rounded-xl flex items-center justify-center text-toon-dark dark:text-white shadow-comic-hover">
+            <button onClick={() => setMenuOpen((prev) => !prev)} aria-label="Toggle navigation" aria-expanded={menuOpen} className="w-10 h-10 bg-white dark:bg-toon-dark border-comic rounded-xl flex items-center justify-center text-toon-dark dark:text-white shadow-comic-hover">
               <Menu className="w-5 h-5" />
             </button>
           </div>
@@ -276,7 +276,7 @@ export default function App() {
               <div className="space-y-4">
                 <div className="inline-flex items-center px-4 py-2 rounded-full border-comic bg-white dark:bg-toon-dark text-toon-dark dark:text-white font-extrabold shadow-[4px_4px_0px_0px_rgba(26,26,26,1)] dark:shadow-[4px_4px_0px_0px_rgba(244,244,240,1)] transform -rotate-2 hover:rotate-0 transition-transform">
                   <span className="w-3 h-3 bg-toon-green rounded-full mr-2 animate-ping" />
-                  MARKETING EXECUTIVE ON DUTY
+                  BRAND · CONTENT · DIGITAL
                 </div>
                 <div className="text-4xl md:text-5xl font-heading text-toon-pink dark:text-toon-yellow tracking-wide uppercase drop-shadow-[2px_2px_0px_#1A1A1A]">
                   Natasha Pandey
@@ -284,12 +284,12 @@ export default function App() {
               </div>
 
               <h1 className="text-4xl sm:text-5xl md:text-7xl lg:text-8xl font-heading text-toon-dark dark:text-white leading-tight relative">
-                I Build Content <br />
-                That Go <span className="inline-block bg-toon-yellow px-3 sm:px-4 border-comic transform -rotate-3 hover:rotate-2 transition-transform shadow-comic text-toon-dark mt-2">BOOM! 💥</span>
+                Not Your Average <br />
+                <span className="inline-block bg-toon-yellow px-3 sm:px-4 border-comic transform -rotate-3 hover:rotate-2 transition-transform shadow-comic text-toon-dark mt-2">Marketer.</span>
               </h1>
 
               <p className="text-lg md:text-xl text-toon-dark dark:text-white font-extrabold max-w-xl leading-relaxed bg-white/80 dark:bg-toon-dark/80 p-4 rounded-2xl border-comic shadow-comic">
-                B2B Content Marketer with experience in content strategy, market research, competitor analysis, and digital marketing. Skilled in creating industry-relevant content, developing LinkedIn marketing strategies, and translating complex business offerings into clear, engaging communication.
+                I bring brands to life through content strategy, market research, digital campaigns and creative direction — from B2B technology to fashion and consumer brands.
               </p>
 
               {/* Tagline Rotation Display */}
@@ -577,7 +577,7 @@ export default function App() {
       </footer>
 
       {/* Modals & Popups */}
-      <Modal open={projectModal} title="Campaign Presentation" onClose={() => setProjectModal(false)} maxWidth="max-w-3xl">
+      <Modal open={projectModal} title="Concept Campaign Presentation" onClose={() => setProjectModal(false)} maxWidth="max-w-3xl">
         <div className="flex items-start justify-between gap-4 mb-8 border-b-2 border-dashed border-toon-dark dark:border-white pb-4">
           <div>
             <p className="text-xs uppercase tracking-widest font-heading text-toon-pink dark:text-toon-yellow mb-2">Nykaa Pitch Deck</p>
