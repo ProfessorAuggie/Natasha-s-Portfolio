@@ -222,123 +222,25 @@ export default function App() {
       </nav>
 
       <main id="top" className="pt-28">
-        <section className="min-h-[75vh] flex items-center justify-center relative pt-10 pb-16 overflow-hidden px-6 max-w-7xl mx-auto">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center w-full z-10">
-
-            <div className="space-y-8 relative">
-              {/* Decorative ZigZag from Template */}
-              <svg className="absolute -top-10 -left-10 w-20 h-20 text-toon-yellow animate-pulse" viewBox="0 0 100 100" fill="none" stroke="currentColor" strokeWidth="8" strokeLinecap="round" strokeLinejoin="round">
-                <polyline points="10,50 30,20 50,80 70,20 90,50" />
-              </svg>
-
-              <div className="space-y-4">
-                <div className="inline-flex items-center px-4 py-2 rounded-full border-comic bg-white dark:bg-toon-dark text-toon-dark dark:text-white font-extrabold shadow-[4px_4px_0px_0px_rgba(26,26,26,1)] dark:shadow-[4px_4px_0px_0px_rgba(244,244,240,1)] transform -rotate-2 hover:rotate-0 transition-transform">
-                  <span className="w-3 h-3 bg-toon-green rounded-full mr-2 animate-ping" />
-                  BRAND · CONTENT · DIGITAL
-                </div>
-                <div className="text-4xl md:text-5xl font-heading text-toon-pink dark:text-toon-yellow tracking-wide uppercase drop-shadow-[2px_2px_0px_#1A1A1A]">
-                  Natasha Pandey
-                </div>
-              </div>
-
-              <h1 className="text-4xl sm:text-5xl md:text-7xl lg:text-8xl font-heading text-toon-dark dark:text-white leading-[0.9] uppercase relative">
-                Not Your Average <br />
-                <span className="inline-block bg-toon-yellow px-3 sm:px-4 border-comic transform -rotate-3 hover:rotate-2 transition-transform shadow-comic text-toon-dark mt-2">Marketer.</span>
-              </h1>
-
-              <p className="text-lg md:text-xl text-toon-dark dark:text-white font-extrabold max-w-xl leading-relaxed font-medium">
-                I bring brands to life through content strategy, market research, digital campaigns and creative direction — from B2B technology to fashion and consumer brands.
-              </p>
-
-              {/* Tagline Rotation Display */}
-              <div className="inline-block bg-toon-purple text-white px-5 py-2.5 rounded-2xl border-comic shadow-comic font-heading text-base md:text-lg transform rotate-1">
-                {rotatingTaglines[taglineIndex]} ✨
-              </div>
-
-              {/* Mobile Profile Image */}
-              <div className="block lg:hidden my-6">
-                <div
-                  className="relative z-20 w-full max-w-[280px] sm:max-w-[320px] aspect-square bg-white dark:bg-toon-dark border-comic rounded-3xl shadow-comic-lg flex items-center justify-center overflow-hidden mx-auto cursor-pointer transform rotate-2 hover:rotate-0 transition-transform duration-500 select-none"
-                  onMouseEnter={handleProfileMouseEnter}
-                  onMouseLeave={handleProfileMouseLeave}
-                  onClick={handleProfileClick}
-                >
-                  <img
-                    src={doodleImage}
-                    alt="Natasha Pandey doodle sketch"
-                    decoding="async"
-                    className={`absolute inset-0 w-full h-full object-cover transition-all duration-700 ${showRealProfile ? 'opacity-0 scale-95 pointer-events-none' : 'opacity-100 scale-100'}`}
-                  />
-                  <img
-                    src={profileImage}
-                    alt="Natasha Pandey portrait"
-                    loading="lazy"
-                    decoding="async"
-                    className={`absolute inset-0 w-full h-full object-cover transition-all duration-700 ${showRealProfile ? 'opacity-100 scale-100' : 'opacity-0 scale-105 pointer-events-none'}`}
-                  />
-                </div>
-                {/* Quirky line for mobile */}
-                <div className="mt-4 text-center max-w-[280px] sm:max-w-[320px] mx-auto transition-all duration-300">
-                  <p className="font-heading text-xs sm:text-sm text-toon-pink dark:text-toon-yellow bg-white dark:bg-toon-dark px-3 py-1.5 border-comic shadow-comic rounded-xl animate-wobble">
-                    {showRealProfile
-                      ? "Tada! The real me. Tap again to doodle sketch! 🤫"
-                      : "Warning: Tap or hover to reveal the human behind the doodle! 🎨"}
-                  </p>
-                </div>
-              </div>
-
-              <div className="flex flex-wrap gap-6 pt-4 font-heading text-xl">
-                <button onClick={() => openResumeModal('resume')} className="bg-toon-blue text-white px-8 py-4 rounded-2xl border-comic shadow-comic btn-comic flex items-center gap-2">
-                  VIEW RESUME <Eye className="w-5 h-5" />
-                </button>
-                <a href={resumeDownloadUrl} target="_blank" rel="noreferrer" className="bg-white dark:bg-toon-dark text-toon-dark dark:text-white px-8 py-4 rounded-2xl border-comic shadow-comic btn-comic flex items-center gap-2">
-                  DOWNLOAD <Download className="w-5 h-5 text-toon-yellow" />
-                </a>
-              </div>
-
-            </div>
-
-            {/* Dynamic Floating Hero Visual (Matches Magnet layout) */}
-            <div className="hidden lg:flex items-center justify-center w-full overflow-visible">
-              <div className="origin-center scale-[0.8] xl:scale-100 transition-transform duration-300">
-                <div ref={heroVisualRef} className="relative w-[500px] h-[600px] flex flex-col justify-center items-center mx-auto transition-transform duration-300 ease-out">
-
-                  {/* Central Portrait Panel */}
-                  <div
-                    className="relative z-20 w-80 h-80 bg-white dark:bg-toon-dark border-comic rounded-3xl shadow-comic-lg flex items-center justify-center overflow-hidden cursor-pointer transform rotate-2 hover:rotate-0 transition-all duration-500 select-none"
-                    onMouseEnter={handleProfileMouseEnter}
-                    onMouseLeave={handleProfileMouseLeave}
-                    onClick={handleProfileClick}
-                  >
-                    <img
-                      src={doodleImage}
-                      alt="Natasha Pandey doodle sketch"
-                      fetchPriority="high"
-                      decoding="async"
-                      className={`absolute inset-0 w-full h-full object-cover transition-all duration-700 ${showRealProfile ? 'opacity-0 scale-95 pointer-events-none' : 'opacity-100 scale-100'}`}
-                    />
-                    <img
-                      src={profileImage}
-                      alt="Natasha Pandey portrait"
-                      loading="lazy"
-                      decoding="async"
-                      className={`absolute inset-0 w-full h-full object-cover transition-all duration-700 ${showRealProfile ? 'opacity-100 scale-100' : 'opacity-0 scale-105 pointer-events-none'}`}
-                    />
-                  </div>
-
-                  {/* Quirky line for desktop */}
-                  <div className="mt-6 text-center max-w-xs transition-all duration-300 transform -rotate-1 z-30">
-                    <p className="font-heading text-sm sm:text-base text-toon-pink dark:text-toon-yellow bg-white dark:bg-toon-dark px-4 py-2 border-comic shadow-comic rounded-2xl animate-wobble">
-                      {showRealProfile
-                        ? "Tada! The actual human behind all these doodles. Click again to sketch! 🤫"
-                        : "Wait, who let me doodle on my own portfolio? Hover or click to see the real me! 🎨"}
-                    </p>
-                  </div>
-                </div>
+        <section className="editorial-hero max-w-7xl mx-auto px-6 lg:px-10 py-12 lg:py-20">
+          <div className="grid lg:grid-cols-[1.15fr_0.85fr] gap-10 lg:gap-16 items-center">
+            <div>
+              <p className="text-xs font-bold tracking-[0.2em] uppercase mb-6 flex items-center gap-3"><span className="w-3 h-3 rounded-full bg-toon-pink" /> Independent portfolio / Natasha Pandey</p>
+              <h1 className="editorial-headline font-heading uppercase">Not your<br />average<br /><span className="text-toon-pink dark:text-toon-yellow">marketer.</span></h1>
+              <p className="mt-6 text-lg font-bold">Brand, Content &amp; Digital Marketer</p>
+              <p className="mt-3 max-w-lg text-base md:text-lg leading-relaxed">I bring brands to life through content strategy, market research, digital campaigns and creative direction — from B2B technology to fashion and consumer brands.</p>
+              <div className="flex flex-wrap gap-3 mt-8">
+                <a href="#projects" className="editorial-cta bg-toon-pink text-white">Explore my work <span aria-hidden="true">↗</span></a>
+                <button type="button" onClick={() => openResumeModal('resume')} className="editorial-cta border-2 border-current">View resume <Eye className="w-4 h-4" /></button>
               </div>
             </div>
-
+            <figure className="relative bg-toon-yellow text-toon-dark p-4 sm:p-6 border-2 border-toon-dark">
+              <div className="flex justify-between items-center text-xs font-bold uppercase tracking-widest mb-4"><span>Meet the marketer</span><span>01 / 01</span></div>
+              <img src={showRealProfile ? doodleImage : profileImage} alt={showRealProfile ? 'Illustrated portrait of Natasha Pandey' : 'Natasha Pandey'} className="w-full aspect-[4/5] object-cover bg-toon-light" fetchPriority="high" />
+              <figcaption className="flex flex-wrap justify-between items-center gap-3 mt-4"><span className="font-heading text-2xl uppercase">Strategy meets creativity.</span><button type="button" onClick={handleProfileClick} aria-pressed={showRealProfile} className="border border-toon-dark px-3 py-2 text-xs font-bold">{showRealProfile ? 'View portrait' : 'View doodle'}</button></figcaption>
+            </figure>
           </div>
+          <div className="border-y border-current mt-12 py-4 flex flex-wrap gap-x-8 gap-y-2 text-xs font-bold uppercase tracking-widest"><span>Brand strategy</span><span>✳ Content</span><span>✳ Community</span><span>✳ Digital campaigns</span></div>
         </section>
 
         <section id="impact" className="max-w-7xl mx-auto px-6 py-16" aria-labelledby="impact-heading">
