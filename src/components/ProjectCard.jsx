@@ -8,13 +8,13 @@ export default function ProjectCard({ project, reverse = false, onOpen }) {
   // Determine floating comic star graphic details
   const floatingBadge = isNykaa ? (
     <div className="absolute top-4 right-4 bg-toon-yellow border-comic rounded-full w-20 h-20 flex flex-col items-center justify-center shadow-comic transform rotate-12 z-10 font-heading text-lg text-toon-dark">
-      <span>3X</span>
-      <span className="text-xs">ROI</span>
+      <span>GEN Z</span>
+      <span className="text-xs">CONCEPT</span>
     </div>
   ) : (
     <div className="absolute top-4 right-4 bg-toon-green border-comic rounded-full w-20 h-20 flex flex-col items-center justify-center shadow-comic transform -rotate-12 z-10 font-heading text-sm text-toon-dark leading-tight text-center">
-      <span>+200%</span>
-      <span className="text-[10px]">LEADS</span>
+      <span>D2C</span>
+      <span className="text-[10px]">FASHION</span>
     </div>
   );
 
