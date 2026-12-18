@@ -49,7 +49,7 @@ export const experience = [
     timeline: 'Mar 2026 - Present',
     role: 'Marketing Executive',
     company: 'Ziply AI',
-    duration: '4 mos',
+    duration: 'Present',
     color: 'rose',
     body: 'Managed content and digital marketing initiatives across 2–3 B2B clients, including Ziply AI, Traction Layer AI, and Grafiti, working across AI, technology, and SaaS.',
     contributions: [
@@ -150,9 +150,9 @@ export const experience = [
 
 export const projects = [
   {
-    category: 'Campaign Strategy',
+    category: 'Concept Campaign',
     title: 'Make Your Own Divine',
-    description: 'An inclusive beauty campaign positioning makeup as choice. Built from Gen Z trend research, social listening, and competitor analysis.',
+    description: 'A conceptual inclusive beauty campaign positioning makeup as choice. Built from Gen Z trend research, social listening, and competitor analysis.',
     image: nykaaCampaignImage,
     tags: ['Campaign Strategy', 'Market Research', 'Notion & Canva'],
     cta: 'View Pitch Deck',
