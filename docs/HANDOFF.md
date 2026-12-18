@@ -18,3 +18,5 @@ Next migration checkpoint: Next 15 App Router, React 19, Motion 12, TypeScript c
 Cleanup checkpoint: removed index.html, vite.config.js, src/main.jsx; updated README and Tailwind scanning. Removed global click particles, refined hero and nav, improved timeline contrast. Added robots/sitemap and typed caseStudies.ts with shared interfaces. Remaining: regenerate npm lockfile, verify dependency/security compatibility, convert remaining JSX/data, finish visual redesign. No checks run per owner.
 
 UI checkpoint: replaced homepage hero with responsive editorial typography, portrait-first figure, accessible doodle toggle, work/resume CTAs and static capability strip. Reduced borders and shadows, refined project surfaces. Commits on main. No browser/build checks; remaining section-level redesign and migration cleanup pending.
+
+Section refinement: redesigned about as editorial two-column story, simplified skills and experience headings, removed decorative animations in those sections and added shared editorial section CSS. Main app commit dafaa0a3d38699250b05081c19ce5200caac15e0. Contact and project card refinements still pending. Checks deferred.
