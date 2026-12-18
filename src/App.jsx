@@ -124,61 +124,13 @@ export default function App() {
       });
     };
 
-    const handleClick = (e) => {
-      if (prefersReducedMotion) return;
-      if (
-        e.target.closest('button') ||
-        e.target.closest('a') ||
-        e.target.closest('input') ||
-        e.target.closest('textarea') ||
-        e.target.closest('select') ||
-        e.target.closest('[role="button"]') ||
-        e.target.closest('.interactive-element')
-      ) {
-        return;
-      }
-
-      const x = e.clientX;
-      const y = e.clientY + window.scrollY;
-
-      const emojis = ['💥', 'POW!', 'ZAP!', '✨', '🎬', '🚀', '🎯', '💸', '📈', '🛍️', '👾', '🔥'];
-      const text = emojis[Math.floor(Math.random() * emojis.length)];
-
-      const elem = document.createElement('div');
-      elem.innerText = text;
-      elem.style.position = 'absolute';
-      elem.style.left = `${x}px`;
-      elem.style.top = `${y}px`;
-      elem.style.transform = 'translate(-50%, -50%)';
-      elem.style.fontFamily = '"Fredoka One", cursive';
-      elem.style.fontSize = Math.random() > 0.5 ? '24px' : '36px';
-      elem.style.color = ['#FF3864', '#FFDE00', '#00C3FF', '#00E676', '#B388FF'][Math.floor(Math.random() * 5)];
-      elem.style.textShadow = '2px 2px 0px black';
-      elem.style.pointerEvents = 'none';
-      elem.style.zIndex = '9999';
-      elem.style.transition = 'all 0.6s cubic-bezier(0.215, 0.610, 0.355, 1)';
-
-      document.body.appendChild(elem);
-
-      requestAnimationFrame(() => {
-        elem.style.transform = `translate(-50%, -100px) rotate(${Math.random() * 40 - 20}deg) scale(1.4)`;
-        elem.style.opacity = '0';
-      });
-
-      setTimeout(() => {
-        elem.remove();
-      }, 600);
-    };
-
     if (!prefersReducedMotion && isFinePointer) {
       window.addEventListener('mousemove', handleMouseMove, { passive: true });
     }
-    document.addEventListener('click', handleClick);
 
     return () => {
       if (rafId) cancelAnimationFrame(rafId);
       window.removeEventListener('mousemove', handleMouseMove);
-      document.removeEventListener('click', handleClick);
     };
   }, []);
 
@@ -192,6 +144,7 @@ export default function App() {
   const sections = [
     { label: 'Work', href: '#projects', hoverColor: 'hover:text-toon-pink' },
     { label: 'Impact', href: '#impact', hoverColor: 'hover:text-toon-pink' },
+    { label: 'Creative', href: '#creative', hoverColor: 'hover:text-toon-pink' },
     { label: 'About', href: '#about', hoverColor: 'hover:text-toon-pink' },
     { label: 'Skills', href: '#strengths', hoverColor: 'hover:text-toon-blue' },
     { label: 'Experience', href: '#experience', hoverColor: 'hover:text-toon-purple' },
@@ -222,7 +175,7 @@ export default function App() {
             <span className="sm:hidden">N. PANDEY</span>
           </a>
 
-          <div className="hidden md:flex space-x-4 lg:space-x-6 xl:space-x-8 text-sm lg:text-base xl:text-lg font-extrabold items-center">
+          <div className="hidden lg:flex space-x-4 lg:space-x-6 xl:space-x-8 text-sm lg:text-base xl:text-lg font-extrabold items-center">
             {sections.map((item) => (
               <a key={item.label} href={item.href} className={`text-toon-dark dark:text-white ${item.hoverColor} hover:-translate-y-1 transition-transform whitespace-nowrap`}>
                 {item.label}
@@ -236,7 +189,7 @@ export default function App() {
             </button>
           </div>
 
-          <div className="flex items-center gap-3 md:hidden">
+          <div className="flex items-center gap-3 lg:hidden">
             <button onClick={toggleTheme} aria-label="Toggle theme" className="w-10 h-10 bg-white dark:bg-toon-dark border-comic rounded-xl flex items-center justify-center text-toon-dark dark:text-white shadow-comic-hover">
               <Sparkles className={`w-5 h-5 ${theme === 'dark' ? 'text-toon-yellow fill-toon-yellow/20' : 'text-toon-dark'}`} />
             </button>
@@ -247,7 +200,7 @@ export default function App() {
         </div>
 
         {menuOpen ? (
-          <div className="md:hidden mx-4 mt-3 bg-white dark:bg-toon-dark border-comic shadow-comic rounded-2xl">
+          <div className="lg:hidden mx-4 mt-3 bg-white dark:bg-toon-dark border-comic shadow-comic rounded-2xl">
             <div className="p-4 flex flex-col gap-2 font-heading text-xl">
               {sections.map((item) => (
                 <a key={item.label} href={item.href} onClick={() => setMenuOpen(false)} className={`px-4 py-3 border-b-2 border-toon-dark dark:border-white text-toon-dark dark:text-white ${item.hoverColor} last:border-b-0`}>
@@ -269,7 +222,7 @@ export default function App() {
       </nav>
 
       <main id="top" className="pt-28">
-        <section className="min-h-screen flex items-center justify-center relative pt-20 overflow-hidden px-6 max-w-7xl mx-auto">
+        <section className="min-h-[75vh] flex items-center justify-center relative pt-10 pb-16 overflow-hidden px-6 max-w-7xl mx-auto">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center w-full z-10">
 
             <div className="space-y-8 relative">
@@ -288,12 +241,12 @@ export default function App() {
                 </div>
               </div>
 
-              <h1 className="text-4xl sm:text-5xl md:text-7xl lg:text-8xl font-heading text-toon-dark dark:text-white leading-tight relative">
+              <h1 className="text-4xl sm:text-5xl md:text-7xl lg:text-8xl font-heading text-toon-dark dark:text-white leading-[0.9] uppercase relative">
                 Not Your Average <br />
                 <span className="inline-block bg-toon-yellow px-3 sm:px-4 border-comic transform -rotate-3 hover:rotate-2 transition-transform shadow-comic text-toon-dark mt-2">Marketer.</span>
               </h1>
 
-              <p className="text-lg md:text-xl text-toon-dark dark:text-white font-extrabold max-w-xl leading-relaxed bg-white/80 dark:bg-toon-dark/80 p-4 rounded-2xl border-comic shadow-comic">
+              <p className="text-lg md:text-xl text-toon-dark dark:text-white font-extrabold max-w-xl leading-relaxed font-medium">
                 I bring brands to life through content strategy, market research, digital campaigns and creative direction — from B2B technology to fashion and consumer brands.
               </p>
 
