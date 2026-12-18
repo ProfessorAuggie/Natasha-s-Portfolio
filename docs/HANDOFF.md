@@ -22,3 +22,5 @@ UI checkpoint: replaced homepage hero with responsive editorial typography, port
 Section refinement: redesigned about as editorial two-column story, simplified skills and experience headings, removed decorative animations in those sections and added shared editorial section CSS. Main app commit dafaa0a3d38699250b05081c19ce5200caac15e0. Contact and project card refinements still pending. Checks deferred.
 
 Redesigned project cards and contact section: full-colour contained visuals, direct case study links, retained pitch deck/external links, simplified contact with email/LinkedIn/resume. App commit 6b064714f885df3b23f522ce2f6473d2c0b5a2de. Remaining footer, gallery and case page polish; checks deferred.
+
+UI polish checkpoint: footer simplified with navigation, gallery aligned to editorial system and full-image affordance, case pages have shared typography and cross-links, Orvana description professionalized. Latest app/content commit c6044d79165e3a773750c6eab71b611ce8c8df3a. Remaining technical cleanup, content verification and visual QA; no build/deploy checks performed.
