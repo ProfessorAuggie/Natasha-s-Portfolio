@@ -18,7 +18,7 @@ import {
 } from 'lucide-react';
 import { motion } from 'framer-motion';
 import TimelineItem from './components/TimelineItem';
-import ProjectCard from './components/ProjectCard';
+import ProjectShowcase from './components/ProjectShowcase';
 import Modal from './components/Modal';
 import StrengthGrid from './components/StrengthGrid';
 import { profileImage, doodleImage, nykaaPitchDeckUrl, experience, projects, rotatingTaglines, strengths } from './data';
@@ -415,16 +415,7 @@ export default function App() {
               </h3>
             </div>
 
-            <div className="space-y-16">
-              {projects.map((project, index) => (
-                <ProjectCard
-                  key={project.title}
-                  project={project}
-                  reverse={index % 2 === 1}
-                  onOpen={() => setProjectModal(true)}
-                />
-              ))}
-            </div>
+            <ProjectShowcase projects={projects} onOpen={() => setProjectModal(true)} />
           </div>
         </section>
 
