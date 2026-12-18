@@ -39,3 +39,5 @@
 
 - [x] Replace legacy hero with editorial portrait-first layout
 - [x] Refine shared visual surfaces and primary CTAs
+
+- [x] Redesign about, capabilities and experience section hierarchy
