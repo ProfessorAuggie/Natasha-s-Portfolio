@@ -1,13 +1,22 @@
-import profileImage from '../assets/images/profile.jpeg';
-import doodleImage from '../assets/images/doodle.jpeg';
-import nykaaCampaignImage from '../assets/images/nykaa-make-your-own-divine-campaign-visual.jpeg';
-import orvanaLogoImage from '../assets/images/orvana-logo.jpeg';
-import orvanaImageOne from '../assets/images/orvana-1.jpeg';
-import orvanaImageTwo from '../assets/images/orvana-2.jpeg';
-import orvanaImageThree from '../assets/images/orvana-3.jpeg';
-import orvanaImageFour from '../assets/images/orvana-4.jpeg';
-import orvanaImageFive from '../assets/images/orvana-5.jpeg';
-import nykaaPitchDeckUrl from '../assets/docs/nykaa-pitch-deck.pptx?url';
+import profileImageAsset from '../assets/images/profile.jpeg';
+const profileImage = typeof profileImageAsset === 'string' ? profileImageAsset : profileImageAsset.src;
+import doodleImageAsset from '../assets/images/doodle.jpeg';
+const doodleImage = typeof doodleImageAsset === 'string' ? doodleImageAsset : doodleImageAsset.src;
+import nykaaCampaignImageAsset from '../assets/images/nykaa-make-your-own-divine-campaign-visual.jpeg';
+const nykaaCampaignImage = typeof nykaaCampaignImageAsset === 'string' ? nykaaCampaignImageAsset : nykaaCampaignImageAsset.src;
+import orvanaLogoImageAsset from '../assets/images/orvana-logo.jpeg';
+const orvanaLogoImage = typeof orvanaLogoImageAsset === 'string' ? orvanaLogoImageAsset : orvanaLogoImageAsset.src;
+import orvanaImageOneAsset from '../assets/images/orvana-1.jpeg';
+const orvanaImageOne = typeof orvanaImageOneAsset === 'string' ? orvanaImageOneAsset : orvanaImageOneAsset.src;
+import orvanaImageTwoAsset from '../assets/images/orvana-2.jpeg';
+const orvanaImageTwo = typeof orvanaImageTwoAsset === 'string' ? orvanaImageTwoAsset : orvanaImageTwoAsset.src;
+import orvanaImageThreeAsset from '../assets/images/orvana-3.jpeg';
+const orvanaImageThree = typeof orvanaImageThreeAsset === 'string' ? orvanaImageThreeAsset : orvanaImageThreeAsset.src;
+import orvanaImageFourAsset from '../assets/images/orvana-4.jpeg';
+const orvanaImageFour = typeof orvanaImageFourAsset === 'string' ? orvanaImageFourAsset : orvanaImageFourAsset.src;
+import orvanaImageFiveAsset from '../assets/images/orvana-5.jpeg';
+const orvanaImageFive = typeof orvanaImageFiveAsset === 'string' ? orvanaImageFiveAsset : orvanaImageFiveAsset.src;
+const nykaaPitchDeckUrl = 'https://raw.githubusercontent.com/ProfessorAuggie/Natasha-s-Portfolio/main/assets/docs/nykaa-pitch-deck.pptx';
 
 export { profileImage, doodleImage, nykaaPitchDeckUrl };
 
