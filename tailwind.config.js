@@ -10,19 +10,19 @@ export default {
         cobaltDeep: '#0f2d93',
         ink: '#0a0a0a',
         toon: {
-          yellow: '#FFDE00',
-          pink: '#FF3864',
-          blue: '#00C3FF',
-          green: '#00E676',
-          purple: '#B388FF',
-          dark: '#1A1A1A',
-          light: '#F4F4F0',
-          orange: '#FF914D'
+          yellow: '#F2C94C',
+          pink: '#D62839',
+          blue: '#A9C7DC',
+          green: '#B8D5A5',
+          purple: '#C4B5FD',
+          dark: '#171717',
+          light: '#F5EFE3',
+          orange: '#E8A36B'
         }
       },
       fontFamily: {
-        heading: ['"Fredoka One"', 'cursive'],
-        body: ['"Space Mono"', 'monospace'],
+        heading: ['"Barlow Condensed"', 'Arial Narrow', 'sans-serif'],
+        body: ['"DM Sans"', 'Arial', 'sans-serif'],
       },
       boxShadow: {
         glow: '0 24px 55px rgba(19,56,190,.14)',
