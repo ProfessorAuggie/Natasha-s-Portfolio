@@ -186,10 +186,11 @@ export default function App() {
   };
 
   const sections = [
+    { label: 'Work', href: '#projects', hoverColor: 'hover:text-toon-pink' },
+    { label: 'Impact', href: '#impact', hoverColor: 'hover:text-toon-pink' },
     { label: 'About', href: '#about', hoverColor: 'hover:text-toon-pink' },
-    { label: 'Superpowers', href: '#strengths', hoverColor: 'hover:text-toon-blue' },
+    { label: 'Skills', href: '#strengths', hoverColor: 'hover:text-toon-blue' },
     { label: 'Experience', href: '#experience', hoverColor: 'hover:text-toon-purple' },
-    { label: 'Wins', href: '#projects', hoverColor: 'hover:text-toon-green' },
     { label: 'Contact', href: '#contact', hoverColor: 'hover:text-toon-orange' },
   ];
 
@@ -383,12 +384,56 @@ export default function App() {
           </div>
         </section>
 
+        <section id="impact" className="max-w-7xl mx-auto px-6 py-16" aria-labelledby="impact-heading">
+          <p className="uppercase tracking-widest text-sm font-bold text-toon-pink">Selected reported results</p>
+          <h2 id="impact-heading" className="font-heading text-5xl md:text-7xl mb-8">The Receipts.</h2>
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            {[
+              { value: '216K', label: 'Reddit discussion views', brand: 'Grafiti' },
+              { value: '415+', label: 'Comments on a discussion', brand: 'Grafiti' },
+              { value: '200 → 1,000+', label: 'LinkedIn followers, approximately', brand: 'Ziply AI' },
+            ].map(({ value, label, brand }) => (
+              <article key={label} className="border-2 border-toon-dark dark:border-white rounded-xl p-6 bg-white dark:bg-toon-dark">
+                <p className="text-sm font-bold uppercase tracking-wider">{brand}</p>
+                <p className="font-heading text-4xl md:text-5xl text-toon-pink my-3">{value}</p>
+                <p>{label}</p>
+              </article>
+            ))}
+          </div>
+          <p className="text-sm mt-4">Figures reported in portfolio experience records.</p>
+        </section>
+
+        <section id="projects" className="py-24 bg-toon-purple/10 border-y-4 border-toon-dark dark:border-white relative my-16 shadow-[inset_0_4px_0_rgba(0,0,0,0.05)]">
+          <div className="max-w-7xl mx-auto px-6">
+            {/* Custom Header Layout */}
+            <div className="mb-16">
+              <h2 className="text-xl font-extrabold text-toon-purple uppercase tracking-widest mb-2 border-b-4 border-toon-purple inline-block pb-1">
+                Selected Projects
+              </h2>
+              <h3 className="text-3xl sm:text-4xl md:text-6xl lg:text-7xl font-heading text-toon-dark dark:text-white mt-4">
+                The Work <span className="bg-white border-comic px-4 shadow-comic transform rotate-2 inline-block text-toon-dark">Drop</span>
+              </h3>
+            </div>
+
+            <div className="space-y-16">
+              {projects.map((project, index) => (
+                <ProjectCard
+                  key={project.title}
+                  project={project}
+                  reverse={index % 2 === 1}
+                  onOpen={() => setProjectModal(true)}
+                />
+              ))}
+            </div>
+          </div>
+        </section>
+
         {/* About Section */}
         <section id="about" className="py-24 px-6 max-w-7xl mx-auto">
           {/* Custom Header Layout */}
           <div className="text-center mb-20">
             <div className="inline-block bg-white dark:bg-toon-dark border-comic px-6 py-2 rounded-xl transform rotate-2 shadow-comic mb-6">
-              <h2 className="text-xl font-extrabold text-toon-dark dark:text-toon-yellow uppercase tracking-widest">My Story</h2>
+              <h2 className="text-xl font-extrabold text-toon-dark dark:text-toon-yellow uppercase tracking-widest">Behind the Madness</h2>
             </div>
             <h3 className="text-3xl sm:text-4xl md:text-6xl lg:text-7xl text-toon-dark dark:text-white font-heading">
               The Marketer Behind the <span className="text-toon-blue inline-block animate-wobble">Strategies</span>
@@ -469,7 +514,7 @@ export default function App() {
           {/* Custom Header Layout */}
           <div className="text-center mb-20">
             <div className="inline-block bg-white dark:bg-toon-dark border-comic px-6 py-2 rounded-xl transform rotate-1 shadow-comic mb-6">
-              <h2 className="text-xl font-extrabold text-toon-dark dark:text-toon-yellow uppercase tracking-widest">Career Timeline</h2>
+              <h2 className="text-xl font-extrabold text-toon-dark dark:text-toon-yellow uppercase tracking-widest">The Origin Story</h2>
             </div>
             <h3 className="text-3xl sm:text-4xl md:text-6xl lg:text-7xl text-toon-dark dark:text-white font-heading">
               Where I've <span className="text-toon-purple inline-block animate-bounce-slow">Worked</span>
@@ -484,44 +529,21 @@ export default function App() {
         </section>
 
         {/* Wins / Projects Section */}
-        <section id="projects" className="py-24 bg-toon-purple/10 border-y-4 border-toon-dark dark:border-white relative my-16 shadow-[inset_0_4px_0_rgba(0,0,0,0.05)]">
-          <div className="max-w-7xl mx-auto px-6">
-            {/* Custom Header Layout */}
-            <div className="mb-16">
-              <h2 className="text-xl font-extrabold text-toon-purple uppercase tracking-widest mb-2 border-b-4 border-toon-purple inline-block pb-1">
-                The Proof
-              </h2>
-              <h3 className="text-3xl sm:text-4xl md:text-6xl lg:text-7xl font-heading text-toon-dark dark:text-white mt-4">
-                Big <span className="bg-white border-comic px-4 shadow-comic transform rotate-2 inline-block text-toon-dark">Wins</span>
-              </h3>
-            </div>
 
-            <div className="space-y-16">
-              {projects.map((project, index) => (
-                <ProjectCard
-                  key={project.title}
-                  project={project}
-                  reverse={index % 2 === 1}
-                  onOpen={() => setProjectModal(true)}
-                />
-              ))}
-            </div>
-          </div>
-        </section>
 
 
 
 
 
         {/* Contact Section */}
-        <section id="contact" className="py-24 px-6 relative overflow-hidden bg-toon-orange border-y-4 border-toon-dark dark:border-white my-10 rounded-[2.5rem] shadow-comic">
+        <section id="contact" className="py-24 px-6 relative overflow-hidden bg-toon-dark border-y-4 border-toon-dark dark:border-white my-10 rounded-[2.5rem] shadow-comic">
           {/* Floating background elements */}
           <Mail className="w-16 h-16 text-white/30 absolute top-20 left-20 float-1 transform -rotate-12 pointer-events-none" aria-hidden="true" />
           <Send className="w-16 h-16 text-white/30 absolute bottom-20 right-20 float-2 transform rotate-12 pointer-events-none" aria-hidden="true" />
 
           <div className="max-w-4xl mx-auto relative z-10 text-center">
             <h2 className="text-3xl sm:text-5xl md:text-7xl font-heading text-white mb-6 drop-shadow-[4px_4px_0px_#1A1A1A]">
-              Let's <span className="text-toon-yellow">Connect</span>
+              Let's Cook <span className="text-toon-yellow">Something.</span>
             </h2>
             <p className="text-xl md:text-2xl font-extrabold mb-10 max-w-2xl mx-auto bg-white/70 dark:bg-toon-dark/70 p-4 rounded-2xl border-comic text-toon-dark dark:text-white">
               Ready to collaborate? Reach out directly via email or LinkedIn to coordinate campaigns or chat brand growth!
