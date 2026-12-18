@@ -1,5 +1,4 @@
 # Latest handoff
-Date: 2026-12-18. Agent: ChatGPT. Branch: main.
-Milestone: shared AI infrastructure. Owner requested main-only workflow; package.json inspected (React 18, Vite 5, Tailwind 3, Framer Motion 11). Documentation added in this milestone; verify files and branch head.
-No application changes or migration yet. Build/lint/tests not run. Full source and resume audit pending.
-Next: inspect source and assets, establish baseline build, reconcile portfolio claims with resume, then plan incremental migration. Work on main; coordinate production-impacting changes. Update this file and TASKS after each checkpoint.
+2026-12-18 | ChatGPT | main
+Initial source audit recorded in docs/AUDIT.md. Added GitHub Actions baseline npm ci/build workflow. CI outcome not verified. No application changes yet. Owner requires main only; unused develop branch deletion unavailable via current integration. Do not create branches.
+Next: check CI result, inspect remaining source/components/assets and resume, resolve content discrepancies, then implement tested Next.js migration on main. Update docs and commit checkpoints. Main pushes may deploy automatically.
