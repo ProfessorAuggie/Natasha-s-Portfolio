@@ -11,3 +11,8 @@
 - [ ] Build skills, about, experience and contact
 - [ ] Validate content, accessibility, SEO, responsive behavior and performance
 - [ ] Owner approval of final release
+
+- [x] Initial universal hero and SEO copy
+- [x] Initial editorial palette and typography in existing Vite app
+- [x] Remove unverified project card metric badges
+- [ ] Verify visual contrast, layout and CI for initial redesign
