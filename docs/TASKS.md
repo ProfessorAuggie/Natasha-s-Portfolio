@@ -41,3 +41,5 @@
 - [x] Refine shared visual surfaces and primary CTAs
 
 - [x] Redesign about, capabilities and experience section hierarchy
+
+- [x] Redesign project cards and contact section
