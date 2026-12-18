@@ -24,3 +24,5 @@ Section refinement: redesigned about as editorial two-column story, simplified s
 Redesigned project cards and contact section: full-colour contained visuals, direct case study links, retained pitch deck/external links, simplified contact with email/LinkedIn/resume. App commit 6b064714f885df3b23f522ce2f6473d2c0b5a2de. Remaining footer, gallery and case page polish; checks deferred.
 
 UI polish checkpoint: footer simplified with navigation, gallery aligned to editorial system and full-image affordance, case pages have shared typography and cross-links, Orvana description professionalized. Latest app/content commit c6044d79165e3a773750c6eab71b611ce8c8df3a. Remaining technical cleanup, content verification and visual QA; no build/deploy checks performed.
+
+Vercel fix: added vercel.json specifying Next.js framework, npm install/build and .next output to override stale public output setting. Deployment success not yet verified; lockfile regeneration remains pending.
