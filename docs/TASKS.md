@@ -32,3 +32,7 @@
 - [x] Implement five dedicated case study routes
 - [ ] Regenerate lockfile, verify dependencies and remove legacy Vite files
 - [ ] Convert remaining JSX components and content to typed modules
+
+- [x] Remove obsolete Vite entry files and update README
+- [x] Type case study content and add sitemap/robots
+- [x] Refine hero, navigation and decorative motion
