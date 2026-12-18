@@ -20,3 +20,5 @@ Cleanup checkpoint: removed index.html, vite.config.js, src/main.jsx; updated RE
 UI checkpoint: replaced homepage hero with responsive editorial typography, portrait-first figure, accessible doodle toggle, work/resume CTAs and static capability strip. Reduced borders and shadows, refined project surfaces. Commits on main. No browser/build checks; remaining section-level redesign and migration cleanup pending.
 
 Section refinement: redesigned about as editorial two-column story, simplified skills and experience headings, removed decorative animations in those sections and added shared editorial section CSS. Main app commit dafaa0a3d38699250b05081c19ce5200caac15e0. Contact and project card refinements still pending. Checks deferred.
+
+Redesigned project cards and contact section: full-colour contained visuals, direct case study links, retained pitch deck/external links, simplified contact with email/LinkedIn/resume. App commit 6b064714f885df3b23f522ce2f6473d2c0b5a2de. Remaining footer, gallery and case page polish; checks deferred.
