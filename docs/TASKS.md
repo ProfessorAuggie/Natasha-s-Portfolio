@@ -43,3 +43,6 @@
 - [x] Redesign about, capabilities and experience section hierarchy
 
 - [x] Redesign project cards and contact section
+
+- [x] Refine footer, creative gallery and dedicated case study pages
+- [x] Add cross-navigation between case studies
