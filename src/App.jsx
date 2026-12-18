@@ -321,21 +321,7 @@ export default function App() {
       </main>
 
       {/* Footer */}
-      <footer className="bg-toon-dark dark:bg-black border-t-4 border-toon-dark dark:border-white py-12 text-center relative z-20">
-        <div className="max-w-[1400px] mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-4">
-          <p className="text-white font-bold text-lg flex items-center gap-1.5">
-            © 2026 Natasha Pandey. Built with <Heart className="w-5 h-5 text-toon-pink fill-toon-pink animate-pulse" aria-label="love" /> and lots of caffeine.
-          </p>
-          <div className="flex space-x-6">
-            <a href="mailto:natashapandey2611@gmail.com" aria-label="Email Natasha" className="w-12 h-12 bg-white rounded-full border-comic flex items-center justify-center text-toon-dark hover:-translate-y-2 transition-transform shadow-comic">
-              <Mail className="w-6 h-6 text-toon-pink" />
-            </a>
-            <a href="https://www.linkedin.com/in/natasha-pandey" target="_blank" rel="noreferrer" aria-label="Natasha's LinkedIn" className="w-12 h-12 bg-white rounded-full border-comic flex items-center justify-center text-toon-dark hover:-translate-y-2 transition-transform shadow-comic">
-              <Linkedin className="w-6 h-6 text-toon-blue" />
-            </a>
-          </div>
-        </div>
-      </footer>
+      <footer className="bg-toon-dark text-white border-t border-white/30 py-8 px-6"><div className="max-w-7xl mx-auto flex flex-wrap justify-between items-center gap-5"><div><p className="font-heading text-3xl">NATASHA.</p><p className="text-xs">© 2026 Natasha Pandey · Marketing portfolio</p></div><nav aria-label="Footer navigation" className="flex flex-wrap gap-5 text-sm"><a href="#projects">Work</a><a href="#about">About</a><a href="#contact">Contact</a><a href="#top">Back to top ↑</a></nav></div></footer>
 
       {/* Modals & Popups */}
       <Modal open={projectModal} title="Concept Campaign Presentation" onClose={() => setProjectModal(false)} maxWidth="max-w-3xl">
