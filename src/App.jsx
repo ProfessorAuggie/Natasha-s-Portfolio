@@ -281,112 +281,31 @@ export default function App() {
         <CaseStudies />
         <CreativeGallery samples={creativeSamples} />
 
-        {/* About Section */}
-        <section id="about" className="py-24 px-6 max-w-7xl mx-auto">
-          {/* Custom Header Layout */}
-          <div className="text-center mb-20">
-            <div className="inline-block bg-white dark:bg-toon-dark border-comic px-6 py-2 rounded-xl transform rotate-2 shadow-comic mb-6">
-              <h2 className="text-xl font-extrabold text-toon-dark dark:text-toon-yellow uppercase tracking-widest">Behind the Madness</h2>
-            </div>
-            <h3 className="text-3xl sm:text-4xl md:text-6xl lg:text-7xl text-toon-dark dark:text-white font-heading">
-              The Marketer Behind the <span className="text-toon-blue inline-block animate-wobble">Strategies</span>
-            </h3>
-          </div>
-
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-            <motion.div
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.8 }}
-              className="lg:col-span-7 bg-white dark:bg-toon-dark p-6 sm:p-8 lg:p-10 border-comic shadow-comic rounded-3xl relative overflow-hidden transform -rotate-1"
-            >
-              <div className="w-16 h-16 bg-toon-pink border-comic rounded-2xl flex items-center justify-center mb-6 shadow-comic">
-                <Users className="w-8 h-8 text-white" />
-              </div>
-              <p className="text-toon-pink dark:text-toon-yellow font-heading text-2xl mb-5">
-                I make B2B brands sound less like B2B brands. That's kind of my thing.
-              </p>
-              <p className="text-toon-dark dark:text-slate-200 font-bold text-base sm:text-lg leading-relaxed mb-4">
-                I've worked across B2B tech, AI, and fashion, turning complicated ideas, products, and business offerings into stories people actually want to stop and read.
-              </p>
-              <p className="text-toon-dark dark:text-slate-200 font-bold text-base sm:text-lg leading-relaxed mb-4">
-                My world includes social media marketing, content that doesn't sound like a sales pitch, founder-led LinkedIn presence, newsletters, website blogs, Reddit community engagement, pitch decks, eBooks, infographics, and pretty much anything that needs a good story and a good visual.
-              </p>
-              <p className="text-toon-dark dark:text-slate-200 font-bold text-base sm:text-lg leading-relaxed mb-4">
-                I'm also exploring the intersection of content and AI visibility, creating strategies that help brands show up where people are searching for answers, including ChatGPT and other AI-powered platforms.
-              </p>
-              <p className="text-toon-dark dark:text-slate-200 font-bold text-base sm:text-lg leading-relaxed mb-4">
-                I've also worked on automated demand generation, Smartlead campaigns, and n8n workflows to make outreach and marketing processes smarter and more efficient.
-              </p>
-              <p className="text-toon-dark dark:text-slate-200 font-bold text-base sm:text-lg leading-relaxed">
-                Basically, I like good ideas, clever storytelling, creative experiments, and making technology easier to understand. If it involves content, creativity, or figuring out how to make a brand more visible, I'm probably interested.
-              </p>
-            </motion.div>
-
-            {/* Toolkit Goals Panel Block */}
-            <div className="lg:col-span-5 lg:sticky lg:top-28 grid gap-6">
-              <motion.div
-                initial={{ opacity: 0, scale: 0.95 }}
-                whileInView={{ opacity: 1, scale: 1 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.6 }}
-                className="bg-toon-pink p-6 rounded-3xl border-comic shadow-comic transform -rotate-1 text-white flex flex-col justify-between"
-              >
-                <div>
-                  <div className="font-heading text-2xl mb-3 text-white">The Toolkit Goal 🎯</div>
-                  <p className="font-bold text-base leading-relaxed">
-                    From Canva aesthetics to CapCut cuts, I package complex ideas into punchy, scroll-stopping content that drives real brand growth.
-                  </p>
-                </div>
-              </motion.div>
+        <section id="about" className="editorial-section max-w-7xl mx-auto px-6 lg:px-10">
+          <div className="grid lg:grid-cols-2 gap-10">
+            <div><p className="editorial-kicker">04 / Behind the Madness</p><h2 className="editorial-section-title">Good stories.<br />Better <span className="text-toon-pink dark:text-toon-yellow">strategy.</span></h2></div>
+            <div className="space-y-5 text-lg leading-relaxed">
+              <p>I've worked across B2B technology, AI and fashion, turning complex ideas into stories people want to read.</p>
+              <p>My work spans social media, founder-led LinkedIn content, newsletters, blogs, Reddit communities, pitch decks and visual storytelling.</p>
+              <p>I'm also exploring AI search visibility and automated demand generation, including Smartlead campaigns and n8n workflows.</p>
+              <p className="font-bold border-l-4 border-toon-pink pl-5">I like good ideas, creative experiments and making technology easier to understand.</p>
             </div>
           </div>
         </section>
-
-        {/* Powers Section */}
-        <section id="strengths" className="py-24 px-6 max-w-7xl mx-auto relative overflow-hidden">
-          {/* Background Decor from template */}
-          <div className="absolute top-10 right-10 w-24 h-24 bg-toon-yellow/20 dark:bg-toon-yellow/5 rounded-full mix-blend-multiply opacity-50 animate-ping pointer-events-none select-none"></div>
-
-          {/* Custom Header Layout */}
-          <div className="text-center mb-20">
-            <div className="inline-block bg-white dark:bg-toon-dark border-comic px-6 py-2 rounded-xl transform -rotate-1 shadow-comic mb-6">
-              <h2 className="text-xl font-extrabold text-toon-dark dark:text-toon-yellow uppercase tracking-widest">My Arsenal</h2>
-            </div>
-            <h3 className="text-3xl sm:text-4xl md:text-6xl lg:text-7xl text-toon-dark dark:text-white font-heading">
-              Marketing <span className="text-toon-pink inline-block animate-bounce-slow">Superpowers</span>
-            </h3>
-          </div>
-
+        <section id="strengths" className="editorial-section max-w-7xl mx-auto px-6 lg:px-10">
+          <p className="editorial-kicker">05 / Capabilities</p>
+          <h2 className="editorial-section-title mb-10">My Arsenal<span className="text-toon-pink">.</span></h2>
           <StrengthGrid items={strengths} />
         </section>
-
-        {/* Experience Timeline Section */}
-        <section id="experience" className="py-24 px-6 max-w-7xl mx-auto">
-          {/* Custom Header Layout */}
-          <div className="text-center mb-20">
-            <div className="inline-block bg-white dark:bg-toon-dark border-comic px-6 py-2 rounded-xl transform rotate-1 shadow-comic mb-6">
-              <h2 className="text-xl font-extrabold text-toon-dark dark:text-toon-yellow uppercase tracking-widest">The Origin Story</h2>
-            </div>
-            <h3 className="text-3xl sm:text-4xl md:text-6xl lg:text-7xl text-toon-dark dark:text-white font-heading">
-              Where I've <span className="text-toon-purple inline-block animate-bounce-slow">Worked</span>
-            </h3>
-          </div>
-
-          <div className="relative space-y-12 before:absolute before:inset-0 before:ml-6 before:-translate-x-px md:before:mx-auto md:before:translate-x-0 before:h-full before:w-1 before:bg-toon-dark dark:before:bg-white">
+        <section id="experience" className="editorial-section max-w-7xl mx-auto px-6 lg:px-10">
+          <p className="editorial-kicker">06 / Experience</p>
+          <h2 className="editorial-section-title mb-10">The Origin Story<span className="text-toon-pink">.</span></h2>
+          <div className="relative space-y-8 before:absolute before:inset-0 before:ml-6 before:-translate-x-px md:before:mx-auto md:before:translate-x-0 before:h-full before:w-px before:bg-toon-dark dark:before:bg-white">
             {experience.map((item, index) => (
               <TimelineItem key={`${item.company}-${item.role}`} item={item} index={index} active={activeExperience === index} onClick={() => setActiveExperience(index)} />
             ))}
           </div>
         </section>
-
-        {/* Wins / Projects Section */}
-
-
-
-
-
 
         {/* Contact Section */}
         <section id="contact" className="py-24 px-6 relative overflow-hidden bg-toon-dark border-y-4 border-toon-dark dark:border-white my-10 rounded-[2.5rem] shadow-comic">
