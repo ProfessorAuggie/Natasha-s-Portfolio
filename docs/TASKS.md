@@ -46,3 +46,5 @@
 
 - [x] Refine footer, creative gallery and dedicated case study pages
 - [x] Add cross-navigation between case studies
+
+Vercel fix: added vercel.json specifying Next.js framework, npm install/build and .next output to override stale public output setting. Deployment success not yet verified; lockfile regeneration remains pending.
