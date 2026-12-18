@@ -211,3 +211,12 @@ body::after {
 
 :focus-visible { outline: 3px solid #D62839; outline-offset: 4px; }
 .dark :focus-visible { outline-color: #F2C94C; }
+
+/* Editorial refinement: restrained motion, clear hierarchy and consistent surfaces. */
+body { background-image: none; }
+.dark body { background-image: none; }
+section[id] { scroll-margin-top: 6rem; }
+.font-heading { font-weight: 700; letter-spacing: -0.015em; }
+.card-comic:hover { transform: translateY(-3px); }
+.btn-comic:hover { transform: translateY(-2px); }
+@media (prefers-reduced-motion: reduce) { .card-comic:hover, .btn-comic:hover { transform: none; } }
