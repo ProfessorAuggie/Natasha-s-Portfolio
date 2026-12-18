@@ -1,0 +1,3 @@
+# Decisions
+2026-12-18: Owner authorized stack changes and delegated technical choices. Selected Next.js App Router, React, TypeScript, Tailwind, Motion, Lucide, pnpm, ESLint/Prettier, Playwright, GitHub Actions, Vercel. MDX and Zod when justified; GSAP only for advanced motion if needed. Stable compatible versions after audit. Current app remains Vite/React until migration. No backend/database by default.
+GitHub is shared source of truth; main is the sole active development branch per owner instruction. No new branches. Main pushes may trigger Vercel production deployments; coordinate with owner. Git history replaces manual changelog. Target WCAG 2.2 AA and Lighthouse performance 90+; not yet measured.
