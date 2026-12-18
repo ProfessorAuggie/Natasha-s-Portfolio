@@ -1,0 +1,11 @@
+# Tasks
+- [x] Select main as sole active development branch
+- [x] Establish shared agent documentation (verify all files exist)
+- [ ] Audit source, assets, content and resume; baseline build
+- [ ] Plan migration and verify dependency compatibility
+- [ ] Establish Next.js/TypeScript foundation and CI
+- [ ] Build design system, homepage and navigation
+- [ ] Build project showcases, case studies and gallery
+- [ ] Build skills, about, experience and contact
+- [ ] Validate content, accessibility, SEO, responsive behavior and performance
+- [ ] Owner approval and production release
