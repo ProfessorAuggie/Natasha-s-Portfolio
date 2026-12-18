@@ -3,13 +3,13 @@ import { Briefcase, ChevronDown, ExternalLink, Instagram, X } from 'lucide-react
 import { motion, AnimatePresence } from 'framer-motion';
 
 const colorMap = {
-  cobalt: 'bg-toon-blue text-white border-toon-dark',
+  cobalt: 'bg-toon-blue text-toon-dark border-toon-dark',
   rose: 'bg-toon-pink text-white border-toon-dark',
-  fuchsia: 'bg-toon-purple text-white border-toon-dark',
-  indigo: 'bg-toon-blue text-white border-toon-dark',
+  fuchsia: 'bg-toon-purple text-toon-dark border-toon-dark',
+  indigo: 'bg-toon-blue text-toon-dark border-toon-dark',
   emerald: 'bg-toon-green text-toon-dark border-toon-dark',
   yellow: 'bg-toon-yellow text-toon-dark border-toon-dark',
-  slate: 'bg-toon-orange text-white border-toon-dark',
+  slate: 'bg-toon-orange text-toon-dark border-toon-dark',
 };
 
 export default function TimelineItem({ item, index, active, onClick }) {
@@ -197,6 +197,7 @@ export default function TimelineItem({ item, index, active, onClick }) {
               <img src={lightbox} alt="Orvana work" className="w-full max-h-[80vh] object-contain rounded-3xl border-comic shadow-comic-lg" />
               <button
                 onClick={() => setLightbox(null)}
+                aria-label="Close image preview"
                 className="absolute -top-4 -right-4 w-10 h-10 bg-toon-yellow border-comic rounded-full flex items-center justify-center shadow-comic hover:bg-toon-pink hover:text-white transition-colors text-toon-dark"
               >
                 <X className="w-5 h-5 stroke-[3]" />
