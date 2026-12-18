@@ -24,3 +24,6 @@
 - [x] Implement category filters for selected projects
 - [x] Implement responsive creative gallery using existing assets
 - [ ] Add dedicated case study routes and verify asset attribution
+
+- [x] Add structured case study content for Nykaa, Orvana, Grafiti, Ziply and Traction Layer
+- [x] Integrate expandable case study library
