@@ -19,9 +19,10 @@ import {
 import { motion } from 'framer-motion';
 import TimelineItem from './components/TimelineItem';
 import ProjectShowcase from './components/ProjectShowcase';
+import CreativeGallery from './components/CreativeGallery';
 import Modal from './components/Modal';
 import StrengthGrid from './components/StrengthGrid';
-import { profileImage, doodleImage, nykaaPitchDeckUrl, experience, projects, rotatingTaglines, strengths } from './data';
+import { profileImage, doodleImage, nykaaPitchDeckUrl, experience, projects, rotatingTaglines, strengths, creativeSamples } from './data';
 
 const projectSlides = [
   {
@@ -418,6 +419,8 @@ export default function App() {
             <ProjectShowcase projects={projects} onOpen={() => setProjectModal(true)} />
           </div>
         </section>
+
+        <CreativeGallery samples={creativeSamples} />
 
         {/* About Section */}
         <section id="about" className="py-24 px-6 max-w-7xl mx-auto">
