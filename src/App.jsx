@@ -307,46 +307,13 @@ export default function App() {
           </div>
         </section>
 
-        {/* Contact Section */}
-        <section id="contact" className="py-24 px-6 relative overflow-hidden bg-toon-dark border-y-4 border-toon-dark dark:border-white my-10 rounded-[2.5rem] shadow-comic">
-          {/* Floating background elements */}
-          <Mail className="w-16 h-16 text-white/30 absolute top-20 left-20 float-1 transform -rotate-12 pointer-events-none" aria-hidden="true" />
-          <Send className="w-16 h-16 text-white/30 absolute bottom-20 right-20 float-2 transform rotate-12 pointer-events-none" aria-hidden="true" />
-
-          <div className="max-w-4xl mx-auto relative z-10 text-center">
-            <h2 className="text-3xl sm:text-5xl md:text-7xl font-heading text-white mb-6 drop-shadow-[4px_4px_0px_#1A1A1A]">
-              Let's Cook <span className="text-toon-yellow">Something.</span>
-            </h2>
-            <p className="text-xl md:text-2xl font-extrabold mb-10 max-w-2xl mx-auto bg-white/70 dark:bg-toon-dark/70 p-4 rounded-2xl border-comic text-toon-dark dark:text-white">
-              Ready to collaborate? Reach out directly via email or LinkedIn to coordinate campaigns or chat brand growth!
-            </p>
-
-            <div className="max-w-md mx-auto text-left">
-              {/* Inbox Card */}
-              <div className="bg-white dark:bg-toon-dark p-8 rounded-3xl border-comic shadow-comic transform rotate-1 hover:rotate-0 transition-transform">
-                <div className="w-16 h-16 bg-toon-yellow border-comic rounded-2xl flex items-center justify-center mb-6 shadow-comic">
-                  <Mail className="w-8 h-8 text-toon-dark" />
-                </div>
-                <h3 className="text-2xl font-heading text-toon-dark dark:text-white mb-2">Direct Channel</h3>
-                <p className="text-toon-dark dark:text-slate-200 font-bold mb-6">Drop a direct message to coordinate campaigns or chat brand growth.</p>
-                <a
-                  href="mailto:natashapandey2611@gmail.com"
-                  className="inline-flex w-full items-center justify-center gap-2 bg-toon-pink text-white px-5 py-3 rounded-2xl border-comic shadow-comic btn-comic font-heading text-xl"
-                >
-                  EMAIL ME <Mail className="w-5 h-5" />
-                </a>
-
-                <div className="mt-8 pt-6 border-t-2 border-dashed border-toon-dark dark:border-white text-center">
-                  <a
-                    href="https://www.linkedin.com/in/natasha-pandey"
-                    target="_blank"
-                    rel="noreferrer"
-                    className="inline-flex items-center gap-2 text-toon-dark dark:text-white font-heading text-lg hover:text-toon-pink dark:hover:text-toon-yellow transition-colors"
-                  >
-                    <Linkedin className="w-5 h-5 text-toon-blue" /> LINKEDIN PROFILE
-                  </a>
-                </div>
-              </div>
+        <section id="contact" className="bg-toon-dark text-white py-20 lg:py-28 px-6">
+          <div className="max-w-7xl mx-auto grid lg:grid-cols-[1.2fr_0.8fr] gap-12 items-end">
+            <div><p className="editorial-kicker text-toon-yellow">07 / Get in touch</p><h2 className="editorial-section-title uppercase">Let's cook<br /><span className="text-toon-yellow">something.</span></h2><p className="mt-6 max-w-lg text-lg">Have a brand, campaign or marketing opportunity in mind? I'd love to hear about it.</p></div>
+            <div className="grid gap-3">
+              <a href="mailto:natashapandey2611@gmail.com" className="editorial-cta bg-toon-yellow text-toon-dark justify-between">Email Natasha <Mail size={20}/></a>
+              <a href="https://www.linkedin.com/in/natasha-pandey" target="_blank" rel="noreferrer" className="editorial-cta border border-white justify-between">Connect on LinkedIn <Linkedin size={20}/></a>
+              <a href={resumeDownloadUrl} target="_blank" rel="noreferrer" className="editorial-cta border border-white justify-between">Download resume <Download size={20}/></a>
             </div>
           </div>
         </section>
