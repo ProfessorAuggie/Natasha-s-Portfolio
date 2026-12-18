@@ -169,3 +169,8 @@ export const projects = [
     secondaryHref: 'https://www.instagram.com/orvanacollection/',
   },
 ];
+
+export const creativeSamples = [
+  { title: 'Make Your Own Divine', category: 'Concept campaign', image: nykaaCampaignImage },
+  ...[orvanaImageOne, orvanaImageTwo, orvanaImageThree, orvanaImageFour, orvanaImageFive].map((image, index) => ({ title: 'Orvana Collection — visual ' + (index + 1), category: 'Fashion project', image })),
+];
