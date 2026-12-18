@@ -4,3 +4,5 @@ Initial source audit recorded in docs/AUDIT.md. Added GitHub Actions baseline np
 Next: check CI result, inspect remaining source/components/assets and resume, resolve content discrepancies, then implement tested Next.js migration on main. Update docs and commit checkpoints. Main pushes may deploy automatically.
 
 Checkpoint: updated src/App.jsx hero to universal marketing positioning and Not Your Average Marketer headline; clarified Nykaa concept projections and mobile navigation accessibility labels. Commit 20aed84f3817482cd81b8d270530f2d6449e72ac. Build and browser checks not verified. Existing Vite stack remains. Next verify CI, then design tokens and migration.
+
+Editorial foundation checkpoint: changed tailwind.config.js, index.html, src/styles.css, src/components/ProjectCard.jsx and src/data.js. New palette/fonts, universal SEO metadata, focus styles, removed unsupported ROI/lead badges, labeled Nykaa concept, removed stale Ziply tenure. Last application commit f778f10847bcf4e81c7ea10ea40380c3917d28f6. CI and visual checks unverified; Next migration still pending. Continue on main only.
