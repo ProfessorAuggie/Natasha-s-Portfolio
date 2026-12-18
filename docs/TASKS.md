@@ -16,3 +16,7 @@
 - [x] Initial editorial palette and typography in existing Vite app
 - [x] Remove unverified project card metric badges
 - [ ] Verify visual contrast, layout and CI for initial redesign
+
+- [x] Prioritize impact and selected projects on homepage
+- [x] Add initial reported impact cards and update navigation
+- [ ] Verify metrics and implement dedicated case studies
