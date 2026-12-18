@@ -27,3 +27,8 @@
 
 - [x] Add structured case study content for Nykaa, Orvana, Grafiti, Ziply and Traction Layer
 - [x] Integrate expandable case study library
+
+- [x] Implement Next App Router entry and TypeScript configuration
+- [x] Implement five dedicated case study routes
+- [ ] Regenerate lockfile, verify dependencies and remove legacy Vite files
+- [ ] Convert remaining JSX components and content to typed modules
