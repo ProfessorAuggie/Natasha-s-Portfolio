@@ -2,3 +2,5 @@
 2026-12-18 | ChatGPT | main
 Initial source audit recorded in docs/AUDIT.md. Added GitHub Actions baseline npm ci/build workflow. CI outcome not verified. No application changes yet. Owner requires main only; unused develop branch deletion unavailable via current integration. Do not create branches.
 Next: check CI result, inspect remaining source/components/assets and resume, resolve content discrepancies, then implement tested Next.js migration on main. Update docs and commit checkpoints. Main pushes may deploy automatically.
+
+Checkpoint: updated src/App.jsx hero to universal marketing positioning and Not Your Average Marketer headline; clarified Nykaa concept projections and mobile navigation accessibility labels. Commit 20aed84f3817482cd81b8d270530f2d6449e72ac. Build and browser checks not verified. Existing Vite stack remains. Next verify CI, then design tokens and migration.
