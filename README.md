@@ -1,51 +1,24 @@
-# Natasha-s-Portfolio
+# Natasha Pandey — Marketing Portfolio
 
-High-contrast editorial portfolio for Natasha Pandey, rebuilt in React, Vite, and Tailwind CSS.
+Next.js App Router portfolio with React, TypeScript entry points, Tailwind CSS and Framer Motion. Existing JSX components are being migrated incrementally.
 
-## Stack
+## Development
 
-- React 18
-- Vite
-- Tailwind CSS
-- Lucide icons
-- Framer Motion
-
-## Run
-
-Install dependencies:
-
-```bash
+```sh
 npm install
-```
-
-Start the dev server:
-
-```bash
 npm run dev
-```
-
-Build for production:
-
-```bash
+npm run typecheck
 npm run build
 ```
 
-Preview the production build:
+Regenerate the stale npm lockfile with npm install before using npm ci. Build and deployment verification are deferred by the owner.
 
-```bash
-npm run preview
-```
+## Structure
 
-## Project Structure
+- src/app: homepage, layout and dedicated work routes
+- src/components: reusable portfolio components
+- src/data.js and src/caseStudies.js: portfolio content
+- assets: existing creative assets
+- docs: shared project context, decisions, tasks and handoff
 
-- `index.html` is the Vite shell that mounts the React app.
-- `src/main.jsx` bootstraps the app and loads `src/styles.css`.
-- `src/App.jsx` contains the full editorial portfolio experience.
-- `src/data.js` centralizes portfolio content.
-- `src/components/` holds reusable UI pieces such as cards, headings, and modals.
-- `assets/` keeps the legacy images, video, and document assets used by the portfolio.
-
-## Notes
-
-- The design uses a paper/cobalt/ink palette with editorial spacing and motion.
-- The build has been validated with `npm run build`.
+All AI developers work sequentially on main. Read AGENTS.md and docs/HANDOFF.md before changes. Update shared docs with each checkpoint.
