@@ -20,3 +20,7 @@
 - [x] Prioritize impact and selected projects on homepage
 - [x] Add initial reported impact cards and update navigation
 - [ ] Verify metrics and implement dedicated case studies
+
+- [x] Implement category filters for selected projects
+- [x] Implement responsive creative gallery using existing assets
+- [ ] Add dedicated case study routes and verify asset attribution
