@@ -103,7 +103,7 @@ export const experience = [
     projects: [
       {
         name: 'Orvana (US Startup)',
-        detail: "Because B2B tech wasn't enough, I have been working for a US-based slow fashion store. I went from AI jargon to writing heart-tugging, emotional copy that makes you want to buy sustainable clothes. I managed their Shopify, ran the socials, forced the founder to make UGC reels, and casually became a volunteer creative director and photoshoot assistant because apparently, I can't sit still.",
+        detail: "Marketing support for a US-based slow fashion store, spanning Shopify management, social media, founder-led UGC, creative direction and photoshoot assistance.",
         link: 'https://orvanacollection.com/',
         instagram: 'https://www.instagram.com/orvanacollection/',
         gallery: [orvanaImageOne, orvanaImageTwo, orvanaImageThree, orvanaImageFour, orvanaImageFive],
