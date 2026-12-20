@@ -1,6 +1,6 @@
 import React from 'react';
 
-export default function CreativeGallery({ samples }) {
+export default function CreativeGallery({ samples }: { samples: import("../types/portfolio").CreativeSample[] }) {
   return (
     <section id="creative" aria-labelledby="creative-title" className="editorial-section max-w-7xl mx-auto px-6 lg:px-10">
       <p className="text-sm font-bold uppercase tracking-widest text-toon-pink">Creative portfolio</p>

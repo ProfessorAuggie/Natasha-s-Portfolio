@@ -1,24 +1,20 @@
 # Natasha Pandey — Marketing Portfolio
 
-Next.js App Router portfolio with React, TypeScript entry points, Tailwind CSS and Framer Motion. Existing JSX components are being migrated incrementally.
-
-## Development
+Next.js 16 App Router, React 19, strict TypeScript and Tailwind CSS. Use Node 22 or 24.
 
 ```sh
-npm install
+npm ci
 npm run dev
+# Production checks
 npm run typecheck
 npm run build
+npm start
 ```
 
-Regenerate the stale npm lockfile with npm install before using npm ci. Build and deployment verification are deferred by the owner.
+The homepage uses src/data.ts and the five work routes use src/caseStudies.ts.
+Keep originals in assets and browser downloads in public. Fonts ship with the app.
+Vercel should use the repository root, Next.js preset and the commands in vercel.json.
+Remove dashboard overrides for Vite or public. The production domain used for SEO
+is natasha-portfolio.vercel.app.
 
-## Structure
-
-- src/app: homepage, layout and dedicated work routes
-- src/components: reusable portfolio components
-- src/data.js and src/caseStudies.js: portfolio content
-- assets: existing creative assets
-- docs: shared project context, decisions, tasks and handoff
-
-All AI developers work sequentially on main. Read AGENTS.md and docs/HANDOFF.md before changes. Update shared docs with each checkpoint.
+Read AGENTS.md and docs before working on main. Commit code and documentation together.

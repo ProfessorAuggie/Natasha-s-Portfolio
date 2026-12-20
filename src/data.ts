@@ -16,14 +16,10 @@ import orvanaImageFourAsset from '../assets/images/orvana-4.jpeg';
 const orvanaImageFour = typeof orvanaImageFourAsset === 'string' ? orvanaImageFourAsset : orvanaImageFourAsset.src;
 import orvanaImageFiveAsset from '../assets/images/orvana-5.jpeg';
 const orvanaImageFive = typeof orvanaImageFiveAsset === 'string' ? orvanaImageFiveAsset : orvanaImageFiveAsset.src;
-const nykaaPitchDeckUrl = 'https://raw.githubusercontent.com/ProfessorAuggie/Natasha-s-Portfolio/main/assets/docs/nykaa-pitch-deck.pptx';
+const nykaaPitchDeckUrl = '/nykaa-pitch-deck.pptx';
 
 export { profileImage, doodleImage, nykaaPitchDeckUrl };
 
-export const rotatingTaglines = [
-  'Simplifying technical content creatively',
-  'Planning social media strategies',
-];
 
 export const strengths = [
   {
@@ -117,7 +113,7 @@ export const experience = [
     company: 'InterviewVector',
     duration: '4 mos',
     color: 'fuchsia',
-    body: 'The title was Management Trainee, but the reality was doing all the gloriously boring stuff that keeps a company running. I lived in market research, propped up email marketing campaigns, and kept clients engaged and happy.',
+    body: 'I researched markets, supported email campaigns and kept in touch with clients.',
   },
   {
     year: '2025',
@@ -126,7 +122,7 @@ export const experience = [
     company: 'C SQUARE CLUB',
     duration: '1 yr 11 mos',
     color: 'indigo',
-    body: "I'm not sure if this counts as experience, but for me, it was an amazing one. I ran student events, organized workshops, kept the community engaged, and dabbled in just enough budgeting to make sure we didn't bankrupt the club.",
+    body: 'I coordinated budgets for student events and workshops and kept club members involved.',
   },
   {
     year: '2024',
@@ -164,13 +160,12 @@ export const projects = [
     description: 'A conceptual inclusive beauty campaign positioning makeup as choice. Built from Gen Z trend research, social listening, and competitor analysis.',
     image: nykaaCampaignImage,
     tags: ['Campaign Strategy', 'Market Research', 'Notion & Canva'],
-    cta: 'View Pitch Deck',
-    href: 'https://github.com/ProfessorAuggie/Natasha-s-Portfolio/blob/main/assets/docs/nykaa-pitch-deck.pptx',
+    href: nykaaPitchDeckUrl,
   },
   {
     category: 'Brand Commerce',
     title: 'Orvana Collection',
-    description: "Because B2B tech wasn't enough, I have been working for a US-based slow fashion store. I went from AI jargon to writing heart-tugging, emotional copy that makes you want to buy sustainable clothes. I managed their Shopify, ran the socials, forced the founder to make UGC reels, and casually became a volunteer creative director and photoshoot assistant because apparently, I can't sit still.",
+    description: 'I managed the Shopify storefront and social channels for a US slow fashion brand, working with the founder on short videos, copy and photoshoots.',
     image: orvanaLogoImage,
     tags: ['Shopify', 'Content Strategy', 'Instagram Marketing'],
     cta: 'Visit Live Site',

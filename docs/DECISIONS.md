@@ -3,3 +3,8 @@
 GitHub is shared source of truth; main is the sole active development branch per owner instruction. No new branches. Main pushes may trigger Vercel production deployments; coordinate with owner. Git history replaces manual changelog. Target WCAG 2.2 AA and Lighthouse performance 90+; not yet measured.
 
 Owner directed implementation to proceed without blocking on build/deployment verification. Record checks as deferred, not passed. Main only.
+
+2026-12-20 — Keep npm for lockfile parity with CI and Vercel. Next 16, React 19,
+strict TS, Fontsource and native dialogs/disclosures replace the transitional
+Next 15 and Motion setup. Run next typegen before standalone tsc so clean
+checkouts have Next image declarations. Use Webpack after Turbopack stalled locally.

@@ -22,7 +22,7 @@ export default {
       },
       fontFamily: {
         heading: ['"Barlow Condensed"', 'Arial Narrow', 'sans-serif'],
-        body: ['"DM Sans"', 'Arial', 'sans-serif'],
+        body: ['"DM Sans Variable"', 'Arial', 'sans-serif'],
       },
       boxShadow: {
         glow: '0 24px 55px rgba(19,56,190,.14)',

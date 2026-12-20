@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import ProjectCard from './ProjectCard';
 
-export default function ProjectShowcase({ projects, onOpen }) {
+export default function ProjectShowcase({ projects, onOpen }: { projects: typeof import("../data").projects, onOpen: () => void }) {
   const [filter, setFilter] = useState('All');
   const categories = ['All', ...new Set(projects.map(project => project.category))];
   const visible = filter === 'All' ? projects : projects.filter(project => project.category === filter);

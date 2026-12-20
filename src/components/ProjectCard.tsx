@@ -1,7 +1,7 @@
 import React from 'react';
 import { ArrowUpRight } from 'lucide-react';
 
-export default function ProjectCard({ project, reverse = false, onOpen }) {
+export default function ProjectCard({ project, reverse = false, onOpen }: { project: typeof import("../data").projects[number], reverse?: boolean, onOpen: () => void }) {
   const isNykaa = /divine|nykaa/i.test(project.title);
   return (
     <article className="group grid md:grid-cols-2 border border-toon-dark dark:border-white bg-white dark:bg-toon-dark overflow-hidden">

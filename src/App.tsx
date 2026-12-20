@@ -1,31 +1,25 @@
 'use client';
 
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   ArrowRight,
-  Asterisk,
   ChevronLeft,
   ChevronRight,
-  Cloud,
   Download,
   Eye,
-  Heart,
   Linkedin,
   Mail,
   Menu,
-  Send,
   Sparkles,
-  Users,
   Zap,
 } from 'lucide-react';
-import { motion } from 'framer-motion';
 import TimelineItem from './components/TimelineItem';
 import ProjectShowcase from './components/ProjectShowcase';
 import CreativeGallery from './components/CreativeGallery';
 import CaseStudies from './components/CaseStudies';
 import Modal from './components/Modal';
 import StrengthGrid from './components/StrengthGrid';
-import { profileImage, doodleImage, nykaaPitchDeckUrl, experience, projects, rotatingTaglines, strengths, creativeSamples } from './data';
+import { profileImage, doodleImage, nykaaPitchDeckUrl, experience, projects, creativeSamples } from './data';
 
 const projectSlides = [
   {
@@ -49,41 +43,13 @@ const resumePreviewUrl = 'https://drive.google.com/file/d/1dCl9SPYe5xNA3dJsvLZiV
 const resumeDownloadUrl = 'https://drive.google.com/uc?export=download&id=1dCl9SPYe5xNA3dJsvLZiVwLAIPXQKOX9';
 
 export default function App() {
-  const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [theme, setTheme] = useState('light');
-  const [taglineIndex, setTaglineIndex] = useState(0);
-  const [activeExperience, setActiveExperience] = useState(0);
   const [projectModal, setProjectModal] = useState(false);
   const [projectSlide, setProjectSlide] = useState(0);
   const [resumeOpen, setResumeOpen] = useState(false);
   const [resumeTab, setResumeTab] = useState('superpowers');
-  const [profileLocked, setProfileLocked] = useState(false);
-  const [profileHovered, setProfileHovered] = useState(false);
-  const [hoverDisabled, setHoverDisabled] = useState(false);
-  const showRealProfile = profileLocked || (profileHovered && !hoverDisabled);
-
-  const handleProfileClick = () => {
-    if (profileLocked) {
-      setProfileLocked(false);
-      setHoverDisabled(true);
-    } else {
-      setProfileLocked(true);
-      setHoverDisabled(false);
-    }
-  };
-
-  const handleProfileMouseEnter = () => {
-    setProfileHovered(true);
-  };
-
-  const handleProfileMouseLeave = () => {
-    setProfileHovered(false);
-    setHoverDisabled(false);
-  };
-
-  const heroVisualRef = useRef(null);
-
+  const [showDoodle, setShowDoodle] = useState(false);
   const openResumeModal = (tabName = 'superpowers') => {
     setResumeTab(tabName);
     setResumeOpen(true);
@@ -94,44 +60,6 @@ export default function App() {
     const preferred = stored || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
     setTheme(preferred);
     document.documentElement.classList.toggle('dark', preferred === 'dark');
-  }, []);
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 10);
-    onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    const taglineTimer = setInterval(() => setTaglineIndex((prev) => (prev + 1) % rotatingTaglines.length), 3200);
-    return () => {
-      window.removeEventListener('scroll', onScroll);
-      clearInterval(taglineTimer);
-    };
-  }, []);
-
-  useEffect(() => {
-    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const isFinePointer = window.matchMedia('(pointer: fine)').matches;
-
-    let rafId = null;
-    const handleMouseMove = (e) => {
-      if (prefersReducedMotion || !isFinePointer || !heroVisualRef.current) return;
-      const x = (e.clientX / window.innerWidth - 0.5) * 25;
-      const y = (e.clientY / window.innerHeight - 0.5) * 25;
-      if (rafId) cancelAnimationFrame(rafId);
-      rafId = requestAnimationFrame(() => {
-        if (heroVisualRef.current) {
-          heroVisualRef.current.style.transform = `translate(${x}px, ${y}px)`;
-        }
-      });
-    };
-
-    if (!prefersReducedMotion && isFinePointer) {
-      window.addEventListener('mousemove', handleMouseMove, { passive: true });
-    }
-
-    return () => {
-      if (rafId) cancelAnimationFrame(rafId);
-      window.removeEventListener('mousemove', handleMouseMove);
-    };
   }, []);
 
   const toggleTheme = () => {
@@ -155,19 +83,7 @@ export default function App() {
 
   return (
     <div className="min-h-screen text-toon-dark dark:text-white font-body relative overflow-x-hidden transition-colors duration-500">
-
-      {/* Animated Background Decor */}
-      <div className="absolute top-32 left-10 text-toon-pink float-1 animate-spin-slow pointer-events-none select-none" aria-hidden="true">
-        <Asterisk className="w-12 h-12 stroke-[3]" />
-      </div>
-      <div className="absolute bottom-32 right-20 text-toon-blue float-2 opacity-80 pointer-events-none select-none" aria-hidden="true">
-        <Cloud className="w-14 h-14 fill-current" />
-      </div>
-      <div className="absolute bottom-1/4 left-1/4 text-toon-orange float-1 pointer-events-none select-none" aria-hidden="true">
-        <Zap className="w-12 h-12 fill-current" />
-      </div>
-
-      <nav className={`fixed w-full z-50 bg-toon-light dark:bg-toon-dark border-b-4 border-toon-dark dark:border-white py-3 transition-all duration-300 ${scrolled ? 'shadow-comic' : ''}`} id="navbar">
+      <nav className={`fixed w-full z-50 bg-toon-light dark:bg-toon-dark border-b-4 border-toon-dark dark:border-white py-3 transition-all duration-300 ${menuOpen ? 'shadow-comic' : ''}`} id="navbar">
         <div className="max-w-7xl mx-auto px-6 flex justify-between items-center">
           <a href="#" className="text-2xl md:text-3xl font-heading text-toon-dark dark:text-white tracking-wider flex items-center group">
             <span className="bg-toon-yellow border-comic rounded-full w-10 h-10 flex items-center justify-center mr-2 group-hover:animate-wobble text-toon-dark">N</span>
@@ -236,8 +152,8 @@ export default function App() {
             </div>
             <figure className="relative bg-toon-yellow text-toon-dark p-4 sm:p-6 border-2 border-toon-dark">
               <div className="flex justify-between items-center text-xs font-bold uppercase tracking-widest mb-4"><span>Meet the marketer</span><span>01 / 01</span></div>
-              <img src={showRealProfile ? doodleImage : profileImage} alt={showRealProfile ? 'Illustrated portrait of Natasha Pandey' : 'Natasha Pandey'} className="w-full aspect-[4/5] object-cover bg-toon-light" fetchPriority="high" />
-              <figcaption className="flex flex-wrap justify-between items-center gap-3 mt-4"><span className="font-heading text-2xl uppercase">Strategy meets creativity.</span><button type="button" onClick={handleProfileClick} aria-pressed={showRealProfile} className="border border-toon-dark px-3 py-2 text-xs font-bold">{showRealProfile ? 'View portrait' : 'View doodle'}</button></figcaption>
+              <img src={showDoodle ? doodleImage : profileImage} alt={showDoodle ? 'Illustrated portrait of Natasha Pandey' : 'Natasha Pandey'} className="w-full aspect-[4/5] object-cover bg-toon-light" fetchPriority="high" />
+              <figcaption className="flex flex-wrap justify-between items-center gap-3 mt-4"><span className="font-heading text-2xl uppercase">Strategy meets creativity.</span><button type="button" onClick={() => setShowDoodle(!showDoodle)} aria-pressed={showDoodle} className="border border-toon-dark px-3 py-2 text-xs font-bold">{showDoodle ? 'View portrait' : 'View doodle'}</button></figcaption>
             </figure>
           </div>
           <div className="border-y border-current mt-12 py-4 flex flex-wrap gap-x-8 gap-y-2 text-xs font-bold uppercase tracking-widest"><span>Brand strategy</span><span>✳ Content</span><span>✳ Community</span><span>✳ Digital campaigns</span></div>
@@ -295,14 +211,14 @@ export default function App() {
         <section id="strengths" className="editorial-section max-w-7xl mx-auto px-6 lg:px-10">
           <p className="editorial-kicker">05 / Capabilities</p>
           <h2 className="editorial-section-title mb-10">My Arsenal<span className="text-toon-pink">.</span></h2>
-          <StrengthGrid items={strengths} />
+          <StrengthGrid />
         </section>
         <section id="experience" className="editorial-section max-w-7xl mx-auto px-6 lg:px-10">
           <p className="editorial-kicker">06 / Experience</p>
           <h2 className="editorial-section-title mb-10">The Origin Story<span className="text-toon-pink">.</span></h2>
-          <div className="relative space-y-8 before:absolute before:inset-0 before:ml-6 before:-translate-x-px md:before:mx-auto md:before:translate-x-0 before:h-full before:w-px before:bg-toon-dark dark:before:bg-white">
+          <div>
             {experience.map((item, index) => (
-              <TimelineItem key={`${item.company}-${item.role}`} item={item} index={index} active={activeExperience === index} onClick={() => setActiveExperience(index)} />
+              <TimelineItem key={`${item.company}-${item.role}`} item={item} index={index} />
             ))}
           </div>
         </section>
@@ -341,20 +257,20 @@ export default function App() {
         <p className="text-toon-dark dark:text-slate-200 font-bold text-lg mb-6 leading-relaxed">{projectSlides[projectSlide].body}</p>
 
         <div className="p-4 bg-toon-yellow/20 dark:bg-toon-purple/20 border-l-4 border-toon-yellow dark:border-toon-purple rounded-r-xl">
-          <p className="text-sm font-extrabold text-toon-dark dark:text-white">Metric Accent: {projectSlides[projectSlide].metric}</p>
+          <p className="text-sm font-extrabold text-toon-dark dark:text-white">{projectSlides[projectSlide].metric}</p>
         </div>
 
         <div className="mt-8 pt-6 border-t-2 border-dashed border-toon-dark dark:border-white flex items-center justify-between">
           <div className="flex gap-2">
             {projectSlides.map((_, idx) => (
-              <button key={idx} onClick={() => setProjectSlide(idx)} className={`h-3 rounded-full border border-toon-dark dark:border-white transition-all ${projectSlide === idx ? 'w-8 bg-toon-pink' : 'w-3 bg-white dark:bg-slate-700'}`} />
+              <button aria-label={`Slide ${idx+1}`} key={idx} onClick={() => setProjectSlide(idx)} className={`h-3 rounded-full border border-toon-dark dark:border-white transition-all ${projectSlide === idx ? 'w-8 bg-toon-pink' : 'w-3 bg-white dark:bg-slate-700'}`} />
             ))}
           </div>
           <div className="flex gap-3">
-            <button disabled={projectSlide === 0} onClick={() => setProjectSlide((prev) => prev - 1)} className="p-2 border-2 border-toon-dark dark:border-white rounded-xl bg-white dark:bg-slate-800 disabled:opacity-30 text-toon-dark dark:text-white shadow-comic-hover">
+            <button aria-label="Previous slide" disabled={projectSlide === 0} onClick={() => setProjectSlide((prev) => prev - 1)} className="p-2 border-2 border-toon-dark dark:border-white rounded-xl bg-white dark:bg-slate-800 disabled:opacity-30 text-toon-dark dark:text-white shadow-comic-hover">
               <ChevronLeft className="w-5 h-5 stroke-[3]" />
             </button>
-            <button disabled={projectSlide === projectSlides.length - 1} onClick={() => setProjectSlide((prev) => prev + 1)} className="p-2 border-2 border-toon-dark dark:border-white rounded-xl bg-white dark:bg-slate-800 disabled:opacity-30 text-toon-dark dark:text-white shadow-comic-hover">
+            <button aria-label="Next slide" disabled={projectSlide === projectSlides.length - 1} onClick={() => setProjectSlide((prev) => prev + 1)} className="p-2 border-2 border-toon-dark dark:border-white rounded-xl bg-white dark:bg-slate-800 disabled:opacity-30 text-toon-dark dark:text-white shadow-comic-hover">
               <ChevronRight className="w-5 h-5 stroke-[3]" />
             </button>
           </div>
@@ -389,7 +305,7 @@ export default function App() {
             <p className="text-xl text-toon-dark dark:text-white font-extrabold text-center mb-6">
               Here is a snapshot of my marketing arsenal! Feel free to switch to the Resume tab to download my full PDF.
             </p>
-            <StrengthGrid items={strengths} compact />
+            <StrengthGrid />
             <div className="text-center pt-6">
               <button
                 onClick={() => setResumeTab('resume')}

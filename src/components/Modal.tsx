@@ -1,0 +1,23 @@
+import { useRef, useEffect, type ReactNode } from 'react';
+import { X } from 'lucide-react';
+
+type Props = { open: boolean; title: string; children: ReactNode; onClose: () => void; maxWidth: string };
+
+export default function Modal({ open, title, children, onClose, maxWidth }: Props) {
+  const ref = useRef<HTMLDialogElement>(null);
+  useEffect(() => {
+    const dialog = ref.current!;
+    if (!open) return;
+    dialog.showModal();
+    return () => dialog.close();
+  }, [open]);
+  return <dialog ref={ref} aria-label={title} onCancel={onClose}
+    onClick={event => { if (event.target === ref.current) onClose() }}
+    className={`w-[94vw] ${maxWidth} max-h-[90dvh] dark:bg-toon-dark dark:text-white backdrop:bg-black/70`}>
+    <header className="sticky top-0 bg-toon-yellow text-toon-dark flex justify-between items-center px-5 py-3">
+      <h2 className="font-heading text-2xl">{title}</h2>
+      <button aria-label="Close modal" className="p-2" onClick={onClose}><X/></button>
+    </header>
+    {open && <div className="p-5 sm:p-8">{children}</div>}
+  </dialog>
+}
