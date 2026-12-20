@@ -28,7 +28,7 @@ body:has(dialog[open]) {
 }
 .dark .text-toon-pink,
 .dark #navbar a:hover {
-  color: #f2c94c;
+  color: #ceff54;
 }
 #navbar a:hover,
 footer a:hover {
@@ -38,7 +38,7 @@ footer a:hover {
 #contact a:hover,
 #contact button:hover {
   background: #fff;
-  color: #171717;
+  color: #191626;
 }
 #creative a {
   display: block;
@@ -49,7 +49,7 @@ footer a:hover {
 #creative a:focus-visible {
   outline-offset: -4px;
 }
-#impact article {
+#impact a {
   border-width: 1px;
 }
 #experience summary {
@@ -61,14 +61,9 @@ main nav a:hover {
 }
 main nav a:hover {
   background: #c4b5fd;
-  color: #171717;
+  color: #191626;
 }
-.editorial-headline {
-  font-size: clamp(4rem, 9vw, 9rem);
-  line-height: 0.82;
-  letter-spacing: -0.035em;
-  font-weight: 800;
-}
+
 .editorial-cta {
   display: inline-flex;
   align-items: center;
@@ -76,7 +71,7 @@ main nav a:hover {
   gap: 12px;
   padding: 14px 22px;
   font-weight: 700;
-  border-radius: 4px;
+  border-radius: 99px;
   min-height: 48px;
   transition: transform 0.18s ease;
 }
@@ -90,34 +85,31 @@ main nav a:hover {
 .shadow-comic,
 .shadow-comic-lg,
 .shadow-comic-hover {
-  box-shadow: 3px 3px 0 #171717;
+  box-shadow: 3px 3px 0 #191626;
 }
 .dark .shadow-comic,
 .dark .shadow-comic-lg,
 .dark .shadow-comic-hover {
   box-shadow: 3px 3px 0 #f5efe3;
 }
-#impact article {
-  border-radius: 4px;
+#impact a {
+  border-radius: 1.5rem;
 }
 #projects {
-  background: #eae1d1;
+  background: #ede8ff;
   border-width: 1px;
   box-shadow: none;
 }
 .dark #projects {
-  background: #242424;
+  background: #27203b;
 }
 #creative figure {
-  border-radius: 4px;
+  border-radius: 1.5rem;
 }
 #navbar {
   border-bottom-width: 1px;
 }
 @media (max-width: 480px) {
-  .editorial-headline {
-    font-size: clamp(3.2rem, 13vw, 4.6rem);
-  }
   .editorial-cta {
     padding: 12px 16px;
   }
@@ -146,18 +138,12 @@ main nav a:hover {
   line-height: 0.95;
   letter-spacing: -0.025em;
 }
-.editorial-headline {
-  font-size: min(17vw, 8rem);
-  line-height: 0.87;
-}
+
 .editorial-section-title {
   font-size: clamp(2.65rem, 9vw, 6.4rem);
   overflow-wrap: anywhere;
 }
 @media (min-width: 1024px) {
-  .editorial-headline {
-    font-size: min(10vw, 8rem);
-  }
   .editorial-section-title {
     font-size: min(7vw, 6.4rem);
   }
@@ -166,7 +152,7 @@ main nav a:hover {
   .editorial-hero figure {
     max-width: 26rem;
   }
-  #impact article {
+  #impact a {
     padding: 1rem;
   }
   dialog button {
@@ -189,5 +175,404 @@ main nav a:hover {
   footer,
   button {
     display: none !important;
+  }
+}
+
+/* Cut-paper cover */
+:root {
+  --accent: #5932d5;
+  --paper: #faf9ff;
+  --wash: #dfd6ff;
+  --ink: #191626;
+}
+.dark {
+  --accent: #ceff54;
+  --paper: #191626;
+  --wash: #372767;
+}
+#navbar {
+  background: color-mix(in srgb, var(--paper) 90%, transparent);
+  backdrop-filter: blur(16px);
+  border-color: #9085ab55;
+}
+#navbar a[href="#top"] {
+  font:
+    800 clamp(1rem, 2vw, 1.4rem) "DM Sans Variable",
+    sans-serif;
+  letter-spacing: -0.055em;
+  gap: 0.55rem;
+}
+#navbar button {
+  border: 1px solid #9085ab66;
+  border-radius: 99px;
+  box-shadow: none;
+}
+#navbar button.bg-toon-pink {
+  font:
+    700 1rem "DM Sans Variable",
+    sans-serif;
+  padding: 0.65rem 1.3rem;
+}
+.flower,
+.disciplines li:before,
+.byline:before {
+  content: "";
+  display: inline-block;
+  flex: none;
+  width: 1.6em;
+  aspect-ratio: 1;
+  background: var(--accent);
+  clip-path: polygon(
+    42% 0,
+    58% 0,
+    58% 30%,
+    80% 8%,
+    92% 20%,
+    70% 42%,
+    100% 42%,
+    100% 58%,
+    70% 58%,
+    92% 80%,
+    80% 92%,
+    58% 70%,
+    58% 100%,
+    42% 100%,
+    42% 70%,
+    20% 92%,
+    8% 80%,
+    30% 58%,
+    0 58%,
+    0 42%,
+    30% 42%,
+    8% 20%,
+    20% 8%,
+    42% 30%
+  );
+  transition: transform 0.4s;
+}
+a:hover .flower {
+  transform: rotate(90deg);
+}
+.cover {
+  background:
+    radial-gradient(ellipse at 79% 46%, var(--wash) 8%, transparent 66%),
+    linear-gradient(120deg, var(--paper), var(--wash));
+}
+.editorial-hero {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  align-items: center;
+  gap: 4%;
+  padding: clamp(4rem, 6vw, 6rem) 3rem;
+}
+.byline {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: var(--accent);
+  font-size: clamp(0.65rem, 1vw, 0.8rem);
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.editorial-headline {
+  font-size: min(9.55vw, 7.8rem);
+  letter-spacing: -0.064em;
+  font-weight: 800;
+  line-height: 0.91;
+  margin: 1.5rem 0 2.5rem;
+}
+.editorial-headline em {
+  display: inline-block;
+  position: relative;
+  font:
+    italic 1.12em/0.9 Georgia,
+    "Times New Roman",
+    serif;
+  letter-spacing: -0.055em;
+  color: var(--accent);
+}
+.editorial-headline svg {
+  width: 100%;
+  position: absolute;
+  bottom: -0.13em;
+}
+.intro {
+  font-size: clamp(1rem, 1.38vw, 1.16rem);
+  line-height: 1.6;
+  max-width: 29rem;
+}
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+  margin-top: 1.7rem;
+}
+.hero-actions a:hover {
+  background: #5932d5;
+}
+.dark .hero-actions a {
+  background: #ceff54;
+  color: #191626;
+}
+.print-card {
+  width: 81%;
+  max-width: 26rem;
+  justify-self: center;
+  position: relative;
+  transform: rotate(5deg);
+  padding: 3%;
+  padding-bottom: 0;
+  background: white;
+  color: var(--ink);
+  border: 1.5px solid;
+  border-radius: 6px;
+  box-shadow:
+    6px 7px var(--ink),
+    0 22px 55px #29146633;
+  transition: transform 0.4s;
+}
+.print-card:hover {
+  transform: rotate(2deg);
+}
+.print-card:before {
+  content: "";
+  position: absolute;
+  top: -3%;
+  left: 32%;
+  width: 36%;
+  height: 7%;
+  background: #e0b3f6e6;
+  transform: rotate(-12deg);
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    98% 25%,
+    100% 50%,
+    98% 75%,
+    100% 100%,
+    0 100%,
+    2% 75%,
+    0 50%,
+    2% 25%
+  );
+}
+.glints,
+.smile {
+  position: absolute;
+  width: 23%;
+}
+.glints {
+  top: 4%;
+  left: -14%;
+  transform: rotate(-15deg);
+}
+.smile {
+  bottom: 16%;
+  right: 3%;
+  transform: rotate(14deg);
+  transition: transform 0.4s;
+}
+.print-card:hover .smile {
+  transform: rotate(-10deg);
+}
+.print-card figcaption,
+.print-card button {
+  display: flex;
+  align-items: center;
+}
+.print-card figcaption {
+  justify-content: space-between;
+  padding: 4% 0;
+  font:
+    italic bold clamp(1rem, 1.7vw, 1.45rem) Georgia,
+    serif;
+  letter-spacing: -0.03em;
+}
+.print-card button {
+  font:
+    700 0.78rem "DM Sans Variable",
+    sans-serif;
+  gap: 0.35rem;
+  letter-spacing: 0;
+  background: #ede8ff;
+  border-radius: 2rem;
+  padding: 0.65rem;
+}
+.print-card button:hover {
+  background: #ceff54;
+}
+.disciplines {
+  display: flex;
+  justify-content: space-evenly;
+  background: var(--ink);
+  color: white;
+  padding: 1.3rem 0;
+}
+.disciplines li {
+  display: flex;
+  align-items: center;
+  gap: 4vw;
+  font:
+    700 clamp(1rem, 2.15vw, 2.2rem)/1 "Barlow Condensed",
+    sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.025em;
+}
+.disciplines li:before {
+  background: #ceff54;
+  width: 1em;
+}
+#impact a,
+#projects article,
+#creative figure,
+main nav a,
+#strengths .grid > div,
+dialog {
+  border-radius: 1.4rem;
+  border-color: #9085ab66;
+  transition:
+    transform 0.25s,
+    box-shadow 0.25s;
+}
+#impact a:hover,
+#creative figure:hover,
+main nav a:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 24px #482d951a;
+}
+#impact a:nth-child(2) {
+  background: #dfd6ff;
+  color: var(--ink);
+}
+#impact a:nth-child(2) .text-toon-pink {
+  color: #5932d5;
+}
+#impact a:nth-child(3) {
+  background: #ceff54;
+  color: var(--ink);
+}
+#impact a:nth-child(3) .text-toon-pink {
+  color: var(--ink);
+}
+#case-studies summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+#case-studies summary::after {
+  content: "+";
+  font-size: 2rem;
+  color: var(--accent);
+}
+#case-studies details[open] summary::after {
+  content: "−";
+}
+#case-studies summary span:first-child {
+  width: 35%;
+}
+#case-studies summary span + span {
+  flex: 1;
+  margin: 0;
+}
+#case-studies summary:hover {
+  color: var(--accent);
+}
+#contact {
+  background:
+    radial-gradient(ellipse at bottom left, #432785, transparent 75%), #191626;
+}
+main:not(#top) h1 {
+  color: var(--accent);
+}
+main:not(#top) section.bg-toon-yellow {
+  border-radius: 1.5rem;
+}
+@media (max-width: 960px) {
+  .editorial-hero {
+    padding-inline: 1.5rem;
+  }
+  .hero-actions .editorial-cta {
+    font-size: 0.88rem;
+    padding: 0.8rem 1rem;
+    gap: 0.45rem;
+  }
+  .print-card figcaption span {
+    font-size: 0.94rem;
+  }
+}
+@media (max-width: 760px) {
+  .editorial-hero {
+    grid-template-columns: 1fr;
+    padding: 3rem 1.3rem 4rem;
+    gap: 3.5rem;
+    max-width: 34rem;
+  }
+  .editorial-headline {
+    font-size: min(18.4vw, 6.2rem);
+    margin: 1.35rem 0 2rem;
+  }
+  .byline {
+    letter-spacing: 0.07em;
+  }
+  .print-card {
+    width: 84%;
+    padding: 3% 3% 0;
+  }
+  .hero-actions {
+    gap: 0.5rem;
+  }
+  .hero-actions .editorial-cta {
+    padding: 0.7rem 0.85rem;
+    font-size: 0.82rem;
+  }
+  .disciplines {
+    display: grid;
+    grid-template-columns: auto auto;
+    row-gap: 1rem;
+  }
+  #case-studies summary {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 0.4rem;
+  }
+  #case-studies summary span:first-child {
+    width: auto;
+  }
+  #case-studies summary::after {
+    grid-column: 2;
+    grid-row: 1/3;
+  }
+}
+@media (max-width: 370px) {
+  .print-card figcaption span {
+    display: none;
+  }
+  .print-card figcaption {
+    justify-content: center;
+  }
+  .hero-actions .editorial-cta {
+    font-size: 0.75rem;
+    padding: 0.6rem;
+    gap: 0.25rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #impact a:hover,
+  #creative figure:hover,
+  main nav a:hover {
+    transform: none;
+  }
+  .print-card:hover {
+    transform: rotate(5deg);
+  }
+}
+@media (min-width: 640px) and (max-width: 1023px) {
+  #impact a {
+    padding: 1rem;
+  }
+  #impact a .font-heading {
+    font-size: 4.05vw;
   }
 }

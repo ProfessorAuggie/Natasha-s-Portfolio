@@ -5,3 +5,9 @@ Implementation checkpoint: Tailwind legacy toon aliases now use editorial palett
 
 2026-12-20 — Self-hosted Barlow Condensed and DM Sans, deeper cherry on cream,
 mustard accents on ink, responsive display type and native experience disclosures.
+
+2026-12-20 — The new cover uses a lavender wash, violet type, lime highlights
+and ink. DM Sans, italic serif lettering and Barlow Condensed separate the
+headline, annotation and section styles. Keep the original portrait and doodle
+interchangeable. The photo frame, tape, smile and glints are CSS and SVG.
+Impact cards link to the corresponding case studies.

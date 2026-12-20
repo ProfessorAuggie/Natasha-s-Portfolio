@@ -10,7 +10,11 @@ import {
   Linkedin,
   Mail,
   Menu,
-  Sparkles,
+  Moon,
+  Sun,
+  X,
+  ArrowUpRight,
+  RefreshCw,
   Zap,
 } from "lucide-react";
 import TimelineItem from "./components/TimelineItem";
@@ -125,11 +129,8 @@ export default function App() {
             onClick={() => setMenuOpen(false)}
             className="text-2xl md:text-3xl font-heading text-toon-dark dark:text-white tracking-wider flex items-center group"
           >
-            <span className="bg-toon-yellow border-comic rounded-full w-10 h-10 flex items-center justify-center mr-2 group-hover:animate-wobble text-toon-dark">
-              N
-            </span>
-            <span className="hidden sm:inline">NATASHA PANDEY</span>
-            <span className="sm:hidden">N. PANDEY</span>
+            <span className="flower" aria-hidden="true" />
+            Natasha Pandey
           </a>
 
           <div className="hidden lg:flex space-x-4 lg:space-x-4 xl:space-x-8 text-sm xl:text-base font-extrabold items-center">
@@ -147,9 +148,7 @@ export default function App() {
               className="text-toon-dark dark:text-white hover:text-toon-pink dark:hover:text-toon-yellow hover:scale-110 transition-all duration-300 flex items-center justify-center p-2 rounded-full border-comic-2 bg-white dark:bg-toon-dark shadow-comic-hover shrink-0"
               aria-label="Toggle theme"
             >
-              <Sparkles
-                className={`w-4 h-4 lg:w-5 lg:h-5 transition-colors ${theme === "dark" ? "text-toon-yellow fill-toon-yellow/20" : "text-toon-dark"}`}
-              />
+              {theme === "dark" ? <Sun size={19} /> : <Moon size={19} />}
             </button>
             <button
               onClick={() => openResumeModal("resume")}
@@ -166,9 +165,7 @@ export default function App() {
               aria-label="Toggle theme"
               className="w-10 h-10 bg-white dark:bg-toon-dark border-comic rounded-xl flex items-center justify-center text-toon-dark dark:text-white shadow-comic-hover"
             >
-              <Sparkles
-                className={`w-5 h-5 ${theme === "dark" ? "text-toon-yellow fill-toon-yellow/20" : "text-toon-dark"}`}
-              />
+              {theme === "dark" ? <Sun size={19} /> : <Moon size={19} />}
             </button>
             <button
               onClick={() => setMenuOpen((prev) => !prev)}
@@ -177,7 +174,7 @@ export default function App() {
               aria-expanded={menuOpen}
               className="w-10 h-10 bg-white dark:bg-toon-dark border-comic rounded-xl flex items-center justify-center text-toon-dark dark:text-white shadow-comic-hover"
             >
-              <Menu className="w-5 h-5" />
+              {menuOpen ? <X size={20} /> : <Menu size={20} />}
             </button>
           </div>
         </div>
@@ -211,82 +208,116 @@ export default function App() {
       </nav>
 
       <main id="top" tabIndex={-1} className="pt-16">
-        <section className="editorial-hero max-w-7xl mx-auto px-6 lg:px-10 py-10 lg:py-14">
-          <div className="grid lg:grid-cols-[1.15fr_0.85fr] gap-10 lg:gap-16 items-center">
+        <section className="cover">
+          <div className="editorial-hero max-w-7xl mx-auto">
             <div>
-              <p className="text-xs font-bold tracking-[0.2em] uppercase mb-6 flex items-center gap-3">
-                <span className="w-3 h-3 rounded-full bg-toon-pink" /> Natasha
-                Pandey / Marketing portfolio
-              </p>
-              <h1 className="editorial-headline font-heading uppercase">
+              <p className="byline">Brand, content &amp; digital marketing</p>
+              <h1 className="editorial-headline">
                 Not your
                 <br />
                 average
                 <br />
-                <span className="text-toon-pink dark:text-toon-yellow">
+                <em>
                   marketer.
-                </span>
+                  <svg viewBox="0 0 440 24" aria-hidden="true">
+                    <path
+                      d="M5 19Q165 -5 434 11Q225 7 62 23"
+                      fill="currentColor"
+                    />
+                  </svg>
+                </em>
               </h1>
-              <p className="mt-6 text-lg font-bold">
-                Brand, Content &amp; Digital Marketer
+              <p className="intro">
+                Hi, I’m Natasha. I turn complex ideas into stories people
+                connect with, from AI and tech to slow fashion.
               </p>
-              <p className="mt-3 max-w-lg text-base md:text-lg leading-relaxed">
-                I bring brands to life through content strategy, market
-                research, digital campaigns and creative direction — from B2B
-                technology to fashion and consumer brands.
-              </p>
-              <div className="flex flex-wrap gap-3 mt-8">
+              <div className="hero-actions">
                 <a
                   href="#projects"
-                  className="editorial-cta bg-toon-pink text-white"
+                  className="editorial-cta bg-toon-dark text-white"
                 >
-                  Explore my work <ArrowRight aria-hidden="true" size={18} />
+                  Explore my work <ArrowUpRight aria-hidden="true" size={20} />
                 </a>
                 <button
                   type="button"
                   onClick={() => openResumeModal("resume")}
-                  className="editorial-cta border-2 border-current"
+                  className="editorial-cta border border-current"
                 >
-                  View resume <Eye className="w-4 h-4" />
+                  View resume <Eye size={18} />
                 </button>
               </div>
             </div>
-            <figure className="relative bg-toon-yellow text-toon-dark p-4 sm:p-6 border-2 border-toon-dark">
-              <div className="flex justify-between items-center text-xs font-bold uppercase tracking-widest mb-4">
-                <span>Meet the marketer</span>
-                <span>{showDoodle ? "02" : "01"} / 02</span>
-              </div>
+            <figure className="print-card">
               <img
+                key={String(showDoodle)}
                 src={showDoodle ? doodleImage : profileImage}
                 alt={
                   showDoodle
                     ? "Illustrated portrait of Natasha Pandey"
                     : "Natasha Pandey"
                 }
-                className="w-full aspect-[4/5] object-cover bg-toon-light"
+                className="w-full aspect-[4/5] object-cover"
                 fetchPriority="high"
               />
-              <figcaption className="flex flex-wrap justify-between items-center gap-3 mt-4">
-                <span className="font-heading text-2xl uppercase">
-                  Strategy meets creativity.
-                </span>
+              <svg
+                className="glints"
+                viewBox="0 0 96 120"
+                aria-hidden="true"
+                stroke="currentColor"
+                strokeWidth="3"
+                strokeLinejoin="round"
+                fill="#fff"
+              >
+                <path d="M34 2Q35 43 66 46Q39 50 36 91Q32 52 3 48Q31 42 34 2Z" />
+                <path d="M75 63Q75 87 94 90Q77 93 76 115Q73 94 57 91Q73 88 75 63Z" />
+              </svg>
+              <svg
+                className="smile"
+                viewBox="0 0 100 100"
+                aria-hidden="true"
+                fill="currentColor"
+              >
+                <circle
+                  cx="50"
+                  cy="50"
+                  r="48"
+                  stroke="currentColor"
+                  strokeWidth="3"
+                  fill="#ceff54"
+                />
+                <ellipse cx="36" cy="38" rx="4" ry="11" />
+                <ellipse cx="64" cy="38" rx="4" ry="11" />
+                <path
+                  d="M23 56C32 83 68 83 77 56M19 58L26 54M74 54L81 58"
+                  stroke="currentColor"
+                  fill="none"
+                  strokeWidth="4"
+                  strokeLinecap="round"
+                />
+              </svg>
+              <figcaption>
+                <span>Natasha Pandey</span>
                 <button
                   type="button"
                   onClick={() => setShowDoodle(!showDoodle)}
                   aria-pressed={showDoodle}
-                  className="border border-toon-dark px-3 py-2 text-xs font-bold"
                 >
+                  <RefreshCw size={14} />
                   {showDoodle ? "View portrait" : "View doodle"}
                 </button>
               </figcaption>
             </figure>
           </div>
-          <div className="border-y border-current mt-12 py-4 flex flex-wrap gap-x-8 gap-y-2 text-xs font-bold uppercase tracking-widest">
-            <span>Brand strategy</span>
-            <span>✳ Content</span>
-            <span>✳ Community</span>
-            <span>✳ Digital campaigns</span>
-          </div>
+          <ul className="disciplines">
+            {[
+              "Brand strategy",
+              "Content",
+              "Community",
+              "Digital campaigns",
+            ].map((x) => (
+              <li key={x}>{x}</li>
+            ))}
+          </ul>
         </section>
 
         <section
@@ -321,18 +352,20 @@ export default function App() {
                 brand: "Ziply AI",
               },
             ].map(({ value, label, brand }) => (
-              <article
+              <a
+                href={brand === "Grafiti" ? "/work/grafiti" : "/work/ziply"}
                 key={label}
                 className="border-2 border-toon-dark dark:border-white rounded-xl p-6 bg-white dark:bg-toon-dark"
               >
                 <p className="text-sm font-bold uppercase tracking-wider">
                   {brand}
+                  <ArrowUpRight className="float-right" size={20} />
                 </p>
                 <p className="font-heading text-4xl md:text-5xl text-toon-pink my-3">
                   {value}
                 </p>
                 <p>{label}</p>
-              </article>
+              </a>
             ))}
           </div>
           <p className="text-sm mt-4">
@@ -340,10 +373,7 @@ export default function App() {
           </p>
         </section>
 
-        <section
-          id="projects"
-          className="py-24 bg-toon-purple/10 border-y-4 border-toon-dark dark:border-white relative my-16 shadow-[inset_0_4px_0_rgba(0,0,0,0.05)]"
-        >
+        <section id="projects" className="py-20">
           <div className="max-w-7xl mx-auto px-6">
             <p className="editorial-kicker">02 / Selected projects</p>
             <h2 className="editorial-section-title mb-8">The Work Drop.</h2>

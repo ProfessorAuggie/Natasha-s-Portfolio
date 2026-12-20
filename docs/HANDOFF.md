@@ -28,3 +28,9 @@ homepage, five work pages, robots and sitemap returned 200 at
 https://natasha-portfolio.vercel.app. Live PPTX and MP4 matched local SHA-256
 checksums. No known build blockers. Owner follow-up: confirm reported metrics,
 media permissions and LinkedIn destination before final sign-off.
+
+2026-12-20 | Codex | main — Lavender and violet redesign with lime accents,
+a photo-print hero, linked results and revised controls. Kept all original media
+and reported achievements. Corrected sticker overflow at 320px. Formatting,
+typecheck, production build and Chromium suite passed at six widths. Reviewed
+light and dark screenshots. No cross-engine check. Next verify CI and Vercel.

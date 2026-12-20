@@ -10,13 +10,13 @@ export default {
         cobaltDeep: '#0f2d93',
         ink: '#0a0a0a',
         toon: {
-          yellow: '#F2C94C',
-          pink: '#BE2032',
-          blue: '#A9C7DC',
-          green: '#B8D5A5',
+          yellow: '#CEFF54',
+          pink: '#5932D5',
+          blue: '#CDBAFF',
+          green: '#FFBFD8',
           purple: '#C4B5FD',
-          dark: '#171717',
-          light: '#F5EFE3',
+          dark: '#191626',
+          light: '#FAF9FF',
           orange: '#E8A36B'
         }
       },
