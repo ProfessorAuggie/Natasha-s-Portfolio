@@ -21,3 +21,10 @@ check to CI. Replaced unsupported arrow glyph in the hero with a vector icon.
 Clean npm ci, npm audit (zero findings), npm run lint (formatting), npm run
 typecheck, npm run build and npm test using system Chromium passed locally.
 Next check GitHub Actions and Vercel on the pushed SHA and verify the live routes.
+
+2026-12-20 | Codex | main — Released 3735929. GitHub Actions run 50584982677
+passed all steps, including Chrome. Vercel reported success. Confirmed the updated
+homepage, five work pages, robots and sitemap returned 200 at
+https://natasha-portfolio.vercel.app. Live PPTX and MP4 matched local SHA-256
+checksums. No known build blockers. Owner follow-up: confirm reported metrics,
+media permissions and LinkedIn destination before final sign-off.

@@ -3,6 +3,6 @@
 - [x] Regenerate npm lockfile, restore npm ci in CI and Vercel, self-host fonts.
 - [x] Preserve images, deck and original reel. Encode browser version.
 - [x] Finish editorial and résumé review, verify routes, navigation and responsive layouts.
-- [ ] Confirm remote CI and Vercel deployment.
+- [x] Confirm remote CI and Vercel deployment.
 - [ ] Owner verification of reported figures, rights and final release. Branch housekeeping remains owner-only.
 - [x] Codex · 2026-12-20 · main — Add repeatable production browser and formatting checks to CI.
