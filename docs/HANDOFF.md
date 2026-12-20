@@ -41,3 +41,11 @@ Fixed the PDF deck URL. Checked PDF text and five links. Formatting, typecheck,
 production build and Chromium tests passed. Verified phone and desktop screenshots.
 The browser suite checks viewport boundaries for SVG and HTML and scroll widths
 for HTML only. No other browser engine tested. Next verify deployment and live PDF.
+
+2026-12-20 | Codex | main — Updated hiring positioning, proof links, sample copy,
+case studies and new public PDF. Local formatting, typecheck, build and Chromium
+suite passed on six pages at 320–1440 px. Inspected desktop/mobile screenshots,
+one-page PDF rendering, text and seven link destinations. Other browser engines
+and independent performance metrics remain unchecked. Next verify live assets,
+GitHub Actions and Vercel. Future improvement: add approved analytics screenshots
+and original client writing samples if available.

@@ -12,7 +12,7 @@ export default function CreativeGallery({
       className="editorial-section max-w-7xl mx-auto px-6 lg:px-10"
     >
       <p className="text-sm font-bold uppercase tracking-widest text-toon-pink">
-        03 / Creative portfolio
+        Selected visuals
       </p>
       <h2 id="creative-title" className="editorial-section-title mb-4">
         Creative archive.

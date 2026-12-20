@@ -50,7 +50,9 @@ export default async function CaseStudyPage({
         </ul>
       </section>
       <section className="bg-toon-yellow text-toon-dark p-8 md:p-12">
-        <h2 className="font-heading text-4xl mb-4">Results</h2>
+        <h2 className="font-heading text-4xl mb-4">
+          {slug === "nykaa" ? "Concept deliverables" : "Results"}
+        </h2>
         <p>{study.outcome}</p>
       </section>
       {slug === "nykaa" && (
@@ -64,7 +66,10 @@ export default async function CaseStudyPage({
         </a>
       )}
       {slug === "orvana" && (
-        <figure className="grid sm:grid-cols-2 gap-6 mt-10 items-center">
+        <figure
+          id="reel"
+          className="grid sm:grid-cols-2 gap-6 mt-10 items-center"
+        >
           <video
             controls
             playsInline
@@ -85,11 +90,26 @@ export default async function CaseStudyPage({
           </figcaption>
         </figure>
       )}
+      <div className="flex flex-wrap gap-4 mt-10">
+        <a
+          href="mailto:natashapandey2611@gmail.com"
+          className="editorial-cta bg-toon-yellow text-toon-dark"
+        >
+          Email Natasha
+        </a>
+        <a
+          className="editorial-cta border border-current"
+          href="/natasha-pandey-resume.pdf"
+          download
+        >
+          Download résumé
+        </a>
+      </div>
       <nav
         aria-label="More case studies"
         className="mt-16 border-t border-current pt-8"
       >
-        <h2 className="font-heading text-4xl mb-6">More missions.</h2>
+        <h2 className="font-heading text-4xl mb-6">More case studies.</h2>
         <div className="grid sm:grid-cols-2 gap-4">
           {caseStudies
             .filter((item) => item.slug !== slug)

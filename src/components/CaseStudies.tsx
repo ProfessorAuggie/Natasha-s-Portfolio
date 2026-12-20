@@ -15,7 +15,7 @@ export default function CaseStudies() {
         id="case-study-title"
         className="font-heading text-5xl md:text-7xl mb-8"
       >
-        Mission files.
+        Case studies.
       </h2>
       <div className="grid gap-4">
         {caseStudies.map((study) => (
@@ -46,7 +46,9 @@ export default function CaseStudies() {
                 </ul>
               </div>
               <div>
-                <h3 className="font-bold mb-2">Results</h3>
+                <h3 className="font-bold mb-2">
+                  {study.slug === "nykaa" ? "Concept deliverables" : "Results"}
+                </h3>
                 <p>{study.outcome}</p>
               </div>
             </div>

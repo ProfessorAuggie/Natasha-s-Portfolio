@@ -17,6 +17,7 @@ import {
   RefreshCw,
   Zap,
 } from "lucide-react";
+import WritingSample from "./components/WritingSample";
 import Clock from "./components/Clock";
 import TimelineItem from "./components/TimelineItem";
 import ProjectShowcase from "./components/ProjectShowcase";
@@ -82,12 +83,8 @@ export default function App() {
 
   const sections = [
     { label: "Work", href: "#projects", hoverColor: "hover:text-toon-pink" },
-    { label: "Impact", href: "#impact", hoverColor: "hover:text-toon-pink" },
-    {
-      label: "Creative",
-      href: "#creative",
-      hoverColor: "hover:text-toon-pink",
-    },
+    { label: "Writing", href: "#writing", hoverColor: "hover:text-toon-pink" },
+    { label: "Visuals", href: "#creative", hoverColor: "hover:text-toon-pink" },
     { label: "About", href: "#about", hoverColor: "hover:text-toon-pink" },
     { label: "Skills", href: "#strengths", hoverColor: "hover:text-toon-pink" },
     {
@@ -207,24 +204,24 @@ export default function App() {
         <section className="cover">
           <div className="editorial-hero max-w-7xl mx-auto">
             <div>
-              <p className="byline">Doomsday &nbsp; / &nbsp; Marketing files</p>
+              <p className="byline">Open to work · New Delhi, India</p>
               <h1 className="editorial-headline">
                 Natasha
                 <br />
                 <span>Pandey</span>
               </h1>
-              <p className="specialty">Brand · Content · Digital Marketing</p>
+              <p className="specialty">Content &amp; Brand Marketer</p>
               <p className="intro">
-                My mission is to make complex ideas easy to care about. I’ve
-                built LinkedIn audiences for AI brands and told the stories
-                behind slow fashion collections.
+                I write for founders, build communities and plan social
+                campaigns. My work spans AI products on LinkedIn, tech
+                conversations on Reddit and slow fashion on Instagram.
               </p>
               <div className="hero-actions">
                 <a
-                  href="#projects"
+                  href="mailto:natashapandey2611@gmail.com?subject=Marketing%20opportunity"
                   className="editorial-cta bg-toon-dark text-white"
                 >
-                  View missions <ArrowUpRight aria-hidden="true" size={20} />
+                  Email me <Mail aria-hidden="true" size={20} />
                 </a>
                 <button
                   type="button"
@@ -233,6 +230,9 @@ export default function App() {
                 >
                   View resume <Eye size={18} />
                 </button>
+                <a className="work-link" href="#impact">
+                  See work <ArrowRight size={16} />
+                </a>
               </div>
             </div>
             <figure className="dossier">
@@ -251,7 +251,7 @@ export default function App() {
                 />
               </div>
               <figcaption>
-                <span>File 01 / {showDoodle ? "Sketch" : "Portrait"}</span>
+                <span>MBA · Marketing</span>
                 <button
                   type="button"
                   onClick={() => setShowDoodle(!showDoodle)}
@@ -263,75 +263,44 @@ export default function App() {
               </figcaption>
             </figure>
           </div>
-          <ul className="disciplines">
-            {[
-              "Brand strategy",
-              "Content",
-              "Community",
-              "Digital campaigns",
-            ].map((x) => (
-              <li key={x}>{x}</li>
-            ))}
-          </ul>
         </section>
-
-        <section
-          id="impact"
-          className="max-w-7xl mx-auto px-6 py-16"
-          aria-labelledby="impact-heading"
-        >
-          <p className="uppercase tracking-widest text-sm font-bold text-toon-pink">
-            01 / Reported results
-          </p>
-          <h2
-            id="impact-heading"
-            className="font-heading text-5xl md:text-7xl mb-8"
-          >
-            Mission results.
-          </h2>
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <section id="impact" aria-label="Selected work and reported results">
+          <div className="proof-grid max-w-7xl mx-auto">
             {[
               {
-                value: "216K",
-                label: "Reddit discussion views",
-                brand: "Grafiti",
+                slug: "grafiti",
+                label: "Grafiti / Reddit",
+                metric: "216K views",
+                detail: "415+ comments · Reported for one thread",
               },
               {
-                value: "415+",
-                label: "Comments on a discussion",
-                brand: "Grafiti",
+                slug: "ziply",
+                label: "Ziply AI / LinkedIn",
+                metric: "~200 to 1,000+",
+                detail: "Reported LinkedIn follower count",
               },
               {
-                value: "200 → 1,000+",
-                label: "LinkedIn followers, approximately",
-                brand: "Ziply AI",
+                slug: "orvana#reel",
+                label: "Orvana / Freelance",
+                metric: "Watch the reel",
+                detail: "From Shopify to Instagram · 14 sec",
               },
-            ].map(({ value, label, brand }) => (
-              <a
-                href={brand === "Grafiti" ? "/work/grafiti" : "/work/ziply"}
-                key={label}
-                className="border-2 border-toon-dark dark:border-white rounded-xl p-6 bg-white dark:bg-toon-dark"
-              >
-                <p className="text-sm font-bold uppercase tracking-wider">
-                  {brand}
-                  <ArrowUpRight className="float-right" size={20} />
-                </p>
-                <p className="font-heading text-4xl md:text-5xl text-toon-pink my-3">
-                  {value}
-                </p>
-                <p>{label}</p>
+            ].map(({ slug, label, metric, detail }) => (
+              <a key={slug} href={"/work/" + slug}>
+                <span>
+                  {label}
+                  <ArrowUpRight size={18} />
+                </span>
+                <strong>{metric}</strong>
+                {detail}
               </a>
             ))}
           </div>
-          <p className="text-sm mt-4">
-            Grafiti views and comments came from the same Reddit discussion.
-          </p>
         </section>
-
         <section id="projects" className="py-20">
           <div className="max-w-7xl mx-auto px-6">
-            <p className="editorial-kicker">02 / Selected projects</p>
-            <h2 className="editorial-section-title mb-8">Selected missions.</h2>
+            <p className="editorial-kicker">Selected projects</p>
+            <h2 className="editorial-section-title mb-8">Campaign work.</h2>
             <ProjectShowcase
               projects={projects}
               onOpen={() => {
@@ -342,6 +311,7 @@ export default function App() {
           </div>
         </section>
 
+        <WritingSample />
         <CaseStudies />
         <CreativeGallery samples={creativeSamples} />
 
@@ -351,34 +321,29 @@ export default function App() {
         >
           <div className="grid lg:grid-cols-2 gap-10">
             <div>
-              <p className="editorial-kicker">04 / Agent profile</p>
+              <p className="editorial-kicker">04 / About me</p>
               <h2 className="editorial-section-title">
-                Good stories.
+                From AI to
                 <br />
-                Better{" "}
                 <span className="text-toon-pink dark:text-toon-yellow">
-                  strategy.
+                  slow fashion.
                 </span>
               </h2>
             </div>
             <div className="space-y-5 text-lg leading-relaxed">
               <p>
-                From March to December 2026, I worked as a Marketing Executive
-                at Ziply AI. I planned LinkedIn content, wrote about AI products
-                and built community conversations on Reddit.
+                At Ziply AI, I wrote for people trying to understand what an AI
+                product could do for their business. I planned LinkedIn posts,
+                worked on founder content and wrote newsletters and blogs.
               </p>
               <p>
-                My work spans social media, founder-led LinkedIn content,
-                newsletters, blogs, Reddit communities, pitch decks and visual
-                storytelling.
-              </p>
-              <p>
-                I'm also exploring AI search visibility and automated demand
-                generation, including Smartlead campaigns and n8n workflows.
+                At Orvana, the story lived in the clothes. I worked with the
+                founder on product shoots, captions and short videos, then
+                carried the same voice through to the Shopify store.
               </p>
               <p className="font-bold border-l-4 border-toon-pink pl-5">
-                I like good ideas, creative experiments and making technology
-                easier to understand.
+                I’m looking for a team where I can take a campaign from audience
+                research through writing, launch and measurement.
               </p>
             </div>
           </div>
@@ -387,9 +352,9 @@ export default function App() {
           id="strengths"
           className="editorial-section max-w-7xl mx-auto px-6 lg:px-10"
         >
-          <p className="editorial-kicker">05 / Capabilities</p>
+          <p className="editorial-kicker">Capabilities</p>
           <h2 className="editorial-section-title mb-10">
-            My Arsenal<span className="text-toon-pink">.</span>
+            Skills &amp; tools<span className="text-toon-pink">.</span>
           </h2>
           <StrengthGrid />
         </section>
@@ -397,9 +362,9 @@ export default function App() {
           id="experience"
           className="editorial-section max-w-7xl mx-auto px-6 lg:px-10"
         >
-          <p className="editorial-kicker">06 / Experience</p>
+          <p className="editorial-kicker">Career timeline</p>
           <h2 className="editorial-section-title mb-10">
-            Service record<span className="text-toon-pink">.</span>
+            Work experience<span className="text-toon-pink">.</span>
           </h2>
           <div>
             {experience.map((item, index) => (
@@ -429,16 +394,14 @@ export default function App() {
         >
           <div className="max-w-7xl mx-auto grid lg:grid-cols-[1.2fr_0.8fr] gap-12 items-end">
             <div>
-              <p className="editorial-kicker text-toon-yellow">
-                07 / Get in touch
-              </p>
+              <p className="editorial-kicker text-toon-yellow">Get in touch</p>
               <h2 className="editorial-section-title uppercase">
-                Next
-                <br />
-                <span className="text-toon-yellow">mission?</span>
+                Hiring a<br />
+                <span className="text-toon-yellow">marketer?</span>
               </h2>
               <p className="mt-6 max-w-lg text-lg">
-                Send me your brief or get in touch about a marketing role.
+                I’m looking for roles in content, brand and digital marketing.
+                Email me about your team and what you’d like me to work on.
               </p>
             </div>
             <div className="grid gap-3">
@@ -446,7 +409,8 @@ export default function App() {
                 href="mailto:natashapandey2611@gmail.com"
                 className="editorial-cta bg-toon-yellow text-toon-dark justify-between"
               >
-                Email Natasha <Mail size={20} />
+                <span className="break-all">natashapandey2611@gmail.com</span>{" "}
+                <Mail size={20} />
               </a>
               <a
                 href="https://www.linkedin.com/in/natasha-pandey"
@@ -579,7 +543,7 @@ export default function App() {
                 : "bg-white dark:bg-toon-dark text-toon-dark dark:text-white"
             }`}
           >
-            My Arsenal ⚡
+            Skills
           </button>
           <button
             onClick={() => setResumeTab("resume")}
@@ -589,15 +553,14 @@ export default function App() {
                 : "bg-white dark:bg-toon-dark text-toon-dark dark:text-white"
             }`}
           >
-            Resume PDF 📄
+            Résumé PDF
           </button>
         </div>
 
         {resumeTab === "superpowers" ? (
           <div className="space-y-6">
             <p className="text-xl text-toon-dark dark:text-white font-extrabold text-center mb-6">
-              Here is a snapshot of my marketing arsenal! Feel free to switch to
-              the Resume tab to download my full PDF.
+              My marketing skills and tools.
             </p>
             <StrengthGrid />
             <div className="text-center pt-6">

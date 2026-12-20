@@ -63,6 +63,17 @@ try {
     await page.setViewportSize({ width: 390, height: 700 });
     const click = (name) =>
       page.getByRole("button", { name, exact: true }).click();
+    for (const [name, phrase] of [
+      ["Email", "three-line plan"],
+      ["Reddit", "owns the next step"],
+      ["LinkedIn", "until lunch"],
+    ]) {
+      await click(name);
+      assert.ok(
+        (await page.locator("#writing article").innerText()).includes(phrase),
+      );
+    }
+    assert.equal(await page.locator("#impact a").count(), 3);
     await click("Toggle navigation");
     await page.locator('#navbar a[href="#projects"]:visible').click();
     await click("Brand Commerce");
@@ -77,10 +88,7 @@ try {
       .first()
       .evaluate((img) => img.decode());
     await click("View resume");
-    await page
-      .locator("dialog button")
-      .filter({ hasText: "My Arsenal" })
-      .click();
+    await page.locator("dialog button").filter({ hasText: "Skills" }).click();
     await page.keyboard.press("Escape");
     await click("Toggle theme");
     await page.waitForSelector("html:not(.dark)");

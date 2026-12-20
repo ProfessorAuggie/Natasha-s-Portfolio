@@ -16,3 +16,8 @@ Impact cards link to the corresponding case studies.
 black, weathered gold and silver for the original clock, title and mission files.
 Keep creative assets in their original colours. Default to dark and retain the
 light theme control. Brand names and reported results remain factual.
+
+2026-12-20 — Keep the clock portrait and green palette. Give hiring information
+precedence over film references. The opening section now includes availability,
+role, email and résumé access followed by linked results and a reel. Case pages
+offer direct contact and résumé links. Use the channel selector to compare copy.

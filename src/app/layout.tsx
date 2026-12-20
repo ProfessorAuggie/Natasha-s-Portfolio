@@ -7,7 +7,7 @@ import "../styles.css";
 export const metadata: Metadata = {
   title: "Natasha Pandey | Brand, Content & Digital Marketer",
   description:
-    "Selected marketing projects, creative work and brand strategy by Natasha Pandey.",
+    "New Delhi content and brand marketer with experience in B2B AI, Reddit community strategy and fashion campaigns. Explore case studies, writing samples and résumé.",
   openGraph: { title: "Natasha Pandey | Marketing Portfolio", type: "website" },
 };
 

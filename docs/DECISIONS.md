@@ -12,3 +12,8 @@ checkouts have Next image declarations. Use Webpack after Turbopack stalled loca
 2026-12-20 — Serve one corrected PDF for both preview and download so the
 timeline and résumé stay consistent. The source Drive PDF still uses open-ended
 dates. Do not replace the web copy with that version.
+
+2026-12-20 — Public résumé is now a one-page, single-column rewrite using
+portfolio and prior PDF facts. Source PDF remains in Git history at 67ed625.
+Keep its contact fields public-safe and verify PDF text, links and page count
+when updating. Present marketing counts as reported and Nykaa as a proposal.

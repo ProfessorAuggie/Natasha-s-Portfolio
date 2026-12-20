@@ -10,3 +10,9 @@ the unsupported reach projection. Confirm publication rights with the owner.
 was completed freelance work. Show 2026 for Orvana without assuming an end
 month. The public résumé is a local copy with the same corrections and no
 phone number. Keep the original Drive file separate.
+
+2026-12-20 — Position Natasha for content, brand and digital marketing openings
+in line with her experience. The writing switcher is an AI-assisted exercise for
+a fictional product. Keep this disclosure distinct from client work. The new
+single-page PDF links to case studies and samples. The public website retains
+the full timeline, including earlier internships and student roles.
