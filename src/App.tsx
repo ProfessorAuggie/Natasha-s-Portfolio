@@ -28,14 +28,14 @@ const projectSlides = [
     metric: 'Targeting 18-24 Demographics',
   },
   {
-    title: 'Audience Deep Dive',
-    body: 'A launch framework built around interactive polls and raw creator storytelling that feels native to the feed.',
-    metric: 'Social sentiment research',
+    title: 'The mirror scene',
+    body: 'The hero film opens with a woman looking in the mirror. She gets to decide how much makeup feels right today.',
+    metric: 'Hero film concept',
   },
   {
-    title: 'Rollout & Metrics',
-    body: 'A 90-day plan pairing Reels, TikTok, retail activations, and measurable content KPIs for momentum.',
-    metric: 'Proposed reach target: 4.5M impressions',
+    title: 'Two looks, one idea',
+    body: 'The campaign visual pairs a minimal look with bold colour. The social challenge invites people to share their own interpretation.',
+    metric: '#HowIDefineDivine',
   },
 ];
 
@@ -74,24 +74,25 @@ export default function App() {
     { label: 'Impact', href: '#impact', hoverColor: 'hover:text-toon-pink' },
     { label: 'Creative', href: '#creative', hoverColor: 'hover:text-toon-pink' },
     { label: 'About', href: '#about', hoverColor: 'hover:text-toon-pink' },
-    { label: 'Skills', href: '#strengths', hoverColor: 'hover:text-toon-blue' },
-    { label: 'Experience', href: '#experience', hoverColor: 'hover:text-toon-purple' },
-    { label: 'Contact', href: '#contact', hoverColor: 'hover:text-toon-orange' },
+    { label: 'Skills', href: '#strengths', hoverColor: 'hover:text-toon-pink' },
+    { label: 'Experience', href: '#experience', hoverColor: 'hover:text-toon-pink' },
+    { label: 'Contact', href: '#contact', hoverColor: 'hover:text-toon-pink' },
   ];
 
 
 
   return (
     <div className="min-h-screen text-toon-dark dark:text-white font-body relative overflow-x-hidden transition-colors duration-500">
-      <nav className={`fixed w-full z-50 bg-toon-light dark:bg-toon-dark border-b-4 border-toon-dark dark:border-white py-3 transition-all duration-300 ${menuOpen ? 'shadow-comic' : ''}`} id="navbar">
+      <a href="#top" className="sr-only focus:not-sr-only focus:fixed focus:z-[60] bg-toon-yellow text-toon-dark">Skip to content</a>
+      <nav aria-label="Primary" onKeyDown={e => { if(e.key==='Escape'){setMenuOpen(false); document.getElementById('menu-toggle')?.focus()} }} className={`fixed w-full z-50 bg-toon-light dark:bg-toon-dark border-b-4 border-toon-dark dark:border-white py-3 transition-all duration-300 ${menuOpen ? 'shadow-comic' : ''}`} id="navbar">
         <div className="max-w-7xl mx-auto px-6 flex justify-between items-center">
-          <a href="#" className="text-2xl md:text-3xl font-heading text-toon-dark dark:text-white tracking-wider flex items-center group">
+          <a href="#top" onClick={() => setMenuOpen(false)} className="text-2xl md:text-3xl font-heading text-toon-dark dark:text-white tracking-wider flex items-center group">
             <span className="bg-toon-yellow border-comic rounded-full w-10 h-10 flex items-center justify-center mr-2 group-hover:animate-wobble text-toon-dark">N</span>
             <span className="hidden sm:inline">NATASHA PANDEY</span>
             <span className="sm:hidden">N. PANDEY</span>
           </a>
 
-          <div className="hidden lg:flex space-x-4 lg:space-x-6 xl:space-x-8 text-sm lg:text-base xl:text-lg font-extrabold items-center">
+          <div className="hidden lg:flex space-x-4 lg:space-x-4 xl:space-x-8 text-sm xl:text-base font-extrabold items-center">
             {sections.map((item) => (
               <a key={item.label} href={item.href} className={`text-toon-dark dark:text-white ${item.hoverColor} hover:-translate-y-1 transition-transform whitespace-nowrap`}>
                 {item.label}
@@ -100,8 +101,8 @@ export default function App() {
             <button onClick={toggleTheme} className="text-toon-dark dark:text-white hover:text-toon-pink dark:hover:text-toon-yellow hover:scale-110 transition-all duration-300 flex items-center justify-center p-2 rounded-full border-comic-2 bg-white dark:bg-toon-dark shadow-comic-hover shrink-0" aria-label="Toggle theme">
               <Sparkles className={`w-4 h-4 lg:w-5 lg:h-5 transition-colors ${theme === 'dark' ? 'text-toon-yellow fill-toon-yellow/20' : 'text-toon-dark'}`} />
             </button>
-            <button onClick={() => openResumeModal('superpowers')} className="px-3 py-1.5 md:px-4 md:py-2 lg:px-6 rounded-xl border-comic bg-toon-pink text-white font-heading text-base md:text-lg lg:text-xl shadow-comic btn-comic whitespace-nowrap inline-flex items-center gap-1.5">
-              HIRE ME! <Zap className="w-4 h-4 text-toon-yellow fill-toon-yellow" />
+            <button onClick={() => openResumeModal('resume')} className="px-3 py-1.5 md:px-4 md:py-2 lg:px-6 rounded-xl border-comic bg-toon-pink text-white font-heading text-base md:text-lg lg:text-xl shadow-comic btn-comic whitespace-nowrap inline-flex items-center gap-1.5">
+              Résumé <Zap className="w-4 h-4 text-toon-yellow fill-toon-yellow" />
             </button>
           </div>
 
@@ -109,14 +110,14 @@ export default function App() {
             <button onClick={toggleTheme} aria-label="Toggle theme" className="w-10 h-10 bg-white dark:bg-toon-dark border-comic rounded-xl flex items-center justify-center text-toon-dark dark:text-white shadow-comic-hover">
               <Sparkles className={`w-5 h-5 ${theme === 'dark' ? 'text-toon-yellow fill-toon-yellow/20' : 'text-toon-dark'}`} />
             </button>
-            <button onClick={() => setMenuOpen((prev) => !prev)} aria-label="Toggle navigation" aria-expanded={menuOpen} className="w-10 h-10 bg-white dark:bg-toon-dark border-comic rounded-xl flex items-center justify-center text-toon-dark dark:text-white shadow-comic-hover">
+            <button onClick={() => setMenuOpen((prev) => !prev)} id="menu-toggle" aria-label="Toggle navigation" aria-expanded={menuOpen} className="w-10 h-10 bg-white dark:bg-toon-dark border-comic rounded-xl flex items-center justify-center text-toon-dark dark:text-white shadow-comic-hover">
               <Menu className="w-5 h-5" />
             </button>
           </div>
         </div>
 
         {menuOpen ? (
-          <div className="lg:hidden mx-4 mt-3 bg-white dark:bg-toon-dark border-comic shadow-comic rounded-2xl">
+          <div className="lg:hidden overflow-auto max-h-[75dvh] mx-4 mt-3 bg-white dark:bg-toon-dark border-comic shadow-comic rounded-2xl">
             <div className="p-4 flex flex-col gap-2 font-heading text-xl">
               {sections.map((item) => (
                 <a key={item.label} href={item.href} onClick={() => setMenuOpen(false)} className={`px-4 py-3 border-b-2 border-toon-dark dark:border-white text-toon-dark dark:text-white ${item.hoverColor} last:border-b-0`}>
@@ -126,22 +127,22 @@ export default function App() {
               <button
                 onClick={() => {
                   setMenuOpen(false);
-                  openResumeModal('superpowers');
+                  openResumeModal('resume');
                 }}
                 className="w-full text-center mt-2 px-4 py-3 rounded-xl border-comic bg-toon-pink text-white font-heading text-lg shadow-comic btn-comic flex items-center justify-center gap-2"
               >
-                HIRE ME! <Zap className="w-4 h-4 text-toon-yellow fill-toon-yellow" />
+                Résumé <Zap className="w-4 h-4 text-toon-yellow fill-toon-yellow" />
               </button>
             </div>
           </div>
         ) : null}
       </nav>
 
-      <main id="top" className="pt-28">
-        <section className="editorial-hero max-w-7xl mx-auto px-6 lg:px-10 py-12 lg:py-20">
+      <main id="top" tabIndex={-1} className="pt-16">
+        <section className="editorial-hero max-w-7xl mx-auto px-6 lg:px-10 py-10 lg:py-14">
           <div className="grid lg:grid-cols-[1.15fr_0.85fr] gap-10 lg:gap-16 items-center">
             <div>
-              <p className="text-xs font-bold tracking-[0.2em] uppercase mb-6 flex items-center gap-3"><span className="w-3 h-3 rounded-full bg-toon-pink" /> Independent portfolio / Natasha Pandey</p>
+              <p className="text-xs font-bold tracking-[0.2em] uppercase mb-6 flex items-center gap-3"><span className="w-3 h-3 rounded-full bg-toon-pink" /> Natasha Pandey / Marketing portfolio</p>
               <h1 className="editorial-headline font-heading uppercase">Not your<br />average<br /><span className="text-toon-pink dark:text-toon-yellow">marketer.</span></h1>
               <p className="mt-6 text-lg font-bold">Brand, Content &amp; Digital Marketer</p>
               <p className="mt-3 max-w-lg text-base md:text-lg leading-relaxed">I bring brands to life through content strategy, market research, digital campaigns and creative direction — from B2B technology to fashion and consumer brands.</p>
@@ -151,7 +152,7 @@ export default function App() {
               </div>
             </div>
             <figure className="relative bg-toon-yellow text-toon-dark p-4 sm:p-6 border-2 border-toon-dark">
-              <div className="flex justify-between items-center text-xs font-bold uppercase tracking-widest mb-4"><span>Meet the marketer</span><span>01 / 01</span></div>
+              <div className="flex justify-between items-center text-xs font-bold uppercase tracking-widest mb-4"><span>Meet the marketer</span><span>{showDoodle ? '02' : '01'} / 02</span></div>
               <img src={showDoodle ? doodleImage : profileImage} alt={showDoodle ? 'Illustrated portrait of Natasha Pandey' : 'Natasha Pandey'} className="w-full aspect-[4/5] object-cover bg-toon-light" fetchPriority="high" />
               <figcaption className="flex flex-wrap justify-between items-center gap-3 mt-4"><span className="font-heading text-2xl uppercase">Strategy meets creativity.</span><button type="button" onClick={() => setShowDoodle(!showDoodle)} aria-pressed={showDoodle} className="border border-toon-dark px-3 py-2 text-xs font-bold">{showDoodle ? 'View portrait' : 'View doodle'}</button></figcaption>
             </figure>
@@ -160,7 +161,7 @@ export default function App() {
         </section>
 
         <section id="impact" className="max-w-7xl mx-auto px-6 py-16" aria-labelledby="impact-heading">
-          <p className="uppercase tracking-widest text-sm font-bold text-toon-pink">Selected reported results</p>
+          <p className="uppercase tracking-widest text-sm font-bold text-toon-pink">01 / Reported results</p>
           <h2 id="impact-heading" className="font-heading text-5xl md:text-7xl mb-8">The Receipts.</h2>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             {[
@@ -175,22 +176,14 @@ export default function App() {
               </article>
             ))}
           </div>
-          <p className="text-sm mt-4">Figures reported in portfolio experience records.</p>
+          <p className="text-sm mt-4">Grafiti views and comments came from the same Reddit discussion.</p>
         </section>
 
         <section id="projects" className="py-24 bg-toon-purple/10 border-y-4 border-toon-dark dark:border-white relative my-16 shadow-[inset_0_4px_0_rgba(0,0,0,0.05)]">
           <div className="max-w-7xl mx-auto px-6">
-            {/* Custom Header Layout */}
-            <div className="mb-16">
-              <h2 className="text-xl font-extrabold text-toon-purple uppercase tracking-widest mb-2 border-b-4 border-toon-purple inline-block pb-1">
-                Selected Projects
-              </h2>
-              <h3 className="text-3xl sm:text-4xl md:text-6xl lg:text-7xl font-heading text-toon-dark dark:text-white mt-4">
-                The Work <span className="bg-white border-comic px-4 shadow-comic transform rotate-2 inline-block text-toon-dark">Drop</span>
-              </h3>
-            </div>
-
-            <ProjectShowcase projects={projects} onOpen={() => setProjectModal(true)} />
+            <p className="editorial-kicker">02 / Selected projects</p>
+            <h2 className="editorial-section-title mb-8">The Work Drop.</h2>
+            <ProjectShowcase projects={projects} onOpen={() => {setProjectSlide(0); setProjectModal(true)}} />
           </div>
         </section>
 
@@ -221,6 +214,11 @@ export default function App() {
               <TimelineItem key={`${item.company}-${item.role}`} item={item} index={index} />
             ))}
           </div>
+          <div className="border-t pt-8 grid md:grid-cols-2 gap-5">
+            <h3 className="font-heading text-4xl">Education</h3>
+            <div><p><strong>MBA in Marketing</strong> · Chandigarh University, 2025</p>
+            <p className="mt-3"><strong>BBA</strong> · New Delhi Institute of Management, 2023</p></div>
+          </div>
         </section>
 
         <section id="contact" className="bg-toon-dark text-white py-20 lg:py-28 px-6">
@@ -247,7 +245,7 @@ export default function App() {
             <h3 className="font-heading text-2xl md:text-3xl text-toon-dark dark:text-white">{projectSlides[projectSlide].title}</h3>
           </div>
           <div className="flex flex-col items-end gap-1">
-            <div className="text-right text-sm font-extrabold text-slate-400 dark:text-slate-500 whitespace-nowrap">Slide {projectSlide + 1} of {projectSlides.length}</div>
+            <div className="text-right text-sm font-extrabold text-slate-700 dark:text-slate-200 whitespace-nowrap">Slide {projectSlide + 1} of {projectSlides.length}</div>
             <a href={nykaaPitchDeckUrl} download="nykaa-pitch-deck.pptx" className="text-xs font-heading text-toon-pink dark:text-toon-yellow hover:underline flex items-center gap-1 mt-1">
               <Download className="w-3.5 h-3.5" /> Download PPTX
             </a>
@@ -263,7 +261,7 @@ export default function App() {
         <div className="mt-8 pt-6 border-t-2 border-dashed border-toon-dark dark:border-white flex items-center justify-between">
           <div className="flex gap-2">
             {projectSlides.map((_, idx) => (
-              <button aria-label={`Slide ${idx+1}`} key={idx} onClick={() => setProjectSlide(idx)} className={`h-3 rounded-full border border-toon-dark dark:border-white transition-all ${projectSlide === idx ? 'w-8 bg-toon-pink' : 'w-3 bg-white dark:bg-slate-700'}`} />
+              <button aria-label={`Slide ${idx+1}`} key={idx} onClick={() => setProjectSlide(idx)} className={`h-3 rounded-full border border-toon-dark dark:border-white transition-all ${projectSlide === idx ? 'w-8 bg-toon-pink' : 'w-6 bg-white dark:bg-slate-700'}`} />
             ))}
           </div>
           <div className="flex gap-3">

@@ -2,6 +2,6 @@
 - [x] Migrate homepage, components and content to strict TypeScript and Next App Router.
 - [x] Regenerate npm lockfile, restore npm ci in CI and Vercel, self-host fonts.
 - [x] Preserve images, deck and original reel. Encode browser version.
-- [ ] Finish editorial and résumé review, verify routes, navigation and responsive layouts.
+- [x] Finish editorial and résumé review, verify routes, navigation and responsive layouts.
 - [ ] Confirm remote CI and Vercel deployment.
 - [ ] Owner verification of reported figures, rights and final release. Branch housekeeping remains owner-only.

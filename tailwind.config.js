@@ -11,7 +11,7 @@ export default {
         ink: '#0a0a0a',
         toon: {
           yellow: '#F2C94C',
-          pink: '#D62839',
+          pink: '#BE2032',
           blue: '#A9C7DC',
           green: '#B8D5A5',
           purple: '#C4B5FD',

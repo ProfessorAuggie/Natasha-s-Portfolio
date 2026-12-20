@@ -3,13 +3,13 @@ import { caseStudies } from '../caseStudies';
 
 export default function CaseStudies() {
   return (
-    <section id="case-studies" className="max-w-7xl mx-auto px-6 py-16" aria-labelledby="case-study-title">
+    <section id="case-studies" className="max-w-7xl mx-auto px-6 lg:px-10 py-16" aria-labelledby="case-study-title">
       <p className="text-sm font-bold uppercase tracking-widest text-toon-pink">Strategy in action</p>
       <h2 id="case-study-title" className="font-heading text-5xl md:text-7xl mb-8">Inside the Work.</h2>
       <div className="grid gap-4">
         {caseStudies.map(study => (
-          <details key={study.slug} id={'case-' + study.slug} className="group border-2 border-toon-dark dark:border-white rounded-xl bg-white dark:bg-toon-dark">
-            <summary className="cursor-pointer p-6">
+          <details key={study.slug} id={'case-' + study.slug} className="group border-t border-current">
+            <summary className="cursor-pointer py-6">
               <span className="text-xs font-bold uppercase tracking-widest">{study.category} / {study.brand}</span>
               <span className="block font-heading text-3xl mt-2">{study.title}</span>
             </summary>
@@ -18,7 +18,7 @@ export default function CaseStudies() {
               <div><h3 className="font-bold mb-2">Approach</h3><ul className="list-disc pl-5 space-y-2">{study.approach.map(item => <li key={item}>{item}</li>)}</ul></div>
               <div><h3 className="font-bold mb-2">Outcome</h3><p>{study.outcome}</p></div>
             </div>
-            <a href={`/work/${study.slug}`} className="inline-block mx-6 mb-6 font-bold underline">Read full case study</a>
+            <a href={`/work/${study.slug}`} className="inline-block mx-6 mb-6 font-bold underline">Explore case study ↗</a>
           </details>
         ))}
       </div>

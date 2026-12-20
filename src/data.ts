@@ -50,12 +50,9 @@ export const strengths = [
 
 export const experience = [
   {
-    year: '2026',
     timeline: 'Mar 2026 - Present',
     role: 'Marketing Executive',
     company: 'Ziply AI',
-    duration: 'Present',
-    color: 'rose',
     body: 'Managed content and digital marketing initiatives across 2–3 B2B clients, including Ziply AI, Traction Layer AI, and Grafiti, working across AI, technology, and SaaS.',
     contributions: [
       {
@@ -89,12 +86,9 @@ export const experience = [
     ],
   },
   {
-    year: '2026',
-    timeline: 'Feb 2026 - Present',
-    role: 'Freelance Marketer',
-    company: 'Freelance',
-    duration: 'Present',
-    color: 'cobalt',
+    timeline: 'Jan 2026 - Present',
+    role: 'Freelance Marketing & Content Strategist',
+    company: 'Orvana Collection',
     body: 'Working independently on client projects, managing digital storefronts and social media strategies for growing brands.',
     projects: [
       {
@@ -107,48 +101,39 @@ export const experience = [
     ],
   },
   {
-    year: '2025',
-    timeline: 'Mar 2025 - Jun 2025',
+    timeline: 'Jul 2025 - Oct 2025',
+    role: 'Growth Associate Trainee',
+    company: 'Movers Technologies LLP',
+    body: 'I built B2B prospect lists, wrote personalised email sequences in HubSpot and Lemlist, and tracked replies and conversions.',
+  },
+  {
+    timeline: 'Mar 2025 - May 2025',
     role: 'Management Trainee',
     company: 'InterviewVector',
-    duration: '4 mos',
-    color: 'fuchsia',
     body: 'I researched markets, supported email campaigns and kept in touch with clients.',
   },
   {
-    year: '2025',
     timeline: 'Aug 2023 - Jun 2025',
-    role: 'Finance Coordinator',
+    role: 'Finance Coordinator & Outreach Head',
     company: 'C SQUARE CLUB',
-    duration: '1 yr 11 mos',
-    color: 'indigo',
     body: 'I coordinated budgets for student events and workshops and kept club members involved.',
   },
   {
-    year: '2024',
-    timeline: 'Jan 2024 - Mar 2025',
-    role: 'Event Organizer',
+    timeline: 'Dec 2023 - Sep 2024',
+    role: 'Student Chapter Secretary',
     company: 'Coding Ninjas',
-    duration: '1 yr 3 mos',
-    color: 'emerald',
     body: 'Organized remote student events and workshops, managing schedules, speakers, and community engagement.',
   },
   {
-    year: '2024',
     timeline: 'Jun 2024 - Aug 2024',
     role: 'Finance Intern',
     company: 'National Fertilizers Limited',
-    duration: '3 mos',
-    color: 'yellow',
     body: 'Supported financial analysis and reporting tasks on-site in Noida.',
   },
   {
-    year: '2022',
     timeline: 'May 2022 - Jul 2022',
     role: 'Human Resources Intern',
     company: 'National Fertilizers Limited',
-    duration: '3 mos',
-    color: 'slate',
     body: 'Worked on HR tasks and strategic human resource planning on-site in Noida.',
   },
 ];
@@ -176,5 +161,5 @@ export const projects = [
 
 export const creativeSamples = [
   { title: 'Make Your Own Divine', category: 'Concept campaign', image: nykaaCampaignImage },
-  ...[orvanaImageOne, orvanaImageTwo, orvanaImageThree, orvanaImageFour, orvanaImageFive].map((image, index) => ({ title: 'Orvana Collection — visual ' + (index + 1), category: 'Fashion project', image })),
+  ...[orvanaImageOne, orvanaImageTwo, orvanaImageThree, orvanaImageFour, orvanaImageFive].map((image, index) => ({ title: ['Denim styling post', 'Sample sale announcement', 'Collection moodboard', 'Embroidered denim campaign', 'Sample sale creative'][index], category: 'Fashion project', image })),
 ];

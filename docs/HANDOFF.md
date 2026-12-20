@@ -7,3 +7,11 @@ npm ci, npm run typecheck and npm run build passed outside the process sandbox
 after sandboxed compilation stalled or failed to read tsc output. npm audit found
 zero vulnerabilities. No lint or test scripts yet. Next reconcile résumé and deck,
 polish responsive UI and run browser checks before release. Remote deployment pending.
+
+2026-12-20 | Codex | main — Reconciled résumé, concept and gallery content,
+updated typography, contrast, navigation, timeline and case assets. Typecheck
+and production build passed. Chromium passed six routes at 320, 390, 640,
+768, 1024 and 1440 px, filters, theme, dialogs, anchors, images, reel playback,
+deck, metadata endpoints and missing slug. LinkedIn returned 999 to curl.
+No independent metrics/rights check, Lighthouse score or cross-engine testing.
+Next save regression coverage and check remote CI/Vercel.
