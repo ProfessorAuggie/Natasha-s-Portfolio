@@ -4,10 +4,12 @@
   "version": "1.0.0",
   "type": "module",
   "scripts": {
-    "dev": "next dev",
+    "dev": "next dev --webpack",
     "build": "next build --webpack",
     "start": "next start",
-    "typecheck": "next typegen && tsc --noEmit"
+    "typecheck": "next typegen && tsc --noEmit",
+    "test": "node tests/portfolio.mjs",
+    "lint": "prettier --check src tests"
   },
   "dependencies": {
     "@fontsource-variable/dm-sans": "^5.3.1",
@@ -22,7 +24,9 @@
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",
     "autoprefixer": "^10.4.20",
+    "playwright": "^1.66.1",
     "postcss": "^8.4.49",
+    "prettier": "^3.10.3",
     "tailwindcss": "^3.4.14",
     "typescript": "^5.8.0"
   }

@@ -2,53 +2,192 @@
 @tailwind components;
 @tailwind utilities;
 
-html {scroll-behavior:smooth; scroll-padding-top:5rem;}
-body {@apply bg-toon-light text-toon-dark font-body;}
-.dark {color-scheme:dark;}
-.dark body {@apply bg-toon-dark text-white;}
-body:has(dialog[open]) {overflow:hidden;}
-:focus-visible {outline:3px solid currentColor;outline-offset:3px;}
-.font-heading {font-weight:700;letter-spacing:-.015em}
-.dark .text-toon-pink, .dark #navbar a:hover {color:#F2C94C;}
-#navbar a:hover, footer a:hover {text-decoration:underline;text-underline-offset:5px;}
-#contact a:hover, #contact button:hover {background:#fff;color:#171717;}
-#creative a {display:block;}
-#creative a:hover img {opacity:.85;}
-#creative a:focus-visible {outline-offset:-4px;}
-#impact article {border-width:1px;}
-#experience summary {list-style:none;}
-#experience summary:hover, main nav a:hover {text-decoration:underline;}
-main nav a:hover {background:#C4B5FD;color:#171717;}
-.editorial-headline { font-size: clamp(4rem, 9vw, 9rem); line-height: .82; letter-spacing: -.035em; font-weight: 800; }
-.editorial-cta { display:inline-flex; align-items:center; justify-content:center; gap:12px; padding:14px 22px; font-weight:700; border-radius:4px; min-height:48px; transition:transform .18s ease; }
-.editorial-cta:hover { transform:translateY(-2px); }
-.border-comic, .dark .border-comic { border-width:2px; }
-.shadow-comic, .shadow-comic-lg, .shadow-comic-hover { box-shadow: 3px 3px 0 #171717; }
-.dark .shadow-comic, .dark .shadow-comic-lg, .dark .shadow-comic-hover { box-shadow:3px 3px 0 #F5EFE3; }
-#impact article { border-radius:4px; }
-#projects { background:#EAE1D1; border-width:1px; box-shadow:none; }
-.dark #projects { background:#242424; }
-#creative figure { border-radius:4px; }
-#navbar { border-bottom-width:1px; }
-@media(max-width:480px){ .editorial-headline {font-size:clamp(3.2rem, 13vw, 4.6rem);} .editorial-cta {padding:12px 16px;} }
-@media(prefers-reduced-motion:reduce){.editorial-cta:hover{transform:none;}}
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+}
+body {
+  @apply bg-toon-light text-toon-dark font-body;
+}
+.dark {
+  color-scheme: dark;
+}
+.dark body {
+  @apply bg-toon-dark text-white;
+}
+body:has(dialog[open]) {
+  overflow: hidden;
+}
+:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 3px;
+}
+.font-heading {
+  font-weight: 700;
+  letter-spacing: -0.015em;
+}
+.dark .text-toon-pink,
+.dark #navbar a:hover {
+  color: #f2c94c;
+}
+#navbar a:hover,
+footer a:hover {
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+#contact a:hover,
+#contact button:hover {
+  background: #fff;
+  color: #171717;
+}
+#creative a {
+  display: block;
+}
+#creative a:hover img {
+  opacity: 0.85;
+}
+#creative a:focus-visible {
+  outline-offset: -4px;
+}
+#impact article {
+  border-width: 1px;
+}
+#experience summary {
+  list-style: none;
+}
+#experience summary:hover,
+main nav a:hover {
+  text-decoration: underline;
+}
+main nav a:hover {
+  background: #c4b5fd;
+  color: #171717;
+}
+.editorial-headline {
+  font-size: clamp(4rem, 9vw, 9rem);
+  line-height: 0.82;
+  letter-spacing: -0.035em;
+  font-weight: 800;
+}
+.editorial-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 14px 22px;
+  font-weight: 700;
+  border-radius: 4px;
+  min-height: 48px;
+  transition: transform 0.18s ease;
+}
+.editorial-cta:hover {
+  transform: translateY(-2px);
+}
+.border-comic,
+.dark .border-comic {
+  border-width: 2px;
+}
+.shadow-comic,
+.shadow-comic-lg,
+.shadow-comic-hover {
+  box-shadow: 3px 3px 0 #171717;
+}
+.dark .shadow-comic,
+.dark .shadow-comic-lg,
+.dark .shadow-comic-hover {
+  box-shadow: 3px 3px 0 #f5efe3;
+}
+#impact article {
+  border-radius: 4px;
+}
+#projects {
+  background: #eae1d1;
+  border-width: 1px;
+  box-shadow: none;
+}
+.dark #projects {
+  background: #242424;
+}
+#creative figure {
+  border-radius: 4px;
+}
+#navbar {
+  border-bottom-width: 1px;
+}
+@media (max-width: 480px) {
+  .editorial-headline {
+    font-size: clamp(3.2rem, 13vw, 4.6rem);
+  }
+  .editorial-cta {
+    padding: 12px 16px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .editorial-cta:hover {
+    transform: none;
+  }
+}
 
-.editorial-section { padding-block:clamp(4rem,8vw,8rem); border-top:1px solid currentColor; }
-.editorial-kicker {font-size:.75rem; font-weight:700; letter-spacing:.16em; text-transform:uppercase; margin-bottom:1rem;}
-.editorial-section-title {font-family:'Barlow Condensed',Arial,sans-serif; font-size:clamp(3.5rem,7vw,7rem); font-weight:700; line-height:.95; letter-spacing:-.025em;}
-.editorial-headline {font-size:min(17vw,8rem);line-height:.87;}
-.editorial-section-title {font-size:clamp(2.65rem,9vw,6.4rem);overflow-wrap:anywhere;}
-@media(min-width:1024px){
- .editorial-headline {font-size:min(10vw,8rem);}
- .editorial-section-title {font-size:min(7vw,6.4rem);}
+.editorial-section {
+  padding-block: clamp(4rem, 8vw, 8rem);
+  border-top: 1px solid currentColor;
 }
-@media(max-width:639px){
- .editorial-hero figure {max-width:26rem;}
- #impact article {padding:1rem;}
- dialog button {white-space:normal!important;}
+.editorial-kicker {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  margin-bottom: 1rem;
 }
-@media(prefers-reduced-motion:reduce){
- html {scroll-behavior:auto;}
- *,*::before,*::after {transition:none!important;animation:none!important;}
+.editorial-section-title {
+  font-family: "Barlow Condensed", Arial, sans-serif;
+  font-size: clamp(3.5rem, 7vw, 7rem);
+  font-weight: 700;
+  line-height: 0.95;
+  letter-spacing: -0.025em;
 }
-@media print {nav,footer,button {display:none!important;}}
+.editorial-headline {
+  font-size: min(17vw, 8rem);
+  line-height: 0.87;
+}
+.editorial-section-title {
+  font-size: clamp(2.65rem, 9vw, 6.4rem);
+  overflow-wrap: anywhere;
+}
+@media (min-width: 1024px) {
+  .editorial-headline {
+    font-size: min(10vw, 8rem);
+  }
+  .editorial-section-title {
+    font-size: min(7vw, 6.4rem);
+  }
+}
+@media (max-width: 639px) {
+  .editorial-hero figure {
+    max-width: 26rem;
+  }
+  #impact article {
+    padding: 1rem;
+  }
+  dialog button {
+    white-space: normal !important;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+@media print {
+  nav,
+  footer,
+  button {
+    display: none !important;
+  }
+}

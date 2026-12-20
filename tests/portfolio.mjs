@@ -1,0 +1,102 @@
+import assert from "node:assert/strict";
+import { chromium } from "playwright";
+const browser = await chromium.launch({
+  executablePath: process.env.CHROMIUM_PATH,
+});
+try {
+  const page = await browser.newPage({
+    baseURL: process.env.TEST_URL || "http://localhost:3000",
+    reducedMotion: "reduce",
+  });
+  const errors = [];
+  page.on("pageerror", (error) => errors.push(error.message));
+  page.setDefaultTimeout(10000);
+  for (const route of [
+    "/",
+    "/work/nykaa",
+    "/work/orvana",
+    "/work/ziply",
+    "/work/grafiti",
+    "/work/traction-layer",
+  ]) {
+    assert.equal((await page.goto(route)).status(), 200);
+    await page.evaluate(async () => {
+      await document.fonts.ready;
+      await Promise.all(
+        Array.from(document.images, (img) => {
+          img.loading = "eager";
+          return img.decode();
+        }),
+      );
+    });
+    for (const width of [320, 390, 640, 768, 1024, 1440]) {
+      await page.setViewportSize({ width, height: 850 });
+      const overflow = await page.evaluate(() =>
+        Array.from(document.querySelectorAll("body *"))
+          .filter(
+            (e) =>
+              !e.classList.contains("sr-only") &&
+              e.clientWidth &&
+              (e.getBoundingClientRect().right > innerWidth + 2 ||
+                e.scrollWidth > e.clientWidth + 3),
+          )
+          .map((e) => e.outerHTML.slice(0, 100)),
+      );
+      assert.deepEqual(overflow, [], route + " at " + width);
+    }
+    console.log(route, await page.title());
+    if (route === "/work/orvana")
+      await page.locator("video").evaluate((video) => video.play());
+    if (route !== "/") {
+      assert.equal(await page.locator("nav a").count(), 4);
+      continue;
+    }
+    assert(
+      await page.evaluate(() =>
+        Array.from(document.querySelectorAll('a[href^="#"]')).every((a) =>
+          document.getElementById(a.hash.slice(1)),
+        ),
+      ),
+    );
+    await page.setViewportSize({ width: 390, height: 700 });
+    const click = (name) =>
+      page.getByRole("button", { name, exact: true }).click();
+    await click("Toggle navigation");
+    await page.locator('#navbar a[href="#projects"]:visible').click();
+    await click("Brand Commerce");
+    assert.equal(await page.locator("#projects article").count(), 1);
+    await click("Concept Campaign");
+    await click("View pitch deck");
+    await click("Next slide");
+    await page.keyboard.press("Escape");
+    await click("View doodle");
+    await page
+      .locator("figure img")
+      .first()
+      .evaluate((img) => img.decode());
+    await click("View resume");
+    await page
+      .locator("dialog button")
+      .filter({ hasText: "My Arsenal" })
+      .click();
+    await page.keyboard.press("Escape");
+    await click("Toggle theme");
+    await page.waitForSelector("html.dark");
+    await page.click("#case-ziply summary");
+    await page.click("#case-ziply a");
+    await page.waitForURL("**/work/ziply");
+  }
+  for (const path of [
+    "/robots.txt",
+    "/sitemap.xml",
+    "/nykaa-pitch-deck.pptx",
+    "/orvana.mp4",
+    "/work/missing",
+  ]) {
+    const response = await page.request.get(path);
+    assert.equal(response.status(), path === "/work/missing" ? 404 : 200);
+  }
+  assert.deepEqual(errors, []);
+} finally {
+  await browser.close();
+}

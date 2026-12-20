@@ -1,2 +1,4 @@
-import Portfolio from '../App';
-export default function HomePage() { return <Portfolio />; }
+import Portfolio from "../App";
+export default function HomePage() {
+  return <Portfolio />;
+}

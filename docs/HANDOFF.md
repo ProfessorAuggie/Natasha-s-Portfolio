@@ -15,3 +15,9 @@ and production build passed. Chromium passed six routes at 320, 390, 640,
 deck, metadata endpoints and missing slug. LinkedIn returned 999 to curl.
 No independent metrics/rights check, Lighthouse score or cross-engine testing.
 Next save regression coverage and check remote CI/Vercel.
+
+2026-12-20 | Codex | main — Added Playwright production suite and Prettier
+check to CI. Replaced unsupported arrow glyph in the hero with a vector icon.
+Clean npm ci, npm audit (zero findings), npm run lint (formatting), npm run
+typecheck, npm run build and npm test using system Chromium passed locally.
+Next check GitHub Actions and Vercel on the pushed SHA and verify the live routes.

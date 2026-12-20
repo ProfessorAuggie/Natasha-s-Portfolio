@@ -18,3 +18,7 @@ Remove dashboard overrides for Vite or public. The production domain used for SE
 is natasha-portfolio.vercel.app.
 
 Read AGENTS.md and docs before working on main. Commit code and documentation together.
+
+Run npm run lint for formatting and npm test against a running production server.
+Install Chromium with npx playwright install chromium or set CHROMIUM_PATH to a
+local Chrome executable with H.264 support. TEST_URL defaults to http://localhost:3000.
