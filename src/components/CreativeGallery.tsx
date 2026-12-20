@@ -15,7 +15,7 @@ export default function CreativeGallery({
         03 / Creative portfolio
       </p>
       <h2 id="creative-title" className="editorial-section-title mb-4">
-        Made by Natasha.
+        Creative archive.
       </h2>
       <p className="max-w-2xl mb-8">
         Selected campaign visuals and project imagery from the portfolio.

@@ -5,3 +5,8 @@ Positioning: Brand, Content & Digital Marketer. Candidate projects: Orvana Colle
 Retained portfolio-only internships and reported results. The PDF does not verify
 Grafiti or Ziply counts. Matched concept preview to the Nykaa deck and removed
 the unsupported reach projection. Confirm publication rights with the owner.
+
+2026-12-20 — Owner confirmed Ziply AI ended in December 2026 and Orvana
+was completed freelance work. Show 2026 for Orvana without assuming an end
+month. The public résumé is a local copy with the same corrections and no
+phone number. Keep the original Drive file separate.

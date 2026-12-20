@@ -31,6 +31,7 @@ try {
     });
     for (const width of [320, 390, 640, 768, 1024, 1440]) {
       await page.setViewportSize({ width, height: 850 });
+      // SVG text uses transformed user units. Only HTML boxes have comparable scroll widths.
       const overflow = await page.evaluate(() =>
         Array.from(document.querySelectorAll("body *"))
           .filter(
@@ -38,7 +39,8 @@ try {
               !e.classList.contains("sr-only") &&
               e.clientWidth &&
               (e.getBoundingClientRect().right > innerWidth + 2 ||
-                e.scrollWidth > e.clientWidth + 3),
+                (e instanceof HTMLElement &&
+                  e.scrollWidth > e.clientWidth + 3)),
           )
           .map((e) => e.outerHTML.slice(0, 100)),
       );
@@ -81,7 +83,17 @@ try {
       .click();
     await page.keyboard.press("Escape");
     await click("Toggle theme");
+    await page.waitForSelector("html:not(.dark)");
+    await click("Toggle theme");
     await page.waitForSelector("html.dark");
+    assert.match(
+      await page.locator("#experience details").nth(1).textContent(),
+      /2026 · Completed project.*Freelance Marketing.*Orvana Collection/s,
+    );
+    assert.match(
+      await page.locator("#experience details").first().innerText(),
+      /March 2026 – December 2026/i,
+    );
     await page.click("#case-ziply summary");
     await page.click("#case-ziply a");
     await page.waitForURL("**/work/ziply");
@@ -91,6 +103,7 @@ try {
     "/sitemap.xml",
     "/nykaa-pitch-deck.pptx",
     "/orvana.mp4",
+    "/natasha-pandey-resume.pdf",
     "/work/missing",
   ]) {
     const response = await page.request.get(path);

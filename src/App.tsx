@@ -17,6 +17,7 @@ import {
   RefreshCw,
   Zap,
 } from "lucide-react";
+import Clock from "./components/Clock";
 import TimelineItem from "./components/TimelineItem";
 import ProjectShowcase from "./components/ProjectShowcase";
 import CreativeGallery from "./components/CreativeGallery";
@@ -50,14 +51,11 @@ const projectSlides = [
   },
 ];
 
-const resumePreviewUrl =
-  "https://drive.google.com/file/d/1dCl9SPYe5xNA3dJsvLZiVwLAIPXQKOX9/preview";
-const resumeDownloadUrl =
-  "https://drive.google.com/uc?export=download&id=1dCl9SPYe5xNA3dJsvLZiVwLAIPXQKOX9";
+const resumeUrl = "/natasha-pandey-resume.pdf";
 
 export default function App() {
   const [menuOpen, setMenuOpen] = useState(false);
-  const [theme, setTheme] = useState("light");
+  const [theme, setTheme] = useState("dark");
   const [projectModal, setProjectModal] = useState(false);
   const [projectSlide, setProjectSlide] = useState(0);
   const [resumeOpen, setResumeOpen] = useState(false);
@@ -70,11 +68,7 @@ export default function App() {
 
   useEffect(() => {
     const stored = localStorage.getItem("theme");
-    const preferred =
-      stored ||
-      (window.matchMedia("(prefers-color-scheme: dark)").matches
-        ? "dark"
-        : "light");
+    const preferred = stored === "light" ? "light" : "dark";
     setTheme(preferred);
     document.documentElement.classList.toggle("dark", preferred === "dark");
   }, []);
@@ -129,7 +123,9 @@ export default function App() {
             onClick={() => setMenuOpen(false)}
             className="text-2xl md:text-3xl font-heading text-toon-dark dark:text-white tracking-wider flex items-center group"
           >
-            <span className="flower" aria-hidden="true" />
+            <span className="insignia" aria-hidden="true">
+              N
+            </span>
             Natasha Pandey
           </a>
 
@@ -211,32 +207,24 @@ export default function App() {
         <section className="cover">
           <div className="editorial-hero max-w-7xl mx-auto">
             <div>
-              <p className="byline">Brand, content &amp; digital marketing</p>
+              <p className="byline">Doomsday &nbsp; / &nbsp; Marketing files</p>
               <h1 className="editorial-headline">
-                Not your
+                Natasha
                 <br />
-                average
-                <br />
-                <em>
-                  marketer.
-                  <svg viewBox="0 0 440 24" aria-hidden="true">
-                    <path
-                      d="M5 19Q165 -5 434 11Q225 7 62 23"
-                      fill="currentColor"
-                    />
-                  </svg>
-                </em>
+                <span>Pandey</span>
               </h1>
+              <p className="specialty">Brand · Content · Digital Marketing</p>
               <p className="intro">
-                Hi, I’m Natasha. I turn complex ideas into stories people
-                connect with, from AI and tech to slow fashion.
+                My mission is to make complex ideas easy to care about. I’ve
+                built LinkedIn audiences for AI brands and told the stories
+                behind slow fashion collections.
               </p>
               <div className="hero-actions">
                 <a
                   href="#projects"
                   className="editorial-cta bg-toon-dark text-white"
                 >
-                  Explore my work <ArrowUpRight aria-hidden="true" size={20} />
+                  View missions <ArrowUpRight aria-hidden="true" size={20} />
                 </a>
                 <button
                   type="button"
@@ -247,56 +235,23 @@ export default function App() {
                 </button>
               </div>
             </div>
-            <figure className="print-card">
-              <img
-                key={String(showDoodle)}
-                src={showDoodle ? doodleImage : profileImage}
-                alt={
-                  showDoodle
-                    ? "Illustrated portrait of Natasha Pandey"
-                    : "Natasha Pandey"
-                }
-                className="w-full aspect-[4/5] object-cover"
-                fetchPriority="high"
-              />
-              <svg
-                className="glints"
-                viewBox="0 0 96 120"
-                aria-hidden="true"
-                stroke="currentColor"
-                strokeWidth="3"
-                strokeLinejoin="round"
-                fill="#fff"
-              >
-                <path d="M34 2Q35 43 66 46Q39 50 36 91Q32 52 3 48Q31 42 34 2Z" />
-                <path d="M75 63Q75 87 94 90Q77 93 76 115Q73 94 57 91Q73 88 75 63Z" />
-              </svg>
-              <svg
-                className="smile"
-                viewBox="0 0 100 100"
-                aria-hidden="true"
-                fill="currentColor"
-              >
-                <circle
-                  cx="50"
-                  cy="50"
-                  r="48"
-                  stroke="currentColor"
-                  strokeWidth="3"
-                  fill="#ceff54"
+            <figure className="dossier">
+              <div className="dial">
+                <Clock />
+                <img
+                  key={String(showDoodle)}
+                  src={showDoodle ? doodleImage : profileImage}
+                  alt={
+                    showDoodle
+                      ? "Illustrated portrait of Natasha Pandey"
+                      : "Natasha Pandey"
+                  }
+                  className="w-full aspect-[4/5] object-cover"
+                  fetchPriority="high"
                 />
-                <ellipse cx="36" cy="38" rx="4" ry="11" />
-                <ellipse cx="64" cy="38" rx="4" ry="11" />
-                <path
-                  d="M23 56C32 83 68 83 77 56M19 58L26 54M74 54L81 58"
-                  stroke="currentColor"
-                  fill="none"
-                  strokeWidth="4"
-                  strokeLinecap="round"
-                />
-              </svg>
+              </div>
               <figcaption>
-                <span>Natasha Pandey</span>
+                <span>File 01 / {showDoodle ? "Sketch" : "Portrait"}</span>
                 <button
                   type="button"
                   onClick={() => setShowDoodle(!showDoodle)}
@@ -332,7 +287,7 @@ export default function App() {
             id="impact-heading"
             className="font-heading text-5xl md:text-7xl mb-8"
           >
-            The Receipts.
+            Mission results.
           </h2>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             {[
@@ -376,7 +331,7 @@ export default function App() {
         <section id="projects" className="py-20">
           <div className="max-w-7xl mx-auto px-6">
             <p className="editorial-kicker">02 / Selected projects</p>
-            <h2 className="editorial-section-title mb-8">The Work Drop.</h2>
+            <h2 className="editorial-section-title mb-8">Selected missions.</h2>
             <ProjectShowcase
               projects={projects}
               onOpen={() => {
@@ -396,7 +351,7 @@ export default function App() {
         >
           <div className="grid lg:grid-cols-2 gap-10">
             <div>
-              <p className="editorial-kicker">04 / Behind the Madness</p>
+              <p className="editorial-kicker">04 / Agent profile</p>
               <h2 className="editorial-section-title">
                 Good stories.
                 <br />
@@ -408,8 +363,9 @@ export default function App() {
             </div>
             <div className="space-y-5 text-lg leading-relaxed">
               <p>
-                I've worked across B2B technology, AI and fashion, turning
-                complex ideas into stories people want to read.
+                From March to December 2026, I worked as a Marketing Executive
+                at Ziply AI. I planned LinkedIn content, wrote about AI products
+                and built community conversations on Reddit.
               </p>
               <p>
                 My work spans social media, founder-led LinkedIn content,
@@ -443,7 +399,7 @@ export default function App() {
         >
           <p className="editorial-kicker">06 / Experience</p>
           <h2 className="editorial-section-title mb-10">
-            The Origin Story<span className="text-toon-pink">.</span>
+            Service record<span className="text-toon-pink">.</span>
           </h2>
           <div>
             {experience.map((item, index) => (
@@ -477,13 +433,12 @@ export default function App() {
                 07 / Get in touch
               </p>
               <h2 className="editorial-section-title uppercase">
-                Let's cook
+                Next
                 <br />
-                <span className="text-toon-yellow">something.</span>
+                <span className="text-toon-yellow">mission?</span>
               </h2>
               <p className="mt-6 max-w-lg text-lg">
-                Have a brand, campaign or marketing opportunity in mind? I'd
-                love to hear about it.
+                Send me your brief or get in touch about a marketing role.
               </p>
             </div>
             <div className="grid gap-3">
@@ -502,7 +457,8 @@ export default function App() {
                 Connect on LinkedIn <Linkedin size={20} />
               </a>
               <a
-                href={resumeDownloadUrl}
+                href={resumeUrl}
+                download
                 target="_blank"
                 rel="noreferrer"
                 className="editorial-cta border border-white justify-between"
@@ -657,10 +613,11 @@ export default function App() {
           <div>
             <div className="flex flex-col sm:flex-row justify-between items-center gap-4 mb-6">
               <p className="text-toon-dark dark:text-slate-200 font-extrabold text-sm sm:text-base">
-                Click the download button to grab the offline PDF version!
+                Natasha Pandey · Marketing résumé
               </p>
               <a
-                href={resumeDownloadUrl}
+                href={resumeUrl}
+                download
                 target="_blank"
                 rel="noreferrer"
                 className="w-full sm:w-auto text-center bg-toon-pink text-white px-6 py-3 rounded-2xl border-comic shadow-comic btn-comic font-heading text-lg flex items-center justify-center gap-2"
@@ -669,7 +626,7 @@ export default function App() {
               </a>
             </div>
             <iframe
-              src={resumePreviewUrl}
+              src={resumeUrl}
               className="w-full h-[60vh] border-comic rounded-2xl bg-paper dark:bg-slate-950"
               title="Resume preview"
             />

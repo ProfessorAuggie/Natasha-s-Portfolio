@@ -8,3 +8,7 @@ Owner directed implementation to proceed without blocking on build/deployment ve
 strict TS, Fontsource and native dialogs/disclosures replace the transitional
 Next 15 and Motion setup. Run next typegen before standalone tsc so clean
 checkouts have Next image declarations. Use Webpack after Turbopack stalled locally.
+
+2026-12-20 — Serve one corrected PDF for both preview and download so the
+timeline and résumé stay consistent. The source Drive PDF still uses open-ended
+dates. Do not replace the web copy with that version.

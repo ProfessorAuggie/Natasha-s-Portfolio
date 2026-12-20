@@ -34,3 +34,10 @@ a photo-print hero, linked results and revised controls. Kept all original media
 and reported achievements. Corrected sticker overflow at 320px. Formatting,
 typecheck, production build and Chromium suite passed at six widths. Reviewed
 light and dark screenshots. No cross-engine check. Next verify CI and Vercel.
+
+2026-12-20 | Codex | main — Replaced lavender cover with a dark emerald clock
+and metallic title. Updated work history, case studies and the local résumé.
+Fixed the PDF deck URL. Checked PDF text and five links. Formatting, typecheck,
+production build and Chromium tests passed. Verified phone and desktop screenshots.
+The browser suite checks viewport boundaries for SVG and HTML and scroll widths
+for HTML only. No other browser engine tested. Next verify deployment and live PDF.

@@ -38,11 +38,11 @@ export default async function CaseStudyPage({
       </p>
       <h1 className="editorial-section-title my-8">{study.title}</h1>
       <section className="border-t border-current py-10">
-        <h2 className="font-heading text-4xl mb-4">Context</h2>
+        <h2 className="font-heading text-4xl mb-4">The brief</h2>
         <p>{study.context}</p>
       </section>
       <section className="border-t-2 border-toon-dark py-8">
-        <h2 className="font-heading text-4xl mb-4">Approach</h2>
+        <h2 className="font-heading text-4xl mb-4">Strategy</h2>
         <ul className="list-disc pl-6 space-y-3">
           {study.approach.map((item) => (
             <li key={item}>{item}</li>
@@ -50,7 +50,7 @@ export default async function CaseStudyPage({
         </ul>
       </section>
       <section className="bg-toon-yellow text-toon-dark p-8 md:p-12">
-        <h2 className="font-heading text-4xl mb-4">Outcome</h2>
+        <h2 className="font-heading text-4xl mb-4">Results</h2>
         <p>{study.outcome}</p>
       </section>
       {slug === "nykaa" && (
@@ -89,7 +89,7 @@ export default async function CaseStudyPage({
         aria-label="More case studies"
         className="mt-16 border-t border-current pt-8"
       >
-        <h2 className="font-heading text-4xl mb-6">More work.</h2>
+        <h2 className="font-heading text-4xl mb-6">More missions.</h2>
         <div className="grid sm:grid-cols-2 gap-4">
           {caseStudies
             .filter((item) => item.slug !== slug)

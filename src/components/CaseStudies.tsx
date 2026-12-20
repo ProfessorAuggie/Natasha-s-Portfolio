@@ -15,7 +15,7 @@ export default function CaseStudies() {
         id="case-study-title"
         className="font-heading text-5xl md:text-7xl mb-8"
       >
-        Inside the Work.
+        Mission files.
       </h2>
       <div className="grid gap-4">
         {caseStudies.map((study) => (
@@ -34,11 +34,11 @@ export default function CaseStudies() {
             </summary>
             <div className="border-t border-toon-dark/20 dark:border-white/20 p-6 grid md:grid-cols-3 gap-6">
               <div>
-                <h3 className="font-bold mb-2">Context</h3>
+                <h3 className="font-bold mb-2">The brief</h3>
                 <p>{study.context}</p>
               </div>
               <div>
-                <h3 className="font-bold mb-2">Approach</h3>
+                <h3 className="font-bold mb-2">Strategy</h3>
                 <ul className="list-disc pl-5 space-y-2">
                   {study.approach.map((item) => (
                     <li key={item}>{item}</li>
@@ -46,7 +46,7 @@ export default function CaseStudies() {
                 </ul>
               </div>
               <div>
-                <h3 className="font-bold mb-2">Outcome</h3>
+                <h3 className="font-bold mb-2">Results</h3>
                 <p>{study.outcome}</p>
               </div>
             </div>

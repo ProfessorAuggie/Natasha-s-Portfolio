@@ -15,8 +15,15 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
-      <body>{children}</body>
+    <html className="dark" lang="en" suppressHydrationWarning>
+      <body>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `try { if(localStorage.getItem("theme")==="light") document.documentElement.classList.remove("dark") } catch {}`,
+          }}
+        />
+        {children}
+      </body>
     </html>
   );
 }

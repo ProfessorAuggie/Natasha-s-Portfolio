@@ -7,3 +7,4 @@
 - [ ] Owner verification of reported figures, rights and final release. Branch housekeeping remains owner-only.
 - [x] Codex · 2026-12-20 · main — Add repeatable production browser and formatting checks to CI.
 - [x] Codex · 2026-12-20 · main — Refresh both themes, mobile navigation, portrait and case study discovery. Verify six routes in Chromium.
+- [x] Codex · 2026-12-20 · main — Doomsday redesign, completed Ziply and freelance Orvana records, revised résumé and browser regressions.

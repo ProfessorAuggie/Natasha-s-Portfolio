@@ -24,7 +24,7 @@ export default function ProjectCard({
           className="w-full h-full aspect-[4/3] object-contain"
         />
         <span className="absolute top-4 left-4 bg-toon-dark text-white px-3 py-2 text-xs font-bold uppercase tracking-widest">
-          {isNykaa ? "Concept project" : "Fashion marketing"}
+          {isNykaa ? "Concept project" : "Freelance project"}
         </span>
       </div>
       <div className="p-6 md:p-10 flex flex-col justify-center">

@@ -19,8 +19,9 @@ export const caseStudies: CaseStudy[] = [
     slug: "orvana",
     title: "Fashion with a story",
     brand: "Orvana Collection",
-    category: "Fashion marketing",
-    context: "Marketing support for a US-based slow fashion store.",
+    category: "Freelance fashion marketing",
+    context:
+      "In 2026, I completed a freelance project for a US slow fashion store, connecting its Instagram storytelling with the Shopify shopping experience.",
     approach: [
       "Shopify storefront management",
       "Instagram content and founder-led UGC",
@@ -47,7 +48,7 @@ export const caseStudies: CaseStudy[] = [
     brand: "Ziply AI",
     category: "B2B content",
     context:
-      "Content strategy and brand communication for AI and technology audiences.",
+      "I worked at Ziply AI from March to December 2026, planning content for business audiences who needed a clear explanation of AI products.",
     approach: [
       "LinkedIn content planning",
       "Founder-led thought leadership",

@@ -89,7 +89,7 @@ export const strengths = [
 
 export const experience = [
   {
-    timeline: "Mar 2026 - Present",
+    timeline: "March 2026 – December 2026",
     role: "Marketing Executive",
     company: "Ziply AI",
     body: "Managed content and digital marketing initiatives across 2–3 B2B clients, including Ziply AI, Traction Layer AI, and Grafiti, working across AI, technology, and SaaS.",
@@ -132,15 +132,15 @@ export const experience = [
     ],
   },
   {
-    timeline: "Jan 2026 - Present",
+    timeline: "2026 · Completed project",
     role: "Freelance Marketing & Content Strategist",
     company: "Orvana Collection",
-    body: "Working independently on client projects, managing digital storefronts and social media strategies for growing brands.",
+    body: "I worked independently with Orvana’s founder on the Shopify storefront and Instagram strategy.",
     projects: [
       {
         name: "Orvana (US Startup)",
         detail:
-          "Marketing support for a US-based slow fashion store, spanning Shopify management, social media, founder-led UGC, creative direction and photoshoot assistance.",
+          "I wrote product copy, helped direct photoshoots and developed short videos with the founder.",
         link: "https://orvanacollection.com/",
         instagram: "https://www.instagram.com/orvanacollection/",
         gallery: [

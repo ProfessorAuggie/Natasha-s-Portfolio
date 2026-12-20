@@ -11,3 +11,8 @@ and ink. DM Sans, italic serif lettering and Barlow Condensed separate the
 headline, annotation and section styles. Keep the original portrait and doodle
 interchangeable. The photo frame, tape, smile and glints are CSS and SVG.
 Impact cards link to the corresponding case studies.
+
+2026-12-20 — The Doomsday theme supersedes the lavender cover. Use emerald,
+black, weathered gold and silver for the original clock, title and mission files.
+Keep creative assets in their original colours. Default to dark and retain the
+light theme control. Brand names and reported results remain factual.

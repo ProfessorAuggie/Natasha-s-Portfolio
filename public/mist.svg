@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMid slice">
+ <filter id="clouds"><feTurbulence type="fractalNoise" baseFrequency=".006 .013" numOctaves="5" seed="38"/><feColorMatrix values="0 0 0 0 .35 0 0 0 0 .84 0 0 0 0 .58 2 0 0 0 -.85"/></filter>
+ <radialGradient id="fade"><stop stop-color="white"/><stop offset="1" stop-color="white" stop-opacity="0"/></radialGradient>
+ <mask id="vignette"><ellipse cx="820" cy="310" rx="740" ry="500" fill="url(#fade)"/></mask>
+ <rect width="1200" height="700" filter="url(#clouds)" mask="url(#vignette)"/>
+</svg>
