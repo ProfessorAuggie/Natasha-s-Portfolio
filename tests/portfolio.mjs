@@ -92,6 +92,12 @@ try {
       );
     }
     assert.equal(await page.locator("#impact a").count(), 3);
+    assert.match(await page.locator("#impact").textContent(), /217[.]8K/);
+    assert.equal(await page.locator(".deck-links a").count(), 2);
+    assert.match(
+      await page.locator("#case-grafiti").textContent(),
+      /433 comments/,
+    );
     await click("Toggle navigation");
     assert.equal(await page.locator(".boot").count(), 0);
     await page.locator("#search").fill("mission");
@@ -141,6 +147,8 @@ try {
     "/robots.txt",
     "/sitemap.xml",
     "/nykaa-pitch-deck.pptx",
+    "/natasha-pandey-portfolio.pdf",
+    "/natasha-pandey-portfolio.pptx",
     "/orvana.mp4",
     "/natasha-pandey-resume.pdf",
     "/work/missing",

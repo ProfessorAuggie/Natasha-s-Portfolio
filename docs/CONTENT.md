@@ -20,3 +20,11 @@ the full timeline, including earlier internships and student roles.
 2026-12-21 — src/data.ts is the portfolio content source. Reports distinguish
 proposed methods from reported results. No confirmed AI platform names, thread
 URL, dashboard exports or Traction Layer coverage links are on file.
+
+2026-12-21 — The supplied project brief reports Grafiti discussions at 1.8K
+and 216K views with 18 and 415 comments respectively. The combined figures
+are approximate for views and exact for comments. The reported score of 109
+is separate. Ziply ended December 2026. Orvana’s mid-March to September 2026
+window covers Instagram publishing. It does not establish contract dates.
+The four-project presentation uses brand references and an illustrative
+eBook diagram where original client files were missing. Keep Nykaa separate.

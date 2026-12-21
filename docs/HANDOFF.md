@@ -64,3 +64,12 @@ production tests passed. Checked six widths across six routes, reduced motion,
 normal animation, sound toggle, boot, live clock, palette and downloadable assets.
 Automated checks do not establish complete WCAG compliance. No cross-engine
 testing. Next verify the pushed SHA, live metadata and files on Vercel.
+
+2026-12-21 | Codex | main — Integrated project brief across four dossiers,
+results, assistant and résumé. Added editable PowerPoint and PDF in public,
+chapter links and browser tests. Lint, typecheck, build and Chromium tests
+passed for six pages at six widths with axe. Reviewed desktop and mobile
+archive screenshots. Checked 25 PDF pages for text collisions and inspected
+35 links. Native PowerPoint rendering and other browser engines untested.
+Missing original client files are identified in CONTENT.md. Next verify
+Actions, Vercel and deployed file bytes after push.

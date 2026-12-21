@@ -20,6 +20,7 @@ import TimelineItem from "./components/TimelineItem";
 import WritingSample from "./components/WritingSample";
 import {
   profile,
+  presentation,
   modules,
   results,
   experience,
@@ -272,6 +273,25 @@ export default function Portfolio() {
         </section>
         <section className="frame module" id="projects">
           <Heading n={3} />
+          <div className="deck-links">
+            <div>
+              <small>Portfolio briefing / 25 slides</small>
+              <h3>Four projects, from brief to results.</h3>
+            </div>
+            <div className="actions">
+              <a
+                href={presentation.pdf}
+                className="primary"
+                target="_blank"
+                rel="noreferrer"
+              >
+                View PDF <ArrowUpRight />
+              </a>
+              <a className="secondary" href={presentation.pptx} download>
+                PowerPoint <Download />
+              </a>
+            </div>
+          </div>
           <Archive />
           <div id="creative">
             <h3>Creative archive</h3>
@@ -332,6 +352,10 @@ export default function Portfolio() {
             <a className="secondary" href={profile.linkedin}>
               <Linkedin />
               LinkedIn
+            </a>
+            <a className="secondary" href={presentation.pdf} download>
+              <Download />
+              Portfolio PDF
             </a>
             <a className="secondary" href={profile.resume} download>
               <Download />

@@ -86,7 +86,7 @@ export const experience = [
     timeline: "March 2026 – December 2026",
     role: "Marketing Executive",
     company: "Ziply AI",
-    body: "Managed content and digital marketing initiatives across 2–3 B2B clients, including Ziply AI, Traction Layer AI, and Grafiti, working across AI, technology, and SaaS.",
+    body: "I worked on Ziply AI’s own marketing and supported content for Traction Layer AI and Grafiti across enterprise AI and education.",
     contributions: [
       {
         title: "LinkedIn Growth & Brand Presence",
@@ -96,12 +96,12 @@ export const experience = [
       {
         title: "AI Brand Visibility",
         detail:
-          "Developed content strategies for Traction Layer AI that helped strengthen its visibility across AI-powered platforms, contributing to mentions and coverage across AI-focused news and discovery platforms.",
+          "I used Ziply’s AI visibility reports to research buyer prompts, identify content gaps and recommend topics for Traction Layer and Grafiti.",
       },
       {
         title: "Reddit Marketing & Community Building",
         detail:
-          "Developed and executed Grafiti's Reddit presence-building strategy, focusing on organic community engagement, account credibility, and non-promotional discussions. Generated 216K views and 415+ comments on a community discussion, alongside building account karma and engagement.",
+          "Developed and executed Grafiti's Reddit presence-building strategy, focusing on organic community engagement, account credibility, and non-promotional discussions. Two statistics discussions drew approximately 217.8K views and 433 comments combined.",
       },
       {
         title: "Content Creation & Design",
@@ -129,7 +129,7 @@ export const experience = [
     timeline: "2026 · Completed project",
     role: "Freelance Marketing & Content Strategist",
     company: "Orvana Collection",
-    body: "I worked independently with Orvana’s founder on the Shopify storefront and Instagram strategy.",
+    body: "I worked directly with Orvana’s founder on Shopify and created every Instagram post published from mid-March through September 2026.",
     projects: [
       {
         name: "Orvana (US Startup)",
@@ -296,28 +296,28 @@ export const caseStudies = [
     brand: "Orvana Collection",
     category: "Freelance fashion marketing",
     context:
-      "In 2026, I completed a freelance project for a US slow fashion store, connecting its Instagram storytelling with the Shopify shopping experience.",
+      "Orvana sells artisan-made garments online and at its Princeton, New Jersey boutique. My freelance brief was to make the craftsmanship visible on Instagram and connect shoppers with both stores.",
     approach: [
       "I managed product content on Shopify and wrote copy for the collection.",
-      "I scheduled Instagram posts, wrote captions and worked with the founder on short videos.",
+      "I designed posts, wrote captions and edited Reels for collection launches, seasonal sales and the boutique.",
       "I prepared product shoot briefs and helped direct photography so the store and social feed felt consistent.",
     ],
     outcome:
-      "I created a content calendar and brand guidelines to keep the Shopify store, product photography and Instagram posts consistent.",
+      "I created every Instagram post published from mid-March through September 2026. That period describes my publishing work. Sales and store traffic figures are unavailable.",
   },
   {
     slug: "grafiti",
-    title: "How one Reddit discussion drew 415+ comments",
+    title: "Two Reddit questions, 433 comments",
     brand: "Grafiti",
-    category: "Community marketing",
+    category: "EdTech · Reddit strategy",
     context:
-      "At Ziply AI, I worked on Grafiti’s organic Reddit presence. My challenge was to earn a place in existing tech communities where a product pitch could shut down the conversation.",
+      "Grafiti’s graphing and data analysis tools serve students and educators. At Ziply AI, I needed to reach statistics communities where readers had little reason to engage with product promotion.",
     approach: [
-      "I joined existing threads and contributed to the discussion to build credibility for the account.",
-      "I opened a discussion that people could answer from their own experience without needing to know Grafiti.",
+      "One prompt asked readers to choose between sample size and representativeness. The second invited them to share a statistical fact that surprised them.",
+      "I reviewed the responses for recurring questions and used them as starting points for future articles and answer engine optimisation.",
     ],
     outcome:
-      "The discussion received a reported 216K views and 415+ comments. Both figures refer to that single thread.",
+      "The two posts generated approximately 217.8K views and 433 comments combined. The reported Reddit score was 109. The open-ended question accounted for 415 comments.",
   },
   {
     slug: "ziply",
@@ -325,10 +325,10 @@ export const caseStudies = [
     brand: "Ziply AI",
     category: "B2B content",
     context:
-      "I worked at Ziply AI from March to December 2026, planning content for business audiences who needed a clear explanation of AI products.",
+      "Ziply helps B2B brands understand how buyers find them through AI search. As Marketing Executive from March through December 2026, I translated visibility gaps and fragmented content workflows into problems a marketing team could recognise.",
     approach: [
-      "I planned a consistent LinkedIn calendar around questions business readers had about AI.",
-      "I worked on founder posts that connected industry developments to practical business decisions.",
+      "Starting on March 16, I created LinkedIn copy and visuals around problems B2B marketers faced.",
+      "I wrote founder posts and educational emails, and structured articles for readers and AI search.",
       "I wrote newsletters and blog posts for readers who wanted a deeper explanation. I tracked reach, engagement and clicks to inform content planning.",
     ],
     outcome:
@@ -336,20 +336,41 @@ export const caseStudies = [
   },
   {
     slug: "traction-layer",
-    title: "Visibility in AI discovery",
+    title: "Explaining enterprise AI infrastructure",
     brand: "Traction Layer AI",
-    category: "AI visibility",
+    category: "Technical content · Editorial design",
     context:
-      "Content strategy supporting visibility across AI-powered discovery platforms.",
+      "Traction Layer helps enterprises run large language models on their own infrastructure. My brief was to explain inference, GPU efficiency and secure deployment to AI engineers and enterprise buyers without losing technical precision.",
     approach: [
-      "Planned content around how readers discover brands through AI tools",
-      "Explained technical features in language suited to business readers",
+      "I turned research into LinkedIn copy and visuals, wrote long-form explanations and created a LinkedIn newsletter covering industry developments.",
+      "I designed an eBook using typography, section hierarchy and consistent layouts to help readers navigate dense technical information.",
     ],
     outcome:
-      "Reported mentions and coverage across AI-focused discovery platforms.",
+      "The work covered four formats. The portfolio records mentions on AI discovery platforms, but no attribution data or traffic figures are available.",
   },
 ] as const;
 
+export const presentation = {
+  pdf: "/natasha-pandey-portfolio.pdf",
+  pptx: "/natasha-pandey-portfolio.pptx",
+  chapters: { ziply: 2, "traction-layer": 11, grafiti: 18, orvana: 22 },
+};
+export const redditPosts = [
+  {
+    angle: "Debate",
+    question:
+      "Would you rather analyze 50 representative observations or 5,000 biased observations? Why?",
+    views: "1.8K",
+    comments: 18,
+  },
+  {
+    angle: "Curiosity",
+    question:
+      "What's the most counterintuitive statistical fact that's actually true?",
+    views: "216K",
+    comments: 415,
+  },
+];
 export const profile = {
   name: "Natasha Pandey",
   role: "Content & Brand Marketer",
@@ -379,7 +400,7 @@ export const profile = {
   exercise:
     "The brief is to introduce an AI meeting assistant to busy teams. Compare the opening line, tone and next step across three channels.",
   measurement:
-    "Grafiti figures refer to one Reddit thread. Ziply AI began at roughly 200 LinkedIn followers.",
+    "Grafiti totals combine two Reddit discussions. Ziply AI began at roughly 200 LinkedIn followers.",
   availability: "Open to work",
   reel: "/orvana.mp4",
   description:
@@ -402,16 +423,16 @@ export const bootLines = [
 export const results = [
   {
     brand: "Grafiti",
-    value: 216000,
-    display: "216K",
+    value: 217800,
+    display: "217.8K",
     unit: "Reddit views",
     slug: "grafiti",
   },
   {
     brand: "Grafiti",
-    value: 415,
-    display: "415+",
-    unit: "Thread comments",
+    value: 433,
+    display: "433",
+    unit: "Combined comments",
     slug: "grafiti",
   },
   {
@@ -451,7 +472,7 @@ export const engine = [
   [
     "AI-powered marketing",
     "Research · Automation",
-    "I explore how AI tools surface brand content. I’ve also worked with n8n and Smartlead on outreach workflows, keeping editorial judgment in the copy review.",
+    "I used Ziply AI to generate brand visibility reports, research buyer prompts and recommend topics. I’ve also worked with n8n and Smartlead on outreach workflows, keeping editorial judgment in the copy review.",
     "traction-layer",
   ],
 ];
@@ -490,7 +511,7 @@ export const arsenal = [
     "AI search visibility",
     "AI-assisted copy",
     "Answer engine optimisation",
-    "AI platform names not supplied",
+    "Ziply AI visibility platform",
   ],
 ];
 export const reports = [
@@ -526,7 +547,7 @@ export const reports = [
     "Marketing insight",
     "A view and a reply answer different questions.",
     "Grafiti · Measurement",
-    "One Reddit thread drew 216K reported views and 415+ comments. Views describe exposure. Replies give a place to look for objections and follow-up questions. Neither tells us how many people became customers.",
+    "The sampling debate drew 18 comments. The invitation to share a surprising statistical fact drew 415. Views describe exposure. Replies give a place to look for objections and follow-up questions. Neither tells us how many people became customers.",
     "grafiti",
   ],
 ];
@@ -534,35 +555,37 @@ export const files = {
   grafiti: {
     group: "B2B",
     research:
-      "Participation in existing technology threads informed the discussion. Original research notes are unavailable.",
+      "I identified relevant subreddits and explored recurring interests in probability, statistics and data analysis.",
     strategy:
       "Build account credibility through participation and give readers a question they can answer without knowing the brand.",
-    deliverables: "Reddit community strategy, replies and a discussion prompt.",
-    missing: "Original thread and analytics capture unavailable.",
+    deliverables:
+      "Subreddit research, community engagement, two discussion prompts and content ideas for AI discovery.",
+    missing: "Post text and reported figures from my project records.",
   },
   ziply: {
     group: "B2B",
     research:
-      "Content planning drew on business questions about AI, alongside reach, engagement and click data.",
+      "I generated reports in Ziply’s AI visibility platform, researched buyer prompts and identified topics missing from existing content. I applied the same process to Grafiti and Traction Layer.",
     strategy:
       "Pair a founder’s perspective on LinkedIn with longer explanations for readers ready to explore the product.",
     deliverables:
-      "LinkedIn calendar, founder posts, newsletters, blogs and marketing collateral.",
+      "LinkedIn calendar, copy and design, blogs, emails, visibility reports and topic recommendations.",
     missing: "Original post links and dashboard exports unavailable.",
   },
   "traction-layer": {
     group: "B2B",
     research:
-      "The brief focused on questions people ask about technology through AI search. No query log is available.",
+      "I researched infrastructure trends, AI visibility gaps and the questions engineering teams and data centre operators ask about running models.",
     strategy:
       "Describe technical features in terms a business reader would use when researching an AI product.",
-    deliverables: "AI visibility content strategy and product explanations.",
+    deliverables:
+      "LinkedIn posts and graphics, technical blogs, newsletter content and eBook design.",
     missing: "Published examples and coverage links unavailable.",
   },
   orvana: {
     group: "Brand Commerce",
     research:
-      "The brief covered product photography, Instagram and Shopify. Separate research notes are unavailable.",
+      "I worked with the founder to identify which collection details, seasonal offers and boutique stories belonged in the content calendar.",
     strategy:
       "Carry one visual direction from the founder’s videos through the product shoot and storefront.",
     deliverables:
@@ -590,7 +613,7 @@ export const answers = [
   {
     label: "What results has Natasha achieved?",
     terms: "impact numbers metrics results",
-    text: "One Grafiti Reddit discussion drew a reported 216K views and 415+ comments. Ziply AI’s LinkedIn audience grew from roughly 200 to 1,000+ followers.",
+    text: "Two Grafiti Reddit discussions drew approximately 217.8K views and 433 comments combined. Ziply AI’s LinkedIn audience grew from roughly 200 to 1,000+ followers.",
     href: "/#impact",
     action: "See performance log",
   },

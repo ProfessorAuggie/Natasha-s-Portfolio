@@ -9,6 +9,8 @@ import {
 } from "lucide-react";
 import {
   dossiers,
+  presentation,
+  redditPosts,
   projects,
   projectSlides,
   profile,
@@ -39,7 +41,29 @@ export function Dossier({ study }: { study: FileEntry }) {
         ))}
       </dl>
       <div className="samples">
-        <h3>Work samples</h3>
+        <h3>{study.slug === "grafiti" ? "Reddit posts" : "Work samples"}</h3>
+        {study.slug !== "nykaa" && (
+          <a
+            href={
+              presentation.pdf + "#page=" + presentation.chapters[study.slug]
+            }
+            target="_blank"
+            rel="noreferrer"
+          >
+            <FileText />
+            View project slides
+          </a>
+        )}
+        {study.slug === "grafiti" &&
+          redditPosts.map((post) => (
+            <div className="prompt" key={post.angle}>
+              <small>{post.angle}</small>
+              <q>{post.question}</q>
+              <strong>
+                {post.views} views · {post.comments} comments
+              </strong>
+            </div>
+          ))}
         {study.slug === "nykaa" ? (
           <>
             <a href={creativeSamples[0].image} target="_blank" rel="noreferrer">
@@ -118,6 +142,16 @@ export function Dossier({ study }: { study: FileEntry }) {
         ) : (
           <>
             <p>{study.missing}</p>
+            {study.slug === "traction-layer" && (
+              <a href="https://www.tractionlayer.ai/">
+                Traction Layer website <ArrowUpRight />
+              </a>
+            )}
+            {study.slug === "ziply" && (
+              <a href="https://ziply.ai/">
+                Ziply website <ArrowUpRight />
+              </a>
+            )}
             <a href="/#writing">
               Related writing exercise{" "}
               <ArrowUpRight size={16} className="inline-block" aria-hidden />

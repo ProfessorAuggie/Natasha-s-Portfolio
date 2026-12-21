@@ -23,6 +23,7 @@ Edit [src/data.ts](src/data.ts) for all portfolio content.
 - Update results, outcomes and answers together. Preserve the reported nature of the results and the conceptual status of the Nykaa project. Replace missing evidence only with authorised links.
 - Engine, arsenal, reports, examples and answers supply expertise, tools, analysis, sample copy and predefined assistant replies. Navigation labels and intro messages are in modules and bootLines.
 - Downloadable files live in public. Keep the PDF’s /#writing and /work/orvana#reel links working. The local résumé is independent of Google Drive.
+- Edit public/natasha-pandey-portfolio.pptx and export the matching PDF under the same base name. Keep the chapter pages in presentation.chapters aligned with the export. Sync figures across redditPosts, the case studies, résumé and slides when new evidence arrives.
 - Theme variables, breakpoints, animations and reduced-motion overrides are in src/styles.css. The reactor is in src/components/Reactor.tsx. Favicon and Open Graph image sources are in src/app.
 
 ## Verify

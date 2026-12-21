@@ -11,7 +11,14 @@ import {
   Terminal,
   Download,
 } from "lucide-react";
-import { answers, bootLines, modules, profile, dossiers } from "../data";
+import {
+  presentation,
+  answers,
+  bootLines,
+  modules,
+  profile,
+  dossiers,
+} from "../data";
 import Modal from "./Modal";
 import { motion } from "framer-motion";
 
@@ -111,6 +118,11 @@ const commands = [
   },
   { label: "Writing samples", href: "/#writing", terms: "email copy examples" },
   { label: "Experience", href: "/#experience", terms: "career timeline" },
+  {
+    label: "Portfolio presentation",
+    href: presentation.pdf,
+    terms: "slides deck pdf projects",
+  },
   { label: "Download résumé", href: profile.resume, terms: "pdf resume cv" },
   { label: "Email Natasha", href: "mailto:" + profile.email, terms: "hire" },
   { label: "LinkedIn", href: profile.linkedin, terms: "network" },
