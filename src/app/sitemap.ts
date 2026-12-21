@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
-import { caseStudies } from "../caseStudies";
+import { caseStudies, profile } from "../data";
 export default function sitemap(): MetadataRoute.Sitemap {
-  const base = "https://natasha-portfolio.vercel.app";
+  const base = profile.site;
   return [
     { url: base },
     ...caseStudies.map((study) => ({ url: `${base}/work/${study.slug}` })),

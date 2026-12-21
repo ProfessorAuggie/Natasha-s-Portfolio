@@ -10,6 +10,9 @@ try {
   });
   const errors = [];
   page.on("pageerror", (error) => errors.push(error.message));
+  page.on("console", (m) => {
+    if (m.type() === "error") errors.push(m.text());
+  });
   page.setDefaultTimeout(10000);
   for (const route of [
     "/",
@@ -20,6 +23,13 @@ try {
     "/work/traction-layer",
   ]) {
     assert.equal((await page.goto(route)).status(), 200);
+    assert.equal(await page.locator("h1").count(), 1);
+    assert.ok(
+      await page
+        .locator('meta[property="og:image"]')
+        .first()
+        .getAttribute("content"),
+    );
     await page.evaluate(async () => {
       await document.fonts.ready;
       await Promise.all(
@@ -75,10 +85,14 @@ try {
     }
     assert.equal(await page.locator("#impact a").count(), 3);
     await click("Toggle navigation");
-    await page.locator('#navbar a[href="#projects"]:visible').click();
+    assert.equal(await page.locator(".boot").count(), 0);
+    await page.locator("#search").fill("mission");
+    await page.keyboard.press("Enter");
+    await page.waitForURL("**/#projects");
     await click("Brand Commerce");
     assert.equal(await page.locator("#projects article").count(), 1);
     await click("Concept Campaign");
+    await page.click("#case-nykaa summary");
     await click("View pitch deck");
     await click("Next slide");
     await page.keyboard.press("Escape");
@@ -88,12 +102,18 @@ try {
       .first()
       .evaluate((img) => img.decode());
     await click("View resume");
-    await page.locator("dialog button").filter({ hasText: "Skills" }).click();
+    await page.waitForSelector("dialog[open] iframe");
     await page.keyboard.press("Escape");
-    await click("Toggle theme");
-    await page.waitForSelector("html:not(.dark)");
-    await click("Toggle theme");
-    await page.waitForSelector("html.dark");
+    await click("Activate reactor and open commands");
+    await click("What results has Natasha achieved?");
+    await page.waitForSelector(".reply");
+    await page.keyboard.press("Escape");
+    await page.keyboard.press("Control+k");
+    await page.waitForSelector("#search");
+    await page.keyboard.press("Escape");
+    await click("AI");
+    assert.match(await page.locator(".network").innerText(), /AI discovery/);
+    await click("B2B");
     assert.match(
       await page.locator("#experience details").nth(1).textContent(),
       /2026 · Completed project.*Freelance Marketing.*Orvana Collection/s,
@@ -103,10 +123,13 @@ try {
       /March 2026 – December 2026/i,
     );
     await page.click("#case-ziply summary");
-    await page.click("#case-ziply a");
+    await page.click("#case-ziply a.secondary");
     await page.waitForURL("**/work/ziply");
   }
   for (const path of [
+    "/icon.svg",
+    "/opengraph-image",
+    "/mist.svg",
     "/robots.txt",
     "/sitemap.xml",
     "/nykaa-pitch-deck.pptx",
@@ -117,6 +140,21 @@ try {
     const response = await page.request.get(path);
     assert.equal(response.status(), path === "/work/missing" ? 404 : 200);
   }
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.goto("/");
+  await page.waitForSelector(".boot button");
+  await page.click(".boot button");
+  await page.waitForSelector(".boot", { state: "detached" });
+  await page.click('[aria-label="Pause motion"]');
+  await page.waitForSelector("html.paused");
+  await page.click('[aria-label="Resume motion"]');
+  await page.click('[aria-label="Enable sound"]');
+  await page.click('[aria-label="Mute sound"]');
+  await page.reload();
+  await page.waitForFunction(() =>
+    document.querySelector("time")?.textContent.includes(":"),
+  );
+  assert.equal(await page.locator(".boot").count(), 0);
   assert.deepEqual(errors, []);
 } finally {
   await browser.close();

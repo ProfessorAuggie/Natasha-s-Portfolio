@@ -1,0 +1,159 @@
+"use client";
+import { useState } from "react";
+import {
+  ArrowUpRight,
+  ChevronDown,
+  Download,
+  FileText,
+  Play,
+} from "lucide-react";
+import {
+  dossiers,
+  projects,
+  projectSlides,
+  profile,
+  nykaaPitchDeckUrl,
+  creativeSamples,
+} from "../data";
+import Modal from "./Modal";
+
+type FileEntry = (typeof dossiers)[number];
+export function Dossier({ study }: { study: FileEntry }) {
+  const [slide, turn] = useState(0),
+    [open, show] = useState(false);
+  return (
+    <div className="dossier">
+      <dl>
+        {[
+          ["Challenge", study.context],
+          ["Research", study.research],
+          ["Strategy", study.strategy],
+          ["Execution", study.approach.join(" ")],
+          ["Deliverables", study.deliverables],
+          ["Results", study.outcome],
+        ].map(([title, detail]) => (
+          <div key={title}>
+            <dt>{title}</dt>
+            <dd>{detail}</dd>
+          </div>
+        ))}
+      </dl>
+      <div className="samples">
+        <h3>Work samples</h3>
+        {study.slug === "nykaa" ? (
+          <>
+            <a href={creativeSamples[0].image} target="_blank" rel="noreferrer">
+              <img
+                src={creativeSamples[0].image}
+                alt="Make Your Own Divine campaign concept"
+                loading="lazy"
+              />
+            </a>
+            <button
+              className="secondary"
+              onClick={() => {
+                turn(0);
+                show(true);
+              }}
+            >
+              <FileText />
+              View pitch deck
+            </button>
+            <a href={nykaaPitchDeckUrl} download>
+              <Download />
+              Download PPTX · 9 MB
+            </a>
+            <Modal
+              open={open}
+              onClose={() => show(false)}
+              title="Nykaa · Concept overview"
+              maxWidth="max-w-xl"
+            >
+              <div aria-live="polite">
+                <p className="micro">0{slide + 1} / 03</p>
+                <h3>{projectSlides[slide].title}</h3>
+                <p>{projectSlides[slide].body}</p>
+                <p className="gold">{projectSlides[slide].metric}</p>
+              </div>
+              <div className="actions">
+                <button disabled={!slide} onClick={() => turn(slide - 1)}>
+                  Previous slide
+                </button>
+                <button
+                  disabled={slide === projectSlides.length - 1}
+                  onClick={() => turn(slide + 1)}
+                >
+                  Next slide
+                </button>
+              </div>
+              <a href={nykaaPitchDeckUrl} download>
+                Download full presentation
+              </a>
+            </Modal>
+          </>
+        ) : study.slug === "orvana" ? (
+          <>
+            <video
+              id="reel"
+              controls
+              playsInline
+              preload="none"
+              poster={creativeSamples[4].image}
+              src={profile.reel}
+              aria-label="Orvana sample sale reel"
+            />
+            <a href="/#creative">
+              <Play />
+              Campaign stills
+            </a>
+            <a href={projects[1].href}>Shopify store ↗</a>
+            <a href={projects[1].secondaryHref}>Instagram ↗</a>
+          </>
+        ) : (
+          <>
+            <p>{study.missing}</p>
+            <a href="/#writing">Related writing exercise ↗</a>
+            <a href="/#reports">Strategy notes ↗</a>
+          </>
+        )}
+      </div>
+    </div>
+  );
+}
+export default function Archive() {
+  const [filter, set] = useState("All");
+  const items = dossiers.filter((x) => filter === "All" || x.group === filter);
+  return (
+    <div id="case-studies">
+      <div className="filters" role="group" aria-label="Filter projects">
+        {["All", ...new Set(dossiers.map((x) => x.group))].map((x) => (
+          <button key={x} aria-pressed={filter === x} onClick={() => set(x)}>
+            {x}
+          </button>
+        ))}
+      </div>
+      <p className="sr-only" aria-live="polite">
+        {items.length} projects
+      </p>
+      {items.map((item) => (
+        <article key={item.slug}>
+          <details id={"case-" + item.slug}>
+            <summary>
+              <span className="index">M / 0{dossiers.indexOf(item) + 1}</span>
+              <span>
+                <small>{item.category}</small>
+                <b>{item.brand}</b>
+              </span>
+              <span>{item.title}</span>
+              <ChevronDown />
+            </summary>
+            <Dossier study={item} />
+            <a className="secondary" href={"/work/" + item.slug}>
+              Open full case study <ArrowUpRight />
+            </a>
+          </details>
+        </article>
+      ))}
+    </div>
+  );
+}

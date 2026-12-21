@@ -1,7 +1,8 @@
+import { profile } from "../data";
 import type { MetadataRoute } from "next";
 export default function robots(): MetadataRoute.Robots {
   return {
     rules: { userAgent: "*", allow: "/" },
-    sitemap: "https://natasha-portfolio.vercel.app/sitemap.xml",
+    sitemap: profile.site + "/sitemap.xml",
   };
 }

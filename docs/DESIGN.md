@@ -21,3 +21,8 @@ light theme control. Brand names and reported results remain factual.
 precedence over film references. The opening section now includes availability,
 role, email and résumé access followed by linked results and a reel. Case pages
 offer direct contact and résumé links. Use the channel selector to compare copy.
+
+2026-12-21 — CONTENT.OS uses a custom segmented SVG reactor, technical
+typography, an obsidian canvas and cyan, red and brass accents. Recruiters can
+skip the intro, use direct links or open the keyboard palette. No franchise
+assets. Preserve colour in all creative samples.

@@ -10,19 +10,19 @@ export default {
         cobaltDeep: '#0f2d93',
         ink: '#0a0a0a',
         toon: {
-          yellow: '#70F0B4',
-          pink: '#075636',
+          yellow: '#67E9FF',
+          pink: '#064B65',
           blue: '#DFCA96',
           green: '#BBDCCC',
           purple: '#94C9AF',
-          dark: '#06100E',
+          dark: '#060C12',
           light: '#EEF5EF',
           orange: '#E8A36B'
         }
       },
       fontFamily: {
         heading: ['"Barlow Condensed"', 'Arial Narrow', 'sans-serif'],
-        body: ['"DM Sans Variable"', 'Arial', 'sans-serif'],
+        body: ['"Space Grotesk Variable"', 'Arial', 'sans-serif'],
       },
       boxShadow: {
         glow: '0 24px 55px rgba(19,56,190,.14)',

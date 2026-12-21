@@ -21,6 +21,7 @@ export default function Modal({
     const dialog = ref.current!;
     if (!open) return;
     dialog.showModal();
+    dialog.querySelector("input")?.focus();
     return () => dialog.close();
   }, [open]);
   return (

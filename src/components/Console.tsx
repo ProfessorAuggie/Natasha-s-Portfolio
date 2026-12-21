@@ -1,0 +1,317 @@
+"use client";
+import { useEffect, useRef, useState } from "react";
+import {
+  ArrowUpRight,
+  Command,
+  Menu,
+  Pause,
+  Play,
+  Volume2,
+  VolumeX,
+  Terminal,
+  Download,
+} from "lucide-react";
+import { answers, bootLines, modules, profile, dossiers } from "../data";
+import Modal from "./Modal";
+import { motion } from "framer-motion";
+
+export function Boot() {
+  const [line, set] = useState(-1);
+  useEffect(() => {
+    try {
+      if (
+        location.hash ||
+        sessionStorage.getItem("boot") ||
+        matchMedia("(prefers-reduced-motion: reduce)").matches
+      )
+        return;
+      sessionStorage.setItem("boot", "1");
+    } catch {
+      return;
+    }
+    set(0);
+    const timer = window.setInterval(() => set((i) => Math.min(i + 1, 4)), 470);
+    const end = window.setTimeout(() => {
+      clearInterval(timer);
+      skip();
+    }, 2100);
+    function skip() {
+      set(bootLines.length);
+    }
+    window.addEventListener("keydown", skip);
+    return () => {
+      clearTimeout(end);
+      clearInterval(timer);
+      window.removeEventListener("keydown", skip);
+    };
+  }, []);
+  if (line < 0 || line >= bootLines.length) return null;
+  return (
+    <div className="boot" onClick={() => set(bootLines.length)}>
+      <div>
+        <div className="brand">
+          CONTENT<span>.OS</span>
+        </div>
+        <p>{bootLines[line]}</p>
+        <motion.div
+          className="load"
+          initial={{ scaleX: 0 }}
+          animate={{ scaleX: 1 }}
+          transition={{ duration: 1.8 }}
+        />
+        <button onClick={() => set(bootLines.length)}>Skip intro →</button>
+      </div>
+    </div>
+  );
+}
+
+function Time() {
+  const [time, set] = useState("");
+  useEffect(() => {
+    const fmt = new Intl.DateTimeFormat("en-GB", {
+      timeZone: profile.zone,
+      timeStyle: "medium",
+    });
+    const tick = () => set(fmt.format(new Date()));
+    tick();
+    const t = setInterval(tick, 1000);
+    return () => clearInterval(t);
+  }, []);
+  return <time>{time} IST</time>;
+}
+
+const commands = [
+  ...modules.map(([id, label, short]) => ({
+    label,
+    href: "/#" + id,
+    terms: short + " " + id,
+  })),
+  ...dossiers.map((d) => ({
+    label: d.brand,
+    href: "/work/" + d.slug,
+    terms: d.category,
+  })),
+  { label: "Writing samples", href: "/#writing", terms: "email copy examples" },
+  { label: "Experience", href: "/#experience", terms: "career timeline" },
+  { label: "Download résumé", href: profile.resume, terms: "pdf resume cv" },
+  { label: "Email Natasha", href: "mailto:" + profile.email, terms: "hire" },
+  { label: "LinkedIn", href: profile.linkedin, terms: "network" },
+];
+export default function Console({
+  open,
+  onOpen,
+}: {
+  open: boolean;
+  onOpen: (value: boolean) => void;
+}) {
+  const [query, search] = useState(""),
+    [active, select] = useState(0),
+    [sound, mute] = useState(false),
+    [paused, pause] = useState(false);
+  const audio = useRef<AudioContext | null>(null);
+  const links = useRef<(HTMLAnchorElement | null)[]>([]);
+  const [reply, answer] = useState<(typeof answers)[number] | null>(null);
+  const filtered = commands.filter((c) =>
+    (c.label + " " + c.terms)
+      .toLowerCase()
+      .includes(query.trim().toLowerCase()),
+  );
+  useEffect(() => {
+    if (!open) {
+      search("");
+      answer(null);
+      select(0);
+    }
+    function key(e: KeyboardEvent) {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        if (!document.querySelector("dialog[open]") || open) onOpen(!open);
+      }
+    }
+    window.addEventListener("keydown", key);
+    return () => window.removeEventListener("keydown", key);
+  }, [open, onOpen]);
+  useEffect(() => {
+    document.documentElement.classList.toggle("paused", paused);
+    return () => document.documentElement.classList.remove("paused");
+  }, [paused]);
+  useEffect(() => {
+    if (!sound) return;
+    function ping(e: MouseEvent) {
+      if (!(
+        e.target instanceof Element && e.target.closest("button,a,summary")
+      ))
+        return;
+      const ctx = audio.current;
+      if (!ctx) return;
+      const o = ctx.createOscillator(),
+        g = ctx.createGain(),
+        t = ctx.currentTime;
+      o.frequency.value = 660;
+      o.frequency.exponentialRampToValueAtTime(990, t + 0.07);
+      g.gain.value = 0.025;
+      g.gain.exponentialRampToValueAtTime(0.0001, t + 0.12);
+      o.connect(g).connect(ctx.destination);
+      o.start();
+      o.stop(t + 0.13);
+    }
+    document.addEventListener("click", ping);
+    return () => document.removeEventListener("click", ping);
+  }, [sound]);
+  useEffect(
+    () => () => {
+      audio.current?.close();
+    },
+    [],
+  );
+  return (
+    <>
+      <a className="skip" href="#main">
+        Skip to content
+      </a>
+      <header className="topbar">
+        <div className="frame">
+          <a className="brand" href="/">
+            <span className="sigil" aria-hidden="true" />
+            CONTENT<span>.OS</span>
+          </a>
+          <nav aria-label="Primary" id="navbar">
+            {modules.map(([id, , label]) => (
+              <a key={id} href={"/#" + id}>
+                {label}
+              </a>
+            ))}
+          </nav>
+          <div className="utilities">
+            <button
+              className="motion-toggle"
+              aria-label={paused ? "Resume motion" : "Pause motion"}
+              onClick={() => pause(!paused)}
+            >
+              {paused ? <Play /> : <Pause />}
+            </button>
+            <button
+              aria-label={sound ? "Mute sound" : "Enable sound"}
+              aria-pressed={sound}
+              onClick={() => {
+                if (!sound && window.AudioContext) {
+                  audio.current ??= new AudioContext();
+                  void audio.current.resume();
+                }
+                mute(!sound);
+              }}
+            >
+              {sound ? <Volume2 /> : <VolumeX />}
+            </button>
+            <button
+              className="key"
+              aria-label="Open command palette"
+              onClick={() => onOpen(true)}
+            >
+              <Command /> K
+            </button>
+            <button
+              className="mobile-menu"
+              aria-label="Toggle navigation"
+              onClick={() => onOpen(true)}
+            >
+              <Menu />
+            </button>
+          </div>
+        </div>
+      </header>
+      <div className="frame system-status">
+        <span>
+          <i /> System online
+        </span>
+        <span className="location">{profile.location}</span>
+        <Time />
+      </div>
+      <button
+        className="assistant"
+        onClick={() => onOpen(true)}
+        aria-label="Open navigation assistant"
+      >
+        <Terminal size={18} /> <span>Assistant</span>
+      </button>
+      <Modal
+        open={open}
+        title="Navigation assistant"
+        onClose={() => onOpen(false)}
+        maxWidth="max-w-xl"
+      >
+        <label htmlFor="search" className="micro">
+          Choose a command · ↑ ↓ Enter
+        </label>
+        <input
+          id="search"
+          autoFocus
+          autoComplete="off"
+          value={query}
+          placeholder="Find work, skills, résumé..."
+          onChange={(e) => {
+            answer(null);
+            search(e.target.value);
+            select(0);
+          }}
+          onKeyDown={(e) => {
+            if (!filtered.length) return;
+            if (e.key === "Enter") {
+              e.preventDefault();
+              links.current[active]?.click();
+            }
+            if (["ArrowDown", "ArrowUp"].includes(e.key)) {
+              e.preventDefault();
+              const i =
+                (active + (e.key === "ArrowDown" ? 1 : -1) + filtered.length) %
+                filtered.length;
+              select(i);
+              links.current[i]?.scrollIntoView({ block: "nearest" });
+            }
+          }}
+        />
+        {!query && (
+          <div className="questions">
+            {answers.map((a) => (
+              <button
+                key={a.label}
+                aria-pressed={reply === a}
+                onClick={() => answer(a)}
+              >
+                {a.label}
+              </button>
+            ))}
+          </div>
+        )}
+        {reply && (
+          <div className="reply" role="status">
+            <p>{reply.text}</p>
+            <a href={reply.href} onClick={() => onOpen(false)}>
+              {reply.action} ↗
+            </a>
+          </div>
+        )}
+        <div className="commands">
+          {filtered.map(({ href, label }, i) => (
+            <a
+              key={href}
+              href={href}
+              ref={(el) => {
+                links.current[i] = el;
+              }}
+              className={active === i ? "chosen" : ""}
+              download={href === profile.resume}
+              onClick={() => onOpen(false)}
+            >
+              {label}
+              {href === profile.resume ? <Download /> : <ArrowUpRight />}
+            </a>
+          ))}
+          {!filtered.length && (
+            <p role="status">No matching command. Try “work” or “resume”.</p>
+          )}
+        </div>
+      </Modal>
+    </>
+  );
+}

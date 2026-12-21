@@ -16,3 +16,7 @@ in line with her experience. The writing switcher is an AI-assisted exercise for
 a fictional product. Keep this disclosure distinct from client work. The new
 single-page PDF links to case studies and samples. The public website retains
 the full timeline, including earlier internships and student roles.
+
+2026-12-21 — src/data.ts is the portfolio content source. Reports distinguish
+proposed methods from reported results. No confirmed AI platform names, thread
+URL, dashboard exports or Traction Layer coverage links are on file.
