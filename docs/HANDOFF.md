@@ -55,3 +55,12 @@ data, reusable dossiers, controls, résumé, motion and tests in place. npm audi
 clean. Production build, format, typecheck and Chromium checks passed on the
 second build after fixing grid and mobile overflow. Next run deeper accessibility
 checks and finish README and deployment verification. No external AI service.
+
+2026-12-21 | Codex | main — Release candidate. Added ESLint and axe-core,
+fixed landmark and heading order, corrected SVG ring rotation and added a
+concentricity regression test. Updated navigation answers, responsive layouts
+and README. npm ci, audit (zero findings), lint, typecheck, build and Chromium
+production tests passed. Checked six widths across six routes, reduced motion,
+normal animation, sound toggle, boot, live clock, palette and downloadable assets.
+Automated checks do not establish complete WCAG compliance. No cross-engine
+testing. Next verify the pushed SHA, live metadata and files on Vercel.

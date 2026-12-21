@@ -10,4 +10,4 @@
 - [x] Codex · 2026-12-20 · main — Doomsday redesign, completed Ziply and freelance Orvana records, revised résumé and browser regressions.
 - [x] Codex · 2026-12-20 · main — Recruiter-focused homepage, detailed work examples, channel writing exercise and linked one-page résumé.
 - [x] Codex · 2026-12-21 · main — Implement CONTENT.OS, six modules, boot, assistant, original reactor, case files and SEO.
-- [ ] Complete accessibility audit, final polish, README and live verification.
+- [x] Complete automated accessibility checks, final polish and README. Check live release after push.

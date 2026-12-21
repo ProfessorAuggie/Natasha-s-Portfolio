@@ -25,25 +25,38 @@ export function Boot() {
         matchMedia("(prefers-reduced-motion: reduce)").matches
       )
         return;
-      sessionStorage.setItem("boot", "1");
+      const started = window.setTimeout(() => {
+        try {
+          sessionStorage.setItem("boot", "1");
+        } catch {
+          /* Storage can be disabled. */
+        }
+      }, 0);
+      return start(started);
     } catch {
       return;
     }
-    set(0);
-    const timer = window.setInterval(() => set((i) => Math.min(i + 1, 4)), 470);
-    const end = window.setTimeout(() => {
-      clearInterval(timer);
-      skip();
-    }, 2100);
-    function skip() {
-      set(bootLines.length);
+    function start(started: number) {
+      set(0);
+      const timer = window.setInterval(
+        () => set((i) => Math.min(i + 1, bootLines.length)),
+        470,
+      );
+      const end = window.setTimeout(() => {
+        clearInterval(timer);
+        skip();
+      }, 2100);
+      function skip() {
+        set(bootLines.length);
+      }
+      window.addEventListener("keydown", skip, { once: true });
+      return () => {
+        clearTimeout(started);
+        clearTimeout(end);
+        clearInterval(timer);
+        window.removeEventListener("keydown", skip);
+      };
     }
-    window.addEventListener("keydown", skip);
-    return () => {
-      clearTimeout(end);
-      clearInterval(timer);
-      window.removeEventListener("keydown", skip);
-    };
   }, []);
   if (line < 0 || line >= bootLines.length) return null;
   return (
@@ -91,6 +104,11 @@ const commands = [
     href: "/work/" + d.slug,
     terms: d.category,
   })),
+  {
+    label: "Creative archive",
+    href: "/#creative",
+    terms: "gallery visuals photography",
+  },
   { label: "Writing samples", href: "/#writing", terms: "email copy examples" },
   { label: "Experience", href: "/#experience", terms: "career timeline" },
   { label: "Download résumé", href: profile.resume, terms: "pdf resume cv" },
@@ -171,7 +189,7 @@ export default function Console({
       </a>
       <header className="topbar">
         <div className="frame">
-          <a className="brand" href="/">
+          <a className="brand" href="#main">
             <span className="sigil" aria-hidden="true" />
             CONTENT<span>.OS</span>
           </a>
@@ -220,7 +238,11 @@ export default function Console({
           </div>
         </div>
       </header>
-      <div className="frame system-status">
+      <div
+        role="region"
+        aria-label="System status"
+        className="frame system-status"
+      >
         <span>
           <i /> System online
         </span>
@@ -245,6 +267,7 @@ export default function Console({
         </label>
         <input
           id="search"
+          aria-describedby="selected-command"
           autoFocus
           autoComplete="off"
           value={query}
@@ -287,10 +310,14 @@ export default function Console({
           <div className="reply" role="status">
             <p>{reply.text}</p>
             <a href={reply.href} onClick={() => onOpen(false)}>
-              {reply.action} ↗
+              {reply.action}{" "}
+              <ArrowUpRight size={16} className="inline-block" aria-hidden />
             </a>
           </div>
         )}
+        <span className="sr-only" id="selected-command" aria-live="polite">
+          {filtered[active]?.label}
+        </span>
         <div className="commands">
           {filtered.map(({ href, label }, i) => (
             <a

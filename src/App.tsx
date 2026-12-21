@@ -48,7 +48,7 @@ function Impact() {
       <header className="micro">
         <span>Performance log</span>Reported results
       </header>
-      {results.map(({ brand, slug, display, unit, value }, i) => (
+      {results.map(({ brand, slug, display, unit, value, baseline }) => (
         <a key={unit} href={"/work/" + slug}>
           <span className="micro">
             {brand}
@@ -63,12 +63,13 @@ function Impact() {
             {display}
           </motion.strong>
           <span>{unit}</span>
-          {i === 2 ? (
+          {baseline ? (
             <div
               className="bars"
-              aria-label="From about 200 to over 1,000 followers"
+              role="img"
+              aria-label={`From about ${baseline} to ${display} followers`}
             >
-              {[200, value].map((num) => (
+              {[baseline, value].map((num) => (
                 <motion.i
                   key={num}
                   initial={{ scaleX: reduced ? 1 : 0 }}
@@ -83,10 +84,7 @@ function Impact() {
           )}
         </a>
       ))}
-      <p>
-        Grafiti figures refer to one Reddit thread. Ziply AI began at roughly
-        200 LinkedIn followers.
-      </p>
+      <p>{profile.measurement}</p>
     </section>
   );
 }
@@ -156,7 +154,7 @@ function Intro({ launch, resume }: { launch: () => void; resume: () => void }) {
           </button>
         </div>
         <a className="availability" href="#contact">
-          <i /> Open to work <span>/</span> Get in touch{" "}
+          <i /> {profile.availability} <span>/</span> Get in touch{" "}
           <ArrowRight size={15} />
         </a>
       </div>
@@ -265,7 +263,10 @@ export default function Portfolio() {
                 <ChevronDown />
               </summary>
               <p>{detail}</p>
-              <a href={"/work/" + slug}>Related case study ↗</a>
+              <a href={"/work/" + slug}>
+                Related case study{" "}
+                <ArrowUpRight size={16} className="inline-block" aria-hidden />
+              </a>
             </details>
           ))}
         </section>
@@ -279,7 +280,12 @@ export default function Portfolio() {
                 <a key={image} target="_blank" rel="noreferrer" href={image}>
                   <img src={image} alt={title} loading="lazy" />
                   <small>{category}</small>
-                  {title} ↗
+                  {title}{" "}
+                  <ArrowUpRight
+                    size={16}
+                    className="inline-block"
+                    aria-hidden
+                  />
                 </a>
               ))}
             </div>
@@ -293,7 +299,14 @@ export default function Portfolio() {
                 <span className="micro">{kind}</span>
                 <h3>{title}</h3>
                 <p>{copy}</p>
-                <a href={"/work/" + slug}>{source} ↗</a>
+                <a href={"/work/" + slug}>
+                  {source}{" "}
+                  <ArrowUpRight
+                    size={16}
+                    className="inline-block"
+                    aria-hidden
+                  />
+                </a>
               </article>
             ))}
           </div>
@@ -345,7 +358,8 @@ export default function Portfolio() {
             <Download /> Download PDF
           </a>
           <a href={profile.resume} target="_blank" rel="noreferrer">
-            Open in new tab ↗
+            Open in new tab{" "}
+            <ArrowUpRight size={16} className="inline-block" aria-hidden />
           </a>
         </div>
         <iframe

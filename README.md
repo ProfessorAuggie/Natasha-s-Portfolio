@@ -1,24 +1,49 @@
-# Natasha Pandey — Marketing Portfolio
+# CONTENT.OS · Natasha Pandey
 
-Next.js 16 App Router, React 19, strict TypeScript and Tailwind CSS. Use Node 22 or 24.
+An interactive content marketing portfolio with a static Next.js App Router homepage and five shareable case studies. React, TypeScript, Tailwind CSS, Framer Motion, Lucide, original SVG graphics and self-hosted fonts. No API key, database or external assistant service is required.
+
+## Run locally
+
+Use Node 22.13+ or Node 24 and npm.
 
 ```sh
 npm ci
 npm run dev
-# Production checks
+```
+
+Visit http://localhost:3000. The brief introduction runs once per tab. Press any key or click to skip. Direct section links and reduced-motion preferences bypass it. Use the reactor, assistant button or Ctrl/Command + K to search commands. Arrow keys and Enter select a result. Escape closes the dialog. Sound starts muted. The live clock shows New Delhi time.
+
+## Customize
+
+Edit [src/data.ts](src/data.ts) for all portfolio content.
+
+- The profile object holds identity, links, SEO description, biography, education, headline, availability, contact invitation and production domain.
+- Update experience and creativeSamples for the timeline and visual archive. Image imports reference assets/images. Preserve original assets and supply meaningful labels.
+- Keep caseStudies and files keyed to the same slugs. The App Router and sitemap derive their paths from this data. Edit the samples in src/components/Archive.tsx when adding a different media format.
+- Update results, outcomes and answers together. Preserve the reported nature of the results and the conceptual status of the Nykaa project. Replace missing evidence only with authorised links.
+- Engine, arsenal, reports, examples and answers supply expertise, tools, analysis, sample copy and predefined assistant replies. Navigation labels and intro messages are in modules and bootLines.
+- Downloadable files live in public. Keep the PDF’s /#writing and /work/orvana#reel links working. The local résumé is independent of Google Drive.
+- Theme variables, breakpoints, animations and reduced-motion overrides are in src/styles.css. The reactor is in src/components/Reactor.tsx. Favicon and Open Graph image sources are in src/app.
+
+## Verify
+
+```sh
+npm run lint
 npm run typecheck
 npm run build
 npm start
 ```
 
-The homepage uses src/data.ts and the five work routes use src/caseStudies.ts.
-Keep originals in assets and browser downloads in public. Fonts ship with the app.
-Vercel should use the repository root, Next.js preset and the commands in vercel.json.
-Remove dashboard overrides for Vite or public. The production domain used for SEO
-is natasha-portfolio.vercel.app.
+In another terminal run the production checks with a local Chrome or Chromium installation that supports H.264 playback.
 
-Read AGENTS.md and docs before working on main. Commit code and documentation together.
+```sh
+CHROMIUM_PATH=/usr/bin/chromium npm test
+```
 
-Run npm run lint for formatting and npm test against a running production server.
-Install Chromium with npx playwright install chromium or set CHROMIUM_PATH to a
-local Chrome executable with H.264 support. TEST_URL defaults to http://localhost:3000.
+Set CHROMIUM_PATH to your browser executable. Alternatively install the Playwright browser with npx playwright install chromium and run npm test if that build supports the reel codec. TEST_URL defaults to http://localhost:3000. Tests check all six pages at six widths, axe accessibility rules, metadata, navigation, command search, sample switching, motion, media and downloads. ESLint and Prettier run through npm run lint. Run npm audit for dependency advisories.
+
+## Deploy to Vercel
+
+Import the repository root and select Next.js with Node 22 or 24. Use the committed vercel.json settings for npm ci, npm run build and .next. Clear any dashboard overrides pointing at Vite, dist or public. No environment variables are required. For a different domain update profile.site and the links embedded in the résumé.
+
+The production branch is main. Pushes can deploy automatically. Read AGENTS.md and docs before changes. Check GitHub Actions and the Vercel commit status, then verify the homepage, /work/ziply, /opengraph-image, /icon.svg, /robots.txt and /sitemap.xml on the production domain.

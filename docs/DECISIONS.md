@@ -17,3 +17,8 @@ dates. Do not replace the web copy with that version.
 portfolio and prior PDF facts. Source PDF remains in Git history at 67ed625.
 Keep its contact fields public-safe and verify PDF text, links and page count
 when updating. Present marketing counts as reported and Nykaa as a proposal.
+
+2026-12-21 — The navigation assistant is deterministic, with predefined answers
+and local filtering. Use the native dialog for focus handling and web audio
+only after an explicit opt-in. Framer Motion handles transitions and logged
+growth bars. ESLint, Prettier, TypeScript and axe-core checks run in CI.

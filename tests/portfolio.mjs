@@ -56,6 +56,14 @@ try {
       );
       assert.deepEqual(overflow, [], route + " at " + width);
     }
+    await page.addScriptTag({ path: "node_modules/axe-core/axe.min.js" });
+    const issues = await page.evaluate(async () =>
+      (await window.axe.run()).violations.map(({ id, nodes }) => [
+        id,
+        nodes.map((n) => n.target),
+      ]),
+    );
+    assert.deepEqual(issues, [], route + " accessibility");
     console.log(route, await page.title());
     if (route === "/work/orvana")
       await page.locator("video").evaluate((video) => video.play());
@@ -112,7 +120,7 @@ try {
     await page.waitForSelector("#search");
     await page.keyboard.press("Escape");
     await click("AI");
-    assert.match(await page.locator(".network").innerText(), /AI discovery/);
+    assert.match(await page.locator(".network").innerText(), /AI discovery/i);
     await click("B2B");
     assert.match(
       await page.locator("#experience details").nth(1).textContent(),
@@ -145,6 +153,21 @@ try {
   await page.waitForSelector(".boot button");
   await page.click(".boot button");
   await page.waitForSelector(".boot", { state: "detached" });
+  await page.waitForFunction(
+    () => document.querySelector(".spin").getCTM().b !== 0,
+  );
+  assert.ok(
+    await page.evaluate(() =>
+      Array.from(document.querySelectorAll(".spin,.reverse-spin")).every(
+        (ring) => {
+          const { e, f } = ring.getCTM();
+          const core = ring.ownerSVGElement.getCTM();
+          return Math.hypot(e - core.e, f - core.f) < 1;
+        },
+      ),
+    ),
+    "Moving rings must stay concentric",
+  );
   await page.click('[aria-label="Pause motion"]');
   await page.waitForSelector("html.paused");
   await page.click('[aria-label="Resume motion"]');

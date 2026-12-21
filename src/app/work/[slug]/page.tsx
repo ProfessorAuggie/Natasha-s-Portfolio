@@ -1,3 +1,4 @@
+import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { dossiers, profile } from "../../../data";
@@ -29,11 +30,14 @@ export default async function Case(props: Props) {
   const study = await find(props);
   return (
     <main className="frame file">
-      <Link href="/#projects">← {profile.system} / Mission archive</Link>
+      <Link href="/#projects">
+        <ArrowLeft size={17} /> {profile.system} / Mission archive
+      </Link>
       <p className="micro">
         {study.brand} · {study.category}
       </p>
       <h1>{study.title}</h1>
+      <h2 className="sr-only">Project details</h2>
       <Dossier study={study} />
       <div className="actions">
         <a className="primary" href={"mailto:" + profile.email}>
@@ -48,7 +52,8 @@ export default async function Case(props: Props) {
           .filter((x) => x.slug !== study.slug)
           .map((x) => (
             <Link key={x.slug} href={"/work/" + x.slug}>
-              {x.brand} ↗
+              {x.brand}{" "}
+              <ArrowUpRight size={16} className="inline-block" aria-hidden />
             </Link>
           ))}
       </nav>

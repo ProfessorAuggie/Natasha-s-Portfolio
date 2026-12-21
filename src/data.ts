@@ -348,7 +348,7 @@ export const caseStudies = [
     outcome:
       "Reported mentions and coverage across AI-focused discovery platforms.",
   },
-];
+] as const;
 
 export const profile = {
   name: "Natasha Pandey",
@@ -378,6 +378,9 @@ export const profile = {
     "I’m looking for content, brand and digital marketing roles. Tell me who you want to reach and what your team is building.",
   exercise:
     "The brief is to introduce an AI meeting assistant to busy teams. Compare the opening line, tone and next step across three channels.",
+  measurement:
+    "Grafiti figures refer to one Reddit thread. Ziply AI began at roughly 200 LinkedIn followers.",
+  availability: "Open to work",
   reel: "/orvana.mp4",
   description:
     "Natasha Pandey’s marketing portfolio. Explore B2B content, organic Reddit engagement, AI discovery, fashion campaigns and writing samples.",
@@ -414,6 +417,7 @@ export const results = [
   {
     brand: "Ziply AI",
     value: 1000,
+    baseline: 200,
     display: "1,000+",
     unit: "LinkedIn followers",
     slug: "ziply",
@@ -576,10 +580,10 @@ export const files = {
     missing: "",
   },
 };
-export type Study = (typeof caseStudies)[number];
+
 export const dossiers = caseStudies.map((study) => ({
   ...study,
-  ...files[study.slug as keyof typeof files],
+  ...files[study.slug],
 }));
 
 export const answers = [

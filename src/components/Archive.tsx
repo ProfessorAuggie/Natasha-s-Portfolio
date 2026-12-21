@@ -106,14 +106,26 @@ export function Dossier({ study }: { study: FileEntry }) {
               <Play />
               Campaign stills
             </a>
-            <a href={projects[1].href}>Shopify store ↗</a>
-            <a href={projects[1].secondaryHref}>Instagram ↗</a>
+            <a href={projects[1].href}>
+              Shopify store{" "}
+              <ArrowUpRight size={16} className="inline-block" aria-hidden />
+            </a>
+            <a href={projects[1].secondaryHref}>
+              Instagram{" "}
+              <ArrowUpRight size={16} className="inline-block" aria-hidden />
+            </a>
           </>
         ) : (
           <>
             <p>{study.missing}</p>
-            <a href="/#writing">Related writing exercise ↗</a>
-            <a href="/#reports">Strategy notes ↗</a>
+            <a href="/#writing">
+              Related writing exercise{" "}
+              <ArrowUpRight size={16} className="inline-block" aria-hidden />
+            </a>
+            <a href="/#reports">
+              Strategy notes{" "}
+              <ArrowUpRight size={16} className="inline-block" aria-hidden />
+            </a>
           </>
         )}
       </div>
