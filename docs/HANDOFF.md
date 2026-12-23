@@ -138,3 +138,10 @@ CI now covers 19 widths, touch emulation and keyboard expansion. Additional
 local scan of 36 widths on six routes passed. Checked timeline screenshots.
 No physical device, WebKit or Firefox verification. No blockers. Next
 verify Vercel timeline markup and GitHub Actions on the pushed commit.
+
+2026-12-23 | Codex | main — Restored the Ziply overview and seven original
+contributions, expanded the other seven roles and kept all entries closed.
+Updated types, styles and tests. Lint, typecheck, production build and
+six-route Chromium checks passed. Expanded timeline fit all 36 widths in
+the additional scan. Reviewed mobile rendering. Other engines untested.
+No blockers. Next confirm live entries and CI.

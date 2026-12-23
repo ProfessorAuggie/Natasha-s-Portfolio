@@ -55,15 +55,23 @@
   color: #cbdbe6;
   animation: fadein 0.25s ease-out;
 }
-.role-details ul {
-  padding-left: 1.1rem;
-  list-style: square;
+.role-details > p {
+  color: inherit;
 }
-.role-details li::marker {
-  color: var(--cyan);
+.role-details ul {
+  margin-top: 1.25rem;
+  border-inline-start: 1px solid var(--line);
+  padding-inline-start: 1.15rem;
 }
 .role-details li + li {
-  margin-top: 0.55rem;
+  margin-top: 1.15rem;
+}
+.role-details strong {
+  display: block;
+  color: #f0f7ff;
+  letter-spacing: -0.015em;
+  line-height: 1.35;
+  margin-bottom: 0.22rem;
 }
 .role-links {
   display: flex;

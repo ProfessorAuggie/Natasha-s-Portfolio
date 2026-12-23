@@ -59,3 +59,8 @@ links in src/data.ts. The earlier résumé supports Movers prospecting tools,
 InterviewVector sales and CRM work and C Square Club sponsorships. Earlier
 portfolio records support the on-site Noida internships. Keep internship
 summaries specific to the available evidence.
+
+2026-12-23 — Restored the full Ziply introduction and seven contributions
+from 2588fea. Supersedes the two-highlight format. Other roles have
+introductions and two to four titled contributions based on the earlier
+résumé, project assets and internship descriptions. Keep dates unchanged.

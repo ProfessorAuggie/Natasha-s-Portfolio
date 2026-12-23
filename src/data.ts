@@ -30,9 +30,43 @@ export const experience = [
     timeline: "March 2026 – December 2026",
     role: "Marketing Executive",
     company: "Ziply AI",
-    highlights: [
-      "I used buyer search prompts to plan founder posts, blogs and emails. Ziply’s LinkedIn audience grew from about 200 to 1,000+ followers.",
-      "I wrote technical content for Traction Layer AI and started two Grafiti Reddit discussions that drew 433 comments. I also managed outreach with Smartlead and n8n.",
+    body: "I created LinkedIn copy and visuals, researched and wrote educational blogs and developed email campaigns for Ziply AI. I also worked on technical content for Traction Layer AI and community marketing for Grafiti.",
+    contributions: [
+      {
+        title: "LinkedIn Growth & Brand Presence",
+        detail:
+          "Managed LinkedIn content strategy and brand presence for multiple clients. Grew Ziply AI's LinkedIn following from approximately 200 to 1,000+ through consistent content planning and audience engagement.",
+      },
+      {
+        title: "AI Brand Visibility",
+        detail:
+          "I used Ziply’s AI visibility reports to research buyer prompts, identify content gaps and recommend topics for Traction Layer and Grafiti.",
+      },
+      {
+        title: "Reddit Marketing & Community Building",
+        detail:
+          "Developed and executed Grafiti's Reddit presence-building strategy, focusing on organic community engagement, account credibility, and non-promotional discussions. Two statistics discussions drew approximately 217.8K views and 433 comments combined.",
+      },
+      {
+        title: "Content Creation & Design",
+        detail:
+          "Created LinkedIn newsletters, website blogs, eBooks, pitch decks, infographics, social media creatives, and other marketing collateral.",
+      },
+      {
+        title: "Founder-Led Marketing",
+        detail:
+          "Worked on building founder-led LinkedIn presence through thought leadership content, industry insights, and strategic content positioning.",
+      },
+      {
+        title: "Demand Generation & Automation",
+        detail:
+          "Managed automated outreach campaigns using Smartlead and worked with n8n workflows to streamline lead generation and marketing processes.",
+      },
+      {
+        title: "Content & Creative Strategy",
+        detail:
+          "Translated complex AI and technology offerings into accessible, engaging content tailored to B2B audiences.",
+      },
     ],
     links: [
       ["Ziply AI", "/work/ziply"],
@@ -44,9 +78,28 @@ export const experience = [
     timeline: "2026 · Completed project",
     role: "Freelance Marketing Manager",
     company: "Orvana Collection",
-    highlights: [
-      "I managed Instagram from March to September 2026, designing posts, writing captions and editing Reels for collections and sales.",
-      "I worked with the founder on product shoots and Shopify copy, connecting the story of Indian craftsmanship to the Princeton boutique.",
+    body: "I managed Instagram from March to September 2026 and worked directly with the founder on brand storytelling, collection launches and promotions for the Princeton boutique.",
+    contributions: [
+      {
+        title: "Instagram content",
+        detail:
+          "I designed posts, wrote captions and edited Reels for Orvana’s collections. One styling Reel showed three ways to wear a hand-block printed cotton bandana.",
+      },
+      {
+        title: "Boutique promotions",
+        detail:
+          "I took followers behind the scenes as the team prepared for a three-day sample sale. I also created an invitation to a fall dressing session at the boutique.",
+      },
+      {
+        title: "Creative direction",
+        detail:
+          "I prepared product shoot briefs, helped direct photography and worked with the founder on short videos about the clothing.",
+      },
+      {
+        title: "Shopify merchandising",
+        detail:
+          "I wrote product descriptions and managed collection content on Shopify, carrying the same emphasis on Indian craftsmanship and handmade textiles from Instagram to the store.",
+      },
     ],
     links: [
       ["Case study", "/work/orvana"],
@@ -58,54 +111,128 @@ export const experience = [
     timeline: "July 2025 – October 2025",
     role: "Growth Associate Trainee",
     company: "Movers Technologies LLP",
-    highlights: [
-      "I built and qualified B2B prospect lists for outbound campaigns using Apollo.io, ZoomInfo, Crunchbase and Lusha.",
-      "I wrote personalised email sequences in HubSpot and Lemlist and tracked opens, replies and conversions in CRM dashboards.",
+    body: "As a growth trainee in Gurugram, I worked on B2B outreach from the first search for prospects through to tracking responses.",
+    contributions: [
+      {
+        title: "Prospect research",
+        detail:
+          "I used Apollo.io, ZoomInfo, Crunchbase and Lusha to find and qualify potential business customers. I organised those contacts into targeted lists for outbound campaigns.",
+      },
+      {
+        title: "Email sequences",
+        detail:
+          "I wrote personalised emails in HubSpot and Lemlist, adapting the opening message and follow-ups to the prospects on each list.",
+      },
+      {
+        title: "Campaign reporting",
+        detail:
+          "I tracked opens, replies and conversions in CRM dashboards to see how prospects responded at each stage of outreach.",
+      },
     ],
   },
   {
     timeline: "March 2025 – May 2025",
     role: "Management Trainee · Marketing & Sales",
     company: "InterviewVector",
-    highlights: [
-      "I researched competitors and customer segments to identify potential sales opportunities.",
-      "I wrote search-optimised content and personalised emails, followed up with clients and managed CRM workflows in Salesforce, HubSpot and Zoho.",
+    body: "I researched markets, supported email campaigns and kept in touch with clients as part of the marketing and sales team in Delhi.",
+    contributions: [
+      {
+        title: "Market research",
+        detail:
+          "I compared competitors and researched customer segments to identify potential audiences and sales opportunities.",
+      },
+      {
+        title: "Content and outreach",
+        detail:
+          "I wrote search-optimised content and personalised campaign emails for prospective customers.",
+      },
+      {
+        title: "Client communication",
+        detail:
+          "I followed up with clients and managed CRM workflows in Salesforce, HubSpot and Zoho. My work connected the initial outreach with the sales conversations that followed.",
+      },
     ],
   },
   {
     timeline: "August 2023 – June 2025",
     role: "Finance Coordinator & Outreach Head",
     company: "C Square Club",
-    highlights: [
-      "I managed budgets for student events and workshops at Chandigarh University and helped run events on campus.",
-      "I coordinated outreach to external sponsors and kept club members involved in activities.",
+    body: "At Chandigarh University’s C Square Club, I combined finance coordination with outreach to students and sponsors.",
+    contributions: [
+      {
+        title: "Event budgets",
+        detail:
+          "I managed budgets for student events and workshops and supported the team on site during activities in Mohali.",
+      },
+      {
+        title: "Sponsorships",
+        detail:
+          "I coordinated outreach to external sponsors and managed the club’s sponsorship partnerships.",
+      },
+      {
+        title: "Student engagement",
+        detail:
+          "I worked with club members to organise campus activities and keep students involved in events and workshops.",
+      },
     ],
   },
   {
     timeline: "December 2023 – September 2024",
     role: "Student Chapter Secretary",
     company: "Coding Ninjas",
-    highlights: [
-      "I organised online events and workshops for the student chapter, coordinating speakers and schedules.",
-      "I handled chapter operations and helped keep members involved in the student community.",
+    body: "As secretary of the Coding Ninjas student chapter, I coordinated chapter operations and organised remote events for students.",
+    contributions: [
+      {
+        title: "Workshop planning",
+        detail:
+          "I managed the schedule for online workshops and student events, coordinating session timings with speakers.",
+      },
+      {
+        title: "Speaker coordination",
+        detail:
+          "I worked with speakers and the organising team to bring the planned sessions together remotely.",
+      },
+      {
+        title: "Community engagement",
+        detail:
+          "I kept in touch with chapter members and encouraged students to participate in the workshops and events.",
+      },
     ],
   },
   {
     timeline: "June 2024 – August 2024",
     role: "Finance Intern",
     company: "National Fertilizers Limited",
-    highlights: [
-      "I supported the finance team with financial analysis during an on-site internship in Noida.",
-      "I contributed to financial reporting that informed operational decisions.",
+    body: "I spent three months working on site with the finance team at National Fertilizers Limited in Noida.",
+    contributions: [
+      {
+        title: "Financial analysis",
+        detail:
+          "I supported the team in analysing financial data used to inform operational decisions.",
+      },
+      {
+        title: "Reporting",
+        detail:
+          "I helped the team prepare financial reports, bringing the findings from that analysis together for review.",
+      },
     ],
   },
   {
     timeline: "May 2022 – July 2022",
     role: "Human Resources Intern",
     company: "National Fertilizers Limited",
-    highlights: [
-      "I supported the HR team’s day-to-day work during an on-site internship in Noida.",
-      "I also assisted with strategic human resource planning.",
+    body: "I worked on site with the human resources team at National Fertilizers Limited in Noida from May to July 2022.",
+    contributions: [
+      {
+        title: "HR operations",
+        detail:
+          "I assisted the team with its day-to-day human resources work over the course of the internship.",
+      },
+      {
+        title: "Workforce planning",
+        detail:
+          "I also supported strategic human resource planning, gaining exposure to how the team considered longer-term staffing needs.",
+      },
     ],
   },
 ] satisfies CareerEntry[];

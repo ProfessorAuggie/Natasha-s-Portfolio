@@ -8,6 +8,7 @@ export interface CareerEntry {
   timeline: string;
   role: string;
   company: string;
-  highlights: [string, string];
+  body: string;
+  contributions: { title: string; detail: string }[];
   links?: [string, string][];
 }

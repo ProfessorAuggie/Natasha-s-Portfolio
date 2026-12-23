@@ -73,8 +73,13 @@ try {
         const summary = role.locator("summary");
         await summary.focus();
         await page.keyboard.press("Enter");
-        assert.equal(await role.locator("li:visible").count(), 2);
+        assert.ok(await role.locator(".role-details > p").isVisible());
+        assert.ok((await role.locator("li:visible strong").count()) >= 2);
       }
+      const ziply = roles.first();
+      assert.equal(await ziply.locator("li:visible").count(), 7);
+      assert.match(await ziply.innerText(), /Founder-Led Marketing/);
+      assert.match(await ziply.innerText(), /217[.]8K views and 433 comments/);
     }
     for (const width of [
       280, 320, 360, 375, 390, 430, 550, 640, 768, 800, 801, 844, 960, 1024,

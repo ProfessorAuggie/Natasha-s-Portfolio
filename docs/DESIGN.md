@@ -50,3 +50,7 @@ matching samples and the sidebar links to original publications.
 Roles expand independently with native details controls. On narrow screens,
 the date sits above the role. Use the top menu on phones to avoid a floating
 assistant covering text. Keep search focus opt-in on touch devices.
+
+2026-12-23 — Expanded roles use a short overview followed by individually
+titled contributions. Allow different lengths while keeping all eight
+summaries initially collapsed and keyboard accessible.

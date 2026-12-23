@@ -20,3 +20,4 @@
 - [x] Antigravity · 2026-12-23 · main — Connect local folder to `origin/main` and commit 26 supplied source assets under `Portfolio/`. Next review rights and integrate approved evidence into the site.
 - [x] Codex · 2026-12-23 · main — Integrate 26 files, ten publication links, five-project grid, gallery previews, analytics and updated recruiter downloads.
 - [x] Codex · 2026-12-23 · main — Balance eight collapsed career entries, group components and styles by feature, fix small-screen overflow and add keyboard, viewport, touch and offscreen motion checks.
+- [x] Codex · 2026-12-23 · main — Restore detailed Ziply text and expand the seven other roles without automatically opening any timeline entry.
