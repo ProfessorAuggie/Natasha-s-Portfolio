@@ -99,3 +99,11 @@ Lint, types, build and six-route Chromium suite passed. Reviewed screenshots
 at 320, 390 and 1440px. PDF has 25 pages and 35 links with no detected text
 collisions. Other browsers and native PowerPoint untested. No blockers.
 Next verify Actions and the deployed site, share image and downloads.
+
+2026-12-23 | Codex | main — Added the filterable gallery with modal previews,
+direct sample CTA and four metrics. Refreshed navigation, bio and hiring copy.
+Fixed gallery accessible names after axe flagged a mismatch. Lint, types,
+production build, six-route Chromium suite and gallery playback passed.
+Reviewed desktop and mobile screenshots. Other browser engines untested.
+Original client analytics, additional client files and recommendations are
+still unavailable. Next verify production and CI.

@@ -38,3 +38,8 @@ distinct from comments and views.
 2026-12-23 — Removed the fictional writing exercise at the owner's request.
 The assistant links to the Grafiti post copy and the résumé links to the
 portfolio PDF. Do not use the retired #writing anchor.
+
+2026-12-23 — Nine gallery items come from existing material. Orvana has
+five stills and a Reel. Grafiti displays two original questions with reported
+figures, without simulated screenshots. Nykaa is a concept with a deck.
+Keep unavailable client assets and unverified recommendations out of the gallery.

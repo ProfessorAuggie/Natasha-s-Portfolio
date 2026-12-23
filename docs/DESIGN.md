@@ -34,3 +34,9 @@ for the heading, navigation, command palette and case-study return link.
 2026-12-23 — Lead with Natasha Pandey in bold in the header and as the
 homepage H1, with her role above and slogan below. Keep the reactor as an
 illustration. The former CONTENT.OS label is retired across the site and deck.
+
+2026-12-23 — The name stays prominent. Four reported achievements precede
+the reactor on phones. The primary action jumps to #creative for featured
+samples. The header links to achievements, about, projects, skills and contact.
+Marketing Insights remains available through the command palette and project
+links. The site name links home.

@@ -107,7 +107,26 @@ try {
     await page.setViewportSize({ width: 390, height: 700 });
     const click = (name) =>
       page.getByRole("button", { name, exact: true }).click();
-    assert.equal(await page.locator("#impact a").count(), 3);
+    assert.equal(await page.locator("#impact a").count(), 4);
+    assert.match(await page.locator("#impact").textContent(), /109/);
+    await click("All samples");
+    assert.equal(await page.locator(".gallery button").count(), 9);
+    await click("Reddit");
+    await page.getByRole("button", { name: /Grafiti · Curiosity/ }).click();
+    await page.waitForSelector("dialog[open] blockquote");
+    await click("Next sample");
+    assert.match(
+      await page.locator(".sample-view").textContent(),
+      /biased observations/,
+    );
+    await page.keyboard.press("Escape");
+    await click("Reels");
+    await page
+      .getByRole("button", { name: /Orvana · Sample sale Reel/ })
+      .click();
+    await page.locator("dialog[open] video").evaluate((v) => v.play());
+    await page.keyboard.press("Escape");
+    await click("Featured");
     assert.match(await page.locator("#impact").textContent(), /217[.]8K/);
     assert.equal(await page.locator(".deck-links a").count(), 2);
     assert.match(

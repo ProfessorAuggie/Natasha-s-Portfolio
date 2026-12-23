@@ -357,11 +357,11 @@ export const profile = {
   resume: "/natasha-pandey-resume.pdf",
   site: "https://natasha-portfolio.vercel.app",
   tagline: "Powered by Strategy. Engineered for Impact.",
-  headline: ["I Don't Just Create Content.", "I Engineer Attention."],
+  headline: "B2B SaaS, AI Marketing & Brand Storytelling",
   intro:
-    "Content marketing powered by strategy, creativity, research, and artificial intelligence.",
+    "I turn complex ideas into content that builds visibility, starts conversations and earns attention.",
   bio: [
-    "I write for founders, build communities and plan social campaigns. At Ziply AI, I translated technical ideas into LinkedIn posts, newsletters and blogs for business readers.",
+    "I’m a content marketer based in New Delhi with an MBA in Marketing. At Ziply AI, I used buyer questions to plan content about AI search and enterprise software. For Grafiti, an education app, I turned a statistics debate into a conversation on Reddit.",
     "For Orvana, the story was in the clothes. I worked with the founder on product shoots, captions and short videos, then carried that voice through to Shopify.",
   ],
   philosophy:
@@ -371,9 +371,9 @@ export const profile = {
     "BBA · New Delhi Institute of Management, 2023",
   ],
   invitation:
-    "I’m looking for content, brand and digital marketing roles. Tell me who you want to reach and what your team is building.",
+    "I’m open to content, brand and digital marketing roles. Tell me about your audience and the first project you’d like me to take on.",
   measurement:
-    "Grafiti totals combine two Reddit discussions. Ziply AI began at roughly 200 LinkedIn followers.",
+    "Reported results. Views and comments cover two Grafiti discussions. Ziply AI’s LinkedIn audience grew from roughly 200 followers.",
   availability: "Open to work",
   reel: "/orvana.mp4",
   description:
@@ -381,11 +381,12 @@ export const profile = {
 };
 export const projectLabel = "My Project";
 export const modules = [
-  ["about", "System Profile", "Profile"],
-  ["projects", projectLabel, projectLabel],
-  ["reports", "Intelligence Reports", "Reports"],
-  ["tools", "Tech Arsenal", "Tools"],
-  ["contact", "Establish Connection", "Contact"],
+  ["impact", "Achievements", "Achievements"],
+  ["about", "About Me", "About Me"],
+  ["projects", projectLabel, "Projects"],
+  ["reports", "Marketing Insights", "Insights"],
+  ["tools", "Skills & Tools", "Skills"],
+  ["contact", "Let’s build something worth talking about.", "Contact"],
 ] as const;
 export const bootLines = [
   "INITIALIZING CONTENT INTELLIGENCE...",
@@ -398,14 +399,21 @@ export const results = [
     brand: "Grafiti",
     value: 217800,
     display: "217.8K",
-    unit: "Reddit views",
+    unit: "Organic Reddit views",
     slug: "grafiti",
   },
   {
     brand: "Grafiti",
     value: 433,
     display: "433",
-    unit: "Combined comments",
+    unit: "Comments",
+    slug: "grafiti",
+  },
+  {
+    brand: "Grafiti",
+    value: 109,
+    display: "109",
+    unit: "Reddit score",
     slug: "grafiti",
   },
   {
@@ -566,9 +574,9 @@ export const answers = [
   {
     label: "What results has Natasha achieved?",
     terms: "impact numbers metrics results",
-    text: "Two Grafiti Reddit discussions drew approximately 217.8K views and 433 comments combined. Ziply AI’s LinkedIn audience grew from roughly 200 to 1,000+ followers.",
+    text: "Two Grafiti Reddit discussions drew approximately 217.8K views and 433 comments combined, with a reported Reddit score of 109. Ziply AI’s LinkedIn audience grew from roughly 200 to 1,000+ followers.",
     href: "/#impact",
-    action: "See performance log",
+    action: "See achievements",
   },
   {
     label: "What roles is she looking for?",
@@ -583,5 +591,51 @@ export const answers = [
     text: "Read the two Reddit posts I wrote for Grafiti. One asks readers to debate a sampling choice. The other invites them to share a surprising fact.",
     href: "/work/grafiti",
     action: "Read the Reddit posts",
+  },
+];
+
+export type WorkSample = {
+  title: string;
+  format: "Instagram" | "Reels" | "Reddit" | "Campaign concepts";
+  slug: "orvana" | "nykaa" | "grafiti";
+  image?: string;
+  video?: string;
+  post?: (typeof redditPosts)[number];
+  featured?: boolean;
+};
+export const workSamples: WorkSample[] = [
+  {
+    title: "Orvana · Sample sale Reel",
+    slug: "orvana",
+    format: "Reels",
+    video: profile.reel,
+    image: creativeSamples[4].image,
+    featured: true,
+  },
+  {
+    title: "Grafiti · " + redditPosts[1].angle,
+    slug: "grafiti",
+    format: "Reddit",
+    post: redditPosts[1],
+    featured: true,
+  },
+  {
+    title: "Nykaa · " + creativeSamples[0].title,
+    slug: "nykaa",
+    format: "Campaign concepts",
+    image: creativeSamples[0].image,
+    featured: true,
+  },
+  ...creativeSamples.slice(1).map(({ title, image }) => ({
+    title: "Orvana · " + title,
+    slug: "orvana" as const,
+    format: "Instagram" as const,
+    image,
+  })),
+  {
+    title: "Grafiti · " + redditPosts[0].angle,
+    slug: "grafiti",
+    format: "Reddit",
+    post: redditPosts[0],
   },
 ];

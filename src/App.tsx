@@ -13,6 +13,7 @@ import {
 } from "lucide-react";
 import Console, { Boot } from "./components/Console";
 import Reactor from "./components/Reactor";
+import Gallery from "./components/Gallery";
 import Archive from "./components/Archive";
 import Modal from "./components/Modal";
 import TimelineItem from "./components/TimelineItem";
@@ -24,7 +25,6 @@ import {
   experience,
   reports,
   arsenal,
-  creativeSamples,
   profileImage,
   doodleImage,
 } from "./data";
@@ -41,10 +41,8 @@ function Heading({ id }: { id: (typeof modules)[number][0] }) {
 function Impact() {
   const reduced = useReducedMotion();
   return (
-    <section id="impact" className="frame" aria-label="Reported performance">
-      <header className="micro">
-        <span>Performance log</span>Reported results
-      </header>
+    <section id="impact" aria-label="Achievements">
+      <h2 className="sr-only">Achievements</h2>
       {results.map(({ brand, slug, display, unit, value, baseline }) => (
         <a key={unit} href={"/work/" + slug}>
           <span className="micro">
@@ -139,11 +137,11 @@ function Intro({ launch, resume }: { launch: () => void; resume: () => void }) {
           {profile.name.split(" ")[0]}{" "}
           <em>{profile.name.split(" ").slice(1).join(" ")}</em>
         </h1>
-        <p className="pitch">{profile.headline.join(" ")}</p>
+        <p className="pitch">{profile.headline}</p>
         <p className="lead">{profile.intro}</p>
         <div className="actions">
-          <a className="primary" href="#projects">
-            Explore work <ArrowDown />
+          <a className="primary" href="#creative">
+            View samples <ArrowDown />
           </a>
           <button className="secondary" onClick={resume}>
             View resume <ArrowUpRight />
@@ -154,6 +152,7 @@ function Intro({ launch, resume }: { launch: () => void; resume: () => void }) {
           <ArrowRight size={15} />
         </a>
       </div>
+      <Impact />
       <div className="machine">
         <button
           aria-label="Activate reactor and open commands"
@@ -213,7 +212,6 @@ export default function Portfolio() {
       <Console open={consoleOpen} onOpen={launch} />
       <main id="main">
         <Intro launch={() => launch(true)} resume={() => show(true)} />
-        <Impact />
         <section className="frame module" id="about">
           <Heading id="about" />
           <div className="profile">
@@ -270,24 +268,9 @@ export default function Portfolio() {
               </a>
             </div>
           </div>
+          <Gallery />
+          <h3>Case studies</h3>
           <Archive />
-          <div id="creative">
-            <h3>Creative archive</h3>
-            <div className="gallery">
-              {creativeSamples.map(({ image, title, category }) => (
-                <a key={image} target="_blank" rel="noreferrer" href={image}>
-                  <img src={image} alt={title} loading="lazy" />
-                  <small>{category}</small>
-                  {title}{" "}
-                  <ArrowUpRight
-                    size={16}
-                    className="inline-block"
-                    aria-hidden
-                  />
-                </a>
-              ))}
-            </div>
-          </div>
         </section>
         <section className="frame module" id="reports">
           <Heading id="reports" />
@@ -324,7 +307,7 @@ export default function Portfolio() {
               }
             >
               <Mail />
-              Hire Natasha
+              Hire me
             </a>
             <a className="secondary" href={profile.linkedin}>
               <Linkedin />

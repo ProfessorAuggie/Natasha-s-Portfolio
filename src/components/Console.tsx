@@ -110,9 +110,9 @@ const commands = [
     terms: d.category,
   })),
   {
-    label: "Creative archive",
+    label: "Work samples",
     href: "/#creative",
-    terms: "gallery visuals photography",
+    terms: "gallery visuals photography reels reddit concepts",
   },
   { label: "Experience", href: "/#experience", terms: "career timeline" },
   {
@@ -203,11 +203,13 @@ export default function Console({
             {profile.name}
           </a>
           <nav aria-label="Primary" id="navbar">
-            {modules.map(([id, , label]) => (
-              <a key={id} href={"/#" + id}>
-                {label}
-              </a>
-            ))}
+            {modules
+              .filter(([id]) => id !== "reports")
+              .map(([id, , label]) => (
+                <a key={id} href={"/#" + id}>
+                  {label}
+                </a>
+              ))}
           </nav>
           <div className="utilities">
             <button

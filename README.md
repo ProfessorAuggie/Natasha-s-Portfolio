@@ -18,7 +18,7 @@ Visit http://localhost:3000. The brief introduction runs once per tab. Press any
 Edit [src/data.ts](src/data.ts) for all portfolio content.
 
 - The profile object holds identity, links, SEO description, biography, education, headline, availability, contact invitation and production domain.
-- Update experience and creativeSamples for the timeline and visual archive. Image imports reference assets/images. Preserve original assets and supply meaningful labels.
+- Update experience for the timeline. The filterable gallery uses workSamples, creativeSamples and redditPosts. Set featured on samples to include them in the initial gallery view. Image imports reference assets/images. Preserve original assets and supply meaningful labels.
 - Keep caseStudies and files keyed to the same slugs. The App Router and sitemap derive their paths from this data. Edit the samples in src/components/Archive.tsx when adding a different media format.
 - Update results, outcomes and answers together. Preserve the reported nature of the results and the conceptual status of the Nykaa project. Replace missing evidence only with authorised links.
 - Arsenal, reports and answers supply tools, analysis and predefined assistant replies. Navigation labels and intro messages are in modules and bootLines.
@@ -41,7 +41,7 @@ In another terminal run the production checks with a local Chrome or Chromium in
 CHROMIUM_PATH=/usr/bin/chromium npm test
 ```
 
-Set CHROMIUM_PATH to your browser executable. Alternatively install the Playwright browser with npx playwright install chromium and run npm test if that build supports the reel codec. TEST_URL defaults to http://localhost:3000. Tests check all six pages at six widths, axe accessibility rules, metadata, navigation, command search, motion, media and downloads. ESLint and Prettier run through npm run lint. Run npm audit for dependency advisories.
+Set CHROMIUM_PATH to your browser executable. Alternatively install the Playwright browser with npx playwright install chromium and run npm test if that build supports the reel codec. TEST_URL defaults to http://localhost:3000. Tests check all six pages at six widths, axe accessibility rules, metadata, navigation, command search, gallery filters, sample previews, motion, media and downloads. ESLint and Prettier run through npm run lint. Run npm audit for dependency advisories.
 
 ## Deploy to Vercel
 
