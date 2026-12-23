@@ -160,3 +160,10 @@ Production build, lint, typecheck, Chromium, Firefox and WebKit passed.
 Verified 35 image paths and 27 legacy links against the original bytes.
 Two unpublished source files correctly returned 404. No local blockers.
 Next verify deployment, image optimization and CI on main.
+
+2026-12-23 | Codex | main — CI and all 62 production image URLs passed
+at 70ea47d, but Vercel returned 693px for a 320px portrait request.
+Switched to generated static files. After removing the route, stale local
+.next/types required cleanup. Fresh checkouts do not contain generated types.
+Local lint, types, build, Chromium, WebKit, Firefox and 62 image URL checks
+passed after the switch. Next verify the live optimizer, CI and all routes.

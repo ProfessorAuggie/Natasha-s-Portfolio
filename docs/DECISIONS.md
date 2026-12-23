@@ -38,3 +38,8 @@ the full source URLs for sample dialogs and downloads.
 Generate the published subset as static responses from the portfolio data.
 Keep source documents and video under assets, with reviewed downloads under
 public. Preserve /icon.svg and /work-samples/*.webp through rewrites.
+
+2026-12-23 · Codex · main — On Vercel the static image route returned full
+images for thumbnail requests. Replace that route with predev and prebuild
+steps that copy only the published subset to ignored public/images. Edit
+only assets/images. This keeps one tracked folder and enables Vercel resizing.
