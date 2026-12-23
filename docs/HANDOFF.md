@@ -127,3 +127,14 @@ PDF pages render identically to the source pages with embedded links removed.
 Lint, types, build and Chromium checks passed across six routes and widths
 after tightening the mobile cover sizing. Native PowerPoint and other browsers
 untested. No blockers. Next verify Vercel, live files and Actions.
+
+2026-12-23 | Codex | main — Career timeline defaults closed. Added two
+documented highlights per role. Grouped components and styles by feature,
+simplified Tailwind config, removed unused data and kept source assets.
+Fixed 280px header and 320–360px timeline overflow, gallery scroll retention
+and touch menu focus. Paused offscreen reactor rings. Lint, typecheck,
+production build, npm audit (zero advisories) and Chromium suite passed.
+CI now covers 19 widths, touch emulation and keyboard expansion. Additional
+local scan of 36 widths on six routes passed. Checked timeline screenshots.
+No physical device, WebKit or Firefox verification. No blockers. Next
+verify Vercel timeline markup and GitHub Actions on the pushed commit.

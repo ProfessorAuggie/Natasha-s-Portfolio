@@ -1,212 +1,114 @@
-import type { CreativeSample } from "./types/portfolio";
+import type { CareerEntry, CreativeSample } from "./types/portfolio";
 import profileImageAsset from "../assets/images/profile.jpeg";
-const profileImage =
-  typeof profileImageAsset === "string"
-    ? profileImageAsset
-    : profileImageAsset.src;
 import doodleImageAsset from "../assets/images/doodle.jpeg";
-const doodleImage =
-  typeof doodleImageAsset === "string"
-    ? doodleImageAsset
-    : doodleImageAsset.src;
 import nykaaCampaignImageAsset from "../assets/images/nykaa-make-your-own-divine-campaign-visual.jpeg";
-const nykaaCampaignImage =
-  typeof nykaaCampaignImageAsset === "string"
-    ? nykaaCampaignImageAsset
-    : nykaaCampaignImageAsset.src;
-import orvanaLogoImageAsset from "../assets/images/orvana-logo.jpeg";
-const orvanaLogoImage =
-  typeof orvanaLogoImageAsset === "string"
-    ? orvanaLogoImageAsset
-    : orvanaLogoImageAsset.src;
 import orvanaImageOneAsset from "../assets/images/orvana-1.jpeg";
-const orvanaImageOne =
-  typeof orvanaImageOneAsset === "string"
-    ? orvanaImageOneAsset
-    : orvanaImageOneAsset.src;
 import orvanaImageTwoAsset from "../assets/images/orvana-2.jpeg";
-const orvanaImageTwo =
-  typeof orvanaImageTwoAsset === "string"
-    ? orvanaImageTwoAsset
-    : orvanaImageTwoAsset.src;
 import orvanaImageThreeAsset from "../assets/images/orvana-3.jpeg";
-const orvanaImageThree =
-  typeof orvanaImageThreeAsset === "string"
-    ? orvanaImageThreeAsset
-    : orvanaImageThreeAsset.src;
 import orvanaImageFourAsset from "../assets/images/orvana-4.jpeg";
-const orvanaImageFour =
-  typeof orvanaImageFourAsset === "string"
-    ? orvanaImageFourAsset
-    : orvanaImageFourAsset.src;
 import orvanaImageFiveAsset from "../assets/images/orvana-5.jpeg";
-const orvanaImageFive =
-  typeof orvanaImageFiveAsset === "string"
-    ? orvanaImageFiveAsset
-    : orvanaImageFiveAsset.src;
+
+const profileImage = profileImageAsset.src;
+const doodleImage = doodleImageAsset.src;
+const nykaaCampaignImage = nykaaCampaignImageAsset.src;
+const orvanaImageOne = orvanaImageOneAsset.src;
+const orvanaImageTwo = orvanaImageTwoAsset.src;
+const orvanaImageThree = orvanaImageThreeAsset.src;
+const orvanaImageFour = orvanaImageFourAsset.src;
+const orvanaImageFive = orvanaImageFiveAsset.src;
 const nykaaPitchDeckUrl = "/nykaa-pitch-deck.pptx";
 
 export { profileImage, doodleImage, nykaaPitchDeckUrl };
 
-export const strengths = [
-  {
-    title: "Content & strategy",
-    items: [
-      "Audience and competitor research",
-      "Brand positioning and launches",
-      "Founder-led LinkedIn content",
-      "B2B copywriting and SEO",
-      "Reddit community engagement",
-    ],
-  },
-  {
-    title: "Creative production",
-    items: [
-      "Campaign concepts and briefs",
-      "Instagram calendars and captions",
-      "Product shoots and art direction",
-      "Canva and Adobe Express",
-      "CapCut and VN video editing",
-    ],
-  },
-  {
-    title: "Growth & analytics",
-    items: [
-      "Email campaigns and segmentation",
-      "HubSpot, Salesforce and Zoho",
-      "Smartlead, Lemlist and n8n",
-      "Google Analytics and Excel",
-      "Shopify and Webflow",
-    ],
-  },
-];
+export const orvanaLinks = {
+  store: "https://orvanacollection.com/",
+  instagram: "https://www.instagram.com/orvanacollection/",
+};
 
 export const experience = [
   {
     timeline: "March 2026 – December 2026",
     role: "Marketing Executive",
     company: "Ziply AI",
-    body: "I created LinkedIn copy and visuals, researched and wrote educational blogs and developed email campaigns for Ziply AI. I also worked on technical content for Traction Layer AI and community marketing for Grafiti.",
-    contributions: [
-      {
-        title: "LinkedIn Growth & Brand Presence",
-        detail:
-          "Managed LinkedIn content strategy and brand presence for multiple clients. Grew Ziply AI's LinkedIn following from approximately 200 to 1,000+ through consistent content planning and audience engagement.",
-      },
-      {
-        title: "AI Brand Visibility",
-        detail:
-          "I used Ziply’s AI visibility reports to research buyer prompts, identify content gaps and recommend topics for Traction Layer and Grafiti.",
-      },
-      {
-        title: "Reddit Marketing & Community Building",
-        detail:
-          "Developed and executed Grafiti's Reddit presence-building strategy, focusing on organic community engagement, account credibility, and non-promotional discussions. Two statistics discussions drew approximately 217.8K views and 433 comments combined.",
-      },
-      {
-        title: "Content Creation & Design",
-        detail:
-          "Created LinkedIn newsletters, website blogs, eBooks, pitch decks, infographics, social media creatives, and other marketing collateral.",
-      },
-      {
-        title: "Founder-Led Marketing",
-        detail:
-          "Worked on building founder-led LinkedIn presence through thought leadership content, industry insights, and strategic content positioning.",
-      },
-      {
-        title: "Demand Generation & Automation",
-        detail:
-          "Managed automated outreach campaigns using Smartlead and worked with n8n workflows to streamline lead generation and marketing processes.",
-      },
-      {
-        title: "Content & Creative Strategy",
-        detail:
-          "Translated complex AI and technology offerings into accessible, engaging content tailored to B2B audiences.",
-      },
+    highlights: [
+      "I used buyer search prompts to plan founder posts, blogs and emails. Ziply’s LinkedIn audience grew from about 200 to 1,000+ followers.",
+      "I wrote technical content for Traction Layer AI and started two Grafiti Reddit discussions that drew 433 comments. I also managed outreach with Smartlead and n8n.",
+    ],
+    links: [
+      ["Ziply AI", "/work/ziply"],
+      ["Traction Layer AI", "/work/traction-layer"],
+      ["Grafiti", "/work/grafiti"],
     ],
   },
   {
     timeline: "2026 · Completed project",
     role: "Freelance Marketing Manager",
     company: "Orvana Collection",
-    body: "I managed Instagram from March to September 2026 and worked directly with the founder on brand storytelling, collection launches and promotions for the Princeton boutique.",
-    projects: [
-      {
-        name: "Orvana Collection",
-        detail:
-          "I wrote product copy, helped direct photoshoots and developed short videos with the founder.",
-        link: "https://orvanacollection.com/",
-        instagram: "https://www.instagram.com/orvanacollection/",
-        gallery: [
-          orvanaImageOne,
-          orvanaImageTwo,
-          orvanaImageThree,
-          orvanaImageFour,
-          orvanaImageFive,
-        ],
-      },
+    highlights: [
+      "I managed Instagram from March to September 2026, designing posts, writing captions and editing Reels for collections and sales.",
+      "I worked with the founder on product shoots and Shopify copy, connecting the story of Indian craftsmanship to the Princeton boutique.",
+    ],
+    links: [
+      ["Case study", "/work/orvana"],
+      ["Store", orvanaLinks.store],
+      ["Instagram", orvanaLinks.instagram],
     ],
   },
   {
-    timeline: "Jul 2025 - Oct 2025",
+    timeline: "July 2025 – October 2025",
     role: "Growth Associate Trainee",
     company: "Movers Technologies LLP",
-    body: "I built B2B prospect lists, wrote personalised email sequences in HubSpot and Lemlist, and tracked replies and conversions.",
+    highlights: [
+      "I built and qualified B2B prospect lists for outbound campaigns using Apollo.io, ZoomInfo, Crunchbase and Lusha.",
+      "I wrote personalised email sequences in HubSpot and Lemlist and tracked opens, replies and conversions in CRM dashboards.",
+    ],
   },
   {
-    timeline: "Mar 2025 - May 2025",
-    role: "Management Trainee",
+    timeline: "March 2025 – May 2025",
+    role: "Management Trainee · Marketing & Sales",
     company: "InterviewVector",
-    body: "I researched markets, supported email campaigns and kept in touch with clients.",
+    highlights: [
+      "I researched competitors and customer segments to identify potential sales opportunities.",
+      "I wrote search-optimised content and personalised emails, followed up with clients and managed CRM workflows in Salesforce, HubSpot and Zoho.",
+    ],
   },
   {
-    timeline: "Aug 2023 - Jun 2025",
+    timeline: "August 2023 – June 2025",
     role: "Finance Coordinator & Outreach Head",
-    company: "C SQUARE CLUB",
-    body: "I coordinated budgets for student events and workshops and kept club members involved.",
+    company: "C Square Club",
+    highlights: [
+      "I managed budgets for student events and workshops at Chandigarh University and helped run events on campus.",
+      "I coordinated outreach to external sponsors and kept club members involved in activities.",
+    ],
   },
   {
-    timeline: "Dec 2023 - Sep 2024",
+    timeline: "December 2023 – September 2024",
     role: "Student Chapter Secretary",
     company: "Coding Ninjas",
-    body: "Organized remote student events and workshops, managing schedules, speakers, and community engagement.",
+    highlights: [
+      "I organised online events and workshops for the student chapter, coordinating speakers and schedules.",
+      "I handled chapter operations and helped keep members involved in the student community.",
+    ],
   },
   {
-    timeline: "Jun 2024 - Aug 2024",
+    timeline: "June 2024 – August 2024",
     role: "Finance Intern",
     company: "National Fertilizers Limited",
-    body: "Supported financial analysis and reporting tasks on-site in Noida.",
+    highlights: [
+      "I supported the finance team with financial analysis during an on-site internship in Noida.",
+      "I contributed to financial reporting that informed operational decisions.",
+    ],
   },
   {
-    timeline: "May 2022 - Jul 2022",
+    timeline: "May 2022 – July 2022",
     role: "Human Resources Intern",
     company: "National Fertilizers Limited",
-    body: "Worked on HR tasks and strategic human resource planning on-site in Noida.",
+    highlights: [
+      "I supported the HR team’s day-to-day work during an on-site internship in Noida.",
+      "I also assisted with strategic human resource planning.",
+    ],
   },
-];
-
-export const projects = [
-  {
-    category: "Concept Campaign",
-    title: "Make Your Own Divine",
-    description:
-      "A conceptual inclusive beauty campaign positioning makeup as choice. Built from Gen Z trend research, social listening, and competitor analysis.",
-    image: nykaaCampaignImage,
-    tags: ["Campaign Strategy", "Market Research", "Notion & Canva"],
-    href: nykaaPitchDeckUrl,
-  },
-  {
-    category: "Brand Commerce",
-    title: "Orvana Collection",
-    description:
-      "I managed the Shopify storefront and social channels for a US slow fashion brand, working with the founder on short videos, copy and photoshoots.",
-    image: orvanaLogoImage,
-    tags: ["Shopify", "Content Strategy", "Instagram Marketing"],
-    cta: "Visit Live Site",
-    href: "https://orvanacollection.com/",
-    secondaryHref: "https://www.instagram.com/orvanacollection/",
-  },
-];
+] satisfies CareerEntry[];
 
 export const creativeSamples: CreativeSample[] = [
   {

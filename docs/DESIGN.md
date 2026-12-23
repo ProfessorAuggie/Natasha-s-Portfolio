@@ -45,3 +45,8 @@ links. The site name links home.
 Two wide covers and three smaller ones collapse to two columns and then one.
 The home gallery shows selected work by default. Project galleries show the
 matching samples and the sidebar links to original publications.
+
+2026-12-23 — Collapsed career summaries show dates, title and employer.
+Roles expand independently with native details controls. On narrow screens,
+the date sits above the role. Use the top menu on phones to avoid a floating
+assistant covering text. Keep search focus opt-in on touch devices.

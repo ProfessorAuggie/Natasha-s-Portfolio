@@ -18,7 +18,7 @@ import {
   modules,
   profile,
   dossiers,
-} from "../data";
+} from "../../data";
 import Modal from "./Modal";
 import { motion } from "framer-motion";
 
@@ -100,9 +100,9 @@ function Time() {
 
 const commands = [
   ...modules.map(([id, label, short]) => ({
-    label,
+    label: id === "contact" ? short : label,
     href: "/#" + id,
-    terms: short + " " + id,
+    terms: [short, id, label].join(" "),
   })),
   ...dossiers.map((d) => ({
     label: d.brand,
@@ -279,7 +279,6 @@ export default function Console({
         <input
           id="search"
           aria-describedby="selected-command"
-          autoFocus
           autoComplete="off"
           value={query}
           placeholder="Find work, skills, résumé..."

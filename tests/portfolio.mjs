@@ -65,8 +65,22 @@ try {
         }),
       );
     });
-    for (const width of [320, 390, 640, 768, 1024, 1440]) {
-      await page.setViewportSize({ width, height: 850 });
+    const roles = page.locator("#experience details");
+    if (route === "/") {
+      assert.equal(await roles.count(), 8);
+      assert.equal(await page.locator("#experience details[open]").count(), 0);
+      for (const role of await roles.all()) {
+        const summary = role.locator("summary");
+        await summary.focus();
+        await page.keyboard.press("Enter");
+        assert.equal(await role.locator("li:visible").count(), 2);
+      }
+    }
+    for (const width of [
+      280, 320, 360, 375, 390, 430, 550, 640, 768, 800, 801, 844, 960, 1024,
+      1051, 1280, 1440, 1920, 2560,
+    ]) {
+      await page.setViewportSize({ width, height: width === 844 ? 390 : 850 });
       // SVG text uses transformed user units. Only HTML boxes have comparable scroll widths.
       const overflow = await page.evaluate(() =>
         Array.from(document.querySelectorAll("body *"))
@@ -81,6 +95,11 @@ try {
           .map((e) => e.outerHTML.slice(0, 100)),
       );
       assert.deepEqual(overflow, [], route + " at " + width);
+    }
+    if (route === "/") {
+      for (const role of await roles.all())
+        await role.locator("summary").click();
+      assert.equal(await page.locator("#experience details[open]").count(), 0);
     }
     await page.addScriptTag({ path: "node_modules/axe-core/axe.min.js" });
     const issues = await page.evaluate(async () =>
@@ -241,6 +260,28 @@ try {
     const response = await page.request.get(path);
     assert.equal(response.status(), path === "/work/missing" ? 404 : 200);
   }
+  const phone = await browser.newPage({
+    baseURL: process.env.TEST_URL || "http://localhost:3000",
+    isMobile: true,
+    hasTouch: true,
+    viewport: { width: 320, height: 568 },
+  });
+  await phone.goto("/#experience");
+  await phone.locator("#experience summary").first().tap();
+  assert.equal(await phone.locator("#experience details[open]").count(), 1);
+  await phone.setViewportSize({ width: 844, height: 390 });
+  await phone.getByRole("button", { name: "Toggle navigation" }).tap();
+  await phone.waitForSelector("#search");
+  assert.equal(
+    await phone
+      .locator("#search")
+      .evaluate((el) => document.activeElement === el),
+    false,
+  );
+  await phone.locator('.commands a[href="/#contact"]').tap();
+  await phone.waitForURL("**/#contact");
+  await phone.waitForSelector("dialog[open]", { state: "detached" });
+  await phone.close();
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await page.goto("/");
   await page.waitForSelector(".boot button");
@@ -261,6 +302,19 @@ try {
     ),
     "Moving rings must stay concentric",
   );
+  await page
+    .locator("#experience")
+    .evaluate((el) => el.scrollIntoView({ behavior: "instant" }));
+  await page.waitForSelector(".machine.offscreen", { state: "attached" });
+  assert.equal(
+    await page
+      .locator(".spin")
+      .first()
+      .evaluate((el) => getComputedStyle(el).animationPlayState),
+    "paused",
+  );
+  await page.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
+  await page.waitForSelector(".machine:not(.offscreen)");
   await page.click('[aria-label="Pause motion"]');
   await page.waitForSelector("html.paused");
   await page.click('[aria-label="Resume motion"]');

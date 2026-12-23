@@ -1,0 +1,96 @@
+#experience {
+  margin-top: 4rem;
+  --date-column: clamp(14rem, 29%, 22rem);
+}
+#experience details {
+  border-block-start: 1px solid var(--line);
+}
+#experience details:last-child {
+  border-block-end: 1px solid var(--line);
+}
+#experience summary {
+  display: grid;
+  grid-template-columns: var(--date-column) minmax(0, 1fr) auto;
+  align-items: center;
+  list-style: none;
+  gap: 1rem;
+  padding: 1.4rem 0;
+  overflow-wrap: anywhere;
+}
+#experience summary::-webkit-details-marker {
+  display: none;
+}
+#experience summary:hover,
+#experience details[open] summary {
+  color: var(--cyan);
+}
+#experience summary svg {
+  color: var(--cyan);
+  transition: transform 0.25s;
+}
+#experience details[open] summary svg {
+  transform: rotate(180deg);
+}
+#experience .micro {
+  color: var(--gold);
+  letter-spacing: 0.05em;
+}
+.position {
+  display: grid;
+  gap: 0.35rem;
+}
+.position strong {
+  font-size: clamp(1.25rem, 2vw, 1.85rem);
+  line-height: 1.15;
+  letter-spacing: -0.035em;
+}
+.position > span {
+  color: #bbccda;
+  line-height: 1.4;
+}
+.role-details {
+  margin-inline-start: calc(var(--date-column) + 1rem);
+  padding-bottom: 1.5rem;
+  max-width: 68ch;
+  color: #cbdbe6;
+  animation: fadein 0.25s ease-out;
+}
+.role-details ul {
+  padding-left: 1.1rem;
+  list-style: square;
+}
+.role-details li::marker {
+  color: var(--cyan);
+}
+.role-details li + li {
+  margin-top: 0.55rem;
+}
+.role-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.25rem;
+  margin-top: 0.75rem;
+}
+.role-links a {
+  display: inline-flex;
+  gap: 0.3rem;
+  align-items: center;
+  min-height: 44px;
+}
+@media (max-width: 800px) {
+  #experience summary {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0.55rem 1rem;
+    padding: 1.2rem 0;
+  }
+  #experience summary svg {
+    grid-column: 2;
+    grid-row: 1/3;
+  }
+  .role-details {
+    margin-inline-start: 0;
+  }
+  #experience .micro {
+    font-size: 0.72rem;
+  }
+}

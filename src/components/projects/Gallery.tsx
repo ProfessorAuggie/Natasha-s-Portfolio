@@ -1,8 +1,8 @@
 "use client";
-import { useState } from "react";
+import { useState, useRef, useEffect } from "react";
 import { ArrowUpRight, Play, ZoomIn } from "lucide-react";
-import { workSamples, nykaaPitchDeckUrl } from "../data";
-import Modal from "./Modal";
+import { workSamples, nykaaPitchDeckUrl } from "../../data";
+import Modal from "../ui/Modal";
 
 export default function Gallery({ slug }: { slug?: string }) {
   const samples = slug
@@ -20,6 +20,10 @@ export default function Gallery({ slug }: { slug?: string }) {
       ? item.featured
       : filter === "All samples" || item.format === filter,
   );
+  const preview = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (index !== null) preview.current?.closest("dialog")?.scrollTo(0, 0);
+  }, [index]);
   const active = index === null ? null : items[index];
   return (
     <div id="creative">
@@ -81,7 +85,7 @@ export default function Gallery({ slug }: { slug?: string }) {
       >
         {active && index !== null && (
           <>
-            <div aria-live="polite" className="sample-view">
+            <div ref={preview} aria-live="polite" className="sample-view">
               <small>
                 {index + 1} / {items.length} · {active.format}
               </small>

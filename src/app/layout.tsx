@@ -3,7 +3,11 @@ import "@fontsource-variable/space-grotesk";
 import "@fontsource/ibm-plex-mono/latin-500.css";
 import type { Metadata } from "next";
 import { profile } from "../data";
-import "../styles.css";
+import "../styles/globals.css";
+import "../styles/navigation.css";
+import "../styles/hero.css";
+import "../styles/career.css";
+import "../styles/projects.css";
 const title = profile.name + " | " + profile.role;
 export const metadata: Metadata = {
   metadataBase: new URL(profile.site),

@@ -21,7 +21,9 @@ export default function Modal({
     const dialog = ref.current!;
     if (!open) return;
     dialog.showModal();
-    dialog.querySelector("input")?.focus();
+    dialog.scrollTop = 0;
+    if (matchMedia("(pointer: fine)").matches)
+      dialog.querySelector("input")?.focus();
     return () => dialog.close();
   }, [open]);
   return (
@@ -32,9 +34,9 @@ export default function Modal({
       onClick={(event) => {
         if (event.target === ref.current) onClose();
       }}
-      className={`w-[94vw] ${maxWidth} max-h-[90dvh] dark:bg-toon-dark dark:text-white backdrop:bg-black/70`}
+      className={`w-[94vw] ${maxWidth} max-h-[90dvh] bg-panel text-white backdrop:bg-black/70`}
     >
-      <header className="sticky top-0 bg-toon-yellow text-toon-dark flex justify-between items-center px-5 py-3">
+      <header className="sticky top-0 bg-accent text-panel flex justify-between items-center px-5 py-3">
         <h2 className="font-heading text-2xl">{title}</h2>
         <button aria-label="Close modal" className="p-2" onClick={onClose}>
           <X />

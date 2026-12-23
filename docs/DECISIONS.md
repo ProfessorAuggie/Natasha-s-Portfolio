@@ -22,3 +22,8 @@ when updating. Present marketing counts as reported and Nykaa as a proposal.
 and local filtering. Use the native dialog for focus handling and web audio
 only after an explicit opt-in. Framer Motion handles transitions and logged
 growth bars. ESLint, Prettier, TypeScript and axe-core checks run in CI.
+
+2026-12-23 — Group components by home, projects and ui. Keep the App Router
+in src/app and content in src/data.ts. Move shared and feature CSS to
+src/styles. The reactor uses IntersectionObserver to pause offscreen. The
+mobile menu and keyboard command palette use the same dialog.

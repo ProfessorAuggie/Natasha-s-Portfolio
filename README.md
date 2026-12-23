@@ -13,19 +13,28 @@ npm run dev
 
 Visit http://localhost:3000. The brief introduction runs once per tab. Press any key or click to skip. Direct section links and reduced-motion preferences bypass it. Use the reactor, assistant button or Ctrl/Command + K to search commands. Arrow keys and Enter select a result. Escape closes the dialog. Sound starts muted. The live clock shows New Delhi time.
 
+## Project structure
+
+- `src/app/` contains the Next.js routes, page metadata, sitemap and social preview.
+- `src/components/home/` contains the homepage, hero, reactor and career timeline.
+- `src/components/projects/` contains the project grid, individual case studies and gallery.
+- `src/components/ui/` holds the navigation console and accessible dialog.
+- `src/styles/` separates shared rules, navigation, hero, career and project styles.
+- `src/types/` defines shared content types. `tests/portfolio.mjs` checks the production site.
+
 ## Customize
 
 Edit [src/data.ts](src/data.ts) for all portfolio content.
 
 - The profile object holds identity, links, SEO description, biography, education, headline, availability, contact invitation and production domain.
-- Update experience for the timeline. The filterable gallery uses workSamples, creativeSamples and redditPosts. Set featured on samples to include them in the initial gallery view. Image imports reference assets/images. Preserve original assets and supply meaningful labels.
+- Edit experience to update the timeline. Each entry has two highlights and optional links. Entries start collapsed. The filterable gallery uses workSamples, creativeSamples and redditPosts. Set featured on samples to include them in the initial gallery view. Image imports reference assets/images. Preserve original assets and supply meaningful labels.
 - Keep projectOrder and projectCovers in sync with the five case studies. Edit publishedWork in src/data.ts for LinkedIn and Instagram links. Portfolio/ contains untouched source files. Serve optimized WebP images and full PDF samples from public/work-samples. When adding emails, remove embedded links and tracking targets from public examples and review each page for personal data.
-- Keep caseStudies and files keyed to the same slugs. The App Router and sitemap derive their paths from this data. Edit the samples in src/components/Archive.tsx when adding a different media format.
+- Keep caseStudies and files keyed to the same slugs. The App Router and sitemap derive their paths from this data. Edit the samples in src/components/projects/Dossier.tsx when adding a different media format.
 - Update results, outcomes and answers together. Preserve the reported nature of the results and the conceptual status of the Nykaa project. Replace missing evidence only with authorised links.
 - Arsenal, reports and answers supply tools, analysis and predefined assistant replies. Navigation labels and intro messages are in modules and bootLines.
 - Downloadable files live in public. Keep the PDF’s /work/grafiti and /work/orvana#reel links working. The local résumé is independent of Google Drive.
 - Edit public/natasha-pandey-portfolio.pptx and export the matching PDF under the same base name. Keep the chapter pages in presentation.chapters aligned with the export. Sync figures across redditPosts, the case studies, résumé and slides when new evidence arrives.
-- Theme variables, breakpoints, animations and reduced-motion overrides are in src/styles.css. The reactor is in src/components/Reactor.tsx. Favicon and Open Graph image sources are in src/app.
+- Theme variables, breakpoints, animations and reduced-motion overrides are in src/styles/globals.css and the relevant feature stylesheet. The reactor is in src/components/home/Reactor.tsx. Favicon and Open Graph image sources are in src/app.
 
 ## Verify
 
@@ -42,7 +51,7 @@ In another terminal run the production checks with a local Chrome or Chromium in
 CHROMIUM_PATH=/usr/bin/chromium npm test
 ```
 
-Set CHROMIUM_PATH to your browser executable. Alternatively install the Playwright browser with npx playwright install chromium and run npm test if that build supports the reel codec. TEST_URL defaults to http://localhost:3000. Tests check all six pages at six widths, axe accessibility rules, metadata, navigation, command search, gallery filters, sample previews, motion, media and downloads. ESLint and Prettier run through npm run lint. Run npm audit for dependency advisories.
+Set CHROMIUM_PATH to your browser executable. Alternatively install the Playwright browser with npx playwright install chromium and run npm test if that build supports the reel codec. TEST_URL defaults to http://localhost:3000. Tests check all six pages at 19 widths from 280px to 2560px, expanded career entries, touch navigation in portrait and landscape, axe accessibility rules, metadata, navigation, command search, gallery filters, sample previews, motion, media and downloads. ESLint and Prettier run through npm run lint. Run npm audit for dependency advisories.
 
 ## Deploy to Vercel
 

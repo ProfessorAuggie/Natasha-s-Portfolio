@@ -3,19 +3,16 @@ import { useState } from "react";
 import { ArrowUpRight, Download, FileText, Play } from "lucide-react";
 import {
   dossiers,
-  projectOrder,
-  projectCovers,
-  results,
   publishedWork,
   presentation,
   redditPosts,
-  projects,
+  orvanaLinks,
   projectSlides,
   profile,
   nykaaPitchDeckUrl,
   creativeSamples,
-} from "../data";
-import Modal from "./Modal";
+} from "../../data";
+import Modal from "../ui/Modal";
 
 type FileEntry = (typeof dossiers)[number];
 export function Dossier({ study }: { study: FileEntry }) {
@@ -159,11 +156,11 @@ export function Dossier({ study }: { study: FileEntry }) {
               <Play />
               Campaign stills
             </a>
-            <a href={projects[1].href}>
+            <a href={orvanaLinks.store}>
               Shopify store{" "}
               <ArrowUpRight size={16} className="inline-block" aria-hidden />
             </a>
-            <a href={projects[1].secondaryHref}>
+            <a href={orvanaLinks.instagram}>
               Instagram{" "}
               <ArrowUpRight size={16} className="inline-block" aria-hidden />
             </a>
@@ -189,60 +186,6 @@ export function Dossier({ study }: { study: FileEntry }) {
             </a>
           </>
         )}
-      </div>
-    </div>
-  );
-}
-export default function Archive() {
-  const [filter, set] = useState("All");
-  const items = projectOrder
-    .map((slug) => dossiers.find((x) => x.slug === slug)!)
-    .filter((x) => filter === "All" || x.group === filter);
-  return (
-    <div id="case-studies">
-      <div className="filters" role="group" aria-label="Filter projects">
-        {["All", ...new Set(dossiers.map((x) => x.group))].map((x) => (
-          <button key={x} aria-pressed={filter === x} onClick={() => set(x)}>
-            {x}
-          </button>
-        ))}
-      </div>
-      <p className="sr-only" aria-live="polite">
-        {items.length} projects
-      </p>
-      <div className="project-grid">
-        {items.map(({ slug, brand, category, title }) => (
-          <article key={slug} id={"case-" + slug}>
-            <a href={"/work/" + slug}>
-              <div className={"cover cover-" + slug} aria-hidden="true">
-                {slug === "grafiti" ? (
-                  <div>
-                    <small>r/AskStatistics</small>
-                    <strong>
-                      {
-                        results.find((result) => result.slug === "grafiti")
-                          ?.display
-                      }
-                    </strong>
-                    <span>Organic views across two posts</span>
-                  </div>
-                ) : (
-                  projectCovers[slug].map((src) => (
-                    <img key={src} src={src} loading="lazy" alt="" />
-                  ))
-                )}
-              </div>
-              <div className="project-caption">
-                <small>{category}</small>
-                <h3>
-                  {brand}
-                  <ArrowUpRight aria-hidden="true" />
-                </h3>
-                <p>{title}</p>
-              </div>
-            </a>
-          </article>
-        ))}
       </div>
     </div>
   );

@@ -53,3 +53,9 @@ were 31.08% and 36%, with click rates of 2.70% and 1.33%. Traction Layer's
 newsletter post had 333 impressions and reached 181 members. Grafiti’s
 combined 109 is the sum of the two visible scores. The eBook layout remains
 illustrative. The new PDFs are LinkedIn carousels and email campaigns.
+
+2026-12-23 — All eight career entries use two highlights and optional
+links in src/data.ts. The earlier résumé supports Movers prospecting tools,
+InterviewVector sales and CRM work and C Square Club sponsorships. Earlier
+portfolio records support the on-site Noida internships. Keep internship
+summaries specific to the available evidence.

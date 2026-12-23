@@ -3,3 +3,11 @@ export interface CreativeSample {
   category: string;
   image: string;
 }
+
+export interface CareerEntry {
+  timeline: string;
+  role: string;
+  company: string;
+  highlights: [string, string];
+  links?: [string, string][];
+}
