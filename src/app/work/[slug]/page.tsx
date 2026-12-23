@@ -31,7 +31,7 @@ export default async function Case(props: Props) {
   return (
     <main className="frame file">
       <Link href="/#projects">
-        <ArrowLeft size={17} /> {profile.system} / {projectLabel}
+        <ArrowLeft size={17} /> {profile.name} / {projectLabel}
       </Link>
       <p className="micro">
         {study.brand} · {study.category}

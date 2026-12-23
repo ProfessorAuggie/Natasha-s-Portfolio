@@ -17,22 +17,21 @@ export default function Preview() {
       }}
     >
       <div style={{ display: "flex", flexDirection: "column", width: 720 }}>
-        <span style={{ fontSize: 32, color: "#64eaff", letterSpacing: 6 }}>
-          {profile.system}
+        <span style={{ fontSize: 32, color: "#64eaff", letterSpacing: 2 }}>
+          {profile.role}
         </span>
         <span
           style={{
-            fontSize: 86,
+            fontSize: 88,
+            fontWeight: 700,
             letterSpacing: -4,
             marginTop: 44,
             lineHeight: 1.04,
           }}
         >
-          {profile.headline[1]}
+          {profile.name}
         </span>
-        <span style={{ fontSize: 28, marginTop: 54 }}>
-          {profile.name} · {profile.role}
-        </span>
+        <span style={{ fontSize: 28, marginTop: 54 }}>{profile.tagline}</span>
       </div>
       <svg
         width="360"

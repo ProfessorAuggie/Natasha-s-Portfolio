@@ -133,14 +133,13 @@ function Intro({ launch, resume }: { launch: () => void; resume: () => void }) {
     >
       <div className="intro">
         <p className="micro identity">
-          <b>{profile.name}</b>
           <span /> {profile.role}
         </p>
         <h1>
-          {profile.headline[0]}
-          <br />
-          <em>{profile.headline[1]}</em>
+          {profile.name.split(" ")[0]}{" "}
+          <em>{profile.name.split(" ").slice(1).join(" ")}</em>
         </h1>
+        <p className="pitch">{profile.headline.join(" ")}</p>
         <p className="lead">{profile.intro}</p>
         <div className="actions">
           <a className="primary" href="#projects">
@@ -345,7 +344,7 @@ export default function Portfolio() {
       </main>
       <footer className="frame">
         <span>
-          {profile.system} / {profile.tagline}
+          {profile.name} / {profile.tagline}
         </span>
         <a href="#main">Back to top ↑</a>
       </footer>

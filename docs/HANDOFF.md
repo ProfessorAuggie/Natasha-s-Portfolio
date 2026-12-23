@@ -92,3 +92,10 @@ and links. Replaced résumé link and assistant answer. Checked PDF links and
 one-page résumé. Lint, typecheck, production build and Chromium tests on six
 routes passed. Other browsers untested. No blockers. Next verify Actions,
 Vercel and live résumé.
+
+2026-12-23 | Codex | main — Replaced interface branding with Natasha Pandey.
+Updated both presentations and added name and weight regression checks.
+Lint, types, build and six-route Chromium suite passed. Reviewed screenshots
+at 320, 390 and 1440px. PDF has 25 pages and 35 links with no detected text
+collisions. Other browsers and native PowerPoint untested. No blockers.
+Next verify Actions and the deployed site, share image and downloads.

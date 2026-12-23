@@ -15,3 +15,4 @@
 - [x] Codex · 2026-12-23 · main — Align four project roles, brand descriptions, contributions and impact across site, résumé and deck. Local checks passed. Verify release after push.
 - [x] Codex · 2026-12-23 · main — Remove MOD labels and Content Engine, rename Mission Archive to My Project and update navigation tests.
 - [x] Codex · 2026-12-23 · main — Remove fictional writing exercise and replace obsolete links. Check all six pages for the retired anchor.
+- [x] Codex · 2026-12-23 · main — Prioritise the owner’s name across the hero, navigation, intro, metadata and presentations. Check phone and desktop legibility.

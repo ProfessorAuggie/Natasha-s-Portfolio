@@ -30,3 +30,7 @@ assets. Preserve colour in all creative samples.
 2026-12-23 — Use five unnumbered section headings. My Project follows
 System Profile. Keep #projects stable for existing links and use projectLabel
 for the heading, navigation, command palette and case-study return link.
+
+2026-12-23 — Lead with Natasha Pandey in bold in the header and as the
+homepage H1, with her role above and slogan below. Keep the reactor as an
+illustration. The former CONTENT.OS label is retired across the site and deck.

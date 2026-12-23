@@ -1,4 +1,4 @@
-# CONTENT.OS · Natasha Pandey
+# Natasha Pandey · Content & Brand Marketing
 
 An interactive content marketing portfolio with a static Next.js App Router homepage and five shareable case studies. React, TypeScript, Tailwind CSS, Framer Motion, Lucide, original SVG graphics and self-hosted fonts. No API key, database or external assistant service is required.
 

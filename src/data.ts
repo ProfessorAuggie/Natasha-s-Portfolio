@@ -356,7 +356,6 @@ export const profile = {
   linkedin: "https://www.linkedin.com/in/natasha-pandey",
   resume: "/natasha-pandey-resume.pdf",
   site: "https://natasha-portfolio.vercel.app",
-  system: "CONTENT.OS",
   tagline: "Powered by Strategy. Engineered for Impact.",
   headline: ["I Don't Just Create Content.", "I Engineer Attention."],
   intro:

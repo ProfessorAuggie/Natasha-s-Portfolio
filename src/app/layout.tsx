@@ -4,7 +4,7 @@ import "@fontsource/ibm-plex-mono/latin-500.css";
 import type { Metadata } from "next";
 import { profile } from "../data";
 import "../styles.css";
-const title = profile.name + " | " + profile.role + " · " + profile.system;
+const title = profile.name + " | " + profile.role;
 export const metadata: Metadata = {
   metadataBase: new URL(profile.site),
   title,
@@ -13,7 +13,7 @@ export const metadata: Metadata = {
     title,
     description: profile.description,
     type: "website",
-    siteName: profile.system,
+    siteName: profile.name,
   },
   twitter: {
     card: "summary_large_image",

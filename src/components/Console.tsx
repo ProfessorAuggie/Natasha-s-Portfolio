@@ -69,9 +69,7 @@ export function Boot() {
   return (
     <div className="boot" onClick={() => set(bootLines.length)}>
       <div>
-        <div className="brand">
-          CONTENT<span>.OS</span>
-        </div>
+        <div className="brand">{profile.name}</div>
         <p>{bootLines[line]}</p>
         <motion.div
           className="load"
@@ -202,7 +200,7 @@ export default function Console({
         <div className="frame">
           <a className="brand" href="#main">
             <span className="sigil" aria-hidden="true" />
-            CONTENT<span>.OS</span>
+            {profile.name}
           </a>
           <nav aria-label="Primary" id="navbar">
             {modules.map(([id, , label]) => (

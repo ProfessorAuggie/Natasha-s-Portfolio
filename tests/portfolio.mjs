@@ -24,6 +24,20 @@ try {
   ]) {
     assert.equal((await page.goto(route)).status(), 200);
     assert.equal(await page.locator("h1").count(), 1);
+    assert.doesNotMatch(await page.title(), /content[.]os/i);
+    if (route === "/") {
+      assert.equal(
+        await page.locator(".topbar .brand").textContent(),
+        "Natasha Pandey",
+      );
+      assert.equal(await page.locator("h1").textContent(), "Natasha Pandey");
+      assert.equal(
+        await page
+          .locator("h1")
+          .evaluate((el) => getComputedStyle(el).fontWeight),
+        "700",
+      );
+    }
     assert.equal(
       await page.locator('#writing, a[href$="#writing"]').count(),
       0,
