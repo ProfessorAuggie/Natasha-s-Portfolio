@@ -28,3 +28,9 @@ is separate. Ziply ended December 2026. Orvana’s mid-March to September 2026
 window covers Instagram publishing. It does not establish contract dates.
 The four-project presentation uses brand references and an illustrative
 eBook diagram where original client files were missing. Keep Nykaa separate.
+
+2026-12-23 — Owner supplied four role descriptions. Traction Layer AI and
+Grafiti are projects under Ziply AI. Use Freelance Marketing Manager for
+Orvana and March to September 2026 for Instagram management. This replaces
+the narrower publishing window in the summaries. Keep the Reddit score
+distinct from comments and views.

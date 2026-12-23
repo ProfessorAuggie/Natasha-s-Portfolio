@@ -27,12 +27,26 @@ export function Dossier({ study }: { study: FileEntry }) {
     <div className="dossier">
       <dl>
         {[
-          ["Challenge", study.context],
+          ...("role" in study
+            ? [
+                ["Role", study.role],
+                ["The brand", study.context],
+                ["Challenge", study.challenge],
+              ]
+            : [["Challenge", study.context]]),
           ["Research", study.research],
           ["Strategy", study.strategy],
-          ["Execution", study.approach.join(" ")],
+          [
+            study.slug === "nykaa" ? "Execution" : "My contribution",
+            study.approach.join(" "),
+          ],
           ["Deliverables", study.deliverables],
-          ["Results", study.outcome],
+          [
+            study.slug === "nykaa" || study.slug === "traction-layer"
+              ? "Outcome"
+              : "Impact",
+            study.outcome,
+          ],
         ].map(([title, detail]) => (
           <div key={title}>
             <dt>{title}</dt>

@@ -86,7 +86,7 @@ export const experience = [
     timeline: "March 2026 – December 2026",
     role: "Marketing Executive",
     company: "Ziply AI",
-    body: "I worked on Ziply AI’s own marketing and supported content for Traction Layer AI and Grafiti across enterprise AI and education.",
+    body: "I created LinkedIn copy and visuals, researched and wrote educational blogs and developed email campaigns for Ziply AI. I also worked on technical content for Traction Layer AI and community marketing for Grafiti.",
     contributions: [
       {
         title: "LinkedIn Growth & Brand Presence",
@@ -127,12 +127,12 @@ export const experience = [
   },
   {
     timeline: "2026 · Completed project",
-    role: "Freelance Marketing & Content Strategist",
+    role: "Freelance Marketing Manager",
     company: "Orvana Collection",
-    body: "I worked directly with Orvana’s founder on Shopify and created every Instagram post published from mid-March through September 2026.",
+    body: "I managed Instagram from March to September 2026 and worked directly with the founder on brand storytelling, collection launches and promotions for the Princeton boutique.",
     projects: [
       {
-        name: "Orvana (US Startup)",
+        name: "Orvana Collection",
         detail:
           "I wrote product copy, helped direct photoshoots and developed short videos with the founder.",
         link: "https://orvanacollection.com/",
@@ -296,14 +296,14 @@ export const caseStudies = [
     brand: "Orvana Collection",
     category: "Freelance fashion marketing",
     context:
-      "Orvana sells artisan-made garments online and at its Princeton, New Jersey boutique. My freelance brief was to make the craftsmanship visible on Instagram and connect shoppers with both stores.",
+      "Orvana is a conscious fashion label celebrating Indian craftsmanship, handmade textiles and timeless clothing. It sells online and at a boutique in Princeton, New Jersey.",
     approach: [
-      "I managed product content on Shopify and wrote copy for the collection.",
+      "I managed Instagram from March to September 2026 and wrote Shopify product copy.",
       "I designed posts, wrote captions and edited Reels for collection launches, seasonal sales and the boutique.",
       "I prepared product shoot briefs and helped direct photography so the store and social feed felt consistent.",
     ],
     outcome:
-      "I created every Instagram post published from mid-March through September 2026. That period describes my publishing work. Sales and store traffic figures are unavailable.",
+      "I kept the brand’s voice consistent across Instagram and Shopify, promoted new collections and helped shoppers discover the Princeton boutique online.",
   },
   {
     slug: "grafiti",
@@ -311,13 +311,13 @@ export const caseStudies = [
     brand: "Grafiti",
     category: "EdTech · Reddit strategy",
     context:
-      "Grafiti’s graphing and data analysis tools serve students and educators. At Ziply AI, I needed to reach statistics communities where readers had little reason to engage with product promotion.",
+      "Grafiti is a cloud-based maths and graphing app that helps students and educators explore and visualise data.",
     approach: [
-      "One prompt asked readers to choose between sample size and representativeness. The second invited them to share a statistical fact that surprised them.",
-      "I reviewed the responses for recurring questions and used them as starting points for future articles and answer engine optimisation.",
+      "I wrote two conversational Reddit posts without promoting the app. One sparked a debate over sample size and bias. The other asked readers to share a statistical fact that surprised them.",
+      "I analysed engagement and recurring interests in the replies to identify questions for future articles.",
     ],
     outcome:
-      "The two posts generated approximately 217.8K views and 433 comments combined. The reported Reddit score was 109. The open-ended question accounted for 415 comments.",
+      "The two discussions generated approximately 217.8K organic views and 433 comments combined. The reported Reddit score was 109. The open-ended question accounted for 415 comments.",
   },
   {
     slug: "ziply",
@@ -325,14 +325,13 @@ export const caseStudies = [
     brand: "Ziply AI",
     category: "B2B content",
     context:
-      "Ziply helps B2B brands understand how buyers find them through AI search. As Marketing Executive from March through December 2026, I translated visibility gaps and fragmented content workflows into problems a marketing team could recognise.",
+      "Ziply AI is an AI-powered marketing platform that helps businesses build authority and improve visibility across search engines and AI platforms.",
     approach: [
-      "Starting on March 16, I created LinkedIn copy and visuals around problems B2B marketers faced.",
-      "I wrote founder posts and educational emails, and structured articles for readers and AI search.",
-      "I wrote newsletters and blog posts for readers who wanted a deeper explanation. I tracked reach, engagement and clicks to inform content planning.",
+      "I created LinkedIn copy and visuals, researched and wrote educational blog posts and developed email marketing content.",
+      "I turned research on AI visibility trends into founder posts and practical explanations of how buyers discover brands.",
     ],
     outcome:
-      "Reported LinkedIn audience growth from approximately 200 to 1,000+ followers.",
+      "Consistent, research-driven content supported brand awareness, audience education and thought leadership. Ziply’s LinkedIn audience grew from roughly 200 to 1,000+ followers during my time there.",
   },
   {
     slug: "traction-layer",
@@ -340,13 +339,13 @@ export const caseStudies = [
     brand: "Traction Layer AI",
     category: "Technical content · Editorial design",
     context:
-      "Traction Layer helps enterprises run large language models on their own infrastructure. My brief was to explain inference, GPU efficiency and secure deployment to AI engineers and enterprise buyers without losing technical precision.",
+      "Traction Layer is an enterprise AI infrastructure company that helps businesses deploy and run AI models securely and efficiently.",
     approach: [
-      "I turned research into LinkedIn copy and visuals, wrote long-form explanations and created a LinkedIn newsletter covering industry developments.",
+      "I created LinkedIn posts about AI infrastructure and industry developments, researched and wrote technical blogs and developed newsletters for industry readers.",
       "I designed an eBook using typography, section hierarchy and consistent layouts to help readers navigate dense technical information.",
     ],
     outcome:
-      "The work covered four formats. The portfolio records mentions on AI discovery platforms, but no attribution data or traffic figures are available.",
+      "Across four formats, I explained how model deployment, security and GPU efficiency affect the decisions enterprise teams make.",
   },
 ] as const;
 
@@ -553,6 +552,9 @@ export const reports = [
 ];
 export const files = {
   grafiti: {
+    role: "Reddit Content & Community Marketing",
+    challenge:
+      "Start organic conversations in statistics communities where product promotion would feel out of place.",
     group: "B2B",
     research:
       "I identified relevant subreddits and explored recurring interests in probability, statistics and data analysis.",
@@ -563,6 +565,9 @@ export const files = {
     missing: "Post text and reported figures from my project records.",
   },
   ziply: {
+    role: "Marketing Executive",
+    challenge:
+      "Explain how buyers find brands through AI search and what marketing teams can do about gaps in visibility.",
     group: "B2B",
     research:
       "I generated reports in Ziply’s AI visibility platform, researched buyer prompts and identified topics missing from existing content. I applied the same process to Grafiti and Traction Layer.",
@@ -573,6 +578,9 @@ export const files = {
     missing: "Original post links and dashboard exports unavailable.",
   },
   "traction-layer": {
+    role: "Content Marketing & Creative Communication",
+    challenge:
+      "Make complex infrastructure concepts accessible to business readers while keeping the technical details accurate.",
     group: "B2B",
     research:
       "I researched infrastructure trends, AI visibility gaps and the questions engineering teams and data centre operators ask about running models.",
@@ -583,13 +591,16 @@ export const files = {
     missing: "Published examples and coverage links unavailable.",
   },
   orvana: {
+    role: "Freelance Marketing Manager",
+    challenge:
+      "Show the craft behind each collection and give online shoppers a reason to visit the Princeton boutique.",
     group: "Brand Commerce",
     research:
       "I worked with the founder to identify which collection details, seasonal offers and boutique stories belonged in the content calendar.",
     strategy:
       "Carry one visual direction from the founder’s videos through the product shoot and storefront.",
     deliverables:
-      "Instagram content calendar, product copy, brand guidelines and shoot briefs.",
+      "Instagram posts, Reels, captions, seasonal promotions, Shopify copy and shoot briefs.",
     missing: "",
   },
   nykaa: {

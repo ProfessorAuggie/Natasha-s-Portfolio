@@ -24,6 +24,14 @@ try {
   ]) {
     assert.equal((await page.goto(route)).status(), 200);
     assert.equal(await page.locator("h1").count(), 1);
+    const role = {
+      "/work/ziply": "Marketing Executive",
+      "/work/traction-layer": "Content Marketing & Creative Communication",
+      "/work/grafiti": "Reddit Content & Community Marketing",
+      "/work/orvana": "Freelance Marketing Manager",
+    }[route];
+    if (role)
+      assert.equal(await page.locator(".dossier dd").first().innerText(), role);
     assert.ok(
       await page
         .locator('meta[property="og:image"]')

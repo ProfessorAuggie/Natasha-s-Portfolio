@@ -73,3 +73,10 @@ archive screenshots. Checked 25 PDF pages for text collisions and inspected
 35 links. Native PowerPoint rendering and other browser engines untested.
 Missing original client files are identified in CONTENT.md. Next verify
 Actions, Vercel and deployed file bytes after push.
+
+2026-12-23 | Codex | main — Updated four case studies and timeline using
+owner copy. Synced one-page résumé, editable deck and PDF. Added browser
+assertions for each role. Lint, types, build and six-route Chromium suite
+passed. Checked 25 exported slides for text collisions and verified role
+labels. Native PowerPoint and other browser engines untested. No blockers.
+Next verify Actions and compare deployed downloads to public files.
