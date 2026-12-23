@@ -1,7 +1,8 @@
 "use client";
+import Image from "next/image";
 import { useState, useRef, useEffect } from "react";
 import { ArrowUpRight, Play, ZoomIn } from "lucide-react";
-import { workSamples, nykaaPitchDeckUrl } from "../../data";
+import { workSamples, nykaaPitchDeckUrl } from "@/data";
 import Modal from "../ui/Modal";
 
 export default function Gallery({ slug }: { slug?: string }) {
@@ -62,7 +63,14 @@ export default function Gallery({ slug }: { slug?: string }) {
                   </small>
                 </span>
               ) : (
-                <img src={image} alt="" loading="lazy" />
+                image && (
+                  <Image
+                    src={image}
+                    alt=""
+                    fill
+                    sizes="(max-width: 550px) 90vw, (max-width: 800px) 44vw, (max-width: 1500px) 29vw, 430px"
+                  />
+                )
               )}
               {video && <Play aria-hidden="true" />}
             </span>

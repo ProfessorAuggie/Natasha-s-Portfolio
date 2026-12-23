@@ -256,6 +256,7 @@ time {
   border: 1px solid #416780;
 }
 .profile img {
+  height: auto;
   width: 100%;
   aspect-ratio: 4/5;
   object-fit: cover;

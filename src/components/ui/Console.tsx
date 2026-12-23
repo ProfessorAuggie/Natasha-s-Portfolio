@@ -18,7 +18,7 @@ import {
   modules,
   profile,
   dossiers,
-} from "../../data";
+} from "@/data";
 import Modal from "./Modal";
 import { motion } from "framer-motion";
 

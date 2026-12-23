@@ -1,5 +1,5 @@
 import { ArrowUpRight, ChevronDown } from "lucide-react";
-import { experience } from "../../data";
+import { experience } from "@/data";
 
 export default function CareerTimeline() {
   return (

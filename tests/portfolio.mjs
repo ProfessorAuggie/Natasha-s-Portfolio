@@ -82,8 +82,8 @@ try {
       assert.match(await ziply.innerText(), /217[.]8K views and 433 comments/);
     }
     for (const width of [
-      280, 320, 360, 375, 390, 430, 550, 640, 768, 800, 801, 844, 960, 1024,
-      1051, 1280, 1440, 1920, 2560,
+      280, 320, 360, 375, 390, 430, 550, 640, 679, 680, 768, 800, 801, 844, 960,
+      1024, 1051, 1280, 1440, 1920, 2560,
     ]) {
       await page.setViewportSize({ width, height: width === 844 ? 390 : 850 });
       // SVG text uses transformed user units. Only HTML boxes have comparable scroll widths.

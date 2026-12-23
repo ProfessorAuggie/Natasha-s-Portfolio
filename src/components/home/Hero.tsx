@@ -1,7 +1,7 @@
 import { useEffect, useRef } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { ArrowDown, ArrowUpRight, ArrowRight, ScanLine } from "lucide-react";
-import { profile, results } from "../../data";
+import { profile, results } from "@/data";
 import Reactor from "./Reactor";
 function Impact() {
   const reduced = useReducedMotion();

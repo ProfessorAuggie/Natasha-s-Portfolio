@@ -27,3 +27,9 @@ growth bars. ESLint, Prettier, TypeScript and axe-core checks run in CI.
 in src/app and content in src/data.ts. Move shared and feature CSS to
 src/styles. The reactor uses IntersectionObserver to pause offscreen. The
 mobile menu and keyboard command palette use the same dialog.
+
+2026-12-23 · Codex · main — Compose the homepage in the server route.
+Keep the console and résumé state in InteractiveShell, with separate portrait,
+skills and project controls. Keep content in src/data.ts and resolve shared
+imports through @/. Use Next Image for thumbnails and the portrait. Preserve
+the full source URLs for sample dialogs and downloads.

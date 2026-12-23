@@ -1,6 +1,8 @@
+"use client";
+import Image from "next/image";
 import { useState } from "react";
 import { ArrowUpRight } from "lucide-react";
-import { dossiers, projectCovers, projectOrder, results } from "../../data";
+import { dossiers, projectCovers, projectOrder, results } from "@/data";
 export default function ProjectGrid() {
   const [filter, set] = useState("All");
   const items = projectOrder
@@ -36,7 +38,15 @@ export default function ProjectGrid() {
                   </div>
                 ) : (
                   projectCovers[slug].map((src) => (
-                    <img key={src} src={src} loading="lazy" alt="" />
+                    <Image
+                      width={320}
+                      height={320}
+                      sizes="(max-width: 650px) 40vw, (max-width: 960px) 21vw, (max-width: 1500px) 19vw, 280px"
+                      key={src}
+                      src={src}
+                      loading="lazy"
+                      alt=""
+                    />
                   ))
                 )}
               </div>

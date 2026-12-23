@@ -1,5 +1,5 @@
 import { ImageResponse } from "next/og";
-import { profile } from "../data";
+import { profile } from "@/data";
 export const size = { width: 1200, height: 630 };
 export const alt = profile.name + " · " + profile.role;
 export const contentType = "image/png";

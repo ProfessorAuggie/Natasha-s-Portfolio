@@ -2,7 +2,7 @@ import "@fontsource/barlow-condensed/latin-700.css";
 import "@fontsource-variable/space-grotesk";
 import "@fontsource/ibm-plex-mono/latin-500.css";
 import type { Metadata } from "next";
-import { profile } from "../data";
+import { profile } from "@/data";
 import "../styles/globals.css";
 import "../styles/navigation.css";
 import "../styles/hero.css";

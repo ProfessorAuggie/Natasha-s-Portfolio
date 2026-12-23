@@ -54,3 +54,8 @@ assistant covering text. Keep search focus opt-in on touch devices.
 2026-12-23 — Expanded roles use a short overview followed by individually
 titled contributions. Allow different lengths while keeping all eight
 summaries initially collapsed and keyboard accessible.
+
+2026-12-23 · Codex · main — Stack the introduction, achievements and reactor
+below 680px. At tablet widths keep the name beside the reactor and retain
+two columns of results through 800px. On screens up to 500px high, hide the
+status strip and compact the two-column hero to prioritize hiring links.

@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { caseStudies, profile } from "../data";
+import { caseStudies, profile } from "@/data";
 export default function sitemap(): MetadataRoute.Sitemap {
   const base = profile.site;
   return [

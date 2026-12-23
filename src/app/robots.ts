@@ -1,4 +1,4 @@
-import { profile } from "../data";
+import { profile } from "@/data";
 import type { MetadataRoute } from "next";
 export default function robots(): MetadataRoute.Robots {
   return {

@@ -11,7 +11,7 @@ import {
   profile,
   nykaaPitchDeckUrl,
   creativeSamples,
-} from "../../data";
+} from "@/data";
 import Modal from "../ui/Modal";
 
 type FileEntry = (typeof dossiers)[number];

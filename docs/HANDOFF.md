@@ -145,3 +145,11 @@ Updated types, styles and tests. Lint, typecheck, production build and
 six-route Chromium checks passed. Expanded timeline fit all 36 widths in
 the additional scan. Reviewed mobile rendering. Other engines untested.
 No blockers. Next confirm live entries and CI.
+
+2026-12-23 | Codex | main — Moved section composition to the server route,
+split the client controls and added responsive images and cross-engine tests.
+All samples at 320px, 1x in Chromium transferred 379,110 image bytes versus
+2,241,204 before, with originals retained. Lint, typecheck, production build,
+six routes at 21 Chromium widths and ten Firefox and WebKit sizes passed.
+Reviewed portrait, landscape, tablet and desktop screenshots. Emulated
+viewports only. No blockers. Next check CI, Vercel and deployed thumbnails.

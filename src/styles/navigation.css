@@ -249,6 +249,9 @@ dialog header button {
   }
 }
 @media (max-height: 500px) {
+  .system-status {
+    display: none;
+  }
   .topbar > .frame {
     height: 52px;
   }

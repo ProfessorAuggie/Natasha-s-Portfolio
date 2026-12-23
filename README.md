@@ -15,12 +15,14 @@ Visit http://localhost:3000. The brief introduction runs once per tab. Press any
 
 ## Project structure
 
-- `src/app/` contains the Next.js routes, page metadata, sitemap and social preview.
-- `src/components/home/` contains the homepage, hero, reactor and career timeline.
+- `src/app/` composes the homepage on the server and defines routes, metadata, sitemap and social preview.
+- `src/components/home/` separates the interactive shell, hero, reactor, portrait and skills controls from the static career timeline.
 - `src/components/projects/` contains the project grid, individual case studies and gallery.
 - `src/components/ui/` holds the navigation console and accessible dialog.
 - `src/styles/` separates shared rules, navigation, hero, career and project styles.
 - `src/types/` defines shared content types. `tests/portfolio.mjs` checks the production site.
+
+Use the `@/` alias for shared modules under `src/`. Portrait, project and gallery previews use Next Image. Keep preview `sizes` aligned with the grid breakpoints when changing columns. Full work samples remain available in the viewer.
 
 ## Customize
 
@@ -51,7 +53,16 @@ In another terminal run the production checks with a local Chrome or Chromium in
 CHROMIUM_PATH=/usr/bin/chromium npm test
 ```
 
-Set CHROMIUM_PATH to your browser executable. Alternatively install the Playwright browser with npx playwright install chromium and run npm test if that build supports the reel codec. TEST_URL defaults to http://localhost:3000. Tests check all six pages at 19 widths from 280px to 2560px, expanded career entries, touch navigation in portrait and landscape, axe accessibility rules, metadata, navigation, command search, gallery filters, sample previews, motion, media and downloads. ESLint and Prettier run through npm run lint. Run npm audit for dependency advisories.
+Set CHROMIUM_PATH to your browser executable. Alternatively install the Playwright browser with npx playwright install chromium and run npm test if that build supports the reel codec. TEST_URL defaults to http://localhost:3000. Tests check all six pages at 21 widths from 280px to 2560px, expanded career entries, touch navigation in portrait and landscape, axe accessibility rules, metadata, navigation, command search, gallery filters, sample previews, motion, media and downloads. ESLint and Prettier run through npm run lint. Run npm audit for dependency advisories.
+
+For additional layout checks, run these commands while the production server is running.
+
+```sh
+npx playwright install --with-deps firefox webkit
+npm run test:responsive
+```
+
+This checks all six routes in Firefox and WebKit at ten viewport sizes, including both sides of the 680px hero breakpoint.
 
 ## Deploy to Vercel
 
