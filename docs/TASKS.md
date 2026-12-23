@@ -22,3 +22,4 @@
 - [x] Codex · 2026-12-23 · main — Balance eight collapsed career entries, group components and styles by feature, fix small-screen overflow and add keyboard, viewport, touch and offscreen motion checks.
 - [x] Codex · 2026-12-23 · main — Restore detailed Ziply text and expand the seven other roles without automatically opening any timeline entry.
 - [x] Codex · 2026-12-23 · main — Separate homepage rendering and interactive controls, size image previews by viewport and refine tablet and landscape layouts. Lint, types, production build, Chromium, Firefox and WebKit checks passed. Next verify deployment and CI.
+- [x] Codex · 2026-12-23 · main — Consolidate all 58 images, organize source PDFs and remove retired assets. Local production build, lint, types, three browsers and 62 image URLs passed. Next confirm deployment.

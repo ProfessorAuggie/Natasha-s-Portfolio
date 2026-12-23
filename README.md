@@ -15,6 +15,9 @@ Visit http://localhost:3000. The brief introduction runs once per tab. Press any
 
 ## Project structure
 
+- `assets/images/` holds all image files, including source art, previews and the favicon.
+- `assets/documents/` and `assets/videos/` hold original project PDFs and footage.
+- `public/` contains downloadable files, approved PDF samples and the browser-ready reel.
 - `src/app/` composes the homepage on the server and defines routes, metadata, sitemap and social preview.
 - `src/components/home/` separates the interactive shell, hero, reactor, portrait and skills controls from the static career timeline.
 - `src/components/projects/` contains the project grid, individual case studies and gallery.
@@ -29,14 +32,14 @@ Use the `@/` alias for shared modules under `src/`. Portrait, project and galler
 Edit [src/data.ts](src/data.ts) for all portfolio content.
 
 - The profile object holds identity, links, SEO description, biography, education, headline, availability, contact invitation and production domain.
-- Edit experience to update the timeline. Each entry has an introductory body, a list of titled contributions and optional links. Entries start collapsed. The filterable gallery uses workSamples, creativeSamples and redditPosts. Set featured on samples to include them in the initial gallery view. Image imports reference assets/images. Preserve original assets and supply meaningful labels.
-- Keep projectOrder and projectCovers in sync with the five case studies. Edit publishedWork in src/data.ts for LinkedIn and Instagram links. Portfolio/ contains untouched source files. Serve optimized WebP images and full PDF samples from public/work-samples. When adding emails, remove embedded links and tracking targets from public examples and review each page for personal data.
+- Edit experience to update the timeline. Each entry has an introductory body, a list of titled contributions and optional links. Entries start collapsed. The filterable gallery uses workSamples, creativeSamples and redditPosts. Set featured on samples to include them in the initial gallery view. Use `/images/filename.webp` for images stored in `assets/images/`. The static image route publishes the favicon, portraits and images referenced by workSamples. Preserve original assets and supply meaningful labels.
+- Keep projectOrder and projectCovers in sync with the five case studies. Edit publishedWork in src/data.ts for LinkedIn and Instagram links. Serve reviewed PDF samples from `public/work-samples/`. When adding emails, remove embedded links and tracking targets from public examples and review each page for personal data.
 - Keep caseStudies and files keyed to the same slugs. The App Router and sitemap derive their paths from this data. Edit the samples in src/components/projects/Dossier.tsx when adding a different media format.
 - Update results, outcomes and answers together. Preserve the reported nature of the results and the conceptual status of the Nykaa project. Replace missing evidence only with authorised links.
 - Arsenal, reports and answers supply tools, analysis and predefined assistant replies. Navigation labels and intro messages are in modules and bootLines.
 - Downloadable files live in public. Keep the PDF’s /work/grafiti and /work/orvana#reel links working. The local résumé is independent of Google Drive.
 - Edit public/natasha-pandey-portfolio.pptx and export the matching PDF under the same base name. Keep the chapter pages in presentation.chapters aligned with the export. Sync figures across redditPosts, the case studies, résumé and slides when new evidence arrives.
-- Theme variables, breakpoints, animations and reduced-motion overrides are in src/styles/globals.css and the relevant feature stylesheet. The reactor is in src/components/home/Reactor.tsx. Favicon and Open Graph image sources are in src/app.
+- Theme variables, breakpoints, animations and reduced-motion overrides are in src/styles/globals.css and the relevant feature stylesheet. The reactor is in src/components/home/Reactor.tsx. The favicon is `assets/images/icon.svg`. Next.js generates the social preview from `src/app/opengraph-image.tsx`.
 
 ## Verify
 

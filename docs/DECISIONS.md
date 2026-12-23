@@ -33,3 +33,8 @@ Keep the console and résumé state in InteractiveShell, with separate portrait,
 skills and project controls. Keep content in src/data.ts and resolve shared
 imports through @/. Use Next Image for thumbnails and the portrait. Preserve
 the full source URLs for sample dialogs and downloads.
+
+2026-12-23 · Codex · main — Track standalone images only in assets/images.
+Generate the published subset as static responses from the portfolio data.
+Keep source documents and video under assets, with reviewed downloads under
+public. Preserve /icon.svg and /work-samples/*.webp through rewrites.

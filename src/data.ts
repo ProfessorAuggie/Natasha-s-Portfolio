@@ -1,24 +1,7 @@
 import type { CareerEntry, CreativeSample } from "./types/portfolio";
-import profileImageAsset from "../assets/images/profile.jpeg";
-import doodleImageAsset from "../assets/images/doodle.jpeg";
-import nykaaCampaignImageAsset from "../assets/images/nykaa-make-your-own-divine-campaign-visual.jpeg";
-import orvanaImageOneAsset from "../assets/images/orvana-1.jpeg";
-import orvanaImageTwoAsset from "../assets/images/orvana-2.jpeg";
-import orvanaImageThreeAsset from "../assets/images/orvana-3.jpeg";
-import orvanaImageFourAsset from "../assets/images/orvana-4.jpeg";
-import orvanaImageFiveAsset from "../assets/images/orvana-5.jpeg";
-
-const profileImage = profileImageAsset.src;
-const doodleImage = doodleImageAsset.src;
-const nykaaCampaignImage = nykaaCampaignImageAsset.src;
-const orvanaImageOne = orvanaImageOneAsset.src;
-const orvanaImageTwo = orvanaImageTwoAsset.src;
-const orvanaImageThree = orvanaImageThreeAsset.src;
-const orvanaImageFour = orvanaImageFourAsset.src;
-const orvanaImageFive = orvanaImageFiveAsset.src;
-const nykaaPitchDeckUrl = "/nykaa-pitch-deck.pptx";
-
-export { profileImage, doodleImage, nykaaPitchDeckUrl };
+export const profileImage = "/images/profile.jpeg";
+export const doodleImage = "/images/doodle.jpeg";
+export const nykaaPitchDeckUrl = "/nykaa-pitch-deck.pptx";
 
 export const orvanaLinks = {
   store: "https://orvanacollection.com/",
@@ -241,15 +224,10 @@ export const creativeSamples: CreativeSample[] = [
   {
     title: "Make Your Own Divine",
     category: "Concept campaign",
-    image: nykaaCampaignImage,
+    image: "/images/nykaa-make-your-own-divine-campaign-visual.jpeg",
   },
-  ...[
-    orvanaImageOne,
-    orvanaImageTwo,
-    orvanaImageThree,
-    orvanaImageFour,
-    orvanaImageFive,
-  ].map((image, index) => ({
+  ...[1, 2, 3, 4, 5].map((number, index) => ({
+    image: `/images/orvana-${number}.jpeg`,
     title: [
       "Denim styling post",
       "Sample sale announcement",
@@ -258,7 +236,6 @@ export const creativeSamples: CreativeSample[] = [
       "Sample sale creative",
     ][index],
     category: "Fashion project",
-    image,
   })),
 ];
 
@@ -689,7 +666,7 @@ export const publishedWork = {
   ],
 } as const;
 
-const art = (id: string) => "/work-samples/" + id + ".webp";
+const art = (id: string) => `/images/${id}.webp`;
 export const projectCovers = {
   ziply: [art("shortlist"), art("announcement")],
   "traction-layer": [art("ai-request"), art("inference")],

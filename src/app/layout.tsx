@@ -11,6 +11,7 @@ import "../styles/projects.css";
 const title = profile.name + " | " + profile.role;
 export const metadata: Metadata = {
   metadataBase: new URL(profile.site),
+  icons: { icon: "/images/icon.svg" },
   title,
   description: profile.description,
   openGraph: {

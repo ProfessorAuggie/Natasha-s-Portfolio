@@ -6,3 +6,10 @@ dist/
 next-env.d.ts
 .vercel/
 .env*
+
+.DS_Store
+Thumbs.db
+*.log
+coverage/
+playwright-report/
+test-results/

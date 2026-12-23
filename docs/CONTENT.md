@@ -64,3 +64,7 @@ summaries specific to the available evidence.
 from 2588fea. Supersedes the two-highlight format. Other roles have
 introductions and two to four titled contributions based on the earlier
 résumé, project assets and internship descriptions. Keep dates unchanged.
+
+2026-12-23 — The 26 files formerly in Portfolio/ now live in assets/images
+and assets/documents with normalized names. Original content is unchanged.
+Use /images/ URLs for published images. Check the README before adding files.

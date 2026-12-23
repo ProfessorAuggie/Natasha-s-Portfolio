@@ -153,3 +153,10 @@ All samples at 320px, 1x in Chromium transferred 379,110 image bytes versus
 six routes at 21 Chromium widths and ten Firefox and WebKit sizes passed.
 Reviewed portrait, landscape, tablet and desktop screenshots. Emulated
 viewports only. No blockers. Next check CI, Vercel and deployed thumbnails.
+
+2026-12-23 | Codex | main — Consolidated images and moved source PDFs.
+Removed legacy JS, CSS and unused mist SVG. All 53 moves are byte-identical.
+Production build, lint, typecheck, Chromium, Firefox and WebKit passed.
+Verified 35 image paths and 27 legacy links against the original bytes.
+Two unpublished source files correctly returned 404. No local blockers.
+Next verify deployment, image optimization and CI on main.

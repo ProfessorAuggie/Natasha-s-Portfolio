@@ -50,7 +50,7 @@
 .sigil {
   width: 36px;
   height: 36px;
-  background: url("/icon.svg") center/contain no-repeat;
+  background: url("/images/icon.svg") center/contain no-repeat;
   margin-right: 11px;
 }
 .topbar nav {
