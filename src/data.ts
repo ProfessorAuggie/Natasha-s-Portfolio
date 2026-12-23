@@ -233,29 +233,6 @@ export const creativeSamples: CreativeSample[] = [
   })),
 ];
 
-export const examples = [
-  {
-    channel: "LinkedIn",
-    aim: "Give a founder a story that starts with a familiar frustration.",
-    headline:
-      "The meeting ended at 10. Why did the follow-up take until lunch?",
-    copy: "Three pages of notes. Two people who remember the decision differently. And one very quiet group chat.\n\nHere’s a small experiment for your next meeting. Ask your AI assistant for three lines: what changed, who owns it, and when it’s due. Read those lines back before anyone leaves.\n\nWhich line would your team struggle to fill in?",
-  },
-  {
-    channel: "Email",
-    aim: "Show a new user one thing to try in their first meeting.",
-    headline: "Subject: Turn your last meeting into a three-line plan",
-    copy: "Open yesterday’s transcript and ask your assistant to list each decision, its owner and the deadline.\n\nSee a blank? That’s the first question to ask your team. Once everyone agrees, share the plan in the project thread.\n\nTry it on your last transcript.",
-  },
-  {
-    channel: "Reddit",
-    aim: "Learn how teams handle handoffs without pitching a product.",
-    headline:
-      "How do you make sure someone actually owns the next step after a call?",
-    copy: "I’m curious about the gap between “we agreed on this” and “I’m doing this by Friday.”\n\nDoes your team assign tasks live, send a recap afterwards, or use something else? What’s the smallest change that’s actually stuck?",
-  },
-];
-
 export const projectSlides = [
   {
     title: "The Core Thesis",
@@ -396,14 +373,12 @@ export const profile = {
   ],
   invitation:
     "I’m looking for content, brand and digital marketing roles. Tell me who you want to reach and what your team is building.",
-  exercise:
-    "The brief is to introduce an AI meeting assistant to busy teams. Compare the opening line, tone and next step across three channels.",
   measurement:
     "Grafiti totals combine two Reddit discussions. Ziply AI began at roughly 200 LinkedIn followers.",
   availability: "Open to work",
   reel: "/orvana.mp4",
   description:
-    "Natasha Pandey’s marketing portfolio. Explore B2B content, organic Reddit engagement, AI discovery, fashion campaigns and writing samples.",
+    "Natasha Pandey’s marketing portfolio. Explore B2B content, organic Reddit engagement, AI discovery and fashion campaigns.",
 };
 export const projectLabel = "My Project";
 export const modules = [
@@ -606,8 +581,8 @@ export const answers = [
   {
     label: "Show me a writing sample",
     terms: "examples copy writing",
-    text: "Compare a LinkedIn post, email and Reddit prompt for one fictional AI product. This is an AI-assisted portfolio exercise.",
-    href: "/#writing",
-    action: "Compare the copy",
+    text: "Read the two Reddit posts I wrote for Grafiti. One asks readers to debate a sampling choice. The other invites them to share a surprising fact.",
+    href: "/work/grafiti",
+    action: "Read the Reddit posts",
   },
 ];

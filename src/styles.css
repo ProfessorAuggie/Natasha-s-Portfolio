@@ -617,8 +617,7 @@ dialog input {
   margin-bottom: clamp(2rem, 4vw, 4rem);
 }
 .heading h2,
-.file h1,
-.editorial-section-title {
+.file h1 {
   font: 700 clamp(3rem, 6.1vw, 6.2rem)/0.97 var(--display);
   text-transform: uppercase;
   letter-spacing: -0.025em;
@@ -667,8 +666,7 @@ blockquote {
   font-size: 1.15rem;
 }
 #experience,
-#creative,
-#writing {
+#creative {
   margin-top: 4rem;
 }
 details {
@@ -716,7 +714,6 @@ summary b {
   gap: 8px;
 }
 .filters button,
-.selectable,
 .dossier .actions button {
   padding: 0.6rem 1rem;
   border: 1px solid #385263;
@@ -725,8 +722,7 @@ summary b {
   font-size: 0.9rem;
 }
 .filters button:hover,
-.filters [aria-pressed="true"],
-.selectable[aria-pressed="true"] {
+.filters [aria-pressed="true"] {
   background: #0b3848;
   border-color: var(--cyan);
   color: var(--cyan);
@@ -867,17 +863,8 @@ dt {
   margin-top: 1rem;
   font-size: 0.9rem;
 }
-#writing {
-  background: linear-gradient(110deg, #102332, #060c11);
-  padding: clamp(1.2rem, 4vw, 4rem);
-}
-#writing .micro,
 .editorial-kicker {
   margin-bottom: 1.2rem;
-}
-.sample {
-  background: #061017;
-  border-color: #285265;
 }
 .network {
   display: grid;

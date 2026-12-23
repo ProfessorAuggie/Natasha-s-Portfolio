@@ -34,3 +34,7 @@ Grafiti are projects under Ziply AI. Use Freelance Marketing Manager for
 Orvana and March to September 2026 for Instagram management. This replaces
 the narrower publishing window in the summaries. Keep the Reddit score
 distinct from comments and views.
+
+2026-12-23 — Removed the fictional writing exercise at the owner's request.
+The assistant links to the Grafiti post copy and the résumé links to the
+portfolio PDF. Do not use the retired #writing anchor.

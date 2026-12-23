@@ -16,7 +16,6 @@ import Reactor from "./components/Reactor";
 import Archive from "./components/Archive";
 import Modal from "./components/Modal";
 import TimelineItem from "./components/TimelineItem";
-import WritingSample from "./components/WritingSample";
 import {
   profile,
   presentation,
@@ -310,7 +309,6 @@ export default function Portfolio() {
               </article>
             ))}
           </div>
-          <WritingSample />
         </section>
         <section className="frame module" id="tools">
           <Heading id="tools" />

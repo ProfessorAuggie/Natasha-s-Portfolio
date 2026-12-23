@@ -24,6 +24,10 @@ try {
   ]) {
     assert.equal((await page.goto(route)).status(), 200);
     assert.equal(await page.locator("h1").count(), 1);
+    assert.equal(
+      await page.locator('#writing, a[href$="#writing"]').count(),
+      0,
+    );
     const role = {
       "/work/ziply": "Marketing Executive",
       "/work/traction-layer": "Content Marketing & Creative Communication",
@@ -89,16 +93,6 @@ try {
     await page.setViewportSize({ width: 390, height: 700 });
     const click = (name) =>
       page.getByRole("button", { name, exact: true }).click();
-    for (const [name, phrase] of [
-      ["Email", "three-line plan"],
-      ["Reddit", "owns the next step"],
-      ["LinkedIn", "until lunch"],
-    ]) {
-      await click(name);
-      assert.ok(
-        (await page.locator("#writing article").innerText()).includes(phrase),
-      );
-    }
     assert.equal(await page.locator("#impact a").count(), 3);
     assert.match(await page.locator("#impact").textContent(), /217[.]8K/);
     assert.equal(await page.locator(".deck-links a").count(), 2);

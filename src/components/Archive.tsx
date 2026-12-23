@@ -166,10 +166,6 @@ export function Dossier({ study }: { study: FileEntry }) {
                 Ziply website <ArrowUpRight />
               </a>
             )}
-            <a href="/#writing">
-              Related writing exercise{" "}
-              <ArrowUpRight size={16} className="inline-block" aria-hidden />
-            </a>
             <a href="/#reports">
               Strategy notes{" "}
               <ArrowUpRight size={16} className="inline-block" aria-hidden />

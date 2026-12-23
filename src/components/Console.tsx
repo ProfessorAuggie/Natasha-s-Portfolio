@@ -116,7 +116,6 @@ const commands = [
     href: "/#creative",
     terms: "gallery visuals photography",
   },
-  { label: "Writing samples", href: "/#writing", terms: "email copy examples" },
   { label: "Experience", href: "/#experience", terms: "career timeline" },
   {
     label: "Portfolio presentation",

@@ -21,8 +21,8 @@ Edit [src/data.ts](src/data.ts) for all portfolio content.
 - Update experience and creativeSamples for the timeline and visual archive. Image imports reference assets/images. Preserve original assets and supply meaningful labels.
 - Keep caseStudies and files keyed to the same slugs. The App Router and sitemap derive their paths from this data. Edit the samples in src/components/Archive.tsx when adding a different media format.
 - Update results, outcomes and answers together. Preserve the reported nature of the results and the conceptual status of the Nykaa project. Replace missing evidence only with authorised links.
-- Arsenal, reports, examples and answers supply tools, analysis, sample copy and predefined assistant replies. Navigation labels and intro messages are in modules and bootLines.
-- Downloadable files live in public. Keep the PDF’s /#writing and /work/orvana#reel links working. The local résumé is independent of Google Drive.
+- Arsenal, reports and answers supply tools, analysis and predefined assistant replies. Navigation labels and intro messages are in modules and bootLines.
+- Downloadable files live in public. Keep the PDF’s /work/grafiti and /work/orvana#reel links working. The local résumé is independent of Google Drive.
 - Edit public/natasha-pandey-portfolio.pptx and export the matching PDF under the same base name. Keep the chapter pages in presentation.chapters aligned with the export. Sync figures across redditPosts, the case studies, résumé and slides when new evidence arrives.
 - Theme variables, breakpoints, animations and reduced-motion overrides are in src/styles.css. The reactor is in src/components/Reactor.tsx. Favicon and Open Graph image sources are in src/app.
 
@@ -41,7 +41,7 @@ In another terminal run the production checks with a local Chrome or Chromium in
 CHROMIUM_PATH=/usr/bin/chromium npm test
 ```
 
-Set CHROMIUM_PATH to your browser executable. Alternatively install the Playwright browser with npx playwright install chromium and run npm test if that build supports the reel codec. TEST_URL defaults to http://localhost:3000. Tests check all six pages at six widths, axe accessibility rules, metadata, navigation, command search, sample switching, motion, media and downloads. ESLint and Prettier run through npm run lint. Run npm audit for dependency advisories.
+Set CHROMIUM_PATH to your browser executable. Alternatively install the Playwright browser with npx playwright install chromium and run npm test if that build supports the reel codec. TEST_URL defaults to http://localhost:3000. Tests check all six pages at six widths, axe accessibility rules, metadata, navigation, command search, motion, media and downloads. ESLint and Prettier run through npm run lint. Run npm audit for dependency advisories.
 
 ## Deploy to Vercel
 
