@@ -10,7 +10,6 @@ import {
   Linkedin,
   RefreshCw,
   ScanLine,
-  ChevronDown,
 } from "lucide-react";
 import Console, { Boot } from "./components/Console";
 import Reactor from "./components/Reactor";
@@ -24,7 +23,6 @@ import {
   modules,
   results,
   experience,
-  engine,
   reports,
   arsenal,
   creativeSamples,
@@ -32,11 +30,10 @@ import {
   doodleImage,
 } from "./data";
 
-function Heading({ n }: { n: number }) {
-  const [, name] = modules[n - 1];
+function Heading({ id }: { id: (typeof modules)[number][0] }) {
+  const name = modules.find(([key]) => key === id)?.[1];
   return (
     <div className="heading">
-      <span className="micro">MOD / 0{n}</span>
       <h2>{name}</h2>
       <span aria-hidden="true" />
     </div>
@@ -220,7 +217,7 @@ export default function Portfolio() {
         <Intro launch={() => launch(true)} resume={() => show(true)} />
         <Impact />
         <section className="frame module" id="about">
-          <Heading n={1} />
+          <Heading id="about" />
           <div className="profile">
             <figure>
               <img
@@ -254,25 +251,8 @@ export default function Portfolio() {
             ))}
           </div>
         </section>
-        <section className="frame module" id="strengths">
-          <Heading n={2} />
-          {engine.map(([name, subjects, detail, slug], i) => (
-            <details className="expertise" key={name} open={i === 0}>
-              <summary>
-                <b>{name}</b>
-                <span>{subjects}</span>
-                <ChevronDown />
-              </summary>
-              <p>{detail}</p>
-              <a href={"/work/" + slug}>
-                Related case study{" "}
-                <ArrowUpRight size={16} className="inline-block" aria-hidden />
-              </a>
-            </details>
-          ))}
-        </section>
         <section className="frame module" id="projects">
-          <Heading n={3} />
+          <Heading id="projects" />
           <div className="deck-links">
             <div>
               <small>Portfolio briefing / 25 slides</small>
@@ -312,7 +292,7 @@ export default function Portfolio() {
           </div>
         </section>
         <section className="frame module" id="reports">
-          <Heading n={4} />
+          <Heading id="reports" />
           <div className="reports">
             {reports.map(([kind, title, source, copy, slug]) => (
               <article key={kind}>
@@ -333,11 +313,11 @@ export default function Portfolio() {
           <WritingSample />
         </section>
         <section className="frame module" id="tools">
-          <Heading n={5} />
+          <Heading id="tools" />
           <Arsenal />
         </section>
         <section className="frame module" id="contact">
-          <Heading n={6} />
+          <Heading id="contact" />
           <p>{profile.invitation}</p>
           <div className="actions">
             <a

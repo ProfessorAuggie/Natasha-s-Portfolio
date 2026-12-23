@@ -1,7 +1,7 @@
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { dossiers, profile } from "../../../data";
+import { dossiers, profile, projectLabel } from "../../../data";
 import { Dossier } from "../../../components/Archive";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -31,7 +31,7 @@ export default async function Case(props: Props) {
   return (
     <main className="frame file">
       <Link href="/#projects">
-        <ArrowLeft size={17} /> {profile.system} / Mission archive
+        <ArrowLeft size={17} /> {profile.system} / {projectLabel}
       </Link>
       <p className="micro">
         {study.brand} · {study.category}

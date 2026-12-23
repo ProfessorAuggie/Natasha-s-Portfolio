@@ -405,10 +405,10 @@ export const profile = {
   description:
     "Natasha Pandey’s marketing portfolio. Explore B2B content, organic Reddit engagement, AI discovery, fashion campaigns and writing samples.",
 };
+export const projectLabel = "My Project";
 export const modules = [
   ["about", "System Profile", "Profile"],
-  ["strengths", "Content Engine", "Expertise"],
-  ["projects", "Mission Archive", "Work"],
+  ["projects", projectLabel, projectLabel],
   ["reports", "Intelligence Reports", "Reports"],
   ["tools", "Tech Arsenal", "Tools"],
   ["contact", "Establish Connection", "Contact"],
@@ -442,38 +442,6 @@ export const results = [
     unit: "LinkedIn followers",
     slug: "ziply",
   },
-];
-export const engine = [
-  [
-    "Content strategy",
-    "Audience research · B2B marketing",
-    "I start with a reader, a decision they need to make and the evidence they need. Those choices shape the editorial calendar.",
-    "ziply",
-  ],
-  [
-    "Search & discovery",
-    "SEO · AEO · GEO",
-    "My approach to search, answer and generative engine optimisation is to use a specific question, a concise answer, clear attribution and examples that stand on their own.",
-    "traction-layer",
-  ],
-  [
-    "Copywriting",
-    "Storytelling · Creative direction",
-    "I work from the central tension in a brief to the hook, script and visual direction. For Nykaa, that tension was the pressure to follow beauty rules.",
-    "nykaa",
-  ],
-  [
-    "Social & community",
-    "LinkedIn marketing · Reddit",
-    "A founder post needs a point of view. A community conversation needs a question people can answer from experience. I adapt the opening and the ask.",
-    "grafiti",
-  ],
-  [
-    "AI-powered marketing",
-    "Research · Automation",
-    "I used Ziply AI to generate brand visibility reports, research buyer prompts and recommend topics. I’ve also worked with n8n and Smartlead on outreach workflows, keeping editorial judgment in the copy review.",
-    "traction-layer",
-  ],
 ];
 export const arsenal = [
   [

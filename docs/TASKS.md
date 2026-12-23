@@ -13,3 +13,4 @@
 - [x] Complete automated accessibility checks, final polish and README. Check live release after push.
 - [x] Codex · 2026-12-21 · main — Integrate project brief, update résumé, publish editable 25-slide presentation and PDF with chapter links. Local release checks passed. Next verify production downloads.
 - [x] Codex · 2026-12-23 · main — Align four project roles, brand descriptions, contributions and impact across site, résumé and deck. Local checks passed. Verify release after push.
+- [x] Codex · 2026-12-23 · main — Remove MOD labels and Content Engine, rename Mission Archive to My Project and update navigation tests.

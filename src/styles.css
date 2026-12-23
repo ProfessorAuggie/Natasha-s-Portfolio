@@ -616,9 +616,6 @@ dialog input {
   gap: 1.5rem;
   margin-bottom: clamp(2rem, 4vw, 4rem);
 }
-.heading .micro {
-  color: var(--gold);
-}
 .heading h2,
 .file h1,
 .editorial-section-title {
@@ -703,7 +700,6 @@ details[open] summary svg {
 details[open] > :not(summary) {
   animation: fadein 0.32s ease-out;
 }
-.expertise summary,
 #projects summary {
   display: grid;
   grid-template-columns: 1fr 1fr 28px;
@@ -714,9 +710,6 @@ details[open] > :not(summary) {
 summary b {
   display: block;
   font-size: clamp(1.4rem, 2.6vw, 2.6rem);
-}
-.expertise p {
-  margin-bottom: 0.8rem;
 }
 .filters {
   margin-bottom: 2rem;
@@ -1071,13 +1064,11 @@ footer,
   .gallery {
     grid-template-columns: 1fr 1fr;
   }
-  .expertise summary,
   #projects summary {
     grid-template-columns: 1fr 22px;
     gap: 0.75rem;
     padding: 1rem;
   }
-  .expertise summary span,
   #projects summary span:nth-child(3) {
     grid-column: 1;
     grid-row: 2;
@@ -1085,7 +1076,6 @@ footer,
   #projects .index {
     display: none;
   }
-  .expertise summary svg,
   #projects summary svg {
     grid-column: 2;
     grid-row: 1/3;

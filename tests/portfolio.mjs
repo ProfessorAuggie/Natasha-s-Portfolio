@@ -108,7 +108,20 @@ try {
     );
     await click("Toggle navigation");
     assert.equal(await page.locator(".boot").count(), 0);
-    await page.locator("#search").fill("mission");
+    assert.equal(
+      await page
+        .locator("#projects > .heading h2")
+        .innerText()
+        .then((t) => t.toLowerCase()),
+      "my project",
+    );
+    assert.equal(
+      await page
+        .locator('#strengths, a[href$="#strengths"], .heading .micro')
+        .count(),
+      0,
+    );
+    await page.locator("#search").fill("my project");
     await page.keyboard.press("Enter");
     await page.waitForURL("**/#projects");
     await click("Brand Commerce");

@@ -26,3 +26,7 @@ offer direct contact and résumé links. Use the channel selector to compare cop
 typography, an obsidian canvas and cyan, red and brass accents. Recruiters can
 skip the intro, use direct links or open the keyboard palette. No franchise
 assets. Preserve colour in all creative samples.
+
+2026-12-23 — Use five unnumbered section headings. My Project follows
+System Profile. Keep #projects stable for existing links and use projectLabel
+for the heading, navigation, command palette and case-study return link.
