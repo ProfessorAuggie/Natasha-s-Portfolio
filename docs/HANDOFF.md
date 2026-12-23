@@ -118,3 +118,12 @@ not installed and no code or `public/` files changed). Next verify GitHub
 Actions/Vercel status on the pushed commit, confirm publication rights and
 confidentiality of the new `Portfolio/` files, and integrate approved assets
 into the portfolio site, résumé, and deck.
+
+2026-12-23 | Codex | main — Fast-forwarded to 10280fd. Added project grid,
+case galleries, publication links, WebP previews, static campaign PDFs and
+updated résumé and deck. Verified ten external URLs and titles/captions,
+all ten links in both deck formats and one-page résumé. All 19 public sample
+PDF pages render identically to the source pages with embedded links removed.
+Lint, types, build and Chromium checks passed across six routes and widths
+after tightening the mobile cover sizing. Native PowerPoint and other browsers
+untested. No blockers. Next verify Vercel, live files and Actions.

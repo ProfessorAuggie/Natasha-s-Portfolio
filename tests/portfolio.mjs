@@ -95,6 +95,29 @@ try {
       await page.locator("video").evaluate((video) => video.play());
     if (route !== "/") {
       assert.equal(await page.locator("nav a").count(), 4);
+      const expectedLinks = {
+        "/work/ziply": 3,
+        "/work/traction-layer": 1,
+        "/work/orvana": 6,
+      };
+      assert.equal(
+        await page.locator(".publications a").count(),
+        expectedLinks[route] ?? 0,
+      );
+      if (route === "/work/nykaa") {
+        await page.getByRole("button", { name: "View pitch deck" }).click();
+        await page.getByRole("button", { name: "Next slide" }).click();
+        await page.keyboard.press("Escape");
+      }
+      if (route === "/work/ziply") {
+        await page.getByRole("button", { name: "Email", exact: true }).click();
+        await page.locator(".gallery button").first().click();
+        assert.match(
+          await page.locator(".sample-stats").textContent(),
+          /31.08%/,
+        );
+        await page.keyboard.press("Escape");
+      }
       continue;
     }
     assert(
@@ -110,7 +133,15 @@ try {
     assert.equal(await page.locator("#impact a").count(), 4);
     assert.match(await page.locator("#impact").textContent(), /109/);
     await click("All samples");
-    assert.equal(await page.locator(".gallery button").count(), 9);
+    assert.equal(await page.locator(".gallery button").count(), 32);
+    await page.locator(".gallery img").evaluateAll((images) =>
+      Promise.all(
+        images.map((img) => {
+          img.loading = "eager";
+          return img.decode();
+        }),
+      ),
+    );
     await click("Reddit");
     await page.getByRole("button", { name: /Grafiti · Curiosity/ }).click();
     await page.waitForSelector("dialog[open] blockquote");
@@ -154,10 +185,12 @@ try {
     await click("Brand Commerce");
     assert.equal(await page.locator("#projects article").count(), 1);
     await click("Concept Campaign");
-    await page.click("#case-nykaa summary");
-    await click("View pitch deck");
-    await click("Next slide");
-    await page.keyboard.press("Escape");
+    assert.equal(
+      await page.locator("#case-nykaa a").getAttribute("href"),
+      "/work/nykaa",
+    );
+    await click("All");
+    assert.equal(await page.locator(".project-grid article").count(), 5);
     await click("View doodle");
     await page
       .locator("figure img")
@@ -184,11 +217,15 @@ try {
       await page.locator("#experience details").first().innerText(),
       /March 2026 – December 2026/i,
     );
-    await page.click("#case-ziply summary");
-    await page.click("#case-ziply a.secondary");
+    await page.click("#case-ziply a");
     await page.waitForURL("**/work/ziply");
   }
   for (const path of [
+    "/work-samples/recap.pdf",
+    "/work-samples/launch.pdf",
+    "/work-samples/ai-request.pdf",
+    "/work-samples/secure-llm.pdf",
+    "/work-samples/seo-tools.pdf",
     "/icon.svg",
     "/opengraph-image",
     "/mist.svg",

@@ -1,18 +1,21 @@
+"use client";
 import { useState } from "react";
 import { ArrowUpRight, Play, ZoomIn } from "lucide-react";
 import { workSamples, nykaaPitchDeckUrl } from "../data";
 import Modal from "./Modal";
 
-const filters = [
-  "Featured",
-  "All samples",
-  ...new Set(workSamples.map((item) => item.format)),
-];
-
-export default function Gallery() {
-  const [filter, choose] = useState("Featured");
+export default function Gallery({ slug }: { slug?: string }) {
+  const samples = slug
+    ? workSamples.filter((sample) => sample.slug === slug)
+    : workSamples;
+  const filters = [
+    ...(slug ? [] : ["Featured"]),
+    "All samples",
+    ...new Set(samples.map((item) => item.format)),
+  ];
+  const [filter, choose] = useState(slug ? "All samples" : "Featured");
   const [index, setIndex] = useState<number | null>(null);
-  const items = workSamples.filter((item) =>
+  const items = samples.filter((item) =>
     filter === "Featured"
       ? item.featured
       : filter === "All samples" || item.format === filter,
@@ -20,7 +23,11 @@ export default function Gallery() {
   const active = index === null ? null : items[index];
   return (
     <div id="creative">
-      <h3>Work samples</h3>
+      {slug ? (
+        <h2 className="gallery-heading">Project gallery</h2>
+      ) : (
+        <h3>Work samples</h3>
+      )}
       <div className="filters" role="group" aria-label="Filter work samples">
         {filters.map((label) => (
           <button
@@ -36,7 +43,7 @@ export default function Gallery() {
         {items.length} samples
       </p>
       <div className="gallery">
-        {items.map(({ title, format, image, post, video }, i) => (
+        {items.map(({ title, format, image, post, video, href }, i) => (
           <button
             key={title}
             onClick={() => setIndex(i)}
@@ -55,7 +62,10 @@ export default function Gallery() {
               )}
               {video && <Play aria-hidden="true" />}
             </span>
-            <small>{format}</small>
+            <small>
+              {format}
+              {href?.endsWith(".pdf") ? " · PDF" : ""}
+            </small>
             <span className="sample-label">
               {title}
               <ZoomIn size={18} aria-hidden="true" />
@@ -92,15 +102,33 @@ export default function Gallery() {
                   </p>
                 </blockquote>
               ) : (
-                <a href={active.image} target="_blank" rel="noreferrer">
+                <a
+                  href={active.href ?? active.image}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  <img src={active.image} alt={active.title} />
+                </a>
+              )}
+              {active.stats && <p className="sample-stats">{active.stats}</p>}
+              {active.result && (
+                <a href={active.result} target="_blank" rel="noreferrer">
                   <img
-                    src={active.image}
-                    alt={active.title + " · Open original image"}
+                    src={active.result}
+                    alt="Open full analytics screenshot"
                   />
                 </a>
               )}
             </div>
             <div className="actions">
+              {active.href && (
+                <a target="_blank" rel="noreferrer" href={active.href}>
+                  {active.format === "Newsletters"
+                    ? "Read on LinkedIn"
+                    : "Open PDF"}
+                  <ArrowUpRight size={16} />
+                </a>
+              )}
               {items.length > 1 && (
                 <>
                   <button
@@ -115,9 +143,11 @@ export default function Gallery() {
                   </button>
                 </>
               )}
-              <a href={"/work/" + active.slug}>
-                Case study <ArrowUpRight size={16} />
-              </a>
+              {!slug && (
+                <a href={"/work/" + active.slug}>
+                  Case study <ArrowUpRight size={16} />
+                </a>
+              )}
               {active.slug === "nykaa" && (
                 <a href={nykaaPitchDeckUrl} download>
                   Download concept deck

@@ -1,14 +1,12 @@
 "use client";
 import { useState } from "react";
-import {
-  ArrowUpRight,
-  ChevronDown,
-  Download,
-  FileText,
-  Play,
-} from "lucide-react";
+import { ArrowUpRight, Download, FileText, Play } from "lucide-react";
 import {
   dossiers,
+  projectOrder,
+  projectCovers,
+  results,
+  publishedWork,
   presentation,
   redditPosts,
   projects,
@@ -23,6 +21,10 @@ type FileEntry = (typeof dossiers)[number];
 export function Dossier({ study }: { study: FileEntry }) {
   const [slide, turn] = useState(0),
     [open, show] = useState(false);
+  const publications =
+    study.slug === "grafiti" || study.slug === "nykaa"
+      ? []
+      : publishedWork[study.slug];
   return (
     <div className="dossier">
       <dl>
@@ -56,6 +58,19 @@ export function Dossier({ study }: { study: FileEntry }) {
       </dl>
       <div className="samples">
         <h3>{study.slug === "grafiti" ? "Reddit posts" : "Work samples"}</h3>
+        {publications.length > 0 && (
+          <div className="publications">
+            <small>
+              {study.slug === "orvana" ? "Instagram" : "LinkedIn newsletters"}
+            </small>
+            {publications.map(([label, href]) => (
+              <a key={href} href={href} target="_blank" rel="noreferrer">
+                {label}
+                <ArrowUpRight size={16} aria-hidden />
+              </a>
+            ))}
+          </div>
+        )}
         {study.slug !== "nykaa" && (
           <a
             href={
@@ -140,7 +155,7 @@ export function Dossier({ study }: { study: FileEntry }) {
               src={profile.reel}
               aria-label="Orvana sample sale reel"
             />
-            <a href="/#creative">
+            <a href="#creative">
               <Play />
               Campaign stills
             </a>
@@ -155,7 +170,9 @@ export function Dossier({ study }: { study: FileEntry }) {
           </>
         ) : (
           <>
-            <p>{study.missing}</p>
+            <a href="#creative">
+              View gallery <ArrowUpRight />
+            </a>
             {study.slug === "traction-layer" && (
               <a href="https://www.tractionlayer.ai/">
                 Traction Layer website <ArrowUpRight />
@@ -178,7 +195,9 @@ export function Dossier({ study }: { study: FileEntry }) {
 }
 export default function Archive() {
   const [filter, set] = useState("All");
-  const items = dossiers.filter((x) => filter === "All" || x.group === filter);
+  const items = projectOrder
+    .map((slug) => dossiers.find((x) => x.slug === slug)!)
+    .filter((x) => filter === "All" || x.group === filter);
   return (
     <div id="case-studies">
       <div className="filters" role="group" aria-label="Filter projects">
@@ -191,25 +210,40 @@ export default function Archive() {
       <p className="sr-only" aria-live="polite">
         {items.length} projects
       </p>
-      {items.map((item) => (
-        <article key={item.slug}>
-          <details id={"case-" + item.slug}>
-            <summary>
-              <span className="index">M / 0{dossiers.indexOf(item) + 1}</span>
-              <span>
-                <small>{item.category}</small>
-                <b>{item.brand}</b>
-              </span>
-              <span>{item.title}</span>
-              <ChevronDown />
-            </summary>
-            <Dossier study={item} />
-            <a className="secondary" href={"/work/" + item.slug}>
-              Open full case study <ArrowUpRight />
+      <div className="project-grid">
+        {items.map(({ slug, brand, category, title }) => (
+          <article key={slug} id={"case-" + slug}>
+            <a href={"/work/" + slug}>
+              <div className={"cover cover-" + slug} aria-hidden="true">
+                {slug === "grafiti" ? (
+                  <div>
+                    <small>r/AskStatistics</small>
+                    <strong>
+                      {
+                        results.find((result) => result.slug === "grafiti")
+                          ?.display
+                      }
+                    </strong>
+                    <span>Organic views across two posts</span>
+                  </div>
+                ) : (
+                  projectCovers[slug].map((src) => (
+                    <img key={src} src={src} loading="lazy" alt="" />
+                  ))
+                )}
+              </div>
+              <div className="project-caption">
+                <small>{category}</small>
+                <h3>
+                  {brand}
+                  <ArrowUpRight aria-hidden="true" />
+                </h3>
+                <p>{title}</p>
+              </div>
             </a>
-          </details>
-        </article>
-      ))}
+          </article>
+        ))}
+      </div>
     </div>
   );
 }

@@ -18,3 +18,4 @@
 - [x] Codex · 2026-12-23 · main — Prioritise the owner’s name across the hero, navigation, intro, metadata and presentations. Check phone and desktop legibility.
 - [x] Codex · 2026-12-23 · main — Improve recruiter navigation, positioning, metrics, hiring invitation and nine-sample gallery. Local checks passed.
 - [x] Antigravity · 2026-12-23 · main — Connect local folder to `origin/main` and commit 26 supplied source assets under `Portfolio/`. Next review rights and integrate approved evidence into the site.
+- [x] Codex · 2026-12-23 · main — Integrate 26 files, ten publication links, five-project grid, gallery previews, analytics and updated recruiter downloads.

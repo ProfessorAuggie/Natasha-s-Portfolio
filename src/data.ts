@@ -308,7 +308,7 @@ export const caseStudies = [
       "I turned research on AI visibility trends into founder posts and practical explanations of how buyers discover brands.",
     ],
     outcome:
-      "Consistent, research-driven content supported brand awareness, audience education and thought leadership. Ziply’s LinkedIn audience grew from roughly 200 to 1,000+ followers during my time there.",
+      "Ziply’s LinkedIn audience grew from roughly 200 to 1,000+ followers during my time there. The AI search workshop recap reached 74 inboxes with a 31.08% open rate and 2.70% click rate. The Ziply AI 2.0 launch reached 75 inboxes with a 36% open rate and 1.33% click rate.",
   },
   {
     slug: "traction-layer",
@@ -322,7 +322,7 @@ export const caseStudies = [
       "I designed an eBook using typography, section hierarchy and consistent layouts to help readers navigate dense technical information.",
     ],
     outcome:
-      "Across four formats, I explained how model deployment, security and GPU efficiency affect the decisions enterprise teams make.",
+      "The first Inside AI Infra newsletter post earned 333 organic impressions and reached 181 LinkedIn members.",
   },
 ] as const;
 
@@ -512,7 +512,6 @@ export const files = {
       "Build account credibility through participation and give readers a question they can answer without knowing the brand.",
     deliverables:
       "Subreddit research, community engagement, two discussion prompts and content ideas for AI discovery.",
-    missing: "Post text and reported figures from my project records.",
   },
   ziply: {
     role: "Marketing Executive",
@@ -525,7 +524,6 @@ export const files = {
       "Pair a founder’s perspective on LinkedIn with longer explanations for readers ready to explore the product.",
     deliverables:
       "LinkedIn calendar, copy and design, blogs, emails, visibility reports and topic recommendations.",
-    missing: "Original post links and dashboard exports unavailable.",
   },
   "traction-layer": {
     role: "Content Marketing & Creative Communication",
@@ -538,7 +536,6 @@ export const files = {
       "Describe technical features in terms a business reader would use when researching an AI product.",
     deliverables:
       "LinkedIn posts and graphics, technical blogs, newsletter content and eBook design.",
-    missing: "Published examples and coverage links unavailable.",
   },
   orvana: {
     role: "Freelance Marketing Manager",
@@ -551,7 +548,6 @@ export const files = {
       "Carry one visual direction from the founder’s videos through the product shoot and storefront.",
     deliverables:
       "Instagram posts, Reels, captions, seasonal promotions, Shopify copy and shoot briefs.",
-    missing: "",
   },
   nykaa: {
     group: "Concept Campaign",
@@ -561,7 +557,6 @@ export const files = {
       "Present minimal and bold makeup as equally valid choices, then invite viewers to share their version.",
     deliverables:
       "Campaign proposal, key visual, hero film concept and pitch deck.",
-    missing: "",
   },
 };
 
@@ -596,14 +591,185 @@ export const answers = [
 
 export type WorkSample = {
   title: string;
-  format: "Instagram" | "Reels" | "Reddit" | "Campaign concepts";
-  slug: "orvana" | "nykaa" | "grafiti";
+  format:
+    | "Instagram"
+    | "Reels"
+    | "Reddit"
+    | "Campaign concepts"
+    | "Newsletters"
+    | "LinkedIn"
+    | "Email"
+    | "Results";
+  slug: (typeof caseStudies)[number]["slug"];
+  href?: string;
+  result?: string;
+  stats?: string;
   image?: string;
   video?: string;
   post?: (typeof redditPosts)[number];
   featured?: boolean;
 };
+
+export const publishedWork = {
+  ziply: [
+    [
+      "3 Things Every B2B Marketer Should Know About AI Search This Week",
+      "https://lnkd.in/p/eBZruCgt",
+      "ai-search",
+    ],
+    [
+      "AI Visibility 2.0: From Measurement to Market Impact",
+      "https://www.linkedin.com/pulse/ai-visibility-20-from-measurement-market-impact-zply-9bbof/",
+      "market-impact",
+    ],
+    [
+      "The New Ziply.ai: Measuring Share of Answer and Winning the AI Search Shift",
+      "https://www.linkedin.com/pulse/new-ziplyai-measuring-share-answer-winning-ai-search-shift-zply-uwqve/",
+      "answer",
+    ],
+  ],
+  "traction-layer": [
+    [
+      "What You Missed in AI Infra This Week",
+      "https://www.linkedin.com/pulse/what-you-missed-ai-infra-week-tractionlayerai-oedtc/",
+      "infra-news",
+    ],
+  ],
+  orvana: [
+    [
+      "Reel · Fall dressing session",
+      "https://www.instagram.com/reel/DdKMyPiscLc/",
+    ],
+    [
+      "Reel · Behind the sample sale",
+      "https://www.instagram.com/reel/DcggpyiSEqe/",
+    ],
+    [
+      "Reel · Three ways to style a bandana",
+      "https://www.instagram.com/reel/DbbSukpy3It/",
+    ],
+    [
+      "Post · Barbara DiLorenzo’s painting of Orvana",
+      "https://www.instagram.com/p/DbYOmhykgFe/",
+    ],
+    ["Post · Bespoke clothing", "https://www.instagram.com/p/DbD87M1Eunj/"],
+    [
+      "Reel · Four shirts for every body",
+      "https://www.instagram.com/reel/DZSp5qnSnNq/",
+    ],
+  ],
+} as const;
+
+const art = (id: string) => "/work-samples/" + id + ".webp";
+export const projectCovers = {
+  ziply: [art("shortlist"), art("announcement")],
+  "traction-layer": [art("ai-request"), art("inference")],
+  grafiti: [],
+  orvana: [art("textile"), art("sale")],
+  nykaa: [creativeSamples[0].image],
+};
+export const projectOrder = [
+  "ziply",
+  "traction-layer",
+  "grafiti",
+  "orvana",
+  "nykaa",
+] as const;
+
+const newsletterSamples: WorkSample[] = (
+  ["ziply", "traction-layer"] as const
+).flatMap((slug) =>
+  publishedWork[slug].map(([name, href, key]) => ({
+    title: (slug === "ziply" ? "Ziply · " : "Traction Layer · ") + name,
+    format: "Newsletters" as const,
+    slug,
+    image: art(key),
+    href,
+    featured: key === "infra-news" || key === "market-impact",
+    ...(slug === "traction-layer"
+      ? {
+          result: art("infra-stats"),
+          stats: "333 organic impressions · 181 members reached",
+        }
+      : {}),
+  })),
+);
+const graphics: WorkSample[] = [
+  ...[
+    ["shortlist", "Be in the shortlist"],
+    ["pipeline", "The pipeline before CRM"],
+    ["authority", "The brand authority loop"],
+    ["proof", "From measurement to proof"],
+    ["maturity", "The AI visibility maturity curve"],
+    ["visibility", "Visibility and trust"],
+    ["announcement", "Ziply AI 2.0 announcement"],
+    ["seo-tools", "Three AI engines rank SEO tools"],
+  ].map(([key, title]) => ({
+    title: "Ziply · " + title,
+    slug: "ziply" as const,
+    format: "LinkedIn" as const,
+    image: art(key),
+    ...(key === "seo-tools" ? { href: "/work-samples/seo-tools.pdf" } : {}),
+  })),
+  ...[
+    ["ai-request", "The hidden path of an AI request"],
+    ["secure-llm", "Secure LLM inference"],
+    ["dim-sum", "Dim Sum & Demo"],
+    ["inference", "Inference decisions"],
+    ["configuration", "Configuration costs"],
+    ["infra-copy", "Infrastructure copy"],
+  ].map(([key, title]) => ({
+    title: "Traction Layer · " + title,
+    slug: "traction-layer" as const,
+    format: "LinkedIn" as const,
+    image: art(key),
+    ...(["ai-request", "secure-llm"].includes(key)
+      ? { href: "/work-samples/" + key + ".pdf" }
+      : {}),
+  })),
+];
 export const workSamples: WorkSample[] = [
+  ...newsletterSamples,
+  {
+    title: "Ziply · AEO 101 workshop recap",
+    slug: "ziply",
+    format: "Email",
+    image: art("recap"),
+    href: "/work-samples/recap.pdf",
+    result: art("recap-stats"),
+    stats: "74 delivered · 31.08% opened · 2.70% clicked",
+  },
+  {
+    title: "Ziply · Platform launch",
+    slug: "ziply",
+    format: "Email",
+    image: art("launch"),
+    href: "/work-samples/launch.pdf",
+    result: art("launch-stats"),
+    stats: "75 delivered · 36% opened · 1.33% clicked",
+    featured: true,
+  },
+  ...graphics,
+  {
+    title: "Orvana · End of season sale",
+    slug: "orvana",
+    format: "Instagram",
+    image: art("sale"),
+  },
+  {
+    title: "Orvana · Textile study",
+    slug: "orvana",
+    format: "Instagram",
+    image: art("textile"),
+  },
+  {
+    title: "Grafiti · Reddit results",
+    slug: "grafiti",
+    format: "Results",
+    image: art("reddit"),
+    stats: "Two posts · 217.8K views · 433 comments · 109 combined score",
+  },
+
   {
     title: "Orvana · Sample sale Reel",
     slug: "orvana",

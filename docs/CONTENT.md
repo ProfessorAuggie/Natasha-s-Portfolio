@@ -43,3 +43,13 @@ portfolio PDF. Do not use the retired #writing anchor.
 five stills and a Reel. Grafiti displays two original questions with reported
 figures, without simulated screenshots. Nykaa is a concept with a deck.
 Keep unavailable client assets and unverified recommendations out of the gallery.
+
+2026-12-23 — Integrated all 26 supplied Portfolio/ originals via 32 total
+gallery entries including prior material. Result screenshots accompany their
+campaigns. Three Ziply and one Traction Layer LinkedIn links, four Orvana
+Reels and two posts appear on the corresponding pages and in the deck.
+Ziply recap and launch delivered 74 and 75 emails respectively. Open rates
+were 31.08% and 36%, with click rates of 2.70% and 1.33%. Traction Layer's
+newsletter post had 333 impressions and reached 181 members. Grafiti’s
+combined 109 is the sum of the two visible scores. The eBook layout remains
+illustrative. The new PDFs are LinkedIn carousels and email campaigns.

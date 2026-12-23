@@ -2,6 +2,7 @@ import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { dossiers, profile, projectLabel } from "../../../data";
+import Gallery from "../../../components/Gallery";
 import { Dossier } from "../../../components/Archive";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -39,6 +40,7 @@ export default async function Case(props: Props) {
       <h1>{study.title}</h1>
       <h2 className="sr-only">Project details</h2>
       <Dossier study={study} />
+      {study.slug !== "nykaa" && <Gallery slug={study.slug} />}
       <div className="actions">
         <a className="primary" href={"mailto:" + profile.email}>
           Email Natasha

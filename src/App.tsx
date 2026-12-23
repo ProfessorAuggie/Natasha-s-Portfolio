@@ -140,8 +140,8 @@ function Intro({ launch, resume }: { launch: () => void; resume: () => void }) {
         <p className="pitch">{profile.headline}</p>
         <p className="lead">{profile.intro}</p>
         <div className="actions">
-          <a className="primary" href="#creative">
-            View samples <ArrowDown />
+          <a className="primary" href="#projects">
+            View projects <ArrowDown />
           </a>
           <button className="secondary" onClick={resume}>
             View resume <ArrowUpRight />
@@ -249,6 +249,7 @@ export default function Portfolio() {
         </section>
         <section className="frame module" id="projects">
           <Heading id="projects" />
+          <Archive />
           <div className="deck-links">
             <div>
               <small>Portfolio briefing / 25 slides</small>
@@ -269,8 +270,6 @@ export default function Portfolio() {
             </div>
           </div>
           <Gallery />
-          <h3>Case studies</h3>
-          <Archive />
         </section>
         <section className="frame module" id="reports">
           <Heading id="reports" />

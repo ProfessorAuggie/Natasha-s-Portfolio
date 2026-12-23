@@ -40,3 +40,8 @@ the reactor on phones. The primary action jumps to #creative for featured
 samples. The header links to achievements, about, projects, skills and contact.
 Marketing Insights remains available through the command palette and project
 links. The site name links home.
+
+2026-12-23 — A filterable five-project grid links to dedicated case studies.
+Two wide covers and three smaller ones collapse to two columns and then one.
+The home gallery shows selected work by default. Project galleries show the
+matching samples and the sidebar links to original publications.
