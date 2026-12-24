@@ -8,6 +8,7 @@ import {
   Linkedin,
 } from "lucide-react";
 import { profile, presentation, modules, reports } from "@/data";
+import { EmailLink } from "@/components/ui/Email";
 import { Time } from "@/components/ui/Console";
 import InteractiveShell from "@/components/home/InteractiveShell";
 import Portrait from "@/components/home/Portrait";
@@ -116,15 +117,10 @@ export default function HomePage() {
           <Heading id="contact" />
           <p>{profile.invitation}</p>
           <div className="actions">
-            <a
-              className="primary"
-              href={
-                "mailto:" + profile.email + "?subject=Marketing%20opportunity"
-              }
-            >
-              <Mail />
+            <EmailLink className="primary">
+              <Mail aria-hidden />
               Email me
-            </a>
+            </EmailLink>
             <a className="secondary" href={profile.linkedin}>
               <Linkedin />
               LinkedIn
@@ -137,7 +133,7 @@ export default function HomePage() {
         </section>
       </InteractiveShell>
       <footer className="frame">
-        <a href={"mailto:" + profile.email}>{profile.email}</a>
+        <EmailLink>{profile.email}</EmailLink>
         <span>
           {profile.location} · <Time />
         </span>

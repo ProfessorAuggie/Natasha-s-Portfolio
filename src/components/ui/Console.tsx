@@ -18,6 +18,7 @@ import {
   profile,
   dossiers,
 } from "@/data";
+import { EmailLink, emailHref } from "./Email";
 import Modal from "./Modal";
 import { motion } from "framer-motion";
 
@@ -120,7 +121,7 @@ const commands = [
     terms: "slides deck pdf projects",
   },
   { label: "Download résumé", href: profile.resume, terms: "pdf resume cv" },
-  { label: "Email Natasha", href: "mailto:" + profile.email, terms: "hire" },
+  { label: "Email Natasha", href: emailHref, terms: "hire" },
   { label: "LinkedIn", href: profile.linkedin, terms: "network" },
 ];
 export default function Console({
@@ -149,10 +150,23 @@ export default function Console({
       select(0);
     }
     function key(e: KeyboardEvent) {
-      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
-        e.preventDefault();
-        if (!document.querySelector("dialog[open]") || open) onOpen(!open);
-      }
+      // Leave paste alone in editable fields and in every open dialog.
+      if (
+        e.defaultPrevented ||
+        e.repeat ||
+        e.isComposing ||
+        e.altKey ||
+        e.shiftKey ||
+        !(e.ctrlKey || e.metaKey) ||
+        e.key.toLowerCase() !== "v" ||
+        document.querySelector("dialog[open]") ||
+        (e.target instanceof HTMLElement &&
+          (e.target.isContentEditable ||
+            e.target.closest('input, textarea, select, [role="textbox"]')))
+      )
+        return;
+      e.preventDefault();
+      onOpen(true);
     }
     window.addEventListener("keydown", key);
     return () => window.removeEventListener("keydown", key);
@@ -233,13 +247,13 @@ export default function Console({
             </button>
             <button
               className="key"
-              aria-keyshortcuts="Control+k Meta+k"
-              title="Open navigation assistant (Ctrl or Command + K)"
+              aria-keyshortcuts="Control+v Meta+v"
+              title="Open navigation assistant (Ctrl or Command + V)"
               onClick={() => onOpen(true)}
             >
               Assistant{" "}
               <span aria-hidden="true">
-                <Command /> K
+                <Command /> V
               </span>
             </button>
             <button
@@ -314,21 +328,24 @@ export default function Console({
           {filtered[active]?.label}
         </span>
         <div className="commands">
-          {filtered.map(({ href, label }, i) => (
-            <a
-              key={href}
-              href={href}
-              ref={(el) => {
-                links.current[i] = el;
-              }}
-              className={active === i ? "chosen" : ""}
-              download={href === profile.resume}
-              onClick={() => onOpen(false)}
-            >
-              {label}
-              {href === profile.resume ? <Download /> : <ArrowUpRight />}
-            </a>
-          ))}
+          {filtered.map(({ href, label }, i) => {
+            const Item = href === emailHref ? EmailLink : "a";
+            return (
+              <Item
+                key={href}
+                href={href}
+                ref={(el) => {
+                  links.current[i] = el;
+                }}
+                className={active === i ? "chosen" : ""}
+                download={href === profile.resume}
+                onClick={() => onOpen(false)}
+              >
+                {label}
+                {href === profile.resume ? <Download /> : <ArrowUpRight />}
+              </Item>
+            );
+          })}
           {!filtered.length && (
             <p role="status">No matching command. Try “work” or “resume”.</p>
           )}

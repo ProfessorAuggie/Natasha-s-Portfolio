@@ -2,6 +2,7 @@ import "@fontsource/barlow-condensed/latin-700.css";
 import "@fontsource-variable/space-grotesk";
 import "@fontsource/ibm-plex-mono/latin-500.css";
 import type { Metadata } from "next";
+import { EmailProvider } from "@/components/ui/Email";
 import { profile } from "@/data";
 import "../styles/globals.css";
 import "../styles/navigation.css";
@@ -32,7 +33,9 @@ export default function RootLayout({
 }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en" className="dark">
-      <body>{children}</body>
+      <body>
+        <EmailProvider>{children}</EmailProvider>
+      </body>
     </html>
   );
 }

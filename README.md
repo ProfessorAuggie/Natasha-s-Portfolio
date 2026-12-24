@@ -11,7 +11,7 @@ npm ci
 npm run dev
 ```
 
-Visit http://localhost:3000. The brief introduction runs once per tab. Press any key or click to skip. Direct section links and reduced-motion preferences bypass it. Use the reactor, header assistant, mobile menu or Ctrl/Command + K to search commands. Arrow keys and Enter select a result. Escape closes the dialog. Sound starts muted. The live clock shows New Delhi time.
+Visit http://localhost:3000. The brief introduction runs once per tab. Press any key or click to skip. Direct section links and reduced-motion preferences bypass it. Use the reactor, header assistant, mobile menu or Ctrl/Command + V to search commands. The shortcut leaves paste available in fields and dialogs. Arrow keys and Enter select a result. Escape closes the dialog. Sound starts muted. The live clock shows New Delhi time.
 
 ## Project structure
 
@@ -45,6 +45,7 @@ Edit [src/data.ts](src/data.ts) for website content. See [content notes](docs/CO
 - Keep projectOrder and projectCovers in sync with the five case studies. Edit publishedWork in src/data.ts for LinkedIn and Instagram links. Serve reviewed PDF samples from `public/work-samples/`. When adding emails, remove embedded links and tracking targets from public examples and review each page for personal data.
 - Keep caseStudies and files keyed to the same slugs. The App Router and sitemap derive their paths from this data. Edit the samples in src/components/projects/Dossier.tsx when adding a different media format.
 - Update results, outcomes and answers together. Preserve the reported nature of the results and the conceptual status of the Nykaa project. Replace missing evidence only with authorised links.
+- `profile.email` supplies the contact dialog, Gmail and Outlook compose links, the default mail app and copy button.
 - `arsenal`, `reports` and `answers` supply tools, analysis and predefined assistant replies. Navigation labels and intro messages are in modules and bootLines.
 - Downloadable files live in public. Keep the PDF’s /work/grafiti and /work/orvana#reel links working.
 - Edit public/natasha-pandey-portfolio.pptx and export the matching PDF under the same base name. Keep the chapter pages in presentation.chapters aligned with the export. Sync figures across redditPosts, the case studies, résumé and slides when new evidence arrives.

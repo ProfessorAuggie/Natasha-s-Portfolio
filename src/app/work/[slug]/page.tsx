@@ -2,6 +2,7 @@ import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { dossiers, profile, projectLabel } from "@/data";
+import { EmailLink } from "@/components/ui/Email";
 import Gallery from "@/components/projects/Gallery";
 import { Dossier } from "@/components/projects/Dossier";
 
@@ -42,9 +43,7 @@ export default async function Case(props: Props) {
       <Dossier study={study} />
       {study.slug !== "nykaa" && <Gallery slug={study.slug} />}
       <div className="actions">
-        <a className="primary" href={"mailto:" + profile.email}>
-          Email Natasha
-        </a>
+        <EmailLink className="primary">Email Natasha</EmailLink>
         <a className="secondary" href={profile.resume} download>
           Download résumé
         </a>

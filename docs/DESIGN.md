@@ -9,8 +9,11 @@ reactor and the original colours of all client work.
 
 - The intro is skippable. Skip it for deep links and reduced motion. Keep sound
   off by default, pause offscreen motion and support the pause control.
-- The reactor, header assistant, mobile menu and Ctrl/Command + K open the
-  same searchable dialog. Keep keyboard focus visible and restore it on close.
+- The reactor, header assistant, mobile menu and Ctrl/Command + V open the
+  same searchable dialog. Preserve paste in text fields and dialogs.
+  Keep keyboard focus visible and restore it on close.
+- Open the email options from the contact CTA, footer, assistant and case
+  studies. Keep the address selectable when clipboard access is blocked.
 - Use native disclosures for the career timeline and marketing insights.
   Start all entries closed. Keep section anchors and project slugs stable.
 

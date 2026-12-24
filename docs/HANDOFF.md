@@ -64,3 +64,15 @@ Added checks for Research, Production and AI. Lint, typecheck, production
 build and Chromium, Firefox and WebKit tests passed. Checked the three
 panels at 390px and 1308px in emulation. No physical device test or
 blockers. Next verify the live #tools section and deployment status.
+
+2026-12-24 · Codex · main — Contact and footer links, the email command
+and all five case studies now offer Gmail, Outlook, the default email app
+and address copying. The assistant uses Ctrl/Command + V outside editable
+fields and dialogs. Keep the visible key, ARIA metadata and handler in sync.
+
+Lint, typecheck, production build, Chromium and axe passed. Firefox and
+WebKit passed responsive and contact checks. Verified recipient URLs,
+clipboard copying, paste into search and manual selection without clipboard
+access. Checked emulated widths from 280 to 1308px for the dialog. No
+physical device, signed-in mailbox or email delivery test. No blockers.
+Next verify the Vercel deployment, live contact controls and shortcut.

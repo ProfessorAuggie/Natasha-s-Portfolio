@@ -135,6 +135,38 @@ try {
     console.log(route, await page.title());
     if (route === "/work/orvana")
       await page.locator("video").evaluate((video) => video.play());
+    const email = page.getByRole("dialog", { name: "Email Natasha" });
+    const address = "natashapandey2611@gmail.com";
+    const contact =
+      route === "/" ? "#contact .primary" : ".file > .actions .primary";
+    await page.locator(contact).click();
+    await email.waitFor();
+    assert.equal(await email.locator(".email-address").textContent(), address);
+    const destinations = await email
+      .locator("a")
+      .evaluateAll((links) => links.map((a) => a.href));
+    assert.deepEqual(
+      destinations.map((url) => new URL(url).hostname),
+      ["mail.google.com", "outlook.live.com", ""],
+    );
+    for (const url of destinations.slice(0, 2)) {
+      assert.equal(new URL(url).searchParams.get("to"), address);
+    }
+    assert.equal(
+      destinations[2],
+      "mailto:" + address + "?subject=Marketing%20opportunity",
+    );
+    if (route === "/") {
+      assert.deepEqual(
+        await page.evaluate(async () =>
+          (await window.axe.run("dialog[open]")).violations.map((v) => v.id),
+        ),
+        [],
+      );
+      await email.getByRole("button", { name: "Copy email address" }).click();
+      await email.getByText("Address copied").waitFor();
+    }
+    await page.keyboard.press("Escape");
     if (route !== "/") {
       assert.equal(await page.locator("nav a").count(), 4);
       const expectedLinks = {
@@ -300,7 +332,30 @@ try {
     await click("What results has Natasha achieved?");
     await page.waitForSelector(".reply");
     await page.keyboard.press("Escape");
-    await page.keyboard.press("Control+k");
+    await page.locator("footer a").first().click();
+    await email.waitFor();
+    await page.keyboard.press("Escape");
+    await page.keyboard.press("Meta+v");
+    await page.locator("#search").fill("email");
+    await page.keyboard.press("Enter");
+    await email.waitFor();
+    assert.equal(await page.locator("dialog[open]").count(), 1);
+    await page.keyboard.press("Escape");
+    await page.keyboard.press("Control+v");
+    await page.locator("#search").focus();
+    assert.ok(
+      await page.locator("#search").evaluate((input) =>
+        input.dispatchEvent(
+          new KeyboardEvent("keydown", {
+            key: "v",
+            ctrlKey: true,
+            bubbles: true,
+            cancelable: true,
+          }),
+        ),
+      ),
+    );
+
     await page.locator("#search").fill("resume");
     assert.equal(
       await page.locator(".commands a[download]").getAttribute("href"),
@@ -374,6 +429,10 @@ try {
   const save = phone.waitForEvent("download");
   await dialog.locator("a[download]").tap();
   assert.equal((await save).suggestedFilename(), resumePath.slice(1));
+  await dialog.getByRole("button", { name: "Close modal" }).tap();
+  await phone.locator("#contact .primary").tap();
+  await dialog.locator(".email-options").waitFor();
+  assert.ok(await dialog.evaluate((el) => el.scrollWidth <= el.clientWidth));
   await dialog.getByRole("button", { name: "Close modal" }).tap();
   await phone.goto("/#experience");
   await phone.locator("#experience summary").first().tap();

@@ -14,3 +14,4 @@ See HANDOFF.md for current verification steps and Git history for earlier work.
 - [x] Codex · 2026-12-24 · main — Update the headline, About Me and Ziply timeline. Remove the online status and Reddit score. Group results by project and align LinkedIn figures across the site, résumé and deck.
 - [x] Codex · 2026-12-24 · main — Unpublish both Orvana sample sale posters and duplicate screenshots from the site and both deck formats. Use a frame from the Reel for its cover.
 - [x] Codex · 2026-12-24 · main — Remove the Outreach skills category, its CRM and automation panel and all eight entries. Cover all three remaining controls in the browser test.
+- [x] Codex · 2026-12-24 · main — Add email options to the homepage, footer, assistant and case studies. Move the assistant shortcut to Ctrl/Command + V while preserving paste in fields.
