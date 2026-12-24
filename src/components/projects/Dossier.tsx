@@ -9,7 +9,8 @@ import {
   projectSlides,
   profile,
   nykaaPitchDeckUrl,
-  creativeSamples,
+  nykaaCampaign,
+  orvanaReel,
 } from "@/data";
 import Modal from "../ui/Modal";
 
@@ -81,9 +82,9 @@ export function Dossier({ study }: { study: FileEntry }) {
         )}
         {study.slug === "nykaa" ? (
           <>
-            <a href={creativeSamples[0].image} target="_blank" rel="noreferrer">
+            <a href={nykaaCampaign.image} target="_blank" rel="noreferrer">
               <img
-                src={creativeSamples[0].image}
+                src={nykaaCampaign.image}
                 alt="Make Your Own Divine campaign concept"
                 loading="lazy"
               />
@@ -137,9 +138,9 @@ export function Dossier({ study }: { study: FileEntry }) {
               controls
               playsInline
               preload="none"
-              poster={creativeSamples[4].image}
+              poster={orvanaReel.image}
               src={profile.reel}
-              aria-label="Orvana sample sale reel"
+              aria-label={orvanaReel.title}
             />
             <a href="#creative">
               <Play />

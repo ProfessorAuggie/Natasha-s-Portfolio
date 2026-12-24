@@ -46,3 +46,14 @@ checks passed on six routes. Reviewed phone and desktop captures, social
 preview and slides 10 and 21. The résumé is one page. No physical device
 or native PowerPoint test. No blockers. Next check CI, the live site and
 downloaded files after the main push and résumé workflow.
+
+2026-12-24 · Codex · main — Unpublished the August and February Orvana
+sample sale posters, including the duplicate Instagram post and moodboard.
+Sources remain in assets/images. The Reel uses its own frame. Slides 23
+and 24 now use other Orvana work and the Reel links to the case study.
+
+Lint, typecheck, build, Chromium, Firefox and WebKit passed. Verified local
+404s for all four retired images, inspected the 390px and 1440px galleries
+and checked both deck formats. All existing PDF links remain. No physical
+device or native PowerPoint test. No blockers. Next verify Vercel, production
+image URLs and both downloadable files.

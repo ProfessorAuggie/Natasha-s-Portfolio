@@ -151,7 +151,11 @@ try {
         assert.equal(await page.locator(".dossier q").count(), 0);
       }
       if (route === "/work/orvana") {
-        assert.equal(await page.locator(".gallery button").count(), 7);
+        assert.equal(await page.locator(".gallery button").count(), 3);
+        assert.equal(
+          await page.locator("#reel").getAttribute("poster"),
+          "/images/orvana-reel.webp",
+        );
       }
       if (route === "/work/nykaa") {
         await page.getByRole("button", { name: "View pitch deck" }).click();
@@ -198,7 +202,11 @@ try {
       "Turning complex ideas into content people remember.",
     );
     await page.getByLabel("Filter work samples").selectOption("All samples");
-    assert.equal(await page.locator(".gallery button").count(), 32);
+    assert.equal(await page.locator(".gallery button").count(), 28);
+    for (const id of [2, 3, 4, 5]) {
+      const path = "/images/orvana-" + id + ".jpeg";
+      assert.equal((await page.request.get(path)).status(), 404);
+    }
     await page.locator(".gallery img").evaluateAll((images) =>
       Promise.all(
         images.map((img) => {
@@ -218,7 +226,7 @@ try {
     await page.keyboard.press("Escape");
     await page.getByLabel("Filter work samples").selectOption("Reels");
     await page
-      .getByRole("button", { name: /Orvana · Sample sale Reel/ })
+      .getByRole("button", { name: /Orvana · End of season sale Reel/ })
       .click();
     await page.locator("dialog[open] video").evaluate((v) => v.play());
     await page.keyboard.press("Escape");

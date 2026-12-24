@@ -18,10 +18,13 @@ and tracking links. Publish only authorized work and label reported results.
   the résumé's broader US B2B Reddit results of 150K+ views and 588 comments.
 - Orvana was a part-time freelance engagement from January through September
   2026. Instagram management ran from March through September.
+  Leave orvana-2.jpeg through orvana-5.jpeg unpublished. The Instagram
+  screenshot and moodboard repeat the February sample sale artwork.
+  Use the actual end-of-season Reel frame for the video poster.
 - Nykaa is a campaign proposal with its own pitch deck. The 25-slide portfolio
   covers four client projects. Never present projections as measured results.
 
 The timeline includes internships and student roles documented in earlier
 materials. Retain the five Ziply contributions and the other role descriptions.
-The public gallery includes 32 samples. The project pages link to four LinkedIn
+The public gallery includes 28 samples. The project pages link to four LinkedIn
 newsletters, four Instagram Reels and two Instagram posts.

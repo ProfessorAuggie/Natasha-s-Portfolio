@@ -210,22 +210,15 @@ export const experience = [
   },
 ] satisfies CareerEntry[];
 
-export const creativeSamples: CreativeSample[] = [
-  {
-    title: "Make Your Own Divine",
-    image: "/images/nykaa-make-your-own-divine-campaign-visual.jpeg",
-  },
-  ...[1, 2, 3, 4, 5].map((number, index) => ({
-    image: `/images/orvana-${number}.jpeg`,
-    title: [
-      "Denim styling post",
-      "Sample sale announcement",
-      "Collection moodboard",
-      "Embroidered denim campaign",
-      "Sample sale creative",
-    ][index],
-  })),
-];
+export const nykaaCampaign: CreativeSample = {
+  title: "Make Your Own Divine",
+  image: "/images/nykaa-make-your-own-divine-campaign-visual.jpeg",
+};
+
+export const orvanaReel: CreativeSample = {
+  title: "Orvana · End of season sale Reel",
+  image: "/images/orvana-reel.webp",
+};
 
 export const projectSlides = [
   {
@@ -644,7 +637,7 @@ export const projectCovers = {
   "traction-layer": [art("ai-request"), art("inference")],
   grafiti: [],
   orvana: [art("textile"), art("sale")],
-  nykaa: [creativeSamples[0].image],
+  nykaa: [nykaaCampaign.image],
 };
 export const projectOrder = [
   "ziply",
@@ -749,11 +742,10 @@ export const workSamples: WorkSample[] = [
   },
 
   {
-    title: "Orvana · Sample sale Reel",
+    ...orvanaReel,
     slug: "orvana",
     format: "Reels",
     video: profile.reel,
-    image: creativeSamples[4].image,
     featured: true,
   },
   {
@@ -764,18 +756,18 @@ export const workSamples: WorkSample[] = [
     featured: true,
   },
   {
-    title: "Nykaa · " + creativeSamples[0].title,
+    title: "Nykaa · " + nykaaCampaign.title,
     slug: "nykaa",
     format: "Campaign concepts",
-    image: creativeSamples[0].image,
+    image: nykaaCampaign.image,
     featured: true,
   },
-  ...creativeSamples.slice(1).map(({ title, image }) => ({
-    title: "Orvana · " + title,
-    slug: "orvana" as const,
-    format: "Instagram" as const,
-    image,
-  })),
+  {
+    title: "Orvana · Denim styling post",
+    slug: "orvana",
+    format: "Instagram",
+    image: "/images/orvana-1.jpeg",
+  },
   {
     title: "Grafiti · " + redditPosts[0].angle,
     slug: "grafiti",
