@@ -8,8 +8,10 @@ import Hero from "./Hero";
 
 export default function InteractiveShell({
   children,
+  resumePreview,
 }: {
   children: ReactNode;
+  resumePreview: ReactNode;
 }) {
   const [consoleOpen, launch] = useState(false),
     [resume, show] = useState(false);
@@ -57,22 +59,24 @@ export default function InteractiveShell({
         title={profile.name + " / Résumé"}
         open={resume}
         onClose={() => show(false)}
-        maxWidth="max-w-4xl"
+        maxWidth="max-w-3xl"
+        toolbar={
+          <div className="resume-tools">
+            <a href={profile.resume} download>
+              <Download size={17} aria-hidden /> Download PDF
+            </a>
+            <a
+              href={profile.resume}
+              target="_blank"
+              rel="noreferrer"
+              aria-label="Open PDF in a new tab"
+            >
+              Open PDF <ArrowUpRight size={17} aria-hidden />
+            </a>
+          </div>
+        }
       >
-        <div className="actions">
-          <a href={profile.resume} download>
-            <Download /> Download PDF
-          </a>
-          <a href={profile.resume} target="_blank" rel="noreferrer">
-            Open in new tab{" "}
-            <ArrowUpRight size={16} className="inline-block" aria-hidden />
-          </a>
-        </div>
-        <iframe
-          title="Resume preview"
-          className="w-full h-[60vh] mt-4"
-          src={profile.resume}
-        />
+        {resumePreview}
       </Modal>
     </>
   );

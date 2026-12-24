@@ -5,6 +5,7 @@ import type { Metadata } from "next";
 import { profile } from "@/data";
 import "../styles/globals.css";
 import "../styles/navigation.css";
+import "../styles/resume.css";
 import "../styles/hero.css";
 import "../styles/disclosures.css";
 import "../styles/projects.css";

@@ -7,6 +7,7 @@ type Props = {
   children: ReactNode;
   onClose: () => void;
   maxWidth: string;
+  toolbar?: ReactNode;
 };
 
 export default function Modal({
@@ -15,6 +16,7 @@ export default function Modal({
   children,
   onClose,
   maxWidth,
+  toolbar,
 }: Props) {
   const ref = useRef<HTMLDialogElement>(null);
   useEffect(() => {
@@ -38,11 +40,12 @@ export default function Modal({
     >
       <header className="sticky top-0 bg-accent text-panel flex justify-between items-center px-5 py-3">
         <h2 className="font-heading text-2xl">{title}</h2>
+        {open && toolbar}
         <button aria-label="Close modal" className="p-2" onClick={onClose}>
           <X />
         </button>
       </header>
-      {open && <div className="p-5 sm:p-8">{children}</div>}
+      {open && <div className={toolbar ? "" : "p-5 sm:p-8"}>{children}</div>}
     </dialog>
   );
 }

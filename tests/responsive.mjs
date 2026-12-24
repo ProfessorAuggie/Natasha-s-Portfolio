@@ -52,6 +52,19 @@ for (const engine of [firefox, webkit]) {
           engine.name() + " " + route + " " + width + " overflow " + overflow,
         );
         if (route === "/") {
+          await page.getByRole("button", { name: "View resume" }).click();
+          const preview = page.locator("dialog[open]");
+          await preview.locator(".resume-sheet").waitFor();
+          assert.ok(
+            await preview.evaluate(
+              (el) =>
+                el.scrollWidth <= el.clientWidth &&
+                el.scrollHeight > el.clientHeight,
+            ),
+            "Résumé layout at " + width,
+          );
+          assert.ok((await preview.locator(".resume-sheet h3").count()) > 0);
+          await preview.getByRole("button", { name: "Close modal" }).click();
           const name = await page.locator("h1").boundingBox();
           const reactor = await page.locator(".core").boundingBox();
           assert.ok(

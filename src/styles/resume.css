@@ -1,0 +1,136 @@
+/* Keep the PDF controls reachable while the document scrolls. */
+dialog:has(.resume-tools) {
+  background: #fff;
+  border: 0;
+  scroll-padding-top: 5rem;
+}
+dialog header:has(.resume-tools) {
+  padding: 0.45rem clamp(0.5rem, 2vw, 1.25rem);
+  gap: 0.5rem;
+}
+.resume-tools,
+.resume-tools a {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+.resume-tools {
+  margin-left: auto;
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+.resume-tools a {
+  justify-content: center;
+  padding: 0 0.75rem;
+  color: #071723;
+  min-height: 44px;
+}
+.resume-tools a[download] {
+  background: #071723;
+  color: white;
+}
+.resume-tools a:hover {
+  text-decoration: underline;
+}
+.resume-tools + button {
+  min-width: 44px;
+  min-height: 44px;
+}
+.resume-sheet {
+  color-scheme: light;
+  background: white;
+  padding: clamp(1.1rem, 5vw, 3.4rem);
+  color: #253949;
+  font:
+    1rem/1.55 system-ui,
+    sans-serif;
+  overflow-wrap: anywhere;
+}
+.resume-sheet p {
+  color: inherit;
+  max-width: none;
+}
+.resume-sheet a {
+  color: #07567c;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+.resume-sheet a:focus-visible {
+  outline-color: #07567c;
+}
+.resume-sheet strong {
+  color: #0a1a29;
+  line-height: inherit;
+  letter-spacing: -0.015em;
+}
+.resume-sheet .center {
+  font-size: 0.9rem;
+  text-align: center;
+  line-height: 1.7;
+}
+.resume-sheet .center strong {
+  font:
+    700 clamp(1.65rem, 6.4vw, 2.2rem)/1.3 "Space Grotesk Variable",
+    sans-serif;
+  letter-spacing: -0.045em;
+}
+.resume-sheet h3 {
+  color: #07567c;
+  font:
+    700 1.15rem/1.25 "Space Grotesk Variable",
+    sans-serif;
+  letter-spacing: -0.02em;
+  border-bottom: 1px solid #9ebac5;
+  padding-bottom: 0.35rem;
+  margin: 1.5rem 0 0.6rem;
+}
+.resume-sheet ul {
+  list-style: disc;
+  padding-left: 1.25rem;
+  margin-top: 0.55rem;
+}
+.resume-sheet li::marker {
+  color: #07567c;
+}
+.resume-sheet li + li {
+  margin-top: 0.5rem;
+}
+.resume-sheet > p + p,
+.resume-sheet ul + p {
+  margin-top: 1.2rem;
+}
+.resume-sheet em {
+  color: #435765;
+}
+@media (max-width: 680px) {
+  dialog:has(.resume-tools) {
+    width: 100%;
+    max-width: 100%;
+    max-height: 100dvh;
+  }
+  dialog header:has(.resume-tools) h2 {
+    display: none;
+  }
+  .resume-tools {
+    margin-left: 0;
+  }
+}
+@media (max-width: 360px) {
+  .resume-tools {
+    font-size: 0.82rem;
+    gap: 0;
+  }
+  .resume-tools a {
+    padding: 0 0.45rem;
+  }
+}
+@media (max-width: 340px) {
+  .resume-sheet .center {
+    font-size: 0.82rem;
+  }
+}
+@media (max-width: 319px) {
+  .resume-tools svg {
+    display: none;
+  }
+}

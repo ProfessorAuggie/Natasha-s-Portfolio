@@ -247,9 +247,21 @@ try {
       .evaluate((img) => img.decode());
     await click("View resume");
     const preview = page.locator("dialog[open]");
-    assert.equal(
-      await preview.locator("iframe").getAttribute("src"),
-      resumePath,
+    assert.equal(await preview.locator("iframe, embed, object").count(), 0);
+    assert.ok(
+      await preview
+        .getByRole("article", { name: "Résumé preview" })
+        .isVisible(),
+    );
+    assert.match(
+      await preview.locator("article").innerText(),
+      /Natasha Pandey/i,
+    );
+    assert.deepEqual(
+      await page.evaluate(async () =>
+        (await window.axe.run("dialog[open]")).violations.map((v) => v.id),
+      ),
+      [],
     );
     assert.equal(
       await preview.locator("a[download]").getAttribute("href"),
@@ -313,6 +325,18 @@ try {
     hasTouch: true,
     viewport: { width: 320, height: 568 },
   });
+  await phone.goto("/#main");
+  await phone.getByRole("button", { name: "View resume" }).tap();
+  const dialog = phone.locator("dialog[open]");
+  await dialog.locator(".resume-sheet").waitFor();
+  assert.equal(await dialog.locator("iframe").count(), 0);
+  assert.ok(await dialog.evaluate((el) => el.scrollWidth <= el.clientWidth));
+  await dialog.evaluate((el) => (el.scrollTop = el.scrollHeight));
+  assert.ok(await dialog.evaluate((el) => el.scrollTop > 0));
+  const save = phone.waitForEvent("download");
+  await dialog.locator("a[download]").tap();
+  assert.equal((await save).suggestedFilename(), resumePath.slice(1));
+  await dialog.getByRole("button", { name: "Close modal" }).tap();
   await phone.goto("/#experience");
   await phone.locator("#experience summary").first().tap();
   assert.equal(await phone.locator("#experience details[open]").count(), 1);

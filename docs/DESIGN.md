@@ -22,3 +22,6 @@ reactor and the original colours of all client work.
   columns and then one as available space shrinks.
 - Show featured work initially on the homepage. Keep all samples available by
   format. On case pages show each post or video once and link to the evidence.
+- Open the résumé as a scrollable white document with selectable text and
+  persistent PDF and close controls. Use full width below 681px. Avoid
+  browser PDF embeds, which can show a launch prompt on phones.

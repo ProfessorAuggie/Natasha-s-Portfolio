@@ -29,11 +29,11 @@ Use the `@/` alias for shared modules under `src/`. Portrait, project and galler
 
 ## Update the résumé
 
-Edit [resume/resume.tex](resume/resume.tex) and commit to `main`. The **Publish résumé** workflow compiles the source with pdfLaTeX, verifies the PDF and commits the result. Vercel then publishes it. A failed compilation leaves the last good file in place. Check the workflow log if the PDF does not update.
+Edit [resume/resume.tex](resume/resume.tex) and commit to `main`. The **Publish résumé** workflow generates a PDF with pdfLaTeX and a responsive HTML preview with Pandoc. GitHub verifies and commits both files before Vercel publishes them. A failed compilation leaves the previous versions in place. Check the workflow log if the PDF does not update.
 
-All previews, downloads, the command palette and both presentation formats use `/natasha-pandey-resume.pdf`. Keep that address stable. The site copy and slides are separately authored, so update them when a job or figure changes. The repository is public. Include only contact information intended for publication.
+The reader uses the generated `resume/preview.html` so phone browsers can display text immediately. Edit the LaTeX source only. PDF links, the command palette and both presentation formats use `/natasha-pandey-resume.pdf`. Keep that address stable. The site copy and slides are separately authored, so update them when a job or figure changes. The repository is public. Include only contact information intended for publication.
 
-For local editing, install TeX Live with `texlive-latex-extra` and `lmodern`, run `npm run resume`, then open `public/natasha-pandey-resume.pdf`. The normal web build needs no TeX installation.
+For local editing, install Pandoc and TeX Live with `texlive-latex-extra` and `lmodern`. Run `npm run resume`, then review both the homepage reader and `public/natasha-pandey-resume.pdf`. The normal web build needs neither tool.
 
 ## Customize
 

@@ -1,3 +1,5 @@
+import { readFileSync } from "node:fs";
+import path from "node:path";
 import {
   ArrowUpRight,
   ChevronDown,
@@ -26,9 +28,22 @@ function Heading({ id }: { id: (typeof modules)[number][0] }) {
 }
 
 export default function HomePage() {
+  // Only the checked-in Pandoc output from our own LaTeX source is used here.
+  const preview = readFileSync(
+    path.join(process.cwd(), "resume/preview.html"),
+    "utf8",
+  );
   return (
     <>
-      <InteractiveShell>
+      <InteractiveShell
+        resumePreview={
+          <article
+            className="resume-sheet"
+            aria-label="Résumé preview"
+            dangerouslySetInnerHTML={{ __html: preview }}
+          />
+        }
+      >
         <section className="frame module" id="about">
           <Heading id="about" />
           <div className="profile">
