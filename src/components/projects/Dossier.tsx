@@ -5,7 +5,6 @@ import {
   dossiers,
   publishedWork,
   presentation,
-  redditPosts,
   orvanaLinks,
   projectSlides,
   profile,
@@ -54,7 +53,7 @@ export function Dossier({ study }: { study: FileEntry }) {
         ))}
       </dl>
       <div className="samples">
-        <h3>{study.slug === "grafiti" ? "Reddit posts" : "Work samples"}</h3>
+        <h3>{study.slug === "grafiti" ? "Project links" : "Work samples"}</h3>
         {publications.length > 0 && (
           <div className="publications">
             <small>
@@ -80,16 +79,6 @@ export function Dossier({ study }: { study: FileEntry }) {
             View project slides
           </a>
         )}
-        {study.slug === "grafiti" &&
-          redditPosts.map((post) => (
-            <div className="prompt" key={post.angle}>
-              <small>{post.angle}</small>
-              <q>{post.question}</q>
-              <strong>
-                {post.views} views · {post.comments} comments
-              </strong>
-            </div>
-          ))}
         {study.slug === "nykaa" ? (
           <>
             <a href={creativeSamples[0].image} target="_blank" rel="noreferrer">

@@ -11,7 +11,7 @@ npm ci
 npm run dev
 ```
 
-Visit http://localhost:3000. The brief introduction runs once per tab. Press any key or click to skip. Direct section links and reduced-motion preferences bypass it. Use the reactor, assistant button or Ctrl/Command + K to search commands. Arrow keys and Enter select a result. Escape closes the dialog. Sound starts muted. The live clock shows New Delhi time.
+Visit http://localhost:3000. The brief introduction runs once per tab. Press any key or click to skip. Direct section links and reduced-motion preferences bypass it. Use the reactor, header assistant, mobile menu or Ctrl/Command + K to search commands. Arrow keys and Enter select a result. Escape closes the dialog. Sound starts muted. The live clock shows New Delhi time.
 
 ## Project structure
 
@@ -22,7 +22,7 @@ Visit http://localhost:3000. The brief introduction runs once per tab. Press any
 - `src/components/home/` separates the interactive shell, hero, reactor, portrait and skills controls from the static career timeline.
 - `src/components/projects/` contains the project grid, individual case studies and gallery.
 - `src/components/ui/` holds the navigation console and accessible dialog.
-- `src/styles/` separates shared rules, navigation, hero, career and project styles.
+- `src/styles/` separates shared rules, navigation, hero, disclosure and project styles.
 - `src/types/` defines shared content types. `tests/portfolio.mjs` checks the production site.
 
 Use the `@/` alias for shared modules under `src/`. Portrait, project and gallery previews use Next Image. Keep preview `sizes` aligned with the grid breakpoints when changing columns. Full work samples remain available in the viewer.
@@ -37,15 +37,16 @@ For local editing, install TeX Live with `texlive-latex-extra` and `lmodern`, ru
 
 ## Customize
 
-Edit [src/data.ts](src/data.ts) for all portfolio content.
+Edit [src/data.ts](src/data.ts) for website content. See [content notes](docs/CONTENT.md) for project scope and evidence.
 
 - The profile object holds identity, links, SEO description, biography, education, headline, availability, contact invitation and production domain.
-- Edit experience to update the timeline. Each entry has an introductory body, a list of titled contributions and optional links. Entries start collapsed. The filterable gallery uses workSamples, creativeSamples and redditPosts. Set featured on samples to include them in the initial gallery view. Use `/images/filename.webp` for images stored in `assets/images/`. Before development and production builds, `scripts/prepare-images.mjs` copies only the favicon, portraits and referenced samples to the ignored build directory `public/images/`. Never edit generated copies. Restart the dev server when adding images. Preserve original assets and supply meaningful labels.
+- Edit experience to update the timeline. Each entry has an introductory body, a list of titled contributions and optional links. Career entries and marketing insights start collapsed.
+- The gallery filter menu uses the formats in `workSamples`. The gallery uses workSamples, creativeSamples and redditPosts. Set featured on samples to include them in the initial gallery view. Use `/images/filename.webp` for images stored in `assets/images/`. Before development and production builds, `scripts/prepare-images.mjs` copies only the favicon, portraits and referenced samples to the ignored build directory `public/images/`. Never edit generated copies. Restart the dev server when adding images. Preserve original assets and supply meaningful labels.
 - Keep projectOrder and projectCovers in sync with the five case studies. Edit publishedWork in src/data.ts for LinkedIn and Instagram links. Serve reviewed PDF samples from `public/work-samples/`. When adding emails, remove embedded links and tracking targets from public examples and review each page for personal data.
 - Keep caseStudies and files keyed to the same slugs. The App Router and sitemap derive their paths from this data. Edit the samples in src/components/projects/Dossier.tsx when adding a different media format.
 - Update results, outcomes and answers together. Preserve the reported nature of the results and the conceptual status of the Nykaa project. Replace missing evidence only with authorised links.
-- Arsenal, reports and answers supply tools, analysis and predefined assistant replies. Navigation labels and intro messages are in modules and bootLines.
-- Downloadable files live in public. Keep the PDF’s /work/grafiti and /work/orvana#reel links working. The local résumé is independent of Google Drive.
+- `arsenal`, `reports` and `answers` supply tools, analysis and predefined assistant replies. Navigation labels and intro messages are in modules and bootLines.
+- Downloadable files live in public. Keep the PDF’s /work/grafiti and /work/orvana#reel links working.
 - Edit public/natasha-pandey-portfolio.pptx and export the matching PDF under the same base name. Keep the chapter pages in presentation.chapters aligned with the export. Sync figures across redditPosts, the case studies, résumé and slides when new evidence arrives.
 - Theme variables, breakpoints, animations and reduced-motion overrides are in src/styles/globals.css and the relevant feature stylesheet. The reactor is in src/components/home/Reactor.tsx. The favicon is `assets/images/icon.svg`. Next.js generates the social preview from `src/app/opengraph-image.tsx`.
 

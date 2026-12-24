@@ -1,27 +1,11 @@
-# Tasks — Codex · 2026-12-20 · main
-- [x] Migrate homepage, components and content to strict TypeScript and Next App Router.
-- [x] Regenerate npm lockfile, restore npm ci in CI and Vercel, self-host fonts.
-- [x] Preserve images, deck and original reel. Encode browser version.
-- [x] Finish editorial and résumé review, verify routes, navigation and responsive layouts.
-- [x] Confirm remote CI and Vercel deployment.
-- [ ] Owner verification of reported figures, rights and final release. Branch housekeeping remains owner-only.
-- [x] Codex · 2026-12-20 · main — Add repeatable production browser and formatting checks to CI.
-- [x] Codex · 2026-12-20 · main — Refresh both themes, mobile navigation, portrait and case study discovery. Verify six routes in Chromium.
-- [x] Codex · 2026-12-20 · main — Doomsday redesign, completed Ziply and freelance Orvana records, revised résumé and browser regressions.
-- [x] Codex · 2026-12-20 · main — Recruiter-focused homepage, detailed work examples, channel writing exercise and linked one-page résumé.
-- [x] Codex · 2026-12-21 · main — Implement CONTENT.OS, six modules, boot, assistant, original reactor, case files and SEO.
-- [x] Complete automated accessibility checks, final polish and README. Check live release after push.
-- [x] Codex · 2026-12-21 · main — Integrate project brief, update résumé, publish editable 25-slide presentation and PDF with chapter links. Local release checks passed. Next verify production downloads.
-- [x] Codex · 2026-12-23 · main — Align four project roles, brand descriptions, contributions and impact across site, résumé and deck. Local checks passed. Verify release after push.
-- [x] Codex · 2026-12-23 · main — Remove MOD labels and Content Engine, rename Mission Archive to My Project and update navigation tests.
-- [x] Codex · 2026-12-23 · main — Remove fictional writing exercise and replace obsolete links. Check all six pages for the retired anchor.
-- [x] Codex · 2026-12-23 · main — Prioritise the owner’s name across the hero, navigation, intro, metadata and presentations. Check phone and desktop legibility.
-- [x] Codex · 2026-12-23 · main — Improve recruiter navigation, positioning, metrics, hiring invitation and nine-sample gallery. Local checks passed.
-- [x] Antigravity · 2026-12-23 · main — Connect local folder to `origin/main` and commit 26 supplied source assets under `Portfolio/`. Next review rights and integrate approved evidence into the site.
-- [x] Codex · 2026-12-23 · main — Integrate 26 files, ten publication links, five-project grid, gallery previews, analytics and updated recruiter downloads.
-- [x] Codex · 2026-12-23 · main — Balance eight collapsed career entries, group components and styles by feature, fix small-screen overflow and add keyboard, viewport, touch and offscreen motion checks.
-- [x] Codex · 2026-12-23 · main — Restore detailed Ziply text and expand the seven other roles without automatically opening any timeline entry.
-- [x] Codex · 2026-12-23 · main — Separate homepage rendering and interactive controls, size image previews by viewport and refine tablet and landscape layouts. Lint, types, production build, Chromium, Firefox and WebKit checks passed. Next verify deployment and CI.
-- [x] Codex · 2026-12-23 · main — Consolidate all 58 images, organize source PDFs and remove retired assets. Local production build, lint, types, three browsers and 62 image URLs passed. Next confirm deployment.
-- [x] Codex · 2026-12-23 · main — Generate published files during builds for Vercel resizing. Lint, types, production build, 62 image checks and all three browser suites passed locally. Next verify production dimensions.
-- [x] Codex · 2026-12-24 · main — Replace all résumé entry points with the latest LaTeX-based PDF, synchronize selected facts, add automated compilation and validate both decks and six routes locally. Next check Actions and deployment.
+# Tasks
+
+2026-12-24 · Codex · main
+
+- [x] Complete the Next.js migration, consolidate images and verify résumé publishing.
+- [x] Simplify portfolio navigation, gallery filtering, marketing insights and contact actions.
+- [x] Remove obsolete migration notes and unused code. Preserve source materials and all sample links.
+- [x] Pass lint, typecheck, production build and three browser suites locally.
+- [ ] Owner review of reported figures and publication rights remains open.
+
+See HANDOFF.md for current verification steps and Git history for earlier work.

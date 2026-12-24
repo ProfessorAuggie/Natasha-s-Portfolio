@@ -8,7 +8,6 @@ import {
   Play,
   Volume2,
   VolumeX,
-  Terminal,
   Download,
 } from "lucide-react";
 import {
@@ -234,10 +233,14 @@ export default function Console({
             </button>
             <button
               className="key"
-              aria-label="Open command palette"
+              aria-keyshortcuts="Control+k Meta+k"
+              title="Open navigation assistant (Ctrl or Command + K)"
               onClick={() => onOpen(true)}
             >
-              <Command /> K
+              Assistant{" "}
+              <span aria-hidden="true">
+                <Command /> K
+              </span>
             </button>
             <button
               className="mobile-menu"
@@ -260,13 +263,6 @@ export default function Console({
         <span className="location">{profile.location}</span>
         <Time />
       </div>
-      <button
-        className="assistant"
-        onClick={() => onOpen(true)}
-        aria-label="Open navigation assistant"
-      >
-        <Terminal size={18} /> <span>Assistant</span>
-      </button>
       <Modal
         open={open}
         title="Navigation assistant"

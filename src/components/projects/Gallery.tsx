@@ -7,13 +7,10 @@ import Modal from "../ui/Modal";
 
 export default function Gallery({ slug }: { slug?: string }) {
   const samples = slug
-    ? workSamples.filter((sample) => sample.slug === slug)
+    ? workSamples.filter((sample) => sample.slug === slug && !sample.video)
     : workSamples;
-  const filters = [
-    ...(slug ? [] : ["Featured"]),
-    "All samples",
-    ...new Set(samples.map((item) => item.format)),
-  ];
+  const formats = [...new Set(samples.map((item) => item.format))];
+  const filters = [...(slug ? [] : ["Featured"]), "All samples", ...formats];
   const [filter, choose] = useState(slug ? "All samples" : "Featured");
   const [index, setIndex] = useState<number | null>(null);
   const items = samples.filter((item) =>
@@ -28,21 +25,29 @@ export default function Gallery({ slug }: { slug?: string }) {
   const active = index === null ? null : items[index];
   return (
     <div id="creative">
-      {slug ? (
-        <h2 className="gallery-heading">Project gallery</h2>
-      ) : (
-        <h3>Work samples</h3>
-      )}
-      <div className="filters" role="group" aria-label="Filter work samples">
-        {filters.map((label) => (
-          <button
-            key={label}
-            aria-pressed={filter === label}
-            onClick={() => choose(label)}
+      <div className="gallery-header">
+        {slug ? (
+          <h2>
+            {slug === "grafiti"
+              ? "Reddit posts and results"
+              : "Project gallery"}
+          </h2>
+        ) : (
+          <h3>Work samples</h3>
+        )}
+        {formats.length > 1 && samples.length > 3 && (
+          <select
+            aria-label="Filter work samples"
+            value={filter}
+            onChange={(event) => choose(event.target.value)}
           >
-            {label}
-          </button>
-        ))}
+            {filters.map((label) => (
+              <option key={label} value={label}>
+                {label}
+              </option>
+            ))}
+          </select>
+        )}
       </div>
       <p className="sr-only" role="status">
         {items.length} samples
@@ -79,7 +84,7 @@ export default function Gallery({ slug }: { slug?: string }) {
               {href?.endsWith(".pdf") ? " · PDF" : ""}
             </small>
             <span className="sample-label">
-              {title}
+              {slug ? title.replace(/^[^·]+ · /, "") : title}
               <ZoomIn size={18} aria-hidden="true" />
             </span>
           </button>

@@ -6,7 +6,7 @@ import { profile } from "@/data";
 import "../styles/globals.css";
 import "../styles/navigation.css";
 import "../styles/hero.css";
-import "../styles/career.css";
+import "../styles/disclosures.css";
 import "../styles/projects.css";
 const title = profile.name + " | " + profile.role;
 export const metadata: Metadata = {

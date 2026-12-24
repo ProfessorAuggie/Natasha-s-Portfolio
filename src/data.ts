@@ -223,7 +223,6 @@ export const experience = [
 export const creativeSamples: CreativeSample[] = [
   {
     title: "Make Your Own Divine",
-    category: "Concept campaign",
     image: "/images/nykaa-make-your-own-divine-campaign-visual.jpeg",
   },
   ...[1, 2, 3, 4, 5].map((number, index) => ({
@@ -235,7 +234,6 @@ export const creativeSamples: CreativeSample[] = [
       "Embroidered denim campaign",
       "Sample sale creative",
     ][index],
-    category: "Fashion project",
   })),
 ];
 
@@ -379,7 +377,7 @@ export const profile = {
   invitation:
     "I’m open to content, brand and digital marketing roles. Tell me about your audience and the first project you’d like me to take on.",
   measurement:
-    "Reported results. Views and comments cover two Grafiti discussions. Ziply AI’s follower count covers my time there.",
+    "Grafiti totals cover two Reddit posts. Ziply AI’s follower count is from December 2026.",
   availability: "Open to work",
   reel: "/orvana.mp4",
   description:
@@ -403,29 +401,24 @@ export const bootLines = [
 export const results = [
   {
     brand: "Grafiti",
-    value: 217800,
     display: "217.8K",
     unit: "Organic Reddit views",
     slug: "grafiti",
   },
   {
     brand: "Grafiti",
-    value: 433,
     display: "433",
     unit: "Comments",
     slug: "grafiti",
   },
   {
     brand: "Grafiti",
-    value: 109,
     display: "109",
     unit: "Reddit score",
     slug: "grafiti",
   },
   {
     brand: "Ziply AI",
-    value: 3000,
-    baseline: 0,
     display: "3,000+",
     unit: "LinkedIn followers",
     slug: "ziply",
@@ -510,7 +503,7 @@ export const reports = [
     "grafiti",
   ],
 ];
-export const files = {
+const files = {
   grafiti: {
     role: "Reddit Content & Community Marketing",
     challenge:

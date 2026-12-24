@@ -78,8 +78,14 @@ try {
         const summary = role.locator("summary");
         await summary.focus();
         await page.keyboard.press("Enter");
-        assert.ok(await role.locator(".role-details > p").isVisible());
+        assert.ok(await role.locator(".detail-body > p").isVisible());
         assert.ok((await role.locator("li:visible strong").count()) >= 2);
+      }
+      const insights = page.locator("#reports details");
+      assert.equal(await insights.count(), 5);
+      for (const insight of await insights.all()) {
+        await insight.locator("summary").click();
+        assert.ok(await insight.locator("a").isVisible());
       }
       const ziply = roles.first();
       assert.equal(await ziply.locator("li:visible").count(), 7);
@@ -111,6 +117,13 @@ try {
         await role.locator("summary").click();
       assert.equal(await page.locator("#experience details[open]").count(), 0);
     }
+    if (route === "/") {
+      await page
+        .getByRole("button", { name: "Assistant", exact: true })
+        .click();
+      await page.waitForSelector("#search");
+      await page.keyboard.press("Escape");
+    }
     await page.addScriptTag({ path: "node_modules/axe-core/axe.min.js" });
     const issues = await page.evaluate(async () =>
       (await window.axe.run()).violations.map(({ id, nodes }) => [
@@ -133,13 +146,20 @@ try {
         await page.locator(".publications a").count(),
         expectedLinks[route] ?? 0,
       );
+      if (route === "/work/grafiti") {
+        assert.equal(await page.locator(".gallery q").count(), 2);
+        assert.equal(await page.locator(".dossier q").count(), 0);
+      }
+      if (route === "/work/orvana") {
+        assert.equal(await page.locator(".gallery button").count(), 7);
+      }
       if (route === "/work/nykaa") {
         await page.getByRole("button", { name: "View pitch deck" }).click();
         await page.getByRole("button", { name: "Next slide" }).click();
         await page.keyboard.press("Escape");
       }
       if (route === "/work/ziply") {
-        await page.getByRole("button", { name: "Email", exact: true }).click();
+        await page.getByLabel("Filter work samples").selectOption("Email");
         await page.locator(".gallery button").first().click();
         assert.match(
           await page.locator(".sample-stats").textContent(),
@@ -161,7 +181,7 @@ try {
       page.getByRole("button", { name, exact: true }).click();
     assert.equal(await page.locator("#impact a").count(), 4);
     assert.match(await page.locator("#impact").textContent(), /109/);
-    await click("All samples");
+    await page.getByLabel("Filter work samples").selectOption("All samples");
     assert.equal(await page.locator(".gallery button").count(), 32);
     await page.locator(".gallery img").evaluateAll((images) =>
       Promise.all(
@@ -171,7 +191,7 @@ try {
         }),
       ),
     );
-    await click("Reddit");
+    await page.getByLabel("Filter work samples").selectOption("Reddit");
     await page.getByRole("button", { name: /Grafiti · Curiosity/ }).click();
     await page.waitForSelector("dialog[open] blockquote");
     await click("Next sample");
@@ -180,13 +200,13 @@ try {
       /biased observations/,
     );
     await page.keyboard.press("Escape");
-    await click("Reels");
+    await page.getByLabel("Filter work samples").selectOption("Reels");
     await page
       .getByRole("button", { name: /Orvana · Sample sale Reel/ })
       .click();
     await page.locator("dialog[open] video").evaluate((v) => v.play());
     await page.keyboard.press("Escape");
-    await click("Featured");
+    await page.getByLabel("Filter work samples").selectOption("Featured");
     assert.match(await page.locator("#impact").textContent(), /217[.]8K/);
     assert.equal(await page.locator(".deck-links a").count(), 2);
     assert.match(
@@ -240,7 +260,7 @@ try {
       resumePath,
     );
     await page.keyboard.press("Escape");
-    await click("Activate reactor and open commands");
+    await click("Open navigation assistant");
     await click("What results has Natasha achieved?");
     await page.waitForSelector(".reply");
     await page.keyboard.press("Escape");

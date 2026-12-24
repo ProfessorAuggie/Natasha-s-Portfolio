@@ -137,26 +137,6 @@
   animation-duration: 36s;
   animation-direction: reverse;
 }
-.mark {
-  position: absolute;
-  color: #8cb4c7;
-  font-size: 10px;
-  pointer-events: none;
-}
-.mark:before {
-  content: "";
-  display: block;
-  width: 28px;
-  height: 2px;
-  background: var(--red);
-  margin-bottom: 7px;
-}
-.activate {
-  margin: 6px auto 0;
-  color: var(--cyan);
-  gap: 0.7rem;
-  padding: 8px;
-}
 #impact {
   display: grid;
   grid-column: 1/-1;
@@ -166,6 +146,7 @@
   position: relative;
 }
 #impact a {
+  min-width: 0;
   padding: 1.45rem clamp(1rem, 2.3vw, 2.25rem);
   border-left: 1px solid var(--line);
   display: grid;
@@ -191,30 +172,10 @@
   color: var(--muted);
   font-size: 0.76rem;
 }
-.bars,
 .wave {
-  display: flex;
-  gap: 4px;
   position: absolute;
   right: 10%;
-  top: 42%;
   width: 23%;
-  height: 28px;
-}
-.bars {
-  flex-direction: column;
-  justify-content: center;
-}
-.bars i {
-  background: var(--cyan);
-  height: 6px;
-  transform-origin: left;
-}
-.bars i:first-child {
-  background: var(--gold);
-}
-.wave {
-  gap: 2px;
   background: repeating-linear-gradient(
     115deg,
     #256178 0 2px,
@@ -222,12 +183,6 @@
   );
   height: 14px;
   top: 52%;
-}
-.wave i {
-  display: none;
-}
-#impact a {
-  min-width: 0;
 }
 .hero:after {
   mask-image: radial-gradient(ellipse at 65% 45%, #000 10%, transparent 75%);
@@ -291,9 +246,6 @@
     width: min(95%, 440px);
     justify-self: center;
   }
-  .mark {
-    font-size: 8px;
-  }
 }
 @media (max-width: 800px) {
   #impact {
@@ -323,14 +275,6 @@
   }
 }
 @media (max-width: 1150px) {
-  .bars {
-    position: static;
-    width: 80%;
-    height: 14px;
-  }
-  .bars i {
-    height: 4px;
-  }
   #impact a {
     padding: 0.95rem;
   }
@@ -339,9 +283,6 @@
   #impact .micro {
     font-size: 10px;
     letter-spacing: 0.06em;
-  }
-  #impact .bars {
-    width: 100%;
   }
 }
 @media (max-width: 375px) {

@@ -91,10 +91,7 @@ h3 {
 .micro,
 small,
 .system-status,
-.mark,
-.activate,
 dt,
-.assistant,
 .brand + nav,
 .key,
 .boot,
@@ -131,8 +128,6 @@ dt {
 .secondary,
 .availability,
 .filters,
-.assistant,
-.activate,
 .heading,
 .dossier a,
 .actions a,
@@ -212,18 +207,6 @@ time {
     opacity: 0;
     transform: translateY(7px);
   }
-}
-.top {
-  top: 6%;
-  left: 0;
-}
-.bottom {
-  bottom: 7%;
-  right: 0;
-  color: var(--gold);
-}
-.bottom:before {
-  margin-left: auto;
 }
 .module {
   padding-top: clamp(4.5rem, 8vw, 8rem);
@@ -343,28 +326,6 @@ dt {
   gap: 0.65rem;
   align-items: center;
 }
-.reports {
-  display: grid;
-  grid-template-columns: repeat(6, 1fr);
-  gap: 1.3rem;
-}
-.reports article {
-  grid-column: span 2;
-  border-top: 2px solid #3c7e92;
-  padding: 1.5rem 0;
-}
-.reports article:nth-child(n + 4) {
-  grid-column: span 3;
-}
-.reports h3 {
-  margin-top: 1rem;
-  font-size: clamp(1.5rem, 2.1vw, 2.2rem);
-}
-.reports a {
-  display: inline-block;
-  margin-top: 1rem;
-  font-size: 0.9rem;
-}
 .network {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -395,7 +356,7 @@ dt {
   border-left: 1px solid #377188;
 }
 #contact {
-  padding-bottom: 5rem;
+  padding-bottom: 2rem;
 }
 #contact p {
   font-size: clamp(1.2rem, 2vw, 1.65rem);
@@ -405,6 +366,12 @@ dt {
 .file .actions {
   margin: 2rem 0;
 }
+footer a:first-child {
+  text-transform: none;
+  letter-spacing: normal;
+  font-size: 0.9rem;
+  overflow-wrap: anywhere;
+}
 footer,
 .file nav {
   display: flex;
@@ -412,22 +379,10 @@ footer,
   justify-content: space-between;
   flex-wrap: wrap;
   border-top: 1px solid var(--line);
-  padding: 2rem 0 6rem;
+  padding: 2rem 0;
   color: var(--muted);
 }
 
-@media (max-width: 1050px) {
-  .reports {
-    grid-template-columns: 1fr 1fr;
-  }
-  .reports article,
-  .reports article:nth-child(n + 4) {
-    grid-column: auto;
-  }
-  .reports article:last-child {
-    grid-column: 1/-1;
-  }
-}
 @media (max-width: 800px) {
   .profile {
     grid-template-columns: 1fr;
@@ -450,9 +405,6 @@ footer,
   }
   .network h3 {
     border: none;
-  }
-  .reports {
-    grid-template-columns: 1fr;
   }
 }
 @media (max-width: 500px) {
@@ -494,24 +446,6 @@ footer,
   .wipe {
     display: none !important;
   }
-}
-/* Compact instrument readouts and recruiter shortcuts */
-
-.reports article {
-  position: relative;
-}
-.reports article:before {
-  content: "";
-  position: absolute;
-  top: -2px;
-  left: 0;
-  width: 2rem;
-  background: var(--red);
-  height: 2px;
-  transition: width 0.25s;
-}
-.reports article:hover:before {
-  width: 30%;
 }
 .network h3 {
   font: 700 clamp(2.1rem, 4.1vw, 4.2rem)/1 var(--display);

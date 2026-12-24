@@ -38,8 +38,8 @@ for (const engine of [firefox, webkit]) {
         );
         await page.locator("#experience summary").first().click();
         await page
-          .getByRole("button", { name: "All samples", exact: true })
-          .click();
+          .getByLabel("Filter work samples")
+          .selectOption("All samples");
         assert.ok(await page.locator(".sample-art img[srcset]").count());
       }
       for (const [width, height] of screens) {

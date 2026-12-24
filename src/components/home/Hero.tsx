@@ -1,6 +1,6 @@
 import { useEffect, useRef } from "react";
 import { motion, useReducedMotion } from "framer-motion";
-import { ArrowDown, ArrowUpRight, ArrowRight, ScanLine } from "lucide-react";
+import { ArrowDown, ArrowUpRight, ArrowRight } from "lucide-react";
 import { profile, results } from "@/data";
 import Reactor from "./Reactor";
 function Impact() {
@@ -8,7 +8,7 @@ function Impact() {
   return (
     <section id="impact" aria-label="Achievements">
       <h2 className="sr-only">Achievements</h2>
-      {results.map(({ brand, slug, display, unit, value, baseline }) => (
+      {results.map(({ brand, slug, display, unit }) => (
         <a key={unit} href={"/work/" + slug}>
           <span className="micro">
             {brand}
@@ -23,25 +23,7 @@ function Impact() {
             {display}
           </motion.strong>
           <span>{unit}</span>
-          {baseline ? (
-            <div
-              className="bars"
-              role="img"
-              aria-label={`From about ${baseline} to ${display} followers`}
-            >
-              {[baseline, value].map((num) => (
-                <motion.i
-                  key={num}
-                  initial={{ scaleX: reduced ? 1 : 0 }}
-                  whileInView={{ scaleX: num / value }}
-                  viewport={{ once: true }}
-                  transition={{ duration: reduced ? 0 : 0.9 }}
-                />
-              ))}
-            </div>
-          ) : (
-            <span className="wave" aria-hidden />
-          )}
+          <span className="wave" aria-hidden />
         </a>
       ))}
       <p>{profile.measurement}</p>
@@ -113,16 +95,12 @@ export default function Hero({
       <Impact />
       <div className="machine">
         <button
-          aria-label="Activate reactor and open commands"
+          aria-label="Open navigation assistant"
+          title="Open navigation assistant"
           className="core"
           onClick={launch}
         >
           <Reactor />
-        </button>
-        <span className="mark top">ARC / 01</span>
-        <span className="mark bottom">CORE ACTIVE</span>
-        <button className="activate" onClick={launch}>
-          <ScanLine size={16} /> Activate core
         </button>
       </div>
     </section>

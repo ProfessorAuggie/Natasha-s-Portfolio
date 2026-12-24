@@ -1,4 +1,10 @@
-import { ArrowUpRight, Download, Mail, Linkedin } from "lucide-react";
+import {
+  ArrowUpRight,
+  ChevronDown,
+  Download,
+  Mail,
+  Linkedin,
+} from "lucide-react";
 import { profile, presentation, modules, reports } from "@/data";
 import InteractiveShell from "@/components/home/InteractiveShell";
 import Portrait from "@/components/home/Portrait";
@@ -28,10 +34,6 @@ export default function HomePage() {
           <div className="profile">
             <Portrait />
             <div>
-              <p className="micro">
-                {profile.location} / {profile.role}
-              </p>
-              <h3>{profile.name}</h3>
               {profile.bio.map((p) => (
                 <p key={p}>{p}</p>
               ))}
@@ -48,8 +50,8 @@ export default function HomePage() {
           <ProjectGrid />
           <div className="deck-links">
             <div>
-              <small>Portfolio briefing / 25 slides</small>
-              <h3>Four projects, from brief to results.</h3>
+              <small>Selected client work · 25 slides</small>
+              <h3>Portfolio presentation</h3>
             </div>
             <div className="actions">
               <a
@@ -69,21 +71,24 @@ export default function HomePage() {
         </section>
         <section className="frame module" id="reports">
           <Heading id="reports" />
-          <div className="reports">
+          <div className="disclosures">
             {reports.map(([kind, title, source, copy, slug]) => (
-              <article key={kind}>
-                <span className="micro">{kind}</span>
-                <h3>{title}</h3>
-                <p>{copy}</p>
-                <a href={"/work/" + slug}>
-                  {source}{" "}
-                  <ArrowUpRight
-                    size={16}
-                    className="inline-block"
-                    aria-hidden
-                  />
-                </a>
-              </article>
+              <details key={kind}>
+                <summary>
+                  <span className="micro">{kind}</span>
+                  <strong>{title}</strong>
+                  <ChevronDown size={21} aria-hidden />
+                </summary>
+                <div className="detail-body">
+                  <p>{copy}</p>
+                  <div className="detail-links">
+                    <a href={"/work/" + slug}>
+                      {source}
+                      <ArrowUpRight size={15} aria-hidden />
+                    </a>
+                  </div>
+                </div>
+              </details>
             ))}
           </div>
         </section>
@@ -102,28 +107,21 @@ export default function HomePage() {
               }
             >
               <Mail />
-              Hire me
+              Email me
             </a>
             <a className="secondary" href={profile.linkedin}>
               <Linkedin />
               LinkedIn
-            </a>
-            <a className="secondary" href={presentation.pdf} download>
-              <Download />
-              Portfolio PDF
             </a>
             <a className="secondary" href={profile.resume} download>
               <Download />
               Download résumé
             </a>
           </div>
-          <a href={"mailto:" + profile.email}>{profile.email}</a>
         </section>
       </InteractiveShell>
       <footer className="frame">
-        <span>
-          {profile.name} / {profile.tagline}
-        </span>
+        <a href={"mailto:" + profile.email}>{profile.email}</a>
         <a href="#main">Back to top ↑</a>
       </footer>
     </>

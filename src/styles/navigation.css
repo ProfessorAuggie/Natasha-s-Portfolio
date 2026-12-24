@@ -87,6 +87,11 @@
   border: 1px solid #365264;
   margin-left: 10px;
 }
+.key span {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
 .utilities .mobile-menu {
   display: none;
 }
@@ -98,18 +103,6 @@
 }
 .system-status span:first-child {
   margin-right: auto;
-}
-.assistant {
-  position: fixed;
-  bottom: 22px;
-  right: 22px;
-  z-index: 20;
-  border: 1px solid #378fa7;
-  color: var(--cyan);
-  background: #071620;
-  gap: 10px;
-  padding: 13px 16px;
-  box-shadow: 0 6px 26px #0008;
 }
 dialog {
   margin: auto;
@@ -198,6 +191,7 @@ dialog header button {
 @media (max-width: 800px) {
   .topbar > .frame {
     height: 64px;
+    gap: 0.35rem;
   }
   .brand {
     font-size: 19px;
@@ -213,12 +207,7 @@ dialog header button {
   .location {
     display: none !important;
   }
-}
 
-@media (max-width: 800px) {
-  .topbar > .frame {
-    gap: 0.35rem;
-  }
   .utilities button {
     width: 40px;
     min-height: 44px;
@@ -260,10 +249,5 @@ dialog header button {
   }
   .commands {
     max-height: none;
-  }
-}
-@media (max-height: 500px), (max-width: 800px) {
-  .assistant {
-    display: none;
   }
 }
