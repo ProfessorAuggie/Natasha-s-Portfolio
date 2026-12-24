@@ -90,7 +90,6 @@ h3 {
 }
 .micro,
 small,
-.system-status,
 dt,
 .brand + nav,
 .key,
@@ -121,8 +120,6 @@ dt {
 .utilities,
 .topbar nav,
 .brand,
-.system-status,
-.system-status span,
 .actions,
 .primary,
 .secondary,
@@ -137,11 +134,9 @@ dt {
   display: flex;
   align-items: center;
 }
-.system-status span:first-child,
 time {
   color: var(--cyan);
 }
-.system-status i,
 .availability i {
   display: inline-block;
   width: 6px;
@@ -255,8 +250,13 @@ time {
   gap: 10px;
   font-size: 0.8rem;
 }
+.profile h3.micro {
+  margin: 1.7rem 0 0.6rem;
+}
+.profile h3 ~ p {
+  margin: 0.25rem 0;
+}
 .profile p,
-.profile blockquote,
 .file p {
   margin-block: 1rem;
 }

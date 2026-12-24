@@ -13,42 +13,32 @@ export const experience = [
     timeline: "March 2026 – December 2026",
     role: "Marketing Executive",
     company: "Ziply AI",
-    body: "I created LinkedIn copy and visuals, researched and wrote educational blogs and developed email campaigns for Ziply AI. I tested the platform, created technical content for Traction Layer AI and Arango, and worked on community marketing for Grafiti.",
+    body: "I worked on content and audience growth for Ziply AI and its clients, Traction Layer and Grafiti.",
     contributions: [
       {
-        title: "LinkedIn Growth & Brand Presence",
+        title: "LinkedIn growth",
         detail:
-          "Managed LinkedIn content strategy and brand presence for multiple clients. Grew Ziply AI's LinkedIn following to 3,000+ through consistent content planning and audience engagement.",
+          "Led content planning and engagement, growing Ziply AI’s following from about 200 to 1,000+.",
       },
       {
-        title: "AI Brand Visibility",
+        title: "Traction Layer",
         detail:
-          "I used Ziply’s AI visibility reports to research buyer prompts, identify content gaps and recommend topics for Traction Layer and Grafiti.",
+          "Worked on the LinkedIn presence of Traction Layer, a Ziply AI client.",
       },
       {
-        title: "Reddit Marketing & Community Building",
+        title: "AI visibility",
         detail:
-          "Developed and executed Grafiti's Reddit presence-building strategy, focusing on organic community engagement, account credibility, and non-promotional discussions. Two statistics discussions drew approximately 217.8K views and 433 comments combined.",
+          "Used buyer prompts and visibility reports to identify content gaps for Traction Layer and Grafiti.",
       },
       {
-        title: "Content Creation & Design",
+        title: "Reddit communities",
         detail:
-          "Created LinkedIn newsletters, website blogs, eBooks, pitch decks, infographics, social media creatives, and other marketing collateral.",
+          "Two organic Grafiti discussions generated 217.8K views and 433 comments.",
       },
       {
-        title: "Founder-Led Marketing",
+        title: "Content & creative",
         detail:
-          "Worked on building founder-led LinkedIn presence through thought leadership content, industry insights, and strategic content positioning.",
-      },
-      {
-        title: "Demand Generation & Automation",
-        detail:
-          "Managed automated outreach campaigns using Smartlead and worked with n8n workflows to streamline lead generation and marketing processes.",
-      },
-      {
-        title: "Content & Creative Strategy",
-        detail:
-          "Translated complex AI and technology offerings into accessible, engaging content tailored to B2B audiences.",
+          "Wrote blogs, newsletters, email campaigns and founder-led posts. Designed social creatives, eBooks and pitch decks.",
       },
     ],
     links: [
@@ -298,7 +288,7 @@ export const caseStudies = [
       "I analysed engagement and recurring interests in the replies to identify questions for future articles.",
     ],
     outcome:
-      "The two discussions generated approximately 217.8K organic views and 433 comments combined. The reported Reddit score was 109. The open-ended question accounted for 415 comments.",
+      "The two discussions generated approximately 217.8K organic views and 433 comments combined. The open-ended question accounted for 415 comments.",
   },
   {
     slug: "ziply",
@@ -312,7 +302,7 @@ export const caseStudies = [
       "I turned research on AI visibility trends into founder posts and practical explanations of how buyers discover brands.",
     ],
     outcome:
-      "Ziply’s LinkedIn audience grew to 3,000+ followers during my time there. The AI search workshop recap reached 74 inboxes with a 31.08% open rate and 2.70% click rate. The Ziply AI 2.0 launch reached 75 inboxes with a 36% open rate and 1.33% click rate.",
+      "Ziply AI’s LinkedIn audience grew 5×, from about 200 to 1,000+ followers. The AI search workshop recap reached 74 inboxes with a 31.08% open rate and 2.70% click rate. The Ziply AI 2.0 launch reached 75 inboxes with a 36% open rate and 1.33% click rate.",
   },
   {
     slug: "traction-layer",
@@ -360,24 +350,20 @@ export const profile = {
   linkedin: "https://www.linkedin.com/in/natasha-pandey",
   resume: "/natasha-pandey-resume.pdf",
   site: "https://natashapandey.vercel.app",
-  tagline: "Powered by Strategy. Engineered for Impact.",
-  headline: "B2B SaaS, AI Marketing & Brand Storytelling",
+  headline: "Turning complex ideas into content people remember.",
+  specialties: "B2B SaaS · AI Marketing · Brand Storytelling",
   intro:
-    "I turn complex ideas into content that builds visibility, starts conversations and earns attention.",
+    "I build content strategies, campaigns and brand narratives that turn audience insights into measurable engagement.",
   bio: [
-    "I’m a B2B growth strategist and content marketer based in New Delhi with an MBA in Marketing. At Ziply AI, I used buyer questions to plan content about AI search and enterprise software. For Grafiti, an education app, I turned a statistics debate into a conversation on Reddit.",
-    "For Orvana, the story was in the clothes. I worked with the founder on product shoots, captions and short videos, then carried that voice through to Shopify.",
+    "I’m Natasha, an MBA graduate and content marketer. I’ve worked on everything from explaining AI products to B2B audiences to creating campaigns for a handmade fashion brand.",
+    "I can help your team turn a product brief into a campaign: research the audience, find the angle, write the copy and guide the visuals. I’m also comfortable working directly with founders to get their ideas into content that sounds like their brand, not everyone else’s.",
   ],
-  philosophy:
-    "I start with the question someone would ask a colleague. That question usually makes a better opening line than a list of features.",
   education: [
     "MBA in Marketing · Chandigarh University, 2025",
     "BBA · New Delhi Institute of Management, 2023",
   ],
   invitation:
     "I’m open to content, brand and digital marketing roles. Tell me about your audience and the first project you’d like me to take on.",
-  measurement:
-    "Grafiti totals cover two Reddit posts. Ziply AI’s follower count is from December 2026.",
   availability: "Open to work",
   reel: "/orvana.mp4",
   description:
@@ -396,34 +382,23 @@ export const bootLines = [
   "INITIALIZING CONTENT INTELLIGENCE...",
   "ACTIVATING STRATEGIC MODULES...",
   "ESTABLISHING CONNECTION...",
-  "SYSTEM ONLINE.",
 ];
 export const results = [
   {
     brand: "Grafiti",
-    display: "217.8K",
-    unit: "Organic Reddit views",
     slug: "grafiti",
-  },
-  {
-    brand: "Grafiti",
-    display: "433",
-    unit: "Comments",
-    slug: "grafiti",
-  },
-  {
-    brand: "Grafiti",
-    display: "109",
-    unit: "Reddit score",
-    slug: "grafiti",
+    metrics: [
+      { value: "217.8K", label: "Reddit views" },
+      { value: "433", label: "Comments" },
+    ],
   },
   {
     brand: "Ziply AI",
-    display: "3,000+",
-    unit: "LinkedIn followers",
     slug: "ziply",
+    metrics: [{ value: "5×", label: "LinkedIn audience growth" }],
+    detail: "~200 → 1,000+ followers",
   },
-];
+] as const;
 export const arsenal = [
   [
     "Research",
@@ -572,7 +547,7 @@ export const answers = [
   {
     label: "What results has Natasha achieved?",
     terms: "impact numbers metrics results",
-    text: "Two Grafiti Reddit discussions drew approximately 217.8K views and 433 comments combined, with a reported Reddit score of 109. Ziply AI’s LinkedIn audience grew to 3,000+ followers.",
+    text: "Two Grafiti Reddit discussions drew approximately 217.8K views and 433 comments combined. Ziply AI’s LinkedIn audience grew 5×, from about 200 to 1,000+ followers.",
     href: "/#impact",
     action: "See achievements",
   },
@@ -770,7 +745,7 @@ export const workSamples: WorkSample[] = [
     slug: "grafiti",
     format: "Results",
     image: art("reddit"),
-    stats: "Two posts · 217.8K views · 433 comments · 109 combined score",
+    stats: "Two posts · 217.8K views · 433 comments",
   },
 
   {

@@ -28,12 +28,7 @@ export default function ProjectGrid() {
                 {slug === "grafiti" ? (
                   <div>
                     <small>r/AskStatistics</small>
-                    <strong>
-                      {
-                        results.find((result) => result.slug === "grafiti")
-                          ?.display
-                      }
-                    </strong>
+                    <strong>{results[0].metrics[0].value}</strong>
                     <span>Organic views across two posts</span>
                   </div>
                 ) : (

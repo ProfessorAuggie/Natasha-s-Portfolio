@@ -16,8 +16,9 @@ reactor and the original colours of all client work.
 
 ## Layout
 
-- Below 680px stack the intro, achievements and reactor. Keep two columns of
-  results through 800px. Hide the status strip on screens up to 500px high.
+- Place Grafiti views and comments together beside Ziply AI audience growth
+  below the availability link. Below 680px stack both boxes before the reactor.
+  Keep the New Delhi clock in the footer.
 - Show two wide projects and three narrower ones on desktop. Collapse to two
   columns and then one as available space shrinks.
 - Show featured work initially on the homepage. Keep all samples available by

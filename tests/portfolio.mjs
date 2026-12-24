@@ -88,8 +88,8 @@ try {
         assert.ok(await insight.locator("a").isVisible());
       }
       const ziply = roles.first();
-      assert.equal(await ziply.locator("li:visible").count(), 7);
-      assert.match(await ziply.innerText(), /Founder-Led Marketing/);
+      assert.equal(await ziply.locator("li:visible").count(), 5);
+      assert.match(await ziply.innerText(), /founder-led posts/);
       assert.match(await ziply.innerText(), /217[.]8K views and 433 comments/);
     }
     for (const width of [
@@ -179,8 +179,24 @@ try {
     await page.setViewportSize({ width: 390, height: 700 });
     const click = (name) =>
       page.getByRole("button", { name, exact: true }).click();
-    assert.equal(await page.locator("#impact a").count(), 4);
-    assert.match(await page.locator("#impact").textContent(), /109/);
+    const results = page.locator("#impact a");
+    assert.equal(await results.count(), 2);
+    assert.match(
+      await results.first().textContent(),
+      /Grafiti.*217[.]8K.*Reddit views.*433.*Comments/,
+    );
+    assert.match(
+      await results.last().textContent(),
+      /Ziply AI.*5×.*LinkedIn audience growth.*~200 → 1,000\+ followers/,
+    );
+    assert.doesNotMatch(
+      await page.locator("body").innerText(),
+      /system online|reddit score|3,000\+/i,
+    );
+    assert.equal(
+      await page.locator(".pitch").textContent(),
+      "Turning complex ideas into content people remember.",
+    );
     await page.getByLabel("Filter work samples").selectOption("All samples");
     assert.equal(await page.locator(".gallery button").count(), 32);
     await page.locator(".gallery img").evaluateAll((images) =>

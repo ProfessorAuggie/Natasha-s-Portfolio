@@ -51,7 +51,7 @@ export function Boot() {
       const end = window.setTimeout(() => {
         clearInterval(timer);
         skip();
-      }, 2100);
+      }, bootLines.length * 470);
       function skip() {
         set(bootLines.length);
       }
@@ -74,7 +74,7 @@ export function Boot() {
           className="load"
           initial={{ scaleX: 0 }}
           animate={{ scaleX: 1 }}
-          transition={{ duration: 1.8 }}
+          transition={{ duration: bootLines.length * 0.47 }}
         />
         <button onClick={() => set(bootLines.length)}>Skip intro →</button>
       </div>
@@ -82,7 +82,7 @@ export function Boot() {
   );
 }
 
-function Time() {
+export function Time() {
   const [time, set] = useState("");
   useEffect(() => {
     const fmt = new Intl.DateTimeFormat("en-GB", {
@@ -252,17 +252,6 @@ export default function Console({
           </div>
         </div>
       </header>
-      <div
-        role="region"
-        aria-label="System status"
-        className="frame system-status"
-      >
-        <span>
-          <i /> System online
-        </span>
-        <span className="location">{profile.location}</span>
-        <Time />
-      </div>
       <Modal
         open={open}
         title="Navigation assistant"

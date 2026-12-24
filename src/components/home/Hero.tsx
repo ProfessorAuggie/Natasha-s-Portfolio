@@ -8,25 +8,32 @@ function Impact() {
   return (
     <section id="impact" aria-label="Achievements">
       <h2 className="sr-only">Achievements</h2>
-      {results.map(({ brand, slug, display, unit }) => (
-        <a key={unit} href={"/work/" + slug}>
+      {results.map((result) => (
+        <a key={result.slug} href={"/work/" + result.slug}>
           <span className="micro">
-            {brand}
-            <ArrowUpRight size={16} />
+            {result.brand}
+            <ArrowUpRight size={18} aria-hidden />
           </span>
-          <motion.strong
-            initial={false}
-            whileInView={reduced ? {} : { opacity: [0.4, 1], y: [5, 0] }}
-            transition={{ duration: 0.55 }}
-            viewport={{ once: true }}
-          >
-            {display}
-          </motion.strong>
-          <span>{unit}</span>
-          <span className="wave" aria-hidden />
+          <div className="figures">
+            {result.metrics.map(({ value, label }) => (
+              <div key={label} className="figure">
+                <motion.strong
+                  initial={false}
+                  whileInView={reduced ? {} : { opacity: [0.4, 1], y: [5, 0] }}
+                  transition={{ duration: 0.55 }}
+                  viewport={{ once: true }}
+                >
+                  {value}
+                </motion.strong>
+                <div>
+                  {label}
+                  {"detail" in result && <span>{result.detail}</span>}
+                </div>
+              </div>
+            ))}
+          </div>
         </a>
       ))}
-      <p>{profile.measurement}</p>
     </section>
   );
 }
@@ -78,6 +85,7 @@ export default function Hero({
           <em>{profile.name.split(" ").slice(1).join(" ")}</em>
         </h1>
         <p className="pitch">{profile.headline}</p>
+        <p className="specialties">{profile.specialties}</p>
         <p className="lead">{profile.intro}</p>
         <div className="actions">
           <a className="primary" href="#projects">

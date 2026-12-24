@@ -95,15 +95,6 @@
 .utilities .mobile-menu {
   display: none;
 }
-.system-status {
-  gap: 20px;
-  height: 63px;
-  color: #8ca7b7;
-  font-size: 10px;
-}
-.system-status span:first-child {
-  margin-right: auto;
-}
 dialog {
   margin: auto;
   border: 1px solid #2b677a;
@@ -201,13 +192,6 @@ dialog header button {
     height: 30px;
     margin-right: 7px;
   }
-  .system-status {
-    height: 46px;
-  }
-  .location {
-    display: none !important;
-  }
-
   .utilities button {
     width: 40px;
     min-height: 44px;
@@ -238,9 +222,6 @@ dialog header button {
   }
 }
 @media (max-height: 500px) {
-  .system-status {
-    display: none;
-  }
   .topbar > .frame {
     height: 52px;
   }

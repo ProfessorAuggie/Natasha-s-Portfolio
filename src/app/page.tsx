@@ -8,6 +8,7 @@ import {
   Linkedin,
 } from "lucide-react";
 import { profile, presentation, modules, reports } from "@/data";
+import { Time } from "@/components/ui/Console";
 import InteractiveShell from "@/components/home/InteractiveShell";
 import Portrait from "@/components/home/Portrait";
 import CareerTimeline from "@/components/home/CareerTimeline";
@@ -52,7 +53,7 @@ export default function HomePage() {
               {profile.bio.map((p) => (
                 <p key={p}>{p}</p>
               ))}
-              <blockquote>{profile.philosophy}</blockquote>
+              <h3 className="micro">Education</h3>
               {profile.education.map((p) => (
                 <p key={p}>{p}</p>
               ))}
@@ -137,6 +138,9 @@ export default function HomePage() {
       </InteractiveShell>
       <footer className="frame">
         <a href={"mailto:" + profile.email}>{profile.email}</a>
+        <span>
+          {profile.location} · <Time />
+        </span>
         <a href="#main">Back to top ↑</a>
       </footer>
     </>

@@ -34,3 +34,15 @@ touch. Both workflows passed at 8abfe5f. The publication commit 216d358
 kept the same HTML, PDF text, rendered page and links. Only PDF binary
 metadata differed. No separate deployment was listed for that commit at
 check time. Check Vercel after future résumé edits as well as GitHub Actions.
+
+2026-12-24 · Codex · main — Updated the intro, social preview, About Me and
+five Ziply contributions. Removed the online status and Reddit score.
+Two linked boxes now report Grafiti views and comments and Ziply AI’s 5×
+audience growth. Applied the owner’s corrected follower figures to the
+site, LaTeX, résumé outputs and both presentation formats.
+
+Lint, typecheck, production build and local Chromium, Firefox and WebKit
+checks passed on six routes. Reviewed phone and desktop captures, social
+preview and slides 10 and 21. The résumé is one page. No physical device
+or native PowerPoint test. No blockers. Next check CI, the live site and
+downloaded files after the main push and résumé workflow.

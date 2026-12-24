@@ -11,3 +11,4 @@
 See HANDOFF.md for current verification steps and Git history for earlier work.
 
 - [x] Codex · 2026-12-24 · main — Replace the phone PDF launch prompt with a responsive résumé reader, generate both outputs together and verify mobile scrolling, downloads and accessibility locally.
+- [x] Codex · 2026-12-24 · main — Update the headline, About Me and Ziply timeline. Remove the online status and Reddit score. Group results by project and align LinkedIn figures across the site, résumé and deck.

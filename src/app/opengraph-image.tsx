@@ -31,7 +31,7 @@ export default function Preview() {
         >
           {profile.name}
         </span>
-        <span style={{ fontSize: 28, marginTop: 54 }}>{profile.tagline}</span>
+        <span style={{ fontSize: 28, marginTop: 54 }}>{profile.headline}</span>
       </div>
       <svg
         width="360"
