@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import { chromium } from "playwright";
+const resumePath = "/natasha-pandey-resume.pdf";
 const browser = await chromium.launch({
   executablePath: process.env.CHROMIUM_PATH,
 });
@@ -24,6 +25,10 @@ try {
   ]) {
     assert.equal((await page.goto(route)).status(), 200);
     assert.equal(await page.locator("h1").count(), 1);
+    assert.equal(
+      await page.locator(`a[download][href="${resumePath}"]`).count(),
+      1,
+    );
     assert.doesNotMatch(await page.title(), /content[.]os/i);
     if (route === "/") {
       assert.equal(
@@ -46,7 +51,7 @@ try {
       "/work/ziply": "Marketing Executive",
       "/work/traction-layer": "Content Marketing & Creative Communication",
       "/work/grafiti": "Reddit Content & Community Marketing",
-      "/work/orvana": "Freelance Marketing Manager",
+      "/work/orvana": "Freelance Marketing & Content Strategist (Part-Time)",
     }[route];
     if (role)
       assert.equal(await page.locator(".dossier dd").first().innerText(), role);
@@ -221,21 +226,37 @@ try {
       .first()
       .evaluate((img) => img.decode());
     await click("View resume");
-    await page.waitForSelector("dialog[open] iframe");
+    const preview = page.locator("dialog[open]");
+    assert.equal(
+      await preview.locator("iframe").getAttribute("src"),
+      resumePath,
+    );
+    assert.equal(
+      await preview.locator("a[download]").getAttribute("href"),
+      resumePath,
+    );
+    assert.equal(
+      await preview.locator('a[target="_blank"]').getAttribute("href"),
+      resumePath,
+    );
     await page.keyboard.press("Escape");
     await click("Activate reactor and open commands");
     await click("What results has Natasha achieved?");
     await page.waitForSelector(".reply");
     await page.keyboard.press("Escape");
     await page.keyboard.press("Control+k");
-    await page.waitForSelector("#search");
+    await page.locator("#search").fill("resume");
+    assert.equal(
+      await page.locator(".commands a[download]").getAttribute("href"),
+      resumePath,
+    );
     await page.keyboard.press("Escape");
     await click("AI");
     assert.match(await page.locator(".network").innerText(), /AI discovery/i);
     await click("B2B");
     assert.match(
       await page.locator("#experience details").nth(1).textContent(),
-      /2026 · Completed project.*Freelance Marketing.*Orvana Collection/s,
+      /January 2026 – September 2026.*Freelance Marketing.*Orvana Collection/s,
     );
     assert.match(
       await page.locator("#experience details").first().innerText(),
@@ -260,7 +281,7 @@ try {
     "/natasha-pandey-portfolio.pdf",
     "/natasha-pandey-portfolio.pptx",
     "/orvana.mp4",
-    "/natasha-pandey-resume.pdf",
+    resumePath,
     "/work/missing",
   ]) {
     const response = await page.request.get(path);

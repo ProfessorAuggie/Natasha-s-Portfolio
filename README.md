@@ -27,6 +27,14 @@ Visit http://localhost:3000. The brief introduction runs once per tab. Press any
 
 Use the `@/` alias for shared modules under `src/`. Portrait, project and gallery previews use Next Image. Keep preview `sizes` aligned with the grid breakpoints when changing columns. Full work samples remain available in the viewer.
 
+## Update the résumé
+
+Edit [resume/resume.tex](resume/resume.tex) and commit to `main`. The **Publish résumé** workflow compiles the source with pdfLaTeX, verifies the PDF and commits the result. Vercel then publishes it. A failed compilation leaves the last good file in place. Check the workflow log if the PDF does not update.
+
+All previews, downloads, the command palette and both presentation formats use `/natasha-pandey-resume.pdf`. Keep that address stable. The site copy and slides are separately authored, so update them when a job or figure changes. The repository is public. Include only contact information intended for publication.
+
+For local editing, install TeX Live with `texlive-latex-extra` and `lmodern`, run `npm run resume`, then open `public/natasha-pandey-resume.pdf`. The normal web build needs no TeX installation.
+
 ## Customize
 
 Edit [src/data.ts](src/data.ts) for all portfolio content.

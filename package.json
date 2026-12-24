@@ -4,6 +4,7 @@
   "version": "1.0.0",
   "type": "module",
   "scripts": {
+    "resume": "bash scripts/build-resume.sh",
     "predev": "node --experimental-strip-types scripts/prepare-images.mjs",
     "prebuild": "node --experimental-strip-types scripts/prepare-images.mjs",
     "dev": "next dev --webpack",

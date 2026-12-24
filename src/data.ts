@@ -13,12 +13,12 @@ export const experience = [
     timeline: "March 2026 – December 2026",
     role: "Marketing Executive",
     company: "Ziply AI",
-    body: "I created LinkedIn copy and visuals, researched and wrote educational blogs and developed email campaigns for Ziply AI. I also worked on technical content for Traction Layer AI and community marketing for Grafiti.",
+    body: "I created LinkedIn copy and visuals, researched and wrote educational blogs and developed email campaigns for Ziply AI. I tested the platform, created technical content for Traction Layer AI and Arango, and worked on community marketing for Grafiti.",
     contributions: [
       {
         title: "LinkedIn Growth & Brand Presence",
         detail:
-          "Managed LinkedIn content strategy and brand presence for multiple clients. Grew Ziply AI's LinkedIn following from approximately 200 to 1,000+ through consistent content planning and audience engagement.",
+          "Managed LinkedIn content strategy and brand presence for multiple clients. Grew Ziply AI's LinkedIn following to 3,000+ through consistent content planning and audience engagement.",
       },
       {
         title: "AI Brand Visibility",
@@ -58,8 +58,8 @@ export const experience = [
     ],
   },
   {
-    timeline: "2026 · Completed project",
-    role: "Freelance Marketing Manager",
+    timeline: "January 2026 – September 2026",
+    role: "Freelance Marketing & Content Strategist (Part-Time)",
     company: "Orvana Collection",
     body: "I managed Instagram from March to September 2026 and worked directly with the founder on brand storytelling, collection launches and promotions for the Princeton boutique.",
     contributions: [
@@ -314,7 +314,7 @@ export const caseStudies = [
       "I turned research on AI visibility trends into founder posts and practical explanations of how buyers discover brands.",
     ],
     outcome:
-      "Ziply’s LinkedIn audience grew from roughly 200 to 1,000+ followers during my time there. The AI search workshop recap reached 74 inboxes with a 31.08% open rate and 2.70% click rate. The Ziply AI 2.0 launch reached 75 inboxes with a 36% open rate and 1.33% click rate.",
+      "Ziply’s LinkedIn audience grew to 3,000+ followers during my time there. The AI search workshop recap reached 74 inboxes with a 31.08% open rate and 2.70% click rate. The Ziply AI 2.0 launch reached 75 inboxes with a 36% open rate and 1.33% click rate.",
   },
   {
     slug: "traction-layer",
@@ -361,13 +361,13 @@ export const profile = {
   email: "natashapandey2611@gmail.com",
   linkedin: "https://www.linkedin.com/in/natasha-pandey",
   resume: "/natasha-pandey-resume.pdf",
-  site: "https://natasha-portfolio.vercel.app",
+  site: "https://natashapandey.vercel.app",
   tagline: "Powered by Strategy. Engineered for Impact.",
   headline: "B2B SaaS, AI Marketing & Brand Storytelling",
   intro:
     "I turn complex ideas into content that builds visibility, starts conversations and earns attention.",
   bio: [
-    "I’m a content marketer based in New Delhi with an MBA in Marketing. At Ziply AI, I used buyer questions to plan content about AI search and enterprise software. For Grafiti, an education app, I turned a statistics debate into a conversation on Reddit.",
+    "I’m a B2B growth strategist and content marketer based in New Delhi with an MBA in Marketing. At Ziply AI, I used buyer questions to plan content about AI search and enterprise software. For Grafiti, an education app, I turned a statistics debate into a conversation on Reddit.",
     "For Orvana, the story was in the clothes. I worked with the founder on product shoots, captions and short videos, then carried that voice through to Shopify.",
   ],
   philosophy:
@@ -379,7 +379,7 @@ export const profile = {
   invitation:
     "I’m open to content, brand and digital marketing roles. Tell me about your audience and the first project you’d like me to take on.",
   measurement:
-    "Reported results. Views and comments cover two Grafiti discussions. Ziply AI’s LinkedIn audience grew from roughly 200 followers.",
+    "Reported results. Views and comments cover two Grafiti discussions. Ziply AI’s follower count covers my time there.",
   availability: "Open to work",
   reel: "/orvana.mp4",
   description:
@@ -424,9 +424,9 @@ export const results = [
   },
   {
     brand: "Ziply AI",
-    value: 1000,
-    baseline: 200,
-    display: "1,000+",
+    value: 3000,
+    baseline: 0,
+    display: "3,000+",
     unit: "LinkedIn followers",
     slug: "ziply",
   },
@@ -439,6 +439,7 @@ export const arsenal = [
     "Google Analytics",
     "Excel",
     "Google Sheets",
+    "SQL (basic)",
   ],
   [
     "Production",
@@ -449,6 +450,7 @@ export const arsenal = [
     "VN Editor",
     "Shopify",
     "Webflow",
+    "WordPress",
   ],
   [
     "Outreach",
@@ -459,6 +461,8 @@ export const arsenal = [
     "Smartlead",
     "n8n",
     "Lemlist",
+    "Mailchimp",
+    "Apollo.io",
   ],
   [
     "AI",
@@ -544,7 +548,7 @@ export const files = {
       "LinkedIn posts and graphics, technical blogs, newsletter content and eBook design.",
   },
   orvana: {
-    role: "Freelance Marketing Manager",
+    role: "Freelance Marketing & Content Strategist (Part-Time)",
     challenge:
       "Show the craft behind each collection and give online shoppers a reason to visit the Princeton boutique.",
     group: "Brand Commerce",
@@ -575,7 +579,7 @@ export const answers = [
   {
     label: "What results has Natasha achieved?",
     terms: "impact numbers metrics results",
-    text: "Two Grafiti Reddit discussions drew approximately 217.8K views and 433 comments combined, with a reported Reddit score of 109. Ziply AI’s LinkedIn audience grew from roughly 200 to 1,000+ followers.",
+    text: "Two Grafiti Reddit discussions drew approximately 217.8K views and 433 comments combined, with a reported Reddit score of 109. Ziply AI’s LinkedIn audience grew to 3,000+ followers.",
     href: "/#impact",
     action: "See achievements",
   },

@@ -43,3 +43,8 @@ public. Preserve /icon.svg and /work-samples/*.webp through rewrites.
 images for thumbnail requests. Replace that route with predev and prebuild
 steps that copy only the published subset to ignored public/images. Edit
 only assets/images. This keeps one tracked folder and enables Vercel resizing.
+
+2026-12-24 · Codex · main — Keep one editable résumé at resume/resume.tex.
+Compile in GitHub Actions when the source changes. Check the PDF before
+publishing to the stable path shared by the site, PDF and PowerPoint.
+TeX stays out of the browser and Vercel runtime.

@@ -167,3 +167,9 @@ Switched to generated static files. After removing the route, stale local
 .next/types required cleanup. Fresh checkouts do not contain generated types.
 Local lint, types, build, Chromium, WebKit, Firefox and 62 image URL checks
 passed after the switch. Next verify the live optimizer, CI and all routes.
+
+2026-12-24 | Codex | main — Editable LaTeX, one-page PDF and publishing
+workflow added. Verified the PDF links, updated site domain and presentation
+links, Ziply and Orvana details. Typecheck, lint, build, Chromium (including
+preview, command and download URLs), Firefox and WebKit passed. No local
+blockers. Verify the generated PDF commit and live production links next.

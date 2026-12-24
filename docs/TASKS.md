@@ -24,3 +24,4 @@
 - [x] Codex · 2026-12-23 · main — Separate homepage rendering and interactive controls, size image previews by viewport and refine tablet and landscape layouts. Lint, types, production build, Chromium, Firefox and WebKit checks passed. Next verify deployment and CI.
 - [x] Codex · 2026-12-23 · main — Consolidate all 58 images, organize source PDFs and remove retired assets. Local production build, lint, types, three browsers and 62 image URLs passed. Next confirm deployment.
 - [x] Codex · 2026-12-23 · main — Generate published files during builds for Vercel resizing. Lint, types, production build, 62 image checks and all three browser suites passed locally. Next verify production dimensions.
+- [x] Codex · 2026-12-24 · main — Replace all résumé entry points with the latest LaTeX-based PDF, synchronize selected facts, add automated compilation and validate both decks and six routes locally. Next check Actions and deployment.

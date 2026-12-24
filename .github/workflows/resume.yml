@@ -1,0 +1,44 @@
+name: Publish résumé
+on:
+  push:
+    branches: [main]
+    paths:
+      - resume/resume.tex
+      - scripts/build-resume.sh
+      - .github/workflows/resume.yml
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publish-resume
+  cancel-in-progress: true
+
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Install PDF tools
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends texlive-latex-extra lmodern poppler-utils
+      - name: Compile and verify the résumé
+        run: |
+          npm run resume
+          pdfinfo public/natasha-pandey-resume.pdf
+          pdftotext public/natasha-pandey-resume.pdf - | grep -i "Natasha Pandey"
+      - name: Publish only the generated PDF
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add public/natasha-pandey-resume.pdf
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m 'Refresh résumé PDF from LaTeX'
+          git pull --rebase origin main
+          git push origin HEAD:main

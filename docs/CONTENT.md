@@ -68,3 +68,10 @@ résumé, project assets and internship descriptions. Keep dates unchanged.
 2026-12-23 — The 26 files formerly in Portfolio/ now live in assets/images
 and assets/documents with normalized names. Original content is unchanged.
 Use /images/ URLs for published images. Check the README before adding files.
+
+2026-12-24 · Codex · main — Use the latest phone-free résumé. The Ziply
+audience reached 3,000+ followers. Orvana's part-time freelance engagement
+ran January–September 2026 with Instagram work from March. The résumé's
+150K+ views and 588 comments are for US B2B work. Keep the documented
+two-post Grafiti results separate. Use natashapandey.vercel.app and
+/nykaa-pitch-deck.pptx for the portfolio and deck links.
