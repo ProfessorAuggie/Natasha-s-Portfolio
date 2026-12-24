@@ -307,6 +307,20 @@ try {
       resumePath,
     );
     await page.keyboard.press("Escape");
+    assert.deepEqual(await page.locator("#tools button").allTextContents(), [
+      "Research",
+      "Production",
+      "AI",
+    ]);
+    assert.match(
+      await page.locator(".network").innerText(),
+      /Audience & search/i,
+    );
+    await click("Production");
+    assert.match(
+      await page.locator(".network").innerText(),
+      /Design & publishing/i,
+    );
     await click("AI");
     assert.match(await page.locator(".network").innerText(), /AI discovery/i);
     await click("B2B");

@@ -414,18 +414,6 @@ export const arsenal = [
     "WordPress",
   ],
   [
-    "Outreach",
-    "CRM & automation",
-    "HubSpot",
-    "Salesforce",
-    "Zoho",
-    "Smartlead",
-    "n8n",
-    "Lemlist",
-    "Mailchimp",
-    "Apollo.io",
-  ],
-  [
     "AI",
     "AI discovery & content",
     "AI search visibility",

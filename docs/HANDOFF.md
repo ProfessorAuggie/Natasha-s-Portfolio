@@ -57,3 +57,10 @@ Lint, typecheck, build, Chromium, Firefox and WebKit passed. Verified local
 and checked both deck formats. All existing PDF links remain. No physical
 device or native PowerPoint test. No blockers. Next verify Vercel, production
 image URLs and both downloadable files.
+
+2026-12-24 · Codex · main — Removed the Outreach category and its eight
+tools from Skills & Tools. Preserved career details and the LaTeX résumé.
+Added checks for Research, Production and AI. Lint, typecheck, production
+build and Chromium, Firefox and WebKit tests passed. Checked the three
+panels at 390px and 1308px in emulation. No physical device test or
+blockers. Next verify the live #tools section and deployment status.
