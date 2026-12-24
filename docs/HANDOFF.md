@@ -27,3 +27,10 @@ A separate test edit appeared in both outputs. Lint, typecheck, production
 build, Chromium (including touch, axe and download), Firefox and WebKit
 passed. Inspected emulated phone and desktop screenshots. No physical device
 tested. No blockers. Next verify the publishing workflow and live reader.
+
+2026-12-24 | Codex | main — Production reader verified at 280, 320, 382,
+844 and 1366 CSS pixels. Scrolling and PDF download passed with emulated
+touch. Both workflows passed at 8abfe5f. The publication commit 216d358
+kept the same HTML, PDF text, rendered page and links. Only PDF binary
+metadata differed. No separate deployment was listed for that commit at
+check time. Check Vercel after future résumé edits as well as GitHub Actions.
