@@ -16,3 +16,4 @@ See HANDOFF.md for current verification steps and Git history for earlier work.
 - [x] Codex · 2026-12-24 · main — Remove the Outreach skills category, its CRM and automation panel and all eight entries. Cover all three remaining controls in the browser test.
 - [x] Codex · 2026-12-24 · main — Add email options to the homepage, footer, assistant and case studies. Move the assistant shortcut to Ctrl/Command + V while preserving paste in fields.
 - [x] Codex · 2026-12-25 · main — Verify the new résumé against the uploaded LaTeX, align the case studies and check preview and download fidelity.
+- [x] Codex · 2026-12-25 · main — Add a persistent theme toggle to the homepage and case studies. Test both palettes and the updated résumé.

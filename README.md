@@ -13,6 +13,8 @@ npm run dev
 
 Visit http://localhost:3000. The brief introduction runs once per tab. Press any key or click to skip. Direct section links and reduced-motion preferences bypass it. Use the reactor, header assistant, mobile menu or Ctrl/Command + V to search commands. The shortcut leaves paste available in fields and dialogs. Arrow keys and Enter select a result. Escape closes the dialog. Sound starts muted. The live clock shows New Delhi time.
 
+The header and case studies have a sun or moon button. Dark mode is the default. The browser saves the visitor’s selection in local storage under `portfolio-theme`. Edit both palettes in `src/styles/globals.css`.
+
 ## Project structure
 
 - `assets/images/` holds all image files, including source art, previews and the favicon.

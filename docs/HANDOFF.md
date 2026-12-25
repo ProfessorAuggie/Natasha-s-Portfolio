@@ -85,3 +85,14 @@ Added checks for the generated preview and downloaded PDF. Local lint,
 typecheck, build and all three browser suites ran. Checked five emulated
 sizes and assistant downloads. No physical device test. No blockers.
 Next verify the deployed downloads after the theme update.
+
+2026-12-25 · Codex · main — Added dark and light modes to all six pages.
+The header and case study toolbar share ThemeToggle. Dark is the default.
+The layout reads portfolio-theme before first paint. The palettes live in
+globals.css. Keep the document viewer white and preserve artwork colors.
+
+Lint, typecheck, production build and Chromium with axe passed in both
+themes. Firefox and WebKit passed ten sizes per route including light mode
+persistence. Checked screenshots at 280–1440px and verified résumé preview
+and PDF downloads against the owner’s generated files. No physical device
+test. No local blockers. Next verify the production toggle and downloads.

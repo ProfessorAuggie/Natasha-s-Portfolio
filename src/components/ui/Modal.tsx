@@ -36,9 +36,9 @@ export default function Modal({
       onClick={(event) => {
         if (event.target === ref.current) onClose();
       }}
-      className={`w-[94vw] ${maxWidth} max-h-[90dvh] bg-panel text-white backdrop:bg-black/70`}
+      className={`w-[94vw] ${maxWidth} max-h-[90dvh] backdrop:bg-black/70`}
     >
-      <header className="sticky top-0 bg-accent text-panel flex justify-between items-center px-5 py-3">
+      <header className="sticky top-0 bg-[#69edff] text-panel flex justify-between items-center px-5 py-3">
         <h2 className="font-heading text-2xl">{title}</h2>
         {open && toolbar}
         <button aria-label="Close modal" className="p-2" onClick={onClose}>

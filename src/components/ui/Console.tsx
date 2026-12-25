@@ -19,6 +19,7 @@ import {
   dossiers,
 } from "@/data";
 import { EmailLink, emailHref } from "./Email";
+import ThemeToggle from "./ThemeToggle";
 import Modal from "./Modal";
 import { motion } from "framer-motion";
 
@@ -225,6 +226,7 @@ export default function Console({
               ))}
           </nav>
           <div className="utilities">
+            <ThemeToggle />
             <button
               className="motion-toggle"
               aria-label={paused ? "Resume motion" : "Pause motion"}

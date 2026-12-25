@@ -32,6 +32,15 @@ for (const engine of [firefox, webkit]) {
       if (route !== "/") assert.equal((await page.goto(route)).status(), 200);
       await page.evaluate(() => document.fonts.ready);
       if (route === "/") {
+        await page
+          .getByRole("button", { name: "Switch to light mode" })
+          .click();
+      }
+      assert.equal(
+        await page.locator("html").getAttribute("data-theme"),
+        "light",
+      );
+      if (route === "/") {
         assert.equal(
           await page.locator("#experience details[open]").count(),
           0,

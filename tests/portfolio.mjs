@@ -126,13 +126,20 @@ try {
       await page.keyboard.press("Escape");
     }
     await page.addScriptTag({ path: "node_modules/axe-core/axe.min.js" });
-    const issues = await page.evaluate(async () =>
-      (await window.axe.run()).violations.map(({ id, nodes }) => [
-        id,
-        nodes.map((n) => n.target),
-      ]),
-    );
-    assert.deepEqual(issues, [], route + " accessibility");
+    for (const mode of ["dark", "light"]) {
+      assert.equal(await page.locator("html").getAttribute("data-theme"), mode);
+      const issues = await page.evaluate(async () =>
+        (await window.axe.run()).violations.map(({ id, nodes }) => [
+          id,
+          nodes.map((n) => n.target),
+        ]),
+      );
+      assert.deepEqual(issues, [], route + " accessibility in " + mode);
+      const next = mode === "dark" ? "light" : "dark";
+      await page
+        .getByRole("button", { name: "Switch to " + next + " mode" })
+        .click();
+    }
     console.log(route, await page.title());
     if (route === "/work/orvana")
       await page.locator("video").evaluate((video) => video.play());
@@ -428,6 +435,12 @@ try {
     viewport: { width: 320, height: 568 },
   });
   await phone.goto("/#main");
+  await phone.getByRole("button", { name: "Switch to light mode" }).tap();
+  await phone.goto("/work/ziply");
+  assert.equal(await phone.locator("html").getAttribute("data-theme"), "light");
+  await phone.getByRole("button", { name: "Switch to dark mode" }).tap();
+  await phone.goto("/#main");
+  assert.equal(await phone.locator("html").getAttribute("data-theme"), "dark");
   await phone.getByRole("button", { name: "View resume" }).tap();
   const dialog = phone.locator("dialog[open]");
   await dialog.locator(".resume-sheet").waitFor();

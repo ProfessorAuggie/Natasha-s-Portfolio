@@ -19,7 +19,7 @@
   color: var(--gold);
 }
 .samples {
-  background: #0b151d;
+  background: var(--surface);
   align-self: start;
   padding: 1.6rem;
 }
@@ -57,6 +57,9 @@
   margin-bottom: 1rem;
   border: 1px solid var(--line);
 }
+[data-theme="light"] .sample-art {
+  background: radial-gradient(ellipse at top right, #d1ebf5, #fff 78%);
+}
 .sample-art img {
   position: absolute;
   inset: 0;
@@ -70,7 +73,7 @@
   height: 3.7rem;
   padding: 1rem;
   border-radius: 50%;
-  color: black;
+  color: var(--on-accent);
   background: var(--cyan);
 }
 .sample-art > span {
@@ -138,20 +141,30 @@
 .file nav a {
   padding: 1rem 0;
 }
-.file > a,
+.file-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+.file-toolbar a,
 .file nav a {
   display: inline-flex;
   align-items: center;
   gap: 0.6rem;
 }
 .file h1 {
-  background: linear-gradient(110deg, #fff 26%, #a5e7f2);
+  background: var(--title-gradient);
   color: transparent;
   background-clip: text;
   padding-bottom: 0.08em;
 }
 .file {
-  background: radial-gradient(ellipse 48% 24% at 75% 0, #0a283c73, transparent);
+  background: radial-gradient(
+    ellipse 48% 24% at 75% 0,
+    var(--glow),
+    transparent
+  );
 }
 .file .dossier {
   border-top: 1px solid var(--line);
@@ -191,8 +204,8 @@
   display: block;
   height: 100%;
   border: 1px solid var(--line);
-  background: #09121b;
-  color: white;
+  background: var(--surface);
+  color: var(--ink);
 }
 .project-grid a:hover,
 .project-grid a:focus-visible {
@@ -240,6 +253,8 @@
   transform: none;
 }
 .cover-grafiti {
+  color: white;
+  --cyan: #69edff;
   background:
     repeating-radial-gradient(
       ellipse at 110% 150%,
@@ -304,8 +319,8 @@
 }
 .gallery-header select {
   color: var(--cyan);
-  background: #09121b;
-  border: 1px solid #385263;
+  background: var(--surface);
+  border: 1px solid var(--edge);
   font-size: 1rem;
   min-height: 44px;
   max-width: 100%;

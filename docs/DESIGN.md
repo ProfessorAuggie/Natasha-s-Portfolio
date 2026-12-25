@@ -1,12 +1,15 @@
 # Portfolio design
 
-Lead with Natasha Pandey's name, marketing role, work and résumé. Use the
-dark background, cyan links and restrained red and gold accents. Self-host
+Lead with Natasha Pandey's name, marketing role, work and résumé. Default to
+dark mode with cyan links and restrained red and gold accents. Light mode
+uses navy text and deep teal accents on a pale background. Self-host
 Space Grotesk, Barlow Condensed and IBM Plex Mono. Keep the original SVG
 reactor and the original colours of all client work.
 
 ## Navigation and accessibility
 
+- Offer a theme switch on the homepage and every case study. Restore the
+  saved choice before first paint. Keep the résumé sheet white in both modes.
 - The intro is skippable. Skip it for deep links and reduced motion. Keep sound
   off by default, pause offscreen motion and support the pause control.
 - The reactor, header assistant, mobile menu and Ctrl/Command + V open the

@@ -10,6 +10,12 @@ import "../styles/resume.css";
 import "../styles/hero.css";
 import "../styles/disclosures.css";
 import "../styles/projects.css";
+// Restore the saved palette before the browser paints or React hydrates.
+const restoreTheme = `try {
+  if (localStorage.getItem("portfolio-theme") === "light")
+    document.documentElement.dataset.theme = "light";
+} catch {}`;
+
 const title = profile.name + " | " + profile.role;
 export const metadata: Metadata = {
   metadataBase: new URL(profile.site),
@@ -32,7 +38,10 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className="dark">
+    <html lang="en" data-theme="dark" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: restoreTheme }} />
+      </head>
       <body>
         <EmailProvider>{children}</EmailProvider>
       </body>

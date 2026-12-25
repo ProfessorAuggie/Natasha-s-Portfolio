@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { dossiers, profile, projectLabel } from "@/data";
 import { EmailLink } from "@/components/ui/Email";
+import ThemeToggle from "@/components/ui/ThemeToggle";
 import Gallery from "@/components/projects/Gallery";
 import { Dossier } from "@/components/projects/Dossier";
 
@@ -32,9 +33,12 @@ export default async function Case(props: Props) {
   const study = await find(props);
   return (
     <main className="frame file">
-      <Link href="/#projects">
-        <ArrowLeft size={17} /> {profile.name} / {projectLabel}
-      </Link>
+      <div className="file-toolbar">
+        <Link href="/#projects">
+          <ArrowLeft size={17} /> {profile.name} / {projectLabel}
+        </Link>
+        <ThemeToggle />
+      </div>
       <p className="micro">
         {study.brand} · {study.category}
       </p>

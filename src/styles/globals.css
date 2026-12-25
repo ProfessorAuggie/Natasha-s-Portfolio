@@ -10,15 +10,52 @@
   --red: #ff6254;
   --line: #203543;
   --muted: #a6b7c6;
+  --ink: #f0f7ff;
+  --copy: #c2d3df;
+  --on-accent: #03111a;
+  --surface: #09121b;
+  --panel: #060c12;
+  --edge: #436070;
+  --selected: #0b3848;
+  --wash: #0e2330;
+  --bar: #05090eef;
+  --glow: #07334b59;
+  --halo: #09212e88;
+  --name-gradient: linear-gradient(120deg, #bafaff, #33dbff);
+  --card-gradient: linear-gradient(110deg, #0c1d2a, #071119);
+  --title-gradient: linear-gradient(110deg, #fff 26%, #a5e7f2);
   --mono: "IBM Plex Mono", monospace;
   --display: "Barlow Condensed", sans-serif;
   scroll-behavior: smooth;
   scroll-padding-top: 92px;
 }
+[data-theme="light"] {
+  color-scheme: light;
+  --bg: #f5f9fc;
+  --ink: #0b1b2b;
+  --copy: #304b5d;
+  --muted: #465f70;
+  --cyan: #006378;
+  --gold: #885112;
+  --red: #ae3029;
+  --on-accent: #fff;
+  --surface: #fff;
+  --panel: #f9fcff;
+  --line: #bfd2dd;
+  --edge: #7592a2;
+  --selected: #d6eff5;
+  --wash: #e0eff6;
+  --bar: #f9fcfff0;
+  --glow: #78d9ec38;
+  --halo: #a4d5e94d;
+  --name-gradient: linear-gradient(120deg, #005365, #007a94);
+  --card-gradient: linear-gradient(110deg, #fff, #e5f4fa);
+  --title-gradient: linear-gradient(110deg, #0b1b2b 26%, #006378);
+}
 body {
   margin: 0;
   background: var(--bg);
-  color: #f0f7ff;
+  color: var(--ink);
   font:
     16px/1.65 "Space Grotesk Variable",
     sans-serif;
@@ -42,7 +79,7 @@ a {
 a:hover,
 button:hover,
 summary:hover {
-  color: white;
+  color: var(--ink);
 }
 button:disabled {
   opacity: 0.4;
@@ -72,7 +109,7 @@ button:disabled {
   top: 1rem;
 }
 p {
-  color: #becdd9;
+  color: var(--copy);
   max-width: 69ch;
 }
 h1,
@@ -164,7 +201,7 @@ time {
 }
 .primary {
   background: var(--cyan);
-  color: #03111a;
+  color: var(--on-accent);
   clip-path: polygon(
     0 0,
     100% 0,
@@ -174,13 +211,13 @@ time {
   );
 }
 .primary:hover {
-  background: white;
-  color: #061119;
+  background: var(--ink);
+  color: var(--bg);
 }
 .secondary {
-  background: #0c161e99;
-  border: 1px solid #436070;
-  color: white;
+  background: var(--surface);
+  border: 1px solid var(--edge);
+  color: var(--ink);
 }
 .secondary:hover {
   border-color: var(--cyan);
@@ -272,14 +309,14 @@ blockquote {
 .filters button,
 .dossier .actions button {
   padding: 0.6rem 1rem;
-  border: 1px solid #385263;
+  border: 1px solid var(--edge);
   background: transparent;
-  color: #c0d5e2;
+  color: var(--copy);
   font-size: 0.9rem;
 }
 .filters button:hover,
 .filters [aria-pressed="true"] {
-  background: #0b3848;
+  background: var(--selected);
   border-color: var(--cyan);
   color: var(--cyan);
 }
@@ -315,7 +352,7 @@ blockquote {
   }
 }
 dd {
-  color: #cbdbe6;
+  color: var(--copy);
 }
 dt {
   padding-top: 0.3rem;
@@ -451,7 +488,7 @@ footer,
   font: 700 clamp(2.1rem, 4.1vw, 4.2rem)/1 var(--display);
   text-transform: uppercase;
   padding-left: clamp(1rem, 4vw, 4rem);
-  background: linear-gradient(100deg, #0e2330, transparent);
+  background: linear-gradient(100deg, var(--wash), transparent);
 }
 .network li:after {
   content: "";

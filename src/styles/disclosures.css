@@ -47,14 +47,14 @@
   letter-spacing: -0.035em;
 }
 .position > span {
-  color: #bbccda;
+  color: var(--copy);
   line-height: 1.4;
 }
 .detail-body {
   margin-inline-start: calc(var(--label-column) + 1rem);
   padding-bottom: 1.5rem;
   max-width: 68ch;
-  color: #cbdbe6;
+  color: var(--copy);
   animation: fadein 0.25s ease-out;
 }
 .detail-body > p {
@@ -70,7 +70,7 @@
 }
 .detail-body strong {
   display: block;
-  color: #f0f7ff;
+  color: var(--ink);
   letter-spacing: -0.015em;
   line-height: 1.35;
   margin-bottom: 0.22rem;
