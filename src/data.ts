@@ -69,9 +69,9 @@ export const experience = [
           "I prepared product shoot briefs, helped direct photography and worked with the founder on short videos about the clothing.",
       },
       {
-        title: "Shopify merchandising",
+        title: "Email and Shopify",
         detail:
-          "I wrote product descriptions and managed collection content on Shopify, carrying the same emphasis on Indian craftsmanship and handmade textiles from Instagram to the store.",
+          "I planned and ran email campaigns, wrote Shopify product descriptions and kept listings and inventory up to date. I carried the same focus on Indian craftsmanship from Instagram to the store.",
       },
     ],
     links: [
@@ -262,12 +262,12 @@ export const caseStudies = [
     context:
       "Orvana is a conscious fashion label celebrating Indian craftsmanship, handmade textiles and timeless clothing. It sells online and at a boutique in Princeton, New Jersey.",
     approach: [
-      "I managed Instagram from March to September 2026 and wrote Shopify product copy.",
+      "I managed Instagram from March to September 2026. I also planned and ran email campaigns and managed product listings and inventory on Shopify.",
       "I designed posts, wrote captions and edited Reels for collection launches, seasonal sales and the boutique.",
       "I prepared product shoot briefs and helped direct photography so the store and social feed felt consistent.",
     ],
     outcome:
-      "I kept the brand’s voice consistent across Instagram and Shopify, promoted new collections and helped shoppers discover the Princeton boutique online.",
+      "I kept the brand’s voice consistent across Instagram, email and Shopify, promoted new collections and helped shoppers discover the Princeton boutique online.",
   },
   {
     slug: "grafiti",
@@ -291,7 +291,7 @@ export const caseStudies = [
     context:
       "Ziply AI is an AI-powered marketing platform that helps businesses build authority and improve visibility across search engines and AI platforms.",
     approach: [
-      "I created LinkedIn copy and visuals, researched and wrote educational blog posts and developed email marketing content.",
+      "I created LinkedIn copy and visuals, wrote search-focused articles in WordPress and Webflow and developed email campaigns. I also created brochures, eBooks and product demo materials for B2B clients.",
       "I turned research on AI visibility trends into founder posts and practical explanations of how buyers discover brands.",
     ],
     outcome:
@@ -360,7 +360,7 @@ export const profile = {
   availability: "Open to work",
   reel: "/orvana.mp4",
   description:
-    "Natasha Pandey’s marketing portfolio. Explore B2B content, organic Reddit engagement, AI discovery and fashion campaigns.",
+    "Explore Natasha Pandey’s content marketing work in B2B SaaS and D2C fashion, from LinkedIn and Reddit campaigns to AI search, email and Shopify.",
 };
 export const projectLabel = "My Project";
 export const modules = [
@@ -506,7 +506,7 @@ const files = {
     strategy:
       "Carry one visual direction from the founder’s videos through the product shoot and storefront.",
     deliverables:
-      "Instagram posts, Reels, captions, seasonal promotions, Shopify copy and shoot briefs.",
+      "Instagram posts, Reels, captions, email campaigns, Shopify product copy and shoot briefs.",
   },
   nykaa: {
     group: "Concept Campaign",

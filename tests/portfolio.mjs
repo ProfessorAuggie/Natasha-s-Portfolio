@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
 import { chromium } from "playwright";
 const resumePath = "/natasha-pandey-resume.pdf";
 const browser = await chromium.launch({
@@ -309,9 +310,17 @@ try {
         .getByRole("article", { name: "Résumé preview" })
         .isVisible(),
     );
-    assert.match(
-      await preview.locator("article").innerText(),
-      /Natasha Pandey/i,
+    const resumeText = await preview.locator("article").textContent();
+    assert.match(resumeText, /Natasha Pandey/i);
+    assert.equal(
+      resumeText.trim(),
+      await page.evaluate(
+        (html) =>
+          new DOMParser()
+            .parseFromString(html, "text/html")
+            .body.textContent.trim(),
+        await readFile("resume/preview.html", "utf8"),
+      ),
     );
     assert.deepEqual(
       await page.evaluate(async () =>
@@ -428,7 +437,12 @@ try {
   assert.ok(await dialog.evaluate((el) => el.scrollTop > 0));
   const save = phone.waitForEvent("download");
   await dialog.locator("a[download]").tap();
-  assert.equal((await save).suggestedFilename(), resumePath.slice(1));
+  const download = await save;
+  assert.equal(download.suggestedFilename(), resumePath.slice(1));
+  assert.deepEqual(
+    await readFile(await download.path()),
+    await readFile("public" + resumePath),
+  );
   await dialog.getByRole("button", { name: "Close modal" }).tap();
   await phone.locator("#contact .primary").tap();
   await dialog.locator(".email-options").waitFor();

@@ -14,10 +14,11 @@ and tracking links. Publish only authorized work and label reported results.
   newsletter post recorded 333 impressions and reached 181 members.
   The presentation's eBook layout is illustrative.
 - Grafiti’s two posts had approximately 1.8K and 216K views, 18 and 415
-  comments. Show 217.8K views and 433 comments together, separately from
-  the résumé's broader US B2B Reddit results of 150K+ views and 588 comments.
+  comments. The résumé, case study and presentation report the same totals
+  of 217.8K views and 433 comments.
 - Orvana was a part-time freelance engagement from January through September
-  2026. Instagram management ran from March through September.
+  2026. Instagram management ran from March through September. The work
+  also included email campaigns and Shopify listings and inventory.
   Leave orvana-2.jpeg through orvana-5.jpeg unpublished. The Instagram
   screenshot and moodboard repeat the February sample sale artwork.
   Use the actual end-of-season Reel frame for the video poster.

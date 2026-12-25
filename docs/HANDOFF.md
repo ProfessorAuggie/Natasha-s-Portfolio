@@ -76,3 +76,12 @@ clipboard copying, paste into search and manual selection without clipboard
 access. Checked emulated widths from 280 to 1308px for the dialog. No
 physical device, signed-in mailbox or email delivery test. No blockers.
 Next verify the Vercel deployment, live contact controls and shortcut.
+
+2026-12-25 · Codex · main — The owner’s update 5713444 matches the
+uploaded résumé apart from a trailing newline. Kept its published outputs
+from ec972ad after comparing the HTML, one-page PDF text and five links
+with the local build. Updated the Ziply and Orvana copy and site metadata.
+Added checks for the generated preview and downloaded PDF. Local lint,
+typecheck, build and all three browser suites ran. Checked five emulated
+sizes and assistant downloads. No physical device test. No blockers.
+Next verify the deployed downloads after the theme update.
