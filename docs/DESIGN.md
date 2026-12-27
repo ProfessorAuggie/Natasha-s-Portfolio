@@ -71,3 +71,7 @@ within the active filter. Keep the Nykaa proposal clearly identified.
 Results use small ink illustrations. The envelope in Contact opens the
 same email options as Email me. Keep its visible wording in the accessible
 name. Highlight Contact when the visitor reaches the end of the page.
+
+Buttons and primary or secondary action links depress on press and spring
+back on release. Keep the inset feedback without movement when motion is
+paused or reduced. Disabled controls stay still.

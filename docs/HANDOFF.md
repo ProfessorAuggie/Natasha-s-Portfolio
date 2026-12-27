@@ -276,3 +276,11 @@ all triggers below it calculate post-pin offsets cleanly.
 Verified `npm run lint`, `npm run typecheck`, `npm run build` and full
 desktop/mobile scroll verification (`STUCK_ELEMENTS: []`) with screenshots
 for all six sections from About through Contact. Not yet committed/pushed.
+
+2026-12-27 · Codex · main — Added immediate inset feedback and a short
+release transition to buttons and primary and secondary links. Individual
+CSS scale preserves existing GSAP transforms and magnetic translations.
+Paused and reduced motion retain only the inset. Reviewed the selectors
+and motion rules against main. The Cloud executor failed to start, so
+local lint, typecheck, build and browser tests were unavailable.
+Next verify Vercel and check presses with mouse, touch and keyboard.
