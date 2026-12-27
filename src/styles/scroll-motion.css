@@ -286,6 +286,25 @@ footer.frame {
   will-change: transform, opacity;
 }
 #about .profile figure,
-#creative .showcase-art {
-  will-change: transform;
+#creative .showcase-art,
+#tools .network,
+#tools .network h3 {
+  will-change: transform, opacity;
+}
+#tools .network li {
+  transition:
+    background-color 0.22s ease,
+    padding-inline 0.22s ease,
+    color 0.2s ease;
+}
+#tools .network li::before {
+  transition: transform 0.25s ease;
+}
+#tools .network li:hover {
+  background: color-mix(in srgb, var(--accent) 7%, transparent);
+  padding-inline: 0.65rem;
+  color: var(--ink);
+}
+#tools .network li:hover::before {
+  transform: rotate(135deg) scale(1.15);
 }

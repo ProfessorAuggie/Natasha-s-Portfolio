@@ -234,7 +234,7 @@ footer a {
   line-height: 1.04;
   text-wrap: balance;
 }
-.heading span {
+.heading > span {
   flex: 1;
   height: 1px;
   background: var(--line);
@@ -402,7 +402,7 @@ footer a {
   }
 }
 @media (max-width: 550px) {
-  .heading span {
+  .heading > span {
     display: none;
   }
   .filters button {
@@ -457,7 +457,7 @@ footer a {
   align-items: center;
   gap: 4%;
 }
-#contact .heading span {
+#contact .heading > span {
   display: none;
 }
 .contact-letter {
