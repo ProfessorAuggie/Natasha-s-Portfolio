@@ -220,14 +220,17 @@
   position: absolute;
   top: 0;
   height: 100%;
-  width: 2px;
-  background: var(--ink);
+  width: 36px;
+  transform: translateX(-50%);
+  display: grid;
+  place-items: center;
+  background-image: linear-gradient(var(--ink), var(--ink));
+  background-position: center;
+  background-size: 2px 100%;
+  background-repeat: no-repeat;
 }
 .growth-compare > b::after {
   content: "↔";
-  position: absolute;
-  top: 50%;
-  transform: translate(-50%, -50%);
   display: grid;
   place-items: center;
   width: 36px;

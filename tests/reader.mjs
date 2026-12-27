@@ -9,7 +9,7 @@ try {
     baseURL: process.env.TEST_URL || "http://localhost:3000",
     permissions: ["clipboard-read", "clipboard-write"],
     reducedMotion: "reduce",
-    deviceScaleFactor: 0.65,
+    deviceScaleFactor: 1,
   });
   page.setDefaultTimeout(8000);
   const errors = [];
@@ -20,8 +20,7 @@ try {
   async function capture(name) {
     if (!process.env.CAPTURE) return;
     await page.evaluate(() => document.fonts.ready);
-    const shot = await page.screenshot({ type: "jpeg", quality: 60 });
-    console.log("CAPTURE-" + name, shot.toString("base64"));
+    await page.screenshot({ path: "test-results/" + name + ".png" });
   }
   await page.goto("/");
   await page.waitForFunction(() =>

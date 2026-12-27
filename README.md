@@ -19,7 +19,7 @@ Switch the typewriter between Reddit, Email and LinkedIn by tapping a channel or
 
 Homepage sections follow the order: **Hero → Results → Projects → About → Work samples → Experience → Marketing Insights → Skills → Contact**, matching the header navigation.
 
-- **Smooth scroll & scroll choreography** live in `src/components/motion/` and `src/styles/scroll-motion.css`: Lenis inertia scrolling with `#anchor` support, hero heading/typewriter parallax and light blur, scroll-linked word reveals on section headings, an accent skills ticker below the hero, one-shot count-up stats (`217.8K`, `433`, `5×`), desktop pinned horizontal **Projects** scrolling with a progress bar (native horizontal touch swipe on mobile), gentle reveals from **About** through the **Footer**, soft hover highlights on **Experience** and **Marketing Insights** rows, and a fixed non-blocking pixel cat that walks with scroll direction and idles when stopped.
+- **Smooth scroll & scroll choreography** live in `src/components/motion/` and `src/styles/scroll-motion.css`: Lenis inertia scrolling with `#anchor` support, hero heading/typewriter parallax and light blur, scroll-linked word reveals on section headings, an accent skills ticker below the hero, rolling result figures (`217.8K`, `433`, `5×`), desktop pinned horizontal **Projects** scrolling with a progress bar (native horizontal touch swipe on mobile), gentle reveals from **About** through the **Footer**, soft hover highlights on **Experience** and **Marketing Insights** rows, and a fixed non-blocking pixel cat that walks with scroll direction and idles when stopped.
 - Every effect respects `prefers-reduced-motion` and the header Pause motion toggle. Server HTML stays readable if JavaScript is unavailable.
 - **Experience** shows the four recent roles as full expandable disclosures and the four earlier campus/internship roles as compact one-line expandable rows with their full descriptions. **Marketing Insights** displays Market research, Content audit and Marketing insight.
 
@@ -36,7 +36,7 @@ The header and case studies have a sun or moon button. Dark mode is the default.
 - `src/components/projects/` contains the project grid (with Quick look), individual case studies, featured briefs, gallery and Orvana Instagram phone view (`OrvanaInstagram.tsx`).
 - `src/components/ui/` holds the navigation console, accessible dialog, email options, theme toggle, reveal/count-up primitives and swipe helper (`useSwipe.ts`).
 - `src/styles/` separates shared rules, navigation, hero, typewriter, disclosure, project, Orvana Instagram, résumé and scroll-motion styles.
-- `src/types/` defines shared content types. `tests/portfolio.mjs` and `tests/responsive.mjs` check the production site.
+- `src/types/` defines shared content types. `tests/portfolio.mjs`, `tests/reader.mjs` and `tests/responsive.mjs` check the production site.
 
 Use the `@/` alias for shared modules under `src/`. Portrait, project and gallery previews use Next Image. Keep preview `sizes` aligned with the grid breakpoints when changing columns. Full work samples remain available in the viewer.
 
@@ -81,7 +81,10 @@ In another terminal run the production checks with a local Chrome or Chromium in
 
 ```sh
 CHROMIUM_PATH=/usr/bin/chromium npm test
+CHROMIUM_PATH=/usr/bin/chromium node tests/reader.mjs
 ```
+
+Set CAPTURE=1 for the reader suite to keep desktop and phone screenshots in the ignored test-results directory. The suite exercises recruiter mode, saved projects, copying links, email subjects, chart controls, social previews, the 404 page, theme switching and pause.
 
 Set CHROMIUM_PATH to your browser executable. Alternatively install the Playwright browser with npx playwright install chromium and run npm test if that build supports the reel codec. TEST_URL defaults to http://localhost:3000. Tests check all six pages at 21 widths from 280px to 2560px, expanded career entries, touch navigation in portrait and landscape, axe accessibility rules, metadata, navigation, command search, gallery filters, sample previews, motion, media and downloads. ESLint and Prettier run through npm run lint. Run npm audit for dependency advisories.
 
@@ -102,7 +105,7 @@ The production branch is main. Pushes can deploy automatically. Read AGENTS.md a
 
 ### Link checks
 
-CI checks every production build for internal links, fragments, work samples and
+CI checks every production build for broken internal links, fragments, work samples and
 downloads against the generated pages and public files. After building, run
 `npm run links` to also check external destinations. Review inaccessible or
 login-only links manually. Confirmed 404 and 410 responses fail the check.

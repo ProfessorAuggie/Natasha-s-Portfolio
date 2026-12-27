@@ -309,3 +309,9 @@ scrolling while paused. Next verify all checks and inspect screenshots.
 Fixed the axe label mismatch and addressed formatting output. Browser capture
 confirmed the new flow through share images, bookmarks and the résumé. Recheck
 all browser suites and Vercel, then remove diagnostic image logging.
+
+2026-12-27 · Codex · main — At 4c52e7e lint, typecheck, build, Vercel, internal links and the new
+reader checks passed, including mobile contact and all project images.
+Inspected two palettes and reviewed the revised chart and recruiter actions.
+Fixed the overflow found at 280px by giving the divider its own handle width.
+Diagnostic captures are now local only. Next verify all CI checks on main.

@@ -34,15 +34,8 @@ jobs:
           trap 'kill "$server"' EXIT
           curl --retry 10 --retry-connrefused --fail --silent --output /dev/null http://localhost:3000/
           export CHROMIUM_PATH=/usr/bin/google-chrome
-          CAPTURE=1 node tests/reader.mjs &
-          reader=$!
+          node tests/reader.mjs
           npm test
-          wait "$reader"
           npm run test:responsive
       - if: always()
-        run: |
-          npm run lint || {
-            npx prettier --write src tests scripts
-            git diff
-            exit 1
-          }
+        run: npm run lint
