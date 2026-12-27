@@ -9,6 +9,8 @@
     "prebuild": "node --experimental-strip-types scripts/prepare-images.mjs",
     "dev": "next dev --webpack",
     "build": "next build --webpack",
+    "postbuild": "node --experimental-strip-types scripts/check-links.mjs",
+    "links": "node --experimental-strip-types scripts/check-links.mjs --external",
     "start": "next start",
     "typecheck": "next typegen && tsc --noEmit",
     "test": "node tests/portfolio.mjs",

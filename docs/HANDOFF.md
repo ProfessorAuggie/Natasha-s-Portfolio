@@ -284,3 +284,9 @@ Paused and reduced motion retain only the inset. Reviewed the selectors
 and motion rules against main. The Cloud executor failed to start, so
 local lint, typecheck, build and browser tests were unavailable.
 Next verify Vercel and check presses with mouse, touch and keyboard.
+
+2026-12-27 · Codex · main — Added scripts/check-links.mjs for static pages and downloads.
+Run npm run links after a build to include external URLs. Review blocked social
+pages manually. Reviewed the checker against the routes and sample fields.
+Local build, lint, typecheck and browser tests unavailable while the Cloud
+executor is offline. Next check Vercel and the read-only CI job.
