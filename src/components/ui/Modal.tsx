@@ -4,6 +4,7 @@ import {
   type ReactNode,
   type KeyboardEventHandler,
 } from "react";
+import { Toast } from "./Feedback";
 import { X } from "lucide-react";
 
 type Props = {
@@ -37,6 +38,7 @@ export default function Modal({
   }, [open]);
   return (
     <dialog
+      data-lenis-prevent=""
       ref={ref}
       onKeyDown={onKeyDown}
       aria-label={title}
@@ -58,6 +60,7 @@ export default function Modal({
           {children}
         </div>
       )}
+      {open && <Toast modal />}
     </dialog>
   );
 }

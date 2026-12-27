@@ -294,3 +294,8 @@ executor is offline. Next check Vercel and the read-only CI job.
 2026-12-27 · Codex · main — GitHub Actions passed typecheck and production build at 3447cd2.
 Vercel reported failure without logs. Keep post-build filesystem checks in
 the CI runner only. Next verify Vercel and inspect the browser and lint jobs.
+
+2026-12-27 · Codex · main — Vercel and CI passed at 4b398f5. Added reader features and
+project previews from existing data. No changes to the résumé or client files.
+The Ziply slider compares two snapshots. CI is the available test environment.
+Next inspect build, link, browser and lint results and exercise new controls.

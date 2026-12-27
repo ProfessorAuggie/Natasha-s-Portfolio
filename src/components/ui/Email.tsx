@@ -9,17 +9,12 @@ import {
   type ReactNode,
 } from "react";
 import { ArrowUpRight, Check, Copy, Mail } from "lucide-react";
-import { profile } from "@/data";
+import { notify } from "./Feedback";
+import { opportunities, profile } from "@/data";
 import Modal from "./Modal";
 
-const subject = encodeURIComponent("Marketing opportunity");
-const recipient = encodeURIComponent(profile.email);
-export const emailHref = `mailto:${profile.email}?subject=${subject}`;
-const compose = `to=${recipient}&subject=${subject}`;
-const providers = [
-  ["Gmail", "https://mail.google.com/mail/?view=cm&fs=1&" + compose],
-  ["Outlook", "https://outlook.live.com/mail/0/deeplink/compose?" + compose],
-];
+export const emailHref =
+  "mailto:" + profile.email + "?subject=" + encodeURIComponent(opportunities[0]);
 
 const OpenEmail = createContext<(() => void) | null>(null);
 
@@ -51,10 +46,18 @@ export function EmailLink({ onClick, ...props }: ComponentProps<"a">) {
 function EmailOptions() {
   const address = useRef<HTMLSpanElement>(null);
   const [status, setStatus] = useState<"idle" | "copied" | "manual">("idle");
+  const [opportunity, select] = useState(opportunities[0]);
+  const subject = encodeURIComponent(opportunity);
+  const compose = "to=" + encodeURIComponent(profile.email);
+  const providers = [
+    ["Gmail", "https://mail.google.com/mail/?view=cm&fs=1&" + compose],
+    ["Outlook", "https://outlook.live.com/mail/0/deeplink/compose?" + compose],
+  ];
   async function copy() {
     try {
       await navigator.clipboard.writeText(profile.email);
       setStatus("copied");
+      notify("Email copied to clipboard");
     } catch {
       if (address.current)
         window.getSelection()?.selectAllChildren(address.current);
@@ -74,18 +77,29 @@ function EmailOptions() {
       {status === "manual" && (
         <p role="status">Select the address above and copy it manually.</p>
       )}
+      <label>
+        What would you like to discuss?
+        <select value={opportunity} onChange={(e) => select(e.target.value)}>
+          {opportunities.map((item) => (
+            <option key={item}>{item}</option>
+          ))}
+        </select>
+      </label>
       {providers.map(([label, url]) => (
         <a
           key={label}
           className="secondary"
-          href={url}
+          href={url + "&subject=" + subject}
           target="_blank"
           rel="noopener noreferrer"
         >
           Compose in {label} <ArrowUpRight aria-hidden />
         </a>
       ))}
-      <a className="secondary" href={emailHref}>
+      <a
+        className="secondary"
+        href={"mailto:" + profile.email + "?subject=" + subject}
+      >
         Open email app <Mail aria-hidden />
       </a>
     </div>

@@ -2,6 +2,7 @@ import "@fontsource-variable/space-grotesk";
 import "@fontsource/ibm-plex-mono/latin-500.css";
 import type { Metadata } from "next";
 import { EmailProvider } from "@/components/ui/Email";
+import Feedback from "@/components/ui/Feedback";
 import { profile } from "@/data";
 import "../styles/globals.css";
 import "../styles/navigation.css";
@@ -12,6 +13,7 @@ import "../styles/disclosures.css";
 import "../styles/projects.css";
 import "../styles/orvana.css";
 import "../styles/scroll-motion.css";
+import "../styles/reader.css";
 // Restore the saved palette before the browser paints or React hydrates.
 const restoreTheme = `try {
   if (localStorage.getItem("portfolio-theme") === "light")
@@ -45,6 +47,7 @@ export default function RootLayout({
         <script dangerouslySetInnerHTML={{ __html: restoreTheme }} />
       </head>
       <body>
+        <Feedback />
         <EmailProvider>{children}</EmailProvider>
       </body>
     </html>

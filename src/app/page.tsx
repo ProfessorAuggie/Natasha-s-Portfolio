@@ -7,7 +7,7 @@ import {
   Mail,
   Linkedin,
 } from "lucide-react";
-import { profile, presentation, modules, reports } from "@/data";
+import { profile, profileImage, presentation, modules, reports } from "@/data";
 import { EmailLink } from "@/components/ui/Email";
 import { Time } from "@/components/ui/Console";
 import { Reveal } from "@/components/ui/Motion";
@@ -39,6 +39,24 @@ export default function HomePage() {
   );
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "ProfilePage",
+            url: profile.site,
+            mainEntity: {
+              "@type": "Person",
+              name: profile.name,
+              jobTitle: profile.role,
+              description: profile.description,
+              image: profile.site + profileImage,
+              sameAs: [profile.linkedin],
+            },
+          }).replace(/</g, "\\u003c"),
+        }}
+      />
       <InteractiveShell
         resumePreview={
           <article

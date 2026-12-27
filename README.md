@@ -106,3 +106,19 @@ CI checks every production build for internal links, fragments, work samples and
 downloads against the generated pages and public files. After building, run
 `npm run links` to also check external destinations. Review inaccessible or
 login-only links manually. Confirmed 404 and 410 responses fail the check.
+
+## Recruiter and reader features
+
+The 60-second overview, bookshelf, performance comparisons and share images
+use the same profile and study data as the main pages. Keep audience endpoints
+in sync with the reported LinkedIn growth. The slider reveals two snapshots.
+Its intermediate positions have no time or performance meaning. Saved projects
+use localStorage on the visitor’s device and fall back to memory if unavailable.
+
+In production, filter Vercel runtime logs for `portfolio-event` to count
+homepage and case views, Hire me, other contact clicks and résumé download
+requests. These are interactions, not unique visitors, confirmed downloads or
+delivered emails. The first-party endpoint accepts fixed event names. The client
+sends no cookies, referrer, identifiers, contact details or inquiry text. It
+respects Do Not Track and Global Privacy Control. Normal hosting request
+metadata and retention settings still apply.

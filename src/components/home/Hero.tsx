@@ -6,6 +6,7 @@ import {
   Mail,
 } from "lucide-react";
 import { numberStrip, profile, results } from "@/data";
+import Recruiter from "./Recruiter";
 import Comparison from "./Comparison";
 import { ResultMark } from "./Ink";
 import Typewriter from "./Typewriter";
@@ -99,6 +100,7 @@ export default function Hero({ resume }: { resume: () => void }) {
           <a className="availability" href="#contact">
             <i /> {profile.availability}
           </a>
+          <Recruiter resume={resume} />
         </div>
         <Typewriter />
       </section>

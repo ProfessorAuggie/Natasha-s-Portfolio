@@ -36,3 +36,4 @@ See HANDOFF.md for current verification steps and Git history for earlier work.
 - [x] Codex · 2026-12-27 · main — Share press feedback across buttons and action links while respecting disabled states and motion preferences.
 - [x] Codex · 2026-12-27 · main — Check rendered links, anchors and sample files after production builds.
 - [x] Codex · 2026-12-27 · main — Run automated link checks in CI independently of the Vercel build.
+- [x] Codex · 2026-12-27 · main — Add recruiter mode, inquiry subjects, a bookshelf, saved work, sharing, case navigation, charts, SEO and first-party interaction counts.

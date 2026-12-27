@@ -1,4 +1,6 @@
 "use client";
+import Link from "next/link";
+import { Save, SavedProjects } from "./ReadingList";
 import Image from "next/image";
 import { useState, useRef, useEffect } from "react";
 import { ArrowUpRight, ScanEye, ArrowLeft, ArrowRight } from "lucide-react";
@@ -54,6 +56,7 @@ export default function ProjectGrid() {
             {x}
           </button>
         ))}
+        <SavedProjects />
       </div>
       <p className="sr-only" aria-live="polite">
         {items.length} projects
@@ -66,7 +69,7 @@ export default function ProjectGrid() {
         <div className="project-grid projects-scroll-track" key={filter}>
           {items.map(({ slug, brand, category, title }, index) => (
             <article key={slug} id={"case-" + slug}>
-              <a href={"/work/" + slug}>
+              <Link href={"/work/" + slug}>
                 <div className={"cover cover-" + slug} aria-hidden="true">
                   {slug === "grafiti" ? (
                     <div>
@@ -96,7 +99,8 @@ export default function ProjectGrid() {
                   </h3>
                   <p>{title}</p>
                 </div>
-              </a>
+              </Link>
+              <Save slug={slug} />
               <button
                 className="quick-look"
                 aria-label={"Quick look at " + brand}
@@ -177,9 +181,9 @@ export default function ProjectGrid() {
                 <dt>{active.slug === "nykaa" ? "Proposal" : "Outcome"}</dt>
                 <dd>{active.highlight}</dd>
               </dl>
-              <a href={"/work/" + active.slug} className="primary">
+              <Link href={"/work/" + active.slug} className="primary">
                 Read case study <ArrowUpRight size={19} aria-hidden />
-              </a>
+              </Link>
             </div>
           </div>
         )}

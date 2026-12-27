@@ -1,0 +1,258 @@
+.notice:not(:empty) {
+  position: fixed;
+  bottom: 1.5rem;
+  left: 50%;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: 85vw;
+  z-index: 110;
+  padding: 0.7rem 1rem;
+  border-radius: 8px;
+  background: var(--ink);
+  color: var(--bg);
+  font-weight: 600;
+  pointer-events: none;
+}
+.email-options select,
+.study-actions input {
+  display: block;
+  width: 100%;
+  min-height: 46px;
+  margin-top: 0.35rem;
+  background: var(--bg);
+  color: var(--ink);
+  border: 1px solid var(--edge);
+  border-radius: 8px;
+  padding: 0.5rem;
+}
+.email-options > *,
+.study-actions label {
+  min-width: 0;
+  max-width: 100%;
+}
+.overview-link,
+.study-actions button,
+.save-project,
+.saved-list,
+.saved-row a {
+  display: inline-flex;
+  gap: 0.45rem;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 600;
+}
+.overview-link {
+  margin-left: 1.1rem;
+  font-size: 0.9rem;
+  color: var(--accent-text);
+}
+.overview-link:hover {
+  color: var(--ink);
+}
+.overview h3,
+.overview p,
+.overview h4 {
+  margin-block: 0.85rem;
+}
+.overview > a,
+.saved-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.85rem;
+  border-top: 1px solid var(--line);
+  padding-block: 0.85rem;
+}
+.overview > a strong {
+  flex: 0 0 30%;
+  letter-spacing: -0.015em;
+}
+.overview > a svg {
+  display: inline;
+}
+.overview > a span {
+  flex: 1;
+  color: var(--copy);
+}
+.overview .actions {
+  margin-top: 1rem;
+}
+.project-grid .save-project {
+  position: absolute;
+  top: 0.8rem;
+  left: 0.8rem;
+  width: 44px;
+  border: 1px solid var(--edge);
+  background: var(--bg);
+  justify-content: center;
+  border-radius: 50%;
+}
+.project-grid .save-project span {
+  display: none;
+}
+.save-project[aria-pressed="true"],
+.save-project:hover,
+.study-actions button:hover {
+  color: var(--accent-text);
+}
+.saved-list {
+  margin-inline-start: auto;
+}
+.bookshelf,
+.performance {
+  display: grid;
+  gap: 1rem;
+}
+.bookshelf {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
+}
+.bookshelf a {
+  display: flex;
+  flex-direction: column;
+  gap: 1.4rem;
+  padding: 1rem;
+  min-height: 14rem;
+  color: var(--ink);
+  background: var(--bg);
+  border-inline-start: 5px solid var(--accent);
+  box-shadow: 0 5px 0 var(--line);
+}
+.bookshelf strong {
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+  font-size: 1.12rem;
+}
+.bookshelf span {
+  margin-top: auto;
+  font-size: 0.9rem;
+}
+.bookshelf a:hover {
+  box-shadow: 0 5px 0 var(--accent);
+}
+.study-actions,
+.journey {
+  display: flex;
+  gap: 0.45rem 1.3rem;
+  flex-wrap: wrap;
+  margin-top: 1rem;
+}
+.journey {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+.journey a {
+  background: var(--surface);
+  border-top: 2px solid var(--line);
+  padding: 0.85rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+.journey a:hover {
+  border-color: var(--accent);
+}
+.dossier dl > div:target {
+  background: var(--selected);
+  box-shadow: -4px 0 var(--accent);
+  padding-inline: 0.8rem;
+}
+.performance {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 23rem), 1fr));
+}
+.performance > div {
+  padding: clamp(1rem, 3vw, 2rem);
+  background: var(--surface);
+  border-radius: var(--radius);
+}
+.performance h3 {
+  font-size: 1.6rem;
+}
+.performance p {
+  font-size: 0.9rem;
+  margin-bottom: 0;
+}
+.growth-labels {
+  display: flex;
+  justify-content: space-between;
+}
+.growth-labels strong {
+  display: block;
+  font-size: 1.65rem;
+}
+.growth-compare {
+  position: relative;
+  margin-block: 1rem;
+  height: 8rem;
+  background: var(--bg);
+}
+.growth-compare > div,
+.growth-compare input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: end;
+}
+.growth-compare span {
+  width: 100%;
+  background: var(--edge);
+}
+.growth-compare > div + div span {
+  background: var(--accent);
+}
+.growth-compare input {
+  cursor: ew-resize;
+  accent-color: var(--ink);
+  background: transparent;
+}
+.chart-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+.chart-row span {
+  grid-column: 1 / -1;
+  background: var(--line);
+}
+.chart-row i {
+  display: block;
+  height: 0.65rem;
+  background: var(--accent);
+  transition: width 0.4s;
+}
+.reading-progress {
+  position: fixed;
+  z-index: 30;
+  inset: 0 0 auto;
+  height: 3px;
+  transform-origin: left;
+  background: var(--accent);
+  transform: scaleX(var(--read, 0));
+}
+@media (max-width: 680px) {
+  .journey {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .journey a {
+    padding: 0.75rem 0.45rem;
+    font-size: 0.88rem;
+  }
+  .overview > a {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+  .overview-link {
+    display: flex;
+    margin-left: 0;
+  }
+  .saved-list {
+    margin-inline-start: 0;
+  }
+}
+@media (max-width: 340px) {
+  .journey {
+    grid-template-columns: 1fr;
+  }
+}

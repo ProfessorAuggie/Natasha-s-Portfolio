@@ -47,7 +47,11 @@ export function Dossier({ study }: { study: FileEntry }) {
             study.outcome,
           ],
         ].map(([title, detail]) => (
-          <div key={title}>
+          <div
+            key={title}
+            id={"step-" + title.toLowerCase().replaceAll(" ", "-")}
+            tabIndex={-1}
+          >
             <dt>{title}</dt>
             <dd>{detail}</dd>
           </div>

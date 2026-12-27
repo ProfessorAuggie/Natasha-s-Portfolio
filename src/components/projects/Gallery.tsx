@@ -12,6 +12,7 @@ import {
   ZoomIn,
 } from "lucide-react";
 import { workSamples, nykaaPitchDeckUrl, orvanaInstagram } from "@/data";
+import Bookshelf from "./Bookshelf";
 import FeaturedWork from "./FeaturedWork";
 import OrvanaInstagram from "./OrvanaInstagram";
 import { Reveal } from "../ui/Motion";
@@ -57,6 +58,7 @@ export default function Gallery({ slug }: { slug?: string }) {
           <h2>Work samples</h2>
         )}
         <div className="gallery-controls">
+          {!slug && <Bookshelf />}
           {!slug && (
             <button
               type="button"
@@ -203,6 +205,12 @@ export default function Gallery({ slug }: { slug?: string }) {
       </Modal>
       <Modal
         title="Work samples"
+        onKeyDown={(event) => {
+          if (event.target instanceof HTMLVideoElement) return;
+          if (event.altKey || event.ctrlKey || event.metaKey) return;
+          if (event.key === "ArrowRight") move(1);
+          if (event.key === "ArrowLeft") move(-1);
+        }}
         open={!!active}
         onClose={() => setIndex(null)}
         maxWidth="max-w-3xl"

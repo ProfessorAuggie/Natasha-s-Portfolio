@@ -437,6 +437,18 @@ export const profile = {
   description:
     "Explore Natasha Pandey’s content marketing work in B2B SaaS and D2C fashion, from LinkedIn and Reddit campaigns to AI search, email and Shopify.",
 };
+export const opportunities = [
+  "Marketing opportunity",
+  "Full-time role",
+  "Freelance project",
+  "Brand collaboration",
+];
+
+export const audience = [
+  { label: "Before", count: 200, display: "~200" },
+  { label: "After", count: 1000, display: "1,000+" },
+] as const;
+
 export const projectLabel = "Projects";
 export const modules = [
   ["impact", "Results", "Results"],
