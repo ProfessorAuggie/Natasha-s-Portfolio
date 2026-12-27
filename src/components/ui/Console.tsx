@@ -131,14 +131,17 @@ const commands = [
 export default function Console({
   open,
   onOpen,
+  paused,
+  pause,
 }: {
   open: boolean;
   onOpen: (value: boolean) => void;
+  paused: boolean;
+  pause: (paused: boolean) => void;
 }) {
   const [query, search] = useState(""),
     [active, select] = useState(0),
     [sound, mute] = useState(false),
-    [paused, pause] = useState(false),
     [currentSection, setCurrentSection] = useState<string>("");
   const { scrollYProgress } = useScroll();
   const progress = useSpring(scrollYProgress, {
@@ -182,10 +185,6 @@ export default function Console({
     window.addEventListener("keydown", key);
     return () => window.removeEventListener("keydown", key);
   }, [open, onOpen]);
-  useEffect(() => {
-    document.documentElement.classList.toggle("paused", paused);
-    return () => document.documentElement.classList.remove("paused");
-  }, [paused]);
   useEffect(() => {
     const sections = modules
       .map(([id]) => document.getElementById(id))
@@ -341,6 +340,14 @@ export default function Console({
           }}
           onKeyDown={(e) => {
             if (!filtered.length) return;
+            if (e.key === "Home" || e.key === "End") {
+              if (query) return;
+              e.preventDefault();
+              const index = e.key === "Home" ? 0 : filtered.length - 1;
+              select(index);
+              links.current[index]?.scrollIntoView({ block: "nearest" });
+              return;
+            }
             if (e.key === "Enter") {
               e.preventDefault();
               links.current[active]?.click();

@@ -5,7 +5,9 @@ import { usePathname } from "next/navigation";
 import { dossiers, profile } from "@/data";
 
 export function notify(message: string) {
-  window.dispatchEvent(new CustomEvent("portfolio:notice", { detail: message }));
+  window.dispatchEvent(
+    new CustomEvent("portfolio:notice", { detail: message }),
+  );
 }
 
 export function Toast({ modal = false }: { modal?: boolean }) {
@@ -67,7 +69,8 @@ export default function Feedback() {
     const progress = document.querySelector<HTMLElement>(".reading-progress");
     function update() {
       const distance = document.documentElement.scrollHeight - innerHeight;
-      const ratio = distance > 0 ? Math.min(1, Math.max(0, scrollY / distance)) : 0;
+      const ratio =
+        distance > 0 ? Math.min(1, Math.max(0, scrollY / distance)) : 0;
       progress?.style.setProperty("--read", String(ratio));
     }
     const resize = new ResizeObserver(update);

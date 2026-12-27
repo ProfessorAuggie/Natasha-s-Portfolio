@@ -14,7 +14,10 @@ import { opportunities, profile } from "@/data";
 import Modal from "./Modal";
 
 export const emailHref =
-  "mailto:" + profile.email + "?subject=" + encodeURIComponent(opportunities[0]);
+  "mailto:" +
+  profile.email +
+  "?subject=" +
+  encodeURIComponent(opportunities[0]);
 
 const OpenEmail = createContext<(() => void) | null>(null);
 

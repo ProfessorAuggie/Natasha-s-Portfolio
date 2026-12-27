@@ -5,16 +5,6 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 gsap.registerPlugin(ScrollTrigger);
 
-function parseStat(raw: string) {
-  const match = raw.trim().match(/^([^0-9]*)(\d+(?:\.\d+)?)(.*)$/);
-  if (!match) return null;
-  const [, prefix, numberText, suffix] = match;
-  const decimals = numberText.includes(".")
-    ? numberText.split(".")[1].length
-    : 0;
-  return { prefix, target: Number(numberText), decimals, suffix };
-}
-
 function splitHeadingWords(element: HTMLElement) {
   if (element.dataset.gsSplit === "1") return null;
   const original = element.textContent ?? "";
@@ -45,14 +35,14 @@ function splitHeadingWords(element: HTMLElement) {
   };
 }
 
-export default function ScrollEffects() {
+export default function ScrollEffects({ paused }: { paused: boolean }) {
   useEffect(() => {
+    if (paused) return;
     const mm = gsap.matchMedia();
 
     mm.add(
       "(prefers-reduced-motion: no-preference)",
       (context: gsap.Context) => {
-        if (document.documentElement.classList.contains("paused")) return;
 
         const restorers: (() => void)[] = [];
 
@@ -111,39 +101,6 @@ export default function ScrollEffects() {
               },
             },
           );
-        });
-
-        // 3. Stats count-up once when entering view (keeps suffixes +, M, K, %, ×)
-        const statNodes = document.querySelectorAll<HTMLElement>(
-          ".stat-item strong[data-countup]",
-        );
-        statNodes.forEach((node) => {
-          const raw = node.dataset.countup ?? node.textContent ?? "";
-          const parsed = parseStat(raw);
-          if (!parsed) return;
-          const counter = { value: 0 };
-          ScrollTrigger.create({
-            trigger: node,
-            start: "top 92%",
-            once: true,
-            onEnter: () => {
-              gsap.to(counter, {
-                value: parsed.target,
-                duration: 0.9,
-                ease: "power3.out",
-                onUpdate: () => {
-                  const formatted =
-                    parsed.decimals > 0
-                      ? counter.value.toFixed(parsed.decimals)
-                      : Math.round(counter.value).toString();
-                  node.textContent = parsed.prefix + formatted + parsed.suffix;
-                },
-                onComplete: () => {
-                  node.textContent = raw;
-                },
-              });
-            },
-          });
         });
 
         // 4. About: portrait parallax & staggered bio/education reveal
@@ -470,7 +427,6 @@ export default function ScrollEffects() {
     mm.add(
       "(min-width: 800px) and (prefers-reduced-motion: no-preference)",
       () => {
-        if (document.documentElement.classList.contains("paused")) return;
         const section = document.querySelector<HTMLElement>("#projects");
         const viewport = document.querySelector<HTMLElement>(
           ".projects-scroll-viewport",
@@ -484,7 +440,7 @@ export default function ScrollEffects() {
         if (!section || !viewport || !track) return;
         const sectionEl = section;
         const viewportEl = viewport;
-        const trackEl = track;
+        let trackEl = track;
 
         let active = true;
         let tween: gsap.core.Tween | null = null;
@@ -493,6 +449,7 @@ export default function ScrollEffects() {
           tween?.scrollTrigger?.kill();
           tween?.kill();
           tween = null;
+          trackEl = viewportEl.querySelector<HTMLElement>(".projects-scroll-track") ?? trackEl;
           gsap.set(trackEl, { x: 0 });
           if (bar) gsap.set(bar, { scaleX: 0 });
           if (!active || !matchMedia("(min-width: 800px)").matches) return;
@@ -532,10 +489,12 @@ export default function ScrollEffects() {
           });
         };
         window.addEventListener("portfolio:projects-filtered", onFilter);
+        window.addEventListener("resize", onFilter);
 
         return () => {
           active = false;
           window.removeEventListener("portfolio:projects-filtered", onFilter);
+          window.removeEventListener("resize", onFilter);
           tween?.scrollTrigger?.kill();
           tween?.kill();
           gsap.set(trackEl, { clearProps: "transform" });
@@ -547,7 +506,7 @@ export default function ScrollEffects() {
     return () => {
       mm.revert();
     };
-  }, []);
+  }, [paused]);
 
   return null;
 }

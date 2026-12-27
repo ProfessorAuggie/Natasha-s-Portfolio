@@ -13,5 +13,26 @@ export function Reveal({ children }: { children: ReactNode }) {
 }
 
 export function CountUp({ value }: { value: string }) {
-  return <strong data-countup={value}>{value}</strong>;
+  const ref = useRef<HTMLElement>(null);
+  const visible = useInView(ref, { once: true });
+  return (
+    <strong ref={ref} data-roll={visible} aria-hidden>
+      {Array.from(value, (char, index) =>
+        /[0-9]/.test(char) ? (
+          <span key={index} className="digit">
+            <span
+              data-reel={Array.from({ length: 6 }, (_, n) =>
+                (Number(char) + n + 4) % 10,
+              ).join("\n")}
+              style={{ animationDelay: index * 42 + "ms" }}
+            >
+              {char}
+            </span>
+          </span>
+        ) : (
+          char
+        ),
+      )}
+    </strong>
+  );
 }

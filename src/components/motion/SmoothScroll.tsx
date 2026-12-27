@@ -6,15 +6,10 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 gsap.registerPlugin(ScrollTrigger);
 
-export default function SmoothScroll() {
+export default function SmoothScroll({ paused }: { paused: boolean }) {
   useEffect(() => {
     const prefersReduced = matchMedia("(prefers-reduced-motion: reduce)");
-    if (
-      prefersReduced.matches ||
-      document.documentElement.classList.contains("paused")
-    ) {
-      return;
-    }
+    if (prefersReduced.matches || paused) return;
 
     const lenis = new Lenis({
       duration: 1.05,
@@ -78,7 +73,10 @@ export default function SmoothScroll() {
       if (!destination) return;
       if (document.documentElement.classList.contains("paused")) return;
       event.preventDefault();
-      lenis.scrollTo(destination, { offset: -82 });
+      if (anchor.closest("dialog")) lenis.start();
+      lenis.scrollTo(destination, { offset: -82, force: true });
+      if (!destination.hasAttribute("tabindex")) destination.tabIndex = -1;
+      destination.focus({ preventScroll: true });
       history.pushState(null, "", hash);
     }
 
@@ -91,7 +89,7 @@ export default function SmoothScroll() {
       gsap.ticker.remove(onTick);
       lenis.destroy();
     };
-  }, []);
+  }, [paused]);
 
   return null;
 }

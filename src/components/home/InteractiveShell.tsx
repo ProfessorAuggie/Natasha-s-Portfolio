@@ -1,5 +1,5 @@
 "use client";
-import { useState, useEffect, type ReactNode } from "react";
+import { useState, useEffect, useLayoutEffect, type ReactNode } from "react";
 import { ArrowUpRight, Download } from "lucide-react";
 import { profile } from "@/data";
 import Console, { Boot } from "../ui/Console";
@@ -16,6 +16,11 @@ export default function InteractiveShell({
   children: ReactNode;
   resumePreview: ReactNode;
 }) {
+  const [paused, pause] = useState(false);
+  useLayoutEffect(() => {
+    document.documentElement.classList.toggle("paused", paused);
+    return () => document.documentElement.classList.remove("paused");
+  }, [paused]);
   const [consoleOpen, launch] = useState(false),
     [resume, show] = useState(false);
   useEffect(() => {
@@ -53,10 +58,15 @@ export default function InteractiveShell({
   return (
     <>
       <Boot />
-      <SmoothScroll />
-      <ScrollEffects />
-      <Console open={consoleOpen} onOpen={launch} />
-      <main id="main">
+      <SmoothScroll paused={paused} />
+      <ScrollEffects paused={paused} />
+      <Console
+        open={consoleOpen}
+        onOpen={launch}
+        paused={paused}
+        pause={pause}
+      />
+      <main id="main" tabIndex={-1}>
         <Hero resume={() => show(true)} />
         {children}
       </main>

@@ -26,7 +26,20 @@ function Heading({ id }: { id: (typeof modules)[number][0] }) {
   return (
     <div className="heading">
       <h2>{name}</h2>
-      <span aria-hidden="true" />
+      <span aria-hidden="true">
+        <svg viewBox="0 0 120 40" className="annotation">
+          <path
+            pathLength="1"
+            d={
+              id === "projects"
+                ? "M6 5 Q50 34 110 16 M94 10 L112 16 L99 31"
+                : id === "about"
+                  ? "M95 5 C14 -1 0 32 61 33 C131 34 124 3 47 9"
+                  : "M5 23 Q58 6 113 15 Q63 16 18 30"
+            }
+          />
+        </svg>
+      </span>
     </div>
   );
 }

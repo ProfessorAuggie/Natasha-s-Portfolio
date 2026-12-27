@@ -11,7 +11,7 @@ export default function Template({ children }: { children: React.ReactNode }) {
         animate={{ scaleX: [0, 1, 0] }}
         transition={{ duration: reduced ? 0 : 0.65 }}
       />
-      {children}
+      <div className="page-enter">{children}</div>
     </>
   );
 }

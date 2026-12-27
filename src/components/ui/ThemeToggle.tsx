@@ -2,10 +2,24 @@
 
 import { Moon, Sun } from "lucide-react";
 
-function switchTheme() {
+function switchTheme(event: React.MouseEvent<HTMLButtonElement>) {
   const root = document.documentElement;
   const next = root.dataset.theme === "light" ? "dark" : "light";
-  root.dataset.theme = next;
+  const apply = () => {
+    root.dataset.theme = next;
+  };
+  if (
+    document.startViewTransition &&
+    !root.classList.contains("paused") &&
+    !matchMedia("(prefers-reduced-motion: reduce)").matches
+  ) {
+    const box = event.currentTarget.getBoundingClientRect();
+    root.style.setProperty("--theme-x", box.left + box.width / 2 + "px");
+    root.style.setProperty("--theme-y", box.top + box.height / 2 + "px");
+    document.startViewTransition(apply);
+  } else {
+    apply();
+  }
   try {
     localStorage.setItem("portfolio-theme", next);
   } catch {

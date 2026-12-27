@@ -31,7 +31,9 @@ export default function Bookshelf() {
                 {String(index + 1).padStart(2, "0")} / {format}
               </small>
               <strong>{title}</strong>
-              <span>{href?.endsWith(".pdf") ? "Read PDF" : "Read on LinkedIn"} ↗</span>
+              <span>
+                {href?.endsWith(".pdf") ? "Read PDF" : "Read on LinkedIn"} ↗
+              </span>
             </a>
           ))}
         </div>

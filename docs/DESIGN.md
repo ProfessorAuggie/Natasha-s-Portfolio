@@ -75,3 +75,15 @@ name. Highlight Contact when the visitor reaches the end of the page.
 Buttons and primary or secondary action links depress on press and spring
 back on release. Keep the inset feedback without movement when motion is
 paused or reduced. Disabled controls stay still.
+
+## Motion and reading controls
+
+Keep the native cursor and add the orange marker on fine pointers only.
+Use the existing controls and the labelled range inputs as alternatives to
+dragging. Native disclosures stay readable without transition support.
+Project artwork tilts independently of the scroll track. Keep the project
+track reference current when filters replace it. Pause stops Lenis and
+GSAP while leaving native scrolling and the full grid available. The header
+returns on upward scroll or keyboard focus. Use the reader tools on each
+case for saving and copying its canonical URL. Retain the full text below
+the campaign navigation and never add measured outcomes to proposals.

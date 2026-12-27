@@ -299,3 +299,8 @@ the CI runner only. Next verify Vercel and inspect the browser and lint jobs.
 project previews from existing data. No changes to the résumé or client files.
 The Ziply slider compares two snapshots. CI is the available test environment.
 Next inspect build, link, browser and lint results and exercise new controls.
+
+2026-12-27 · Codex · main — Vercel, build, typecheck, links and Chromium passed at 1926e65.
+Applied the six formatting fixes from CI. Added tests/reader.mjs for new
+features. Fixed stale GSAP targets after filtering and unmounted smooth
+scrolling while paused. Next verify all checks and inspect screenshots.

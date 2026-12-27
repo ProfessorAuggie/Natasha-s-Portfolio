@@ -11,7 +11,11 @@ export default function Recruiter({ resume }: { resume: () => void }) {
   const [open, show] = useState(false);
   return (
     <>
-      <button className="overview-link" onClick={() => show(true)} aria-haspopup="dialog">
+      <button
+        className="overview-link"
+        onClick={() => show(true)}
+        aria-haspopup="dialog"
+      >
         <Timer size={17} aria-hidden /> Recruiter mode · 60 sec
       </button>
       <Modal
@@ -21,7 +25,9 @@ export default function Recruiter({ resume }: { resume: () => void }) {
         maxWidth="max-w-2xl"
       >
         <div className="overview">
-          <small>{profile.role} · {profile.location}</small>
+          <small>
+            {profile.role} · {profile.location}
+          </small>
           <h3>{profile.name}</h3>
           <p>{profile.bio[0]}</p>
           {experience.slice(0, 2).map(({ company, role, timeline }) => (

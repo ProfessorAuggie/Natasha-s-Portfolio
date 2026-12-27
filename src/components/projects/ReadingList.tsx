@@ -33,7 +33,9 @@ export function Save({ slug }: { slug: string }) {
   const saved = useSaved().map((item) => item.slug);
   const selected = saved.some((id) => id === slug);
   function toggle() {
-    const next = selected ? saved.filter((id) => id !== slug) : [...saved, slug];
+    const next = selected
+      ? saved.filter((id) => id !== slug)
+      : [...saved, slug];
     const value = next.join(",");
     try {
       localStorage.setItem(key, value);
@@ -57,7 +59,11 @@ export function Save({ slug }: { slug: string }) {
       aria-pressed={selected}
       onClick={toggle}
     >
-      <Bookmark size={18} fill={selected ? "currentColor" : "none"} aria-hidden />
+      <Bookmark
+        size={18}
+        fill={selected ? "currentColor" : "none"}
+        aria-hidden
+      />
       <span>{selected ? "Saved" : "Save"}</span>
     </button>
   );

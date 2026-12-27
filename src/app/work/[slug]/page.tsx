@@ -64,7 +64,11 @@ export default async function Case(props: Props) {
       <div className="journey" role="group" aria-label="Campaign journey">
         <a href="#step-research">01 Research</a>
         <a href="#step-strategy">02 Strategy</a>
-        <a href={study.slug === "nykaa" ? "#step-execution" : "#step-my-contribution"}>
+        <a
+          href={
+            study.slug === "nykaa" ? "#step-execution" : "#step-my-contribution"
+          }
+        >
           03 Execution
         </a>
         <a

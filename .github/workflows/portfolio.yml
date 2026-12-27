@@ -31,7 +31,11 @@ jobs:
           server=$!
           trap 'kill "$server"' EXIT
           curl --retry 10 --retry-connrefused --fail --silent --output /dev/null http://localhost:3000/
-          CHROMIUM_PATH=/usr/bin/google-chrome npm test
+          export CHROMIUM_PATH=/usr/bin/google-chrome
+          CAPTURE=1 node tests/reader.mjs &
+          reader=$!
+          npm test
+          wait "$reader"
       - if: always()
         run: |
           npm run lint || {

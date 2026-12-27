@@ -20,7 +20,12 @@ function Impact() {
       <h2 className="sr-only">Results</h2>
       <div className="stats-strip" data-count={numberStrip.length}>
         {numberStrip.map(({ value, label, slug, mark }) => (
-          <a key={label} href={"/work/" + slug} className="stat-item">
+          <a
+            key={label}
+            href={"/work/" + slug}
+            className="stat-item"
+            aria-label={value + " " + label}
+          >
             <div className="stat-top">
               <CountUp value={value} />
               <ResultMark kind={mark} />
