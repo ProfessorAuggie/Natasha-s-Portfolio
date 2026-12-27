@@ -35,3 +35,4 @@ See HANDOFF.md for current verification steps and Git history for earlier work.
 - [x] Gemini · 2026-12-27 · main — Extend GSAP ScrollTrigger animations through the rest of the homepage (About portrait parallax + bio stagger, Work samples entrance + artwork drift, Experience & Marketing Insights row slide-ins + soft hover highlights, Skills & Tools panel/list stagger, Contact copy/actions/envelope + footer reveals) with `refreshPriority: 1` on the `#projects` pin.
 - [x] Codex · 2026-12-27 · main — Share press feedback across buttons and action links while respecting disabled states and motion preferences.
 - [x] Codex · 2026-12-27 · main — Check rendered links, anchors and sample files after production builds.
+- [x] Codex · 2026-12-27 · main — Run automated link checks in CI independently of the Vercel build.

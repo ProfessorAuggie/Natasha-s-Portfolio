@@ -22,6 +22,7 @@ jobs:
       - run: npm ci
       - run: npm run typecheck
       - run: npm run build
+      - run: npm run links:internal
       - if: github.event_name != 'push'
         run: npm run links
       - name: Browser tests

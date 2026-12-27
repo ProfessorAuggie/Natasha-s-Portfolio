@@ -290,3 +290,7 @@ Run npm run links after a build to include external URLs. Review blocked social
 pages manually. Reviewed the checker against the routes and sample fields.
 Local build, lint, typecheck and browser tests unavailable while the Cloud
 executor is offline. Next check Vercel and the read-only CI job.
+
+2026-12-27 · Codex · main — GitHub Actions passed typecheck and production build at 3447cd2.
+Vercel reported failure without logs. Keep post-build filesystem checks in
+the CI runner only. Next verify Vercel and inspect the browser and lint jobs.

@@ -102,7 +102,7 @@ The production branch is main. Pushes can deploy automatically. Read AGENTS.md a
 
 ### Link checks
 
-Every production build checks internal links, fragments, work samples and
+CI checks every production build for internal links, fragments, work samples and
 downloads against the generated pages and public files. After building, run
 `npm run links` to also check external destinations. Review inaccessible or
 login-only links manually. Confirmed 404 and 410 responses fail the check.
