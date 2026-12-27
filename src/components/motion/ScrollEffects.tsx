@@ -43,7 +43,6 @@ export default function ScrollEffects({ paused }: { paused: boolean }) {
     mm.add(
       "(prefers-reduced-motion: no-preference)",
       (context: gsap.Context) => {
-
         const restorers: (() => void)[] = [];
 
         // 1. Hero parallax & light heading blur on scroll out
@@ -449,7 +448,9 @@ export default function ScrollEffects({ paused }: { paused: boolean }) {
           tween?.scrollTrigger?.kill();
           tween?.kill();
           tween = null;
-          trackEl = viewportEl.querySelector<HTMLElement>(".projects-scroll-track") ?? trackEl;
+          trackEl =
+            viewportEl.querySelector<HTMLElement>(".projects-scroll-track") ??
+            trackEl;
           gsap.set(trackEl, { x: 0 });
           if (bar) gsap.set(bar, { scaleX: 0 });
           if (!active || !matchMedia("(min-width: 800px)").matches) return;

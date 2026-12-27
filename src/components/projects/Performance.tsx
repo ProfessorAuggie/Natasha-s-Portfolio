@@ -29,6 +29,7 @@ function Growth() {
             <span style={{ height: (count / audience[1].count) * 100 + "%" }} />
           </div>
         ))}
+        <b aria-hidden style={{ left: split + "%" }} />
         <input
           type="range"
           aria-label="Compare LinkedIn followers before and after"

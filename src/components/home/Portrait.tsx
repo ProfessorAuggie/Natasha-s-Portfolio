@@ -25,7 +25,9 @@ export default function Portrait() {
             }
           />
         ))}
-        <span aria-hidden style={{ left: split + "%" }}>↔</span>
+        <span aria-hidden style={{ left: split + "%" }}>
+          ↔
+        </span>
         <input
           type="range"
           aria-label="Compare portrait and doodle"

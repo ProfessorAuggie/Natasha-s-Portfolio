@@ -53,12 +53,21 @@ try {
   assert.equal(await page.getByRole("slider").inputValue(), "0");
   await page.getByRole("slider").press("ArrowRight");
   assert.equal(await page.getByRole("slider").inputValue(), "1");
+  await page.getByRole("slider").fill("40");
   await page.locator(".performance").scrollIntoViewIfNeeded();
   await capture("performance");
   await page.setViewportSize({ width: 375, height: 812 });
   await page.goto("/");
   await page.locator(".overview-link").waitFor();
+  await page.waitForFunction(() =>
+    document.querySelector("time")?.textContent.includes(":"),
+  );
   await capture("mobile");
+  await click("Recruiter mode");
+  assert.ok(await modal.evaluate((el) => el.scrollWidth <= el.clientWidth));
+  await modal.getByText("Contact Natasha").click();
+  await modal.locator(".email-options").waitFor();
+  await close();
   await click("Bookshelf");
   assert.ok((await modal.locator("a").count()) >= 9);
   await close();
@@ -69,13 +78,19 @@ try {
   await page.waitForFunction(() => scrollY === 0);
   await page.locator(".intro .primary").click();
   await modal.locator("select").selectOption("Freelance project");
-  for (const url of await modal.locator("a").evaluateAll((links) =>
-    links.map((item) => item.href),
-  )) {
+  for (const url of await modal
+    .locator("a")
+    .evaluateAll((links) => links.map((item) => item.href))) {
     assert.equal(new URL(url).searchParams.get("subject"), "Freelance project");
   }
   await close();
-  for (const slug of ["grafiti", "orvana", "ziply", "nykaa", "traction-layer"]) {
+  for (const slug of [
+    "grafiti",
+    "orvana",
+    "ziply",
+    "nykaa",
+    "traction-layer",
+  ]) {
     const path = "/work/" + slug;
     await page.goto(path);
     const image = await page
@@ -91,6 +106,9 @@ try {
   await page.getByText("404 · Page not found").waitFor();
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await page.goto("/#main");
+  await page.waitForFunction(() =>
+    document.querySelector("time")?.textContent.includes(":"),
+  );
   await page.locator(".theme-toggle").click();
   await page.waitForSelector('html[data-theme="light"]');
   await page.locator(".theme-toggle").press("Tab");
@@ -101,7 +119,9 @@ try {
   await page.mouse.wheel(0, 700);
   await page.waitForFunction(() => scrollY > 100);
   await page.locator(".motion-toggle").click();
+  await page.waitForSelector("html:not(.paused)");
   assert.deepEqual(errors, []);
+  console.log("Reader checks passed");
 } finally {
   await browser.close();
 }

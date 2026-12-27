@@ -200,7 +200,8 @@ body:has(dialog[open]) :is(.return-top, .cursor-dot) {
   html:not(.paused) [data-roll="true"] .digit span {
     animation: roll 0.85s cubic-bezier(0.2, 0.75, 0.2, 1) backwards;
   }
-  html:not(.paused) .digit span::before {
+  html:not(.paused) .digit i::before {
+    font-style: normal;
     content: attr(data-reel);
     white-space: pre;
     position: absolute;
@@ -243,12 +244,18 @@ body:has(dialog[open]) :is(.return-top, .cursor-dot) {
         block-size 0.3s ease,
         content-visibility 0.3s allow-discrete;
     }
-    html:not(.paused) :is(#experience, #reports) details[open]::details-content {
+    html:not(.paused)
+      :is(#experience, #reports)
+      details[open]::details-content {
       block-size: auto;
     }
   }
 }
 @media (prefers-reduced-motion: reduce) {
+  .digit,
+  .digit span {
+    display: contents;
+  }
   .cursor-dot,
   .tap-ink {
     display: none;

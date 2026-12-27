@@ -304,3 +304,8 @@ Next inspect build, link, browser and lint results and exercise new controls.
 Applied the six formatting fixes from CI. Added tests/reader.mjs for new
 features. Fixed stale GSAP targets after filtering and unmounted smooth
 scrolling while paused. Next verify all checks and inspect screenshots.
+
+2026-12-27 · Codex · main — Reviewed 97a7a97 desktop and mobile captures from the hosted runner.
+Fixed the axe label mismatch and addressed formatting output. Browser capture
+confirmed the new flow through share images, bookmarks and the résumé. Recheck
+all browser suites and Vercel, then remove diagnostic image logging.

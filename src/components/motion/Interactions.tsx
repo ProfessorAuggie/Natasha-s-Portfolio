@@ -83,7 +83,11 @@ export default function Interactions() {
         const x = (e.clientX - box.left) / box.width - 0.5;
         const y = (e.clientY - box.top) / box.height - 0.5;
         art.style.transform =
-          "perspective(850px) rotateX(" + -y * 7 + "deg) rotateY(" + x * 7 + "deg)";
+          "perspective(850px) rotateX(" +
+          -y * 7 +
+          "deg) rotateY(" +
+          x * 7 +
+          "deg)";
       }
       const label = e.target.closest(".project-grid a")
         ? "Explore"
@@ -142,7 +146,10 @@ export default function Interactions() {
               main.tabIndex = -1;
               main.focus({ preventScroll: true });
             }
-            window.scrollTo({ top: 0, behavior: motionAllowed() ? "smooth" : "instant" });
+            window.scrollTo({
+              top: 0,
+              behavior: motionAllowed() ? "smooth" : "instant",
+            });
           }}
         >
           <ArrowUp size={19} aria-hidden />

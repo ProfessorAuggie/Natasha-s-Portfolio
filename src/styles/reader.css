@@ -74,8 +74,14 @@
   flex: 1;
   color: var(--copy);
 }
-.overview .actions {
-  margin-top: 1rem;
+.overview-actions {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  margin: 1rem 0 1.5rem;
+}
+.overview-actions > * {
+  flex: 1 1 12rem;
 }
 .project-grid .save-project {
   position: absolute;
@@ -203,8 +209,33 @@
 }
 .growth-compare input {
   cursor: ew-resize;
-  accent-color: var(--ink);
-  background: transparent;
+  opacity: 0;
+  touch-action: pan-y;
+}
+.growth-compare:focus-within {
+  outline: 3px solid var(--accent);
+  outline-offset: 4px;
+}
+.growth-compare > b {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  width: 2px;
+  background: var(--ink);
+}
+.growth-compare > b::after {
+  content: "↔";
+  position: absolute;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  font-size: 1.2rem;
+  border-radius: 50%;
+  background: var(--ink);
+  color: var(--bg);
 }
 .chart-row {
   display: grid;
@@ -244,14 +275,18 @@
     gap: 0.5rem;
   }
   .overview-link {
-    display: flex;
-    margin-left: 0;
+    margin-left: 0.8rem;
+    font-size: 0.82rem;
   }
   .saved-list {
     margin-inline-start: 0;
   }
 }
 @media (max-width: 340px) {
+  .overview-link {
+    display: flex;
+    margin-left: 0;
+  }
   .journey {
     grid-template-columns: 1fr;
   }

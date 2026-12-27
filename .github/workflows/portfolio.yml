@@ -25,6 +25,8 @@ jobs:
       - run: npm run links:internal
       - if: github.event_name != 'push'
         run: npm run links
+      - name: Install responsive test browsers
+        run: npx playwright install --with-deps firefox webkit
       - name: Browser tests
         run: |
           npm start &
@@ -36,6 +38,7 @@ jobs:
           reader=$!
           npm test
           wait "$reader"
+          npm run test:responsive
       - if: always()
         run: |
           npm run lint || {

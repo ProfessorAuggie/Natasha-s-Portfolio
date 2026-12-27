@@ -30,6 +30,20 @@ export default function Recruiter({ resume }: { resume: () => void }) {
           </small>
           <h3>{profile.name}</h3>
           <p>{profile.bio[0]}</p>
+          <div className="overview-actions">
+            <EmailLink className="primary" onClick={() => show(false)}>
+              Contact Natasha
+            </EmailLink>
+            <button
+              className="secondary"
+              onClick={() => {
+                show(false);
+                resume();
+              }}
+            >
+              View resume
+            </button>
+          </div>
           {experience.slice(0, 2).map(({ company, role, timeline }) => (
             <p key={company}>
               <strong>{company}</strong> · {role}
@@ -49,20 +63,6 @@ export default function Recruiter({ resume }: { resume: () => void }) {
               </Link>
             );
           })}
-          <div className="actions">
-            <EmailLink className="primary" onClick={() => show(false)}>
-              Contact Natasha
-            </EmailLink>
-            <button
-              className="secondary"
-              onClick={() => {
-                show(false);
-                resume();
-              }}
-            >
-              View resume
-            </button>
-          </div>
         </div>
       </Modal>
     </>

@@ -38,3 +38,4 @@ See HANDOFF.md for current verification steps and Git history for earlier work.
 - [x] Codex · 2026-12-27 · main — Run automated link checks in CI independently of the Vercel build.
 - [x] Codex · 2026-12-27 · main — Add recruiter mode, inquiry subjects, a bookshelf, saved work, sharing, case navigation, charts, SEO and first-party interaction counts.
 - [x] Codex · 2026-12-27 · main — Add drawing, press, cursor, reveal, navigation, theme, portrait and disclosure interactions with keyboard and reduced-motion fallbacks.
+- [x] Codex · 2026-12-27 · main — Keep animated stats accessible, prioritize recruiter actions and improve the mobile hero and slider.
