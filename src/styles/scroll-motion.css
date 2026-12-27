@@ -1,0 +1,291 @@
+/* Scroll animation, accent ticker, horizontal projects & pixel cat styles */
+
+.skills-ticker {
+  width: 100%;
+  background: var(--accent);
+  color: var(--on-accent);
+  overflow: hidden;
+  padding-block: 0.65rem;
+  border-block: 1px solid color-mix(in srgb, var(--black) 14%, transparent);
+  margin-top: clamp(1.2rem, 2.2vw, 1.9rem);
+}
+.ticker-track {
+  display: flex;
+  width: max-content;
+  animation: ticker-scroll 28s linear infinite;
+}
+.skills-ticker:is(:hover, :focus-within) .ticker-track {
+  animation-play-state: paused;
+}
+.ticker-track ul {
+  display: flex;
+  align-items: center;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  flex: none;
+}
+.ticker-track li {
+  display: inline-flex;
+  align-items: center;
+  gap: 1.15rem;
+  padding-right: 1.15rem;
+  font: 600 0.82rem/1 var(--mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.ticker-track li span {
+  font-size: 0.7rem;
+  opacity: 0.7;
+}
+@keyframes ticker-scroll {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.gs-word {
+  display: inline-block;
+  will-change: opacity, filter;
+}
+
+/* Projects horizontal track & progress bar (desktop pinned, mobile swipe) */
+@media (min-width: 800px) and (prefers-reduced-motion: no-preference) {
+  html:not(.paused) #projects.module {
+    padding-top: 5.75rem;
+  }
+  html:not(.paused) #projects .heading {
+    margin-bottom: 1.5rem;
+  }
+  html:not(.paused) #projects .filters {
+    margin-bottom: 1.15rem;
+  }
+  html:not(.paused) .projects-scroll-track.project-grid article {
+    flex: 0 0 clamp(17.5rem, 32vw, 27rem);
+    width: clamp(17.5rem, 32vw, 27rem);
+  }
+}
+
+.projects-progress {
+  width: 100%;
+  height: 3px;
+  border-radius: 999px;
+  background: var(--line);
+  margin-top: 0.9rem;
+  margin-bottom: 2rem;
+  overflow: hidden;
+}
+.projects-progress-bar {
+  width: 100%;
+  height: 100%;
+  background: var(--accent);
+  transform-origin: left center;
+  transform: scaleX(0);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html:not(.paused) .projects-scroll-viewport {
+    overflow: hidden;
+    width: 100%;
+  }
+  html:not(.paused) .projects-scroll-track.project-grid {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: clamp(1rem, 2vw, 1.75rem);
+    margin-bottom: 0;
+    width: max-content;
+    padding-block: 4px 10px;
+  }
+  html:not(.paused) .projects-scroll-track.project-grid article {
+    flex: 0 0 clamp(17.5rem, 34vw, 29rem);
+    width: clamp(17.5rem, 34vw, 29rem);
+  }
+}
+
+@media (max-width: 799px) and (prefers-reduced-motion: no-preference) {
+  html:not(.paused) .projects-scroll-viewport {
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    margin-inline: -5vw;
+    padding-inline: 5vw;
+    width: calc(100% + 10vw);
+  }
+  html:not(.paused) .projects-scroll-viewport::-webkit-scrollbar {
+    display: none;
+  }
+  html:not(.paused) .projects-scroll-track.project-grid {
+    flex-direction: row;
+    padding-bottom: 10px;
+  }
+  html:not(.paused) .projects-scroll-track.project-grid article {
+    flex: 0 0 min(82vw, 22rem);
+    width: min(82vw, 22rem);
+    scroll-snap-align: start;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .projects-progress {
+    display: none;
+  }
+  .ticker-track {
+    animation: none;
+    flex-wrap: wrap;
+    width: 100%;
+    justify-content: center;
+    padding-inline: 1rem;
+  }
+  .ticker-track ul:last-child {
+    display: none;
+  }
+  .ticker-track ul {
+    flex: 1 1 auto;
+    width: 100%;
+    max-width: 100%;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.45rem 0;
+  }
+}
+.paused .ticker-track {
+  animation: none;
+  flex-wrap: wrap;
+  width: 100%;
+  justify-content: center;
+  padding-inline: 1rem;
+}
+.paused .ticker-track ul:last-child {
+  display: none;
+}
+.paused .ticker-track ul {
+  flex: 1 1 auto;
+  width: 100%;
+  max-width: 100%;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.45rem 0;
+}
+.paused .projects-progress {
+  display: none;
+}
+
+/* Pixel cat fixed near bottom, never blocks clicks */
+.pixel-cat {
+  position: fixed;
+  left: 16px;
+  bottom: 10px;
+  z-index: 20;
+  pointer-events: none;
+  color: var(--ink);
+  opacity: 0.85;
+  transition: transform 0.18s ease-out;
+  will-change: transform;
+}
+.pixel-cat-sprite {
+  display: block;
+  transform-origin: center;
+  transition: transform 0.15s ease;
+}
+.pixel-cat[data-dir="left"] .pixel-cat-sprite {
+  transform: scaleX(-1);
+}
+.pixel-cat[data-state="walk"] .cat-leg-a {
+  animation: cat-step-a 0.24s steps(2, end) infinite;
+}
+.pixel-cat[data-state="walk"] .cat-leg-b {
+  animation: cat-step-b 0.24s steps(2, end) infinite;
+}
+.pixel-cat[data-state="walk"] .pixel-cat-sprite {
+  animation: cat-bob 0.24s steps(2, end) infinite;
+}
+.pixel-cat[data-state="idle"] .cat-tail {
+  transform-origin: 3px 6px;
+  animation: cat-tail-swish 2.4s ease-in-out infinite;
+}
+@keyframes cat-step-a {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  50% {
+    transform: translateX(0.9px);
+  }
+}
+@keyframes cat-step-b {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  50% {
+    transform: translateX(-0.9px);
+  }
+}
+@keyframes cat-bob {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 0 -1px;
+  }
+}
+@keyframes cat-tail-swish {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  50% {
+    transform: rotate(7deg);
+  }
+}
+@media (max-width: 640px) {
+  .pixel-cat {
+    left: 10px;
+    bottom: 6px;
+    opacity: 0.72;
+  }
+  .pixel-cat-sprite {
+    width: 34px;
+    height: 26px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pixel-cat {
+    display: none;
+  }
+}
+.paused .pixel-cat {
+  display: none;
+}
+footer.frame {
+  padding-bottom: 3rem;
+}
+
+/* Soft row hover highlight on Experience & Marketing Insights lists */
+#experience .disclosures summary,
+#reports .disclosures summary,
+#experience .compact-roles summary {
+  transition:
+    background-color 0.22s ease,
+    padding-inline 0.22s ease,
+    color 0.2s ease;
+}
+#experience .disclosures summary:hover,
+#reports .disclosures summary:hover,
+#experience .compact-roles summary:hover {
+  background: color-mix(in srgb, var(--accent) 7%, transparent);
+  padding-inline: 0.75rem;
+}
+#contact .contact-letter {
+  will-change: transform, opacity;
+}
+#about .profile figure,
+#creative .showcase-art {
+  will-change: transform;
+}

@@ -1,0 +1,187 @@
+.typewriter {
+  width: min(100%, 27rem);
+  margin: 0.25rem auto 0;
+  position: relative;
+  color: var(--ink);
+}
+.typewriter > svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  touch-action: pan-y pinch-zoom;
+}
+.writing-switch {
+  margin: 0.35rem auto 0;
+  display: flex;
+  width: fit-content;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.12rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  padding: 0.2rem;
+  border-radius: 2rem;
+}
+.writing-switch button {
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0.4rem clamp(0.55rem, 1.1vw, 1.2rem);
+  color: var(--muted);
+  font-weight: 600;
+  font-size: clamp(0.82rem, 1.1vw, 0.95rem);
+  border-radius: 2rem;
+}
+.writing-switch button:hover {
+  color: var(--accent-text);
+}
+.writing-switch [aria-pressed="true"],
+.writing-switch [aria-pressed="true"]:hover {
+  background: var(--ink);
+  color: var(--bg);
+}
+.replay {
+  display: flex;
+  gap: 0.45rem;
+  align-items: center;
+  justify-content: center;
+}
+@media (max-width: 450px), (min-width: 780px) and (max-width: 1080px) {
+  .replay span {
+    display: none;
+  }
+  .writing-switch button {
+    padding-inline: 0.47rem;
+  }
+}
+@media (max-width: 340px) {
+  .writing-switch button {
+    padding-inline: 0.32rem;
+    font-size: 0.76rem;
+  }
+}
+.replay svg {
+  transition: transform 0.35s;
+}
+.replay:hover svg {
+  transform: rotate(-90deg);
+}
+@media (min-width: 780px) {
+  .hero {
+    display: grid;
+    grid-template-columns: minmax(0, 56fr) minmax(0, 44fr);
+    align-items: center;
+    gap: 1rem;
+  }
+  .typewriter {
+    width: 100%;
+    margin: 0;
+  }
+}
+@media (min-width: 780px) and (max-width: 1139px) {
+  .intro .actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (min-width: 1140px) {
+  .intro .actions > * {
+    min-width: 0;
+    flex: 1 0 auto;
+    padding-inline: clamp(0.36rem, 4vw - 2.5rem, 0.75rem);
+    font-size: clamp(0.91rem, 1.21vw, 1rem);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .replay {
+    display: none;
+  }
+}
+.paused .replay {
+  display: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  /* Wait for the intro and the illustration to enter the viewport. */
+  .boot ~ main .hero em path,
+  .boot ~ main .typewriter *,
+  .typewriter[data-play="false"] * {
+    animation-play-state: paused !important;
+  }
+  html:not(.paused) .hero em path {
+    stroke-dasharray: 1;
+    animation: sign 0.9s ease-out both;
+  }
+  html:not(.paused) .typewriter {
+    .paper {
+      animation: feed 2.45s ease-out both;
+    }
+    .typed-line {
+      transform-box: fill-box;
+      animation: type-line 0.54s backwards;
+    }
+    .strike {
+      animation: keypress 0.28s ease-in-out 9 0.37s;
+    }
+
+    .response,
+    .ink-rays {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: reaction 0.45s cubic-bezier(0.2, 1.6, 0.4, 1) backwards;
+    }
+    .ink-rays {
+      animation-delay: 2.95s;
+    }
+    .views {
+      animation-delay: 3.1s;
+    }
+    .comments {
+      animation-delay: 3.45s;
+    }
+  }
+}
+@keyframes sign {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+@keyframes feed {
+  0% {
+    transform: translateY(185px);
+  }
+  13%,
+  38% {
+    transform: translateY(99px);
+  }
+  42%,
+  66% {
+    transform: translateY(66px);
+  }
+  70%,
+  94% {
+    transform: translateY(33px);
+  }
+  98%,
+  100% {
+    transform: translateY(0);
+  }
+}
+@keyframes type-line {
+  from {
+    clip-path: inset(-5% 100% -5% 0);
+  }
+  to {
+    clip-path: inset(-5% 0 -5% 0);
+  }
+}
+@keyframes keypress {
+  25% {
+    transform: translateY(5px);
+  }
+}
+@keyframes reaction {
+  from {
+    transform: translateY(15px) scale(0.4);
+    opacity: 0;
+  }
+}

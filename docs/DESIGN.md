@@ -1,0 +1,73 @@
+# Portfolio design
+
+Lead with Natasha Pandey’s name and role. Order the hero actions by priority.
+Lead with Hire me in burnt orange, followed by View projects in ink or cream,
+an outlined View resume button and a quieter Get in touch link. Keep all
+four full-size above the availability link.
+Use two columns for the buttons below 680px. Use Space Grotesk,
+IBM Plex Mono and occasional serif italics. Keep the loose
+underline. Preserve client artwork.
+
+| Mode | Background | Text | Cards | Accent |
+| --- | --- | --- | --- | --- |
+| Dark (default) | #111111 | #F3EEE3 | #1F1F1E | #D9541E |
+| Light | #F3EEE3 | #111111 | #EAE5DA | #D9541E |
+
+Use burnt orange with ink black labels for Hire me and Email me. Adjust small orange text for contrast on each
+background. Keep the theme variables in
+`src/styles/globals.css`.
+
+## Navigation and accessibility
+
+- Offer a theme switch on the homepage and every case study. Restore the
+  saved choice before first paint. Keep the résumé sheet white in both modes.
+- The intro is skippable. Skip it for deep links and reduced motion. Keep sound
+  off by default and support the pause control.
+- The header assistant, mobile menu and Ctrl/Command + V open the
+  same searchable dialog. Preserve paste in text fields and dialogs.
+  Keep keyboard focus visible and restore it on close.
+- Open the email options from Hire me, Email me, the assistant and case studies.
+  Show the selectable address inside the email dialog only in this flow.
+  Keep the footer free of email text and duplicate contact actions.
+- Use native disclosures for the career timeline and marketing insights.
+  Start all entries closed. Keep section anchors and project slugs stable.
+
+## Layout
+
+- Place a responsive three-stat Results number strip below the hero (217.8K,
+  433, 5×) with the Grafiti and Ziply AI comparison triggers underneath.
+  Each card links to its case study. Each question opens a comparison
+  with a choice, a skip option, the actual figures and supporting evidence.
+  Keep the New Delhi clock in the footer.
+- Order the homepage: hero, results, projects, about, work samples,
+  experience, marketing insights, skills, contact. Match the header nav order.
+- Show two wide projects and three narrower ones on desktop. Collapse to two
+  columns and then one as available space shrinks.
+- Use a list of briefs on wide screens and a selector on phones for Work
+  samples. Offer previous and next controls alongside touch gestures. Keep all
+  samples available by format. On case pages show each post or video once and
+  link to the evidence.
+- Keep Ziply AI, Orvana Collection, Movers Technologies LLP and InterviewVector
+  as native disclosures starting closed. Show earlier campus and internship
+  roles as single-line rows with title, organisation and dates.
+- Open the résumé as a scrollable white document with selectable text and
+  persistent PDF and close controls. Use full width below 681px. Avoid
+  browser PDF embeds, which can show a launch prompt on phones.
+
+## Hero animation
+
+An orange typewriter sets the published Grafiti question, then shows that
+single Reddit post’s views and comments. Use the same data as the comparison.
+Keep the two-post totals separate in Results. Run once in view after the intro.
+Offer Replay and a static, complete illustration for paused or reduced motion.
+Keep actions above the illustration on phones.
+
+The typewriter switches between the Grafiti question, Ziply workshop
+recap and Traction Layer newsletter headline. Allow horizontal swipes,
+manual replay and a static channel switcher with reduced motion.
+Keep direct project links alongside Quick look. Preview navigation stays
+within the active filter. Keep the Nykaa proposal clearly identified.
+
+Results use small ink illustrations. The envelope in Contact opens the
+same email options as Email me. Keep its visible wording in the accessible
+name. Highlight Contact when the visitor reaches the end of the page.

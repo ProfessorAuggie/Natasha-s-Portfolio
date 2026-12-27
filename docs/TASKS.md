@@ -1,0 +1,35 @@
+# Tasks
+
+2026-12-24 · Codex · main
+
+- [x] Complete the Next.js migration, consolidate images and verify résumé publishing.
+- [x] Simplify portfolio navigation, gallery filtering, marketing insights and contact actions.
+- [x] Remove obsolete migration notes and unused code. Preserve source materials and all sample links.
+- [x] Pass lint, typecheck, production build and three browser suites locally.
+- [ ] Owner review of reported figures and publication rights remains open.
+
+See HANDOFF.md for current verification steps and Git history for earlier work.
+
+- [x] Codex · 2026-12-24 · main — Replace the phone PDF launch prompt with a responsive résumé reader, generate both outputs together and verify mobile scrolling, downloads and accessibility locally.
+- [x] Codex · 2026-12-24 · main — Update the headline, About Me and Ziply timeline. Remove the online status and Reddit score. Group results by project and align LinkedIn figures across the site, résumé and deck.
+- [x] Codex · 2026-12-24 · main — Unpublish both Orvana sample sale posters and duplicate screenshots from the site and both deck formats. Use a frame from the Reel for its cover.
+- [x] Codex · 2026-12-24 · main — Remove the Outreach skills category, its CRM and automation panel and all eight entries. Cover all three remaining controls in the browser test.
+- [x] Codex · 2026-12-24 · main — Add email options to the homepage, footer, assistant and case studies. Move the assistant shortcut to Ctrl/Command + V while preserving paste in fields.
+- [x] Codex · 2026-12-25 · main — Verify the new résumé against the uploaded LaTeX, align the case studies and check preview and download fidelity.
+- [x] Codex · 2026-12-25 · main — Add a persistent theme toggle to the homepage and case studies. Test both palettes and the updated résumé.
+- [x] Codex · 2026-12-27 · main — Redesign both themes in charcoal, sand and blue. Add a hand-drawn hero, prominent project and contact links, and responsive controls.
+- [x] Codex · 2026-12-27 · main — Apply cream, ink black and burnt orange to both themes. Highlight Get in touch and email while keeping layout and content unchanged.
+- [x] Codex · 2026-12-27 · main — Add Hire me to the hero and open email options directly. Preserve View projects and Get in touch.
+- [x] Codex · 2026-12-27 · main — Remove the illustrated speaker button and its animations. Keep the assistant in the header, mobile menu and keyboard shortcut.
+- [x] Codex · 2026-12-27 · main — Remove the AI tab and its four entries from Skills. Keep Research and Production.
+- [x] Codex · 2026-12-27 · main — Add interactive Grafiti and Ziply comparisons and six marketing briefs. Move samples below the hero. Remove the visible footer address and retain Email me.
+- [x] Codex · 2026-12-27 · main — Handle a tap immediately after swiping featured work and add a regression test.
+- [x] Gemini · 2026-12-27 · main — Update hero headline, move 3-stat Results strip below the hero (keeping Grafiti & Ziply comparison triggers), reorder homepage and nav, split Experience into 4 detailed disclosures + 4 one-line rows, trim Marketing Insights to 3 items, rename My Project→Projects and Achievements→Results. Orvana dates kept as January 2026 – September 2026; Ziply dates unchanged; testimonial skipped.
+- [x] Gemini · 2026-12-27 · main — Add subtle UI/UX motion (section Reveal, CountUp numbers ending on exact values, project card lift & cover zoom, button tap feedback, active nav highlight + scroll progress bar, reduced-motion/paused support), Orvana Instagram-style phone view on /work/orvana and Work samples, and Instagram-styled Orvana Project gallery cards (zero invented metrics/posts).
+- [x] Codex · 2026-12-27 · main — Promote View resume to a full-size hero button and balance the four actions on phones.
+- [x] Codex · 2026-12-27 · main — Prioritize Hire me, View projects, View resume and Get in touch across both themes.
+- [x] Codex · 2026-12-27 · main — Animate one Grafiti post in the hero with an original typewriter, replay, reduced motion and a visible server-rendered fallback for section reveals.
+- [x] Codex · 2026-12-27 · main — Add three interactive writing samples, filtered Quick look previews, touch and keyboard navigation, illustrated results and a contact envelope. Fix active navigation and taps after swipes.
+- [x] Codex · 2026-12-27 · main — Replace the old portfolio PDF and PowerPoint with matching 15-slide editions covering five projects. Update the download label and all chapter links.
+- [x] Gemini · 2026-12-27 · main — Add GSAP + ScrollTrigger and Lenis scroll animations in dedicated motion modules: smooth inertia scrolling with anchor support, hero heading/Typewriter parallax & blur-out, scroll-linked word reveals on headings, burnt-orange skills ticker, one-shot count-up stats, pinned horizontal Projects scroll (desktop) / swipe carousel (mobile) with progress bar, fixed directional pixel cat, and Contact fade-up/blur. Services skipped (not present). Preserved all existing uncommitted work.
+- [x] Gemini · 2026-12-27 · main — Extend GSAP ScrollTrigger animations through the rest of the homepage (About portrait parallax + bio stagger, Work samples entrance + artwork drift, Experience & Marketing Insights row slide-ins + soft hover highlights, Skills & Tools panel/list stagger, Contact copy/actions/envelope + footer reveals) with `refreshPriority: 1` on the `#projects` pin.

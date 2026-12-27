@@ -1,0 +1,5 @@
+# NATASHA 2.0 — shared agent protocol
+All agents are interchangeable developers. Work on main sequentially; do not create other branches. Coordinate with the owner before changes that may trigger production deployment.
+Before work: inspect git status, branch, fetch remote, reconcile safely (never discard changes), read docs/PROJECT.md, DESIGN.md, CONTENT.md, TASKS.md, HANDOFF.md, DECISIONS.md and inspect relevant code.
+During work: preserve assets and functionality; update relevant docs as decisions occur; checkpoint code and docs together frequently, including partial work. Never invent claims, expose secrets, force push or overwrite others' work.
+After each meaningful task: run available build/lint/type/test checks; record actual outcomes and unrun checks; update TASKS and HANDOFF with agent, date, branch, changes, blockers and exact next steps; commit and push to main when authorized. If interrupted, next agent inspects working tree and commits before continuing. Do not depend on chat history. Keep docs concise. Coordinate production-impacting changes with owner; main pushes may deploy automatically.
