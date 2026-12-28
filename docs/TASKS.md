@@ -43,3 +43,4 @@ See HANDOFF.md for current verification steps and Git history for earlier work.
 - [x] Codex · 2026-12-28 · main — Add directional paper turns to featured briefs and enlarged work samples. Cover keyboard navigation, wraparound, video and reduced motion in the browser tests.
 - [x] Codex · 2026-12-28 · main — Replace the old homepage share graphic with a portrait-led card and campaign results. Check the actual image type, dimensions, byte size and metadata in the reader suite.
 - [x] Codex · 2026-12-28 · main — Add a distinct share path and JPEG URL. Align fallback text and verify the card metadata without JavaScript.
+- [x] Codex · 2026-12-28 · main — Use only the root URL for sharing. Move card and metadata into `portfolio link preview`, version the JPEG and test the homepage without JavaScript and the old links.

@@ -15,7 +15,7 @@
     "typecheck": "next typegen && tsc --noEmit",
     "test": "node tests/portfolio.mjs",
     "test:responsive": "node tests/responsive.mjs",
-    "lint": "eslint src --max-warnings 0 && prettier --check src tests scripts"
+    "lint": "eslint src \"portfolio link preview\" --max-warnings 0 && prettier --check src tests scripts \"portfolio link preview\""
   },
   "dependencies": {
     "@fontsource-variable/space-grotesk": "^5.3.1",

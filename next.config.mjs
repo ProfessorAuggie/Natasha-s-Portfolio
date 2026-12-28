@@ -1,9 +1,12 @@
 const nextConfig = {
   reactStrictMode: true,
+  async redirects() {
+    return [{ source: "/portfolio", destination: "/", permanent: true }];
+  },
   async rewrites() {
     return [
       {
-        source: "/natasha-pandey-portfolio.jpg",
+        source: "/natasha-pandey-:version(portfolio|[a-f0-9]{12}).jpg",
         destination: "/opengraph-image",
       },
       { source: "/icon.svg", destination: "/images/icon.svg" },

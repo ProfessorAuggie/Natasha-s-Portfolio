@@ -13,7 +13,7 @@
   source. The website uses the trusted, checked-in Pandoc fragment for the
   résumé dialog. Direct PDF actions use `/natasha-pandey-resume.pdf`. A failed
   compilation leaves both previously published versions available.
-- Serve the homepage at `/portfolio` with its own canonical and Open Graph URLs.
-  Keep the shared card on a named JPEG path. A query parameter on the root
-  still advertised the original URL to preview crawlers. Use fragment links
-  for same-page navigation so visitors keep their entry URL.
+- Keep the homepage as the single portfolio sharing URL. Redirect the former
+  sharing path to the homepage. The `portfolio link preview` folder owns the
+  card and metadata. Version the JPEG filename when its inputs change so
+  crawlers that revisit the homepage can fetch fresh artwork.

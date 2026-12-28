@@ -340,3 +340,13 @@ passed. Verified static metadata with JS disabled and navigation and
 contact at 360px and 1366px. Local Chromium again crashed on the existing
 Reel close test. Next check hosted CI and both public URLs. Direct
 WhatsApp cache access and delivery testing are unavailable.
+
+2026-12-28 · Codex · main — The homepage is the only portfolio share URL.
+The previous sharing path redirects home. The new `portfolio link preview`
+folder contains the renderer, metadata and editing guide. Preview edits
+change the JPEG filename at build time. Lint, production build, internal
+links, typecheck and Chromium reader tests passed locally, including
+WhatsApp-style HTML without JS, the legacy redirect and both JPEG paths.
+Next verify hosted browser suites and fetch the public homepage and card
+after deployment. WhatsApp controls cache refresh and cannot be tested
+directly here.

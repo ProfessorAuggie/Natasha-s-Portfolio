@@ -35,7 +35,8 @@ try {
       .getAttribute("content");
   const card = new URL(await meta("og:image"));
   assert.equal(card.protocol, "https:");
-  assert.equal(card.pathname, "/natasha-pandey-portfolio.jpg");
+  assert.equal(card.origin, "https://natashapandey.vercel.app");
+  assert.match(card.pathname, /^\/natasha-pandey-[a-f0-9]{12}\.jpg$/);
   assert.equal(card.search, "");
   assert.equal(await meta("og:image:secure_url"), card.href);
   assert.equal(new URL(await meta("og:url")).href, card.origin + "/");
@@ -53,26 +54,37 @@ try {
   assert.equal(height, 630);
   assert.equal(await meta("og:image:width"), String(width));
   assert.equal(await meta("og:image:height"), String(height));
-  // A new path must serve the full page and identify itself even without JS.
+  // Only the homepage is shared. Keep earlier links working.
+  const legacy = await page.request.get("/portfolio", { maxRedirects: 0 });
+  assert.equal(legacy.status(), 308);
+  assert.equal(new URL(legacy.headers().location, page.url()).href, page.url());
+  const original = await page.request.get("/natasha-pandey-portfolio.jpg", {
+    maxRedirects: 0,
+  });
+  assert.equal(original.status(), 200);
+  assert.deepEqual(await original.body(), bytes);
+
+  // A messaging crawler should see the same card in plain HTML.
   const share = await browser.newPage({
     baseURL: page.url(),
     javaScriptEnabled: false,
     userAgent: "WhatsApp/2.24.1.1",
   });
-  const response = await share.goto("/portfolio");
+  const response = await share.goto("/");
   assert.equal(response.status(), 200);
   assert.equal(response.request().redirectedFrom(), null);
   assert.equal(await share.locator("h1").textContent(), "Natasha Pandey");
   assert.equal(await share.title(), await meta("og:title"));
   for (const [selector, attr, expected] of [
-    ['link[rel="canonical"]', "href", card.origin + "/portfolio"],
-    ['meta[property="og:url"]', "content", card.origin + "/portfolio"],
+    ['link[rel="canonical"]', "href", card.origin + "/"],
+    ['meta[property="og:url"]', "content", card.origin + "/"],
     ['meta[property="og:image"]', "content", card.href],
     ['meta[name="twitter:image"]', "content", card.href],
     ['meta[name="description"]', "content", await meta("og:description")],
   ]) {
+    const value = await share.locator("head " + selector).getAttribute(attr);
     assert.equal(
-      await share.locator("head " + selector).getAttribute(attr),
+      expected === card.origin + "/" ? new URL(value).href : value,
       expected,
     );
   }

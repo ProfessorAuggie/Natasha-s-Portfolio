@@ -66,9 +66,9 @@ Edit [src/data.ts](src/data.ts) for website content. See [content notes](docs/CO
 - Downloadable files live in public. Keep the PDF’s /work/grafiti and /work/orvana#reel links working.
 - Edit `public/natasha-pandey-portfolio.pptx` and export the matching PDF under the same base name. Publish both files together. They do not regenerate automatically from site copy. Update `presentation.slideCount` and `presentation.chapters` in `src/data.ts` when changing the order or number of slides. Verify the clickable index on slide 3, the return links and PDF bookmarks after export. Some PDF exporters drop internal slide links. The Nykaa proposal links to its separate pitch deck.
 - Keep figures in the slides, case studies, résumé and individual samples consistent. A single post’s figures differ from the two-post totals.
-- Theme variables, breakpoints, animations and reduced-motion overrides are in src/styles/globals.css and the relevant feature stylesheet. The favicon is `assets/images/icon.svg`. Next.js generates the homepage share JPEG from `src/app/opengraph-image.tsx`, the original profile photo and local fonts. Edit `shareCard` in `src/data.ts` for the social title and description. Project URLs have separate previews.
+- Theme variables, breakpoints, animations and reduced-motion overrides are in src/styles/globals.css and the relevant feature stylesheet. The favicon is `assets/images/icon.svg`.
 
-Share [the portfolio](https://natashapandey.vercel.app/portfolio) in messaging apps. This path serves the full homepage with its own canonical URL and Open Graph URL. Both pages use `/natasha-pandey-portfolio.jpg`, an internal rewrite to the generated image. Existing messages may retain their original previews.
+Share [the portfolio](https://natashapandey.vercel.app/) using the homepage URL. See [portfolio link preview](portfolio%20link%20preview/) for the artwork, social metadata and instructions for editing and checking the card. The JPEG filename updates automatically when the preview changes.
 
 ## Verify
 
