@@ -381,3 +381,11 @@ Lint, types and internal links passed. The browser process ended during an
 environment change. Rerun the suites before release. The documented résumé
 publishing workflow is missing from this checkout. The isolated local
 build reproduced the checked-in HTML and PDF text.
+
+2026-12-28 · Codex · main — Added `npm run check`, `test:content`,
+`test:reader` and `test:browser`. Public image preparation includes project
+covers and Instagram assets even if they are absent from the sample list.
+The full check, reader, Firefox and WebKit passed. A local Chromium renderer
+crashed after the mobile video closed. The full suite passed with software
+video decoding. Static page comparisons still matched on all six routes.
+Next verify hosted CI and Vercel, then reconcile résumé publishing.

@@ -2,7 +2,8 @@ import { copyFile, mkdir, readdir, unlink } from "node:fs/promises";
 import { basename } from "node:path";
 import {
   doodleImage,
-  orvanaLogo,
+  orvanaInstagram,
+  projectCovers,
   profileImage,
   workSamples,
 } from "../src/data.ts";
@@ -12,7 +13,11 @@ const files = new Set(["icon.svg"]);
 for (const url of [
   profileImage,
   doodleImage,
-  orvanaLogo,
+  orvanaInstagram.logo,
+  ...orvanaInstagram.posts.map(({ image }) => image),
+  ...orvanaInstagram.reels.map(({ poster }) => poster),
+  ...orvanaInstagram.highlights.map(({ cover }) => cover),
+  ...Object.values(projectCovers).flat(),
   ...workSamples.flatMap(({ image, result }) => [image, result]),
 ]) {
   if (!url?.startsWith("/images/")) continue;

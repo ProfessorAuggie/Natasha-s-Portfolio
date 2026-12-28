@@ -4,7 +4,7 @@ An interactive content marketing portfolio with a static Next.js App Router home
 
 ## Run locally
 
-Use Node 22.13+ or Node 24 and npm.
+Use Node 24 and npm. The included `.nvmrc` matches CI. Node 22.13+ also works.
 
 ```sh
 npm ci
@@ -77,32 +77,28 @@ Share [the portfolio](https://natashapandey.vercel.app/) using the homepage URL.
 
 ## Verify
 
-```sh
-npm run lint
-npm run typecheck
-npm run build
-npm start
-```
+Run `npm run check` before pushing. It runs lint, TypeScript, content validation, a production build and internal link checks. For a fast check while editing project data, run `npm run test:content`. It checks project order, cover references, slide numbers and sample assets without starting Next.js.
 
-In another terminal run the production checks with a local Chrome or Chromium installation that supports H.264 playback.
-
-```sh
-CHROMIUM_PATH=/usr/bin/chromium npm test
-CHROMIUM_PATH=/usr/bin/chromium node tests/reader.mjs
-```
-
-Set CAPTURE=1 for the reader suite to keep desktop and phone screenshots in the ignored test-results directory. The suite exercises recruiter mode, saved projects, copying links, email subjects, chart controls, social previews, the 404 page, theme switching and pause.
-
-Set CHROMIUM_PATH to your browser executable. Alternatively install the Playwright browser with npx playwright install chromium and run npm test if that build supports the reel codec. TEST_URL defaults to http://localhost:3000. Tests check all six pages at 21 widths from 280px to 2560px, expanded career entries, touch navigation in portrait and landscape, axe accessibility rules, metadata, navigation, command search, gallery filters, sample previews, motion, media and downloads. ESLint and Prettier run through npm run lint. Run npm audit for dependency advisories.
-
-For additional layout checks, run these commands while the production server is running.
+To run all browser suites, install the Playwright browsers once, then start the production build.
 
 ```sh
 npx playwright install --with-deps firefox webkit
-npm run test:responsive
+npm start
 ```
 
-This checks all six routes in Firefox and WebKit at ten viewport sizes, verifying that the Results strip sits cleanly below the hero and the résumé dialog stays scrollable.
+In a second terminal, point `CHROMIUM_PATH` to a local Chrome or Chromium executable with H.264 support.
+
+```sh
+CHROMIUM_PATH=/usr/bin/google-chrome npm run test:browser
+```
+
+| Command | Coverage |
+| --- | --- |
+| `npm run test:reader` | Recruiter mode, downloads, saved projects, galleries, theme, motion and sharing metadata |
+| `npm test` | Chromium at 21 widths, axe accessibility, keyboard and touch navigation, media and dialogs |
+| `npm run test:responsive` | All six pages in Firefox and WebKit at ten viewport sizes |
+
+`TEST_URL` defaults to `http://localhost:3000`. Set `CAPTURE=1` for reader screenshots in the ignored `test-results/` directory. Run `npm audit` for dependency advisories.
 
 ## Deploy to Vercel
 

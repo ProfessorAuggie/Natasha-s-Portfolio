@@ -1,5 +1,5 @@
 {
-  "name": "natasha-portfolio-react",
+  "name": "natasha-pandey-portfolio",
   "private": true,
   "version": "1.0.0",
   "type": "module",
@@ -13,7 +13,11 @@
     "links": "node --experimental-strip-types scripts/check-links.mjs --external",
     "start": "next start",
     "typecheck": "next typegen && tsc --noEmit",
+    "check": "npm run lint && npm run typecheck && npm run test:content && npm run build && npm run links:internal",
     "test": "node tests/portfolio.mjs",
+    "test:content": "node --experimental-strip-types --test tests/content.test.mjs",
+    "test:reader": "node tests/reader.mjs",
+    "test:browser": "npm run test:reader && npm test && npm run test:responsive",
     "test:responsive": "node tests/responsive.mjs",
     "lint": "eslint src \"portfolio link preview\" --max-warnings 0 && prettier --check src tests scripts \"portfolio link preview\""
   },
