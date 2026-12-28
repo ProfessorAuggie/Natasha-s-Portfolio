@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import { chromium } from "playwright";
+import sharp from "sharp";
 
 const browser = await chromium.launch({
   executablePath: process.env.CHROMIUM_PATH,
@@ -27,6 +28,28 @@ try {
     document.querySelector("time")?.textContent.includes(":"),
   );
   await capture("home");
+
+  const meta = (key) =>
+    page
+      .locator(`meta[property="${key}"], meta[name="${key}"]`)
+      .getAttribute("content");
+  const card = new URL(await meta("og:image"));
+  assert.equal(card.protocol, "https:");
+  assert.equal(card.pathname, "/opengraph-image");
+  assert.equal(await meta("twitter:image"), card.href);
+  assert.equal(await meta("twitter:card"), "summary_large_image");
+  assert.equal(await meta("og:image:type"), "image/jpeg");
+  const preview = await page.request.get(card.pathname + card.search);
+  assert.equal(preview.status(), 200);
+  assert.equal(preview.headers()["content-type"], "image/jpeg");
+  const bytes = await preview.body();
+  assert.ok(bytes.length < 300_000, "Keep the homepage share card lightweight");
+  const { width, height, format } = await sharp(bytes).metadata();
+  assert.equal(format, "jpeg");
+  assert.equal(width, 1200);
+  assert.equal(height, 630);
+  assert.equal(await meta("og:image:width"), String(width));
+  assert.equal(await meta("og:image:height"), String(height));
   await click("Recruiter mode");
   await modal.getByText("Ziply AI", { exact: false }).first().waitFor();
   await capture("recruiter");

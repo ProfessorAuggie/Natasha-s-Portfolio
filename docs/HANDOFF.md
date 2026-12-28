@@ -323,3 +323,12 @@ links, reader, Chromium with axe, Firefox and WebKit passed locally. One
 Chromium renderer crash after closing the Reel did not recur on rerun or
 during 16 rapid open and close cycles. Inspected the turn at 375px and
 1280px. No physical device test. Next verify Vercel and CI after push.
+
+2026-12-28 · Codex · main — Replaced the reactor with a 1200 × 630 portrait
+card and shortened the social copy using Ziply and Grafiti results. The
+existing Sharp version is now a direct dependency for build-time JPEG output.
+Lint, typecheck, build, link checks and reader suite passed locally. WhatsApp,
+LinkedIn and X user agents received the same 153,720-byte JPEG. Inspected the
+full image and a 340px chat mockup. The broader local Chromium run again
+crashed after closing the Reel in phone emulation. No gallery changes.
+Next check CI and live metadata. Actual messaging caches were not tested.
