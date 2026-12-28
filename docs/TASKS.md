@@ -42,3 +42,4 @@ See HANDOFF.md for current verification steps and Git history for earlier work.
 - [x] Codex · 2026-12-27 · main — Size the comparison handle to its full width. Keep optional captures in test-results.
 - [x] Codex · 2026-12-28 · main — Add directional paper turns to featured briefs and enlarged work samples. Cover keyboard navigation, wraparound, video and reduced motion in the browser tests.
 - [x] Codex · 2026-12-28 · main — Replace the old homepage share graphic with a portrait-led card and campaign results. Check the actual image type, dimensions, byte size and metadata in the reader suite.
+- [x] Codex · 2026-12-28 · main — Add a distinct share path and JPEG URL. Align fallback text and verify the card metadata without JavaScript.

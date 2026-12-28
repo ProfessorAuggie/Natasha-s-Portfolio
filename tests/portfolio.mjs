@@ -783,7 +783,7 @@ try {
       .evaluate((el) => document.activeElement === el),
     false,
   );
-  await phone.locator('.commands a[href="/#contact"]').tap();
+  await phone.locator('.commands a[href="#contact"]').tap();
   await phone.waitForURL("**/#contact");
   await phone.waitForSelector("dialog[open]", { state: "detached" });
   await phone.close();

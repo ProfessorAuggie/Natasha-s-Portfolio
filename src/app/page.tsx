@@ -18,8 +18,9 @@ import CareerTimeline from "@/components/home/CareerTimeline";
 import Skills from "@/components/home/Skills";
 import Gallery from "@/components/projects/Gallery";
 import ProjectGrid from "@/components/projects/ProjectGrid";
+import { portfolioMetadata } from "./portfolioMetadata";
 
-export const metadata = { alternates: { canonical: "/" } };
+export const metadata = portfolioMetadata("/");
 
 function Heading({ id }: { id: (typeof modules)[number][0] }) {
   const name = modules.find(([key]) => key === id)?.[1];

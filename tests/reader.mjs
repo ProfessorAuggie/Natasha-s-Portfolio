@@ -35,11 +35,14 @@ try {
       .getAttribute("content");
   const card = new URL(await meta("og:image"));
   assert.equal(card.protocol, "https:");
-  assert.equal(card.pathname, "/opengraph-image");
+  assert.equal(card.pathname, "/natasha-pandey-portfolio.jpg");
+  assert.equal(card.search, "");
+  assert.equal(await meta("og:image:secure_url"), card.href);
+  assert.equal(new URL(await meta("og:url")).href, card.origin + "/");
   assert.equal(await meta("twitter:image"), card.href);
   assert.equal(await meta("twitter:card"), "summary_large_image");
   assert.equal(await meta("og:image:type"), "image/jpeg");
-  const preview = await page.request.get(card.pathname + card.search);
+  const preview = await page.request.get(card.pathname, { maxRedirects: 0 });
   assert.equal(preview.status(), 200);
   assert.equal(preview.headers()["content-type"], "image/jpeg");
   const bytes = await preview.body();
@@ -50,6 +53,30 @@ try {
   assert.equal(height, 630);
   assert.equal(await meta("og:image:width"), String(width));
   assert.equal(await meta("og:image:height"), String(height));
+  // A new path must serve the full page and identify itself even without JS.
+  const share = await browser.newPage({
+    baseURL: page.url(),
+    javaScriptEnabled: false,
+    userAgent: "WhatsApp/2.24.1.1",
+  });
+  const response = await share.goto("/portfolio");
+  assert.equal(response.status(), 200);
+  assert.equal(response.request().redirectedFrom(), null);
+  assert.equal(await share.locator("h1").textContent(), "Natasha Pandey");
+  assert.equal(await share.title(), await meta("og:title"));
+  for (const [selector, attr, expected] of [
+    ['link[rel="canonical"]', "href", card.origin + "/portfolio"],
+    ['meta[property="og:url"]', "content", card.origin + "/portfolio"],
+    ['meta[property="og:image"]', "content", card.href],
+    ['meta[name="twitter:image"]', "content", card.href],
+    ['meta[name="description"]', "content", await meta("og:description")],
+  ]) {
+    assert.equal(
+      await share.locator("head " + selector).getAttribute(attr),
+      expected,
+    );
+  }
+  await share.close();
   await click("Recruiter mode");
   await modal.getByText("Ziply AI", { exact: false }).first().waitFor();
   await capture("recruiter");

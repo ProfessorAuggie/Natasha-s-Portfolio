@@ -8,7 +8,11 @@ import {
   workSamples,
 } from "../src/data.ts";
 
-const routes = ["/", ...dossiers.map((item) => "/work/" + item.slug)];
+const routes = [
+  "/",
+  "/portfolio",
+  ...dossiers.map((item) => "/work/" + item.slug),
+];
 const pages = new Map();
 const external = new Set();
 const failures = new Set();

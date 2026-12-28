@@ -623,14 +623,14 @@ export const answers = [
     label: "What results has Natasha achieved?",
     terms: "impact numbers metrics results",
     text: "Two Grafiti Reddit discussions drew approximately 217.8K views and 433 comments combined. Ziply AI’s LinkedIn audience grew 5×, from about 200 to 1,000+ followers.",
-    href: "/#impact",
+    href: "#impact",
     action: "See results",
   },
   {
     label: "What roles is she looking for?",
     terms: "work job hire available contact",
     text: profile.invitation,
-    href: "/#contact",
+    href: "#contact",
     action: "Contact Natasha",
   },
   {

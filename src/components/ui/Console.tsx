@@ -102,7 +102,7 @@ export function Time() {
 const commands = [
   ...modules.map(([id, label, short]) => ({
     label: id === "contact" ? short : label,
-    href: "/#" + id,
+    href: "#" + id,
     terms: [
       short,
       id,
@@ -268,7 +268,7 @@ export default function Console({
             {modules.map(([id, , label]) => (
               <a
                 key={id}
-                href={"/#" + id}
+                href={"#" + id}
                 aria-current={currentSection === id ? "location" : undefined}
               >
                 {label}

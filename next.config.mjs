@@ -2,6 +2,10 @@ const nextConfig = {
   reactStrictMode: true,
   async rewrites() {
     return [
+      {
+        source: "/natasha-pandey-portfolio.jpg",
+        destination: "/opengraph-image",
+      },
       { source: "/icon.svg", destination: "/images/icon.svg" },
       { source: "/work-samples/:id.webp", destination: "/images/:id.webp" },
     ];

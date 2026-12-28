@@ -53,7 +53,8 @@ export default function Feedback() {
   const path = usePathname();
   useEffect(() => {
     const study = dossiers.find((item) => path === "/work/" + item.slug);
-    if (path === "/" || study) record(study?.slug ?? "home");
+    if (path === "/" || path === "/portfolio" || study)
+      record(study?.slug ?? "home");
     function click(event: MouseEvent) {
       if (!(event.target instanceof Element)) return;
       const link = event.target.closest("a");

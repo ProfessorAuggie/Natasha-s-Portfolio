@@ -332,3 +332,11 @@ LinkedIn and X user agents received the same 153,720-byte JPEG. Inspected the
 full image and a 340px chat mockup. The broader local Chromium run again
 crashed after closing the Reel in phone emulation. No gallery changes.
 Next check CI and live metadata. Actual messaging caches were not tested.
+
+2026-12-28 · Codex · main — Added /portfolio with a self-referencing canonical
+and og:url, matching fallback text and a separate .jpg path. No redirect.
+Local lint, typecheck, production build, internal links and reader tests
+passed. Verified static metadata with JS disabled and navigation and
+contact at 360px and 1366px. Local Chromium again crashed on the existing
+Reel close test. Next check hosted CI and both public URLs. Direct
+WhatsApp cache access and delivery testing are unavailable.

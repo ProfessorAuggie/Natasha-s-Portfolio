@@ -4,7 +4,7 @@ import type { Metadata } from "next";
 import { EmailProvider } from "@/components/ui/Email";
 import Interactions from "@/components/motion/Interactions";
 import Feedback from "@/components/ui/Feedback";
-import { profile, shareCard } from "@/data";
+import { profile } from "@/data";
 import "../styles/globals.css";
 import "../styles/navigation.css";
 import "../styles/resume.css";
@@ -28,16 +28,6 @@ export const metadata: Metadata = {
   icons: { icon: "/images/icon.svg" },
   title,
   description: profile.description,
-  openGraph: {
-    ...shareCard,
-    type: "website",
-    url: profile.site,
-    siteName: profile.name,
-  },
-  twitter: {
-    card: "summary_large_image",
-    ...shareCard,
-  },
 };
 export default function RootLayout({
   children,
