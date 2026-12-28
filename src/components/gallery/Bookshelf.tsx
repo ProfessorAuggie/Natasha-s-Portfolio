@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { BookOpen } from "lucide-react";
 import { workSamples } from "@/data";
-import Modal from "../ui/Modal";
+import Modal from "@/components/ui/Modal";
 
 const works = workSamples.filter((sample) => sample.href);
 

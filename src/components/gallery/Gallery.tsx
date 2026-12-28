@@ -12,13 +12,13 @@ import {
   ZoomIn,
 } from "lucide-react";
 import { workSamples, nykaaPitchDeckUrl, orvanaInstagram } from "@/data";
-import { useSwipe } from "../ui/useSwipe";
+import { useSwipe } from "@/hooks/useSwipe";
 import { usePaperTurn } from "./usePaperTurn";
 import Bookshelf from "./Bookshelf";
 import FeaturedWork from "./FeaturedWork";
 import OrvanaInstagram from "./OrvanaInstagram";
-import { Reveal } from "../ui/Motion";
-import Modal from "../ui/Modal";
+import { Reveal } from "@/components/motion/Reveal";
+import Modal from "@/components/ui/Modal";
 
 export default function Gallery({ slug }: { slug?: string }) {
   const samples = slug

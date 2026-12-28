@@ -1,11 +1,12 @@
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { findProject } from "@/lib/projects";
 import { dossiers, profile, projectLabel } from "@/data";
 import { EmailLink } from "@/components/ui/Email";
 import ThemeToggle from "@/components/ui/ThemeToggle";
-import Gallery from "@/components/projects/Gallery";
-import OrvanaInstagram from "@/components/projects/OrvanaInstagram";
+import Gallery from "@/components/gallery/Gallery";
+import OrvanaInstagram from "@/components/gallery/OrvanaInstagram";
 import Performance from "@/components/projects/Performance";
 import { Save, Share } from "@/components/projects/ReadingList";
 import { Dossier } from "@/components/projects/Dossier";
@@ -14,19 +15,19 @@ type Props = { params: Promise<{ slug: string }> };
 export function generateStaticParams() {
   return dossiers.map(({ slug }) => ({ slug }));
 }
-async function find({ params }: Props) {
+async function resolveProject({ params }: Props) {
   const { slug } = await params;
-  return dossiers.find((x) => x.slug === slug) ?? notFound();
+  return findProject(slug) ?? notFound();
 }
 export async function generateMetadata(props: Props) {
-  const study = await find(props);
+  const study = await resolveProject(props);
   const title = study.title + " | " + profile.name;
   const path = "/work/" + study.slug;
   const images = [{ url: path + "/opengraph-image", alt: title }];
   return {
     title,
     description: study.context,
-    alternates: { canonical: "/work/" + study.slug },
+    alternates: { canonical: path },
     openGraph: {
       title,
       description: study.context,
@@ -42,7 +43,7 @@ export async function generateMetadata(props: Props) {
   };
 }
 export default async function Case(props: Props) {
-  const study = await find(props);
+  const study = await resolveProject(props);
   return (
     <main className="frame file" id="main">
       <div className="reading-progress" aria-hidden />
@@ -59,27 +60,6 @@ export default async function Case(props: Props) {
       <div className="study-actions">
         <Save slug={study.slug} />
         <Share slug={study.slug} />
-      </div>
-      <h2 className="sr-only">Project details</h2>
-      <div className="journey" role="group" aria-label="Campaign journey">
-        <a href="#step-research">01 Research</a>
-        <a href="#step-strategy">02 Strategy</a>
-        <a
-          href={
-            study.slug === "nykaa" ? "#step-execution" : "#step-my-contribution"
-          }
-        >
-          03 Execution
-        </a>
-        <a
-          href={
-            study.slug === "nykaa" || study.slug === "traction-layer"
-              ? "#step-outcome"
-              : "#step-impact"
-          }
-        >
-          {study.slug === "nykaa" ? "04 Proposal" : "04 Results"}
-        </a>
       </div>
       <Dossier study={study} />
       {(study.slug === "grafiti" || study.slug === "ziply") && (

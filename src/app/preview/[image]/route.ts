@@ -1,5 +1,5 @@
-import renderCard from "../../../../portfolio link preview/card";
-import { previewFilename } from "../../../../portfolio link preview/metadata";
+import renderCard from "@preview/card";
+import { previewFilename } from "@preview/metadata";
 
 // Publish just the current JPEG. Old filenames must not resolve to a new card.
 export const dynamic = "force-static";

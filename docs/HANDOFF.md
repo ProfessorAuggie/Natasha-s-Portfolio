@@ -372,3 +372,12 @@ reader checks passed. Verified HTTP 404 for old JPEG names and the former
 image route. Inspected the compressed 1200 × 630 card. Next check production
 and hosted tests. Third-party caches and existing messages are outside
 the site’s control.
+
+2026-12-28 · Codex · main — Reorganized route components, project lookup,
+scroll effects and styles by feature. README lists the new paths. All
+exported data matched the baseline. Compared text, elements, attributes,
+links and metadata across the six built pages, excluding scripts and styles.
+Lint, types and internal links passed. The browser process ended during an
+environment change. Rerun the suites before release. The documented résumé
+publishing workflow is missing from this checkout. The isolated local
+build reproduced the checked-in HTML and PDF text.

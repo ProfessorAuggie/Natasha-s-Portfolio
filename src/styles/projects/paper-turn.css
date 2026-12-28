@@ -1,0 +1,99 @@
+/* A raised sheet sweeps away from the reader's swipe edge. */
+.showcase-art,
+.sample-media {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  border-radius: 8px;
+}
+.sample-media:not(:has(video)) {
+  touch-action: pan-y pinch-zoom;
+}
+.sample-media > a {
+  display: block;
+}
+.sample-media > a:focus-visible {
+  outline-offset: -4px;
+}
+.sample-media > a img,
+.sample-media > video {
+  height: 50dvh;
+}
+.paper-leaf {
+  display: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  html:not(.paused) .paper-leaf {
+    --turn-angle: -89deg;
+    --light: 90deg;
+    display: grid;
+    place-items: center;
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background: var(--bg);
+    border-radius: inherit;
+    transform-origin: left center;
+    backface-visibility: hidden;
+    box-shadow: 0 6px 22px #0005;
+    animation: turn-sheet 540ms cubic-bezier(0.42, 0, 0.35, 1) both;
+  }
+  html:not(.paused) .paper-leaf[data-backward="true"] {
+    --turn-angle: 89deg;
+    --light: 270deg;
+    transform-origin: right center;
+  }
+  .paper-leaf::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      var(--light),
+      #0004,
+      transparent 30%,
+      #fff7 55%,
+      #fff1 62%,
+      #0003 93%,
+      #fff9
+    );
+    animation: paper-sheen 540ms ease-in-out both;
+  }
+  .showcase-art .paper-leaf img,
+  .sample-media .paper-leaf img {
+    object-fit: contain;
+    width: 100%;
+    height: 100%;
+    animation: none;
+  }
+  .showcase-art .paper-leaf img {
+    transform: rotate(-3deg) scale(0.89);
+  }
+  .sample-media .paper-leaf q {
+    padding: 1.25rem;
+    font-size: 1.4rem;
+  }
+  .showcase-art .brief-art img[data-loaded] {
+    animation: none;
+  }
+}
+@keyframes turn-sheet {
+  from {
+    transform: perspective(1400px) rotateY(0);
+  }
+  80% {
+    opacity: 1;
+  }
+  to {
+    transform: perspective(1400px) rotateY(var(--turn-angle));
+    opacity: 0;
+  }
+}
+@keyframes paper-sheen {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}

@@ -3,9 +3,10 @@
 import { useState } from "react";
 import Link from "next/link";
 import { ArrowUpRight, Timer } from "lucide-react";
-import { dossiers, experience, profile, projectOrder } from "@/data";
-import Modal from "../ui/Modal";
-import { EmailLink } from "../ui/Email";
+import { orderedProjects } from "@/lib/projects";
+import { experience, profile } from "@/data";
+import Modal from "@/components/ui/Modal";
+import { EmailLink } from "@/components/ui/Email";
 
 export default function Recruiter({ resume }: { resume: () => void }) {
   const [open, show] = useState(false);
@@ -52,17 +53,14 @@ export default function Recruiter({ resume }: { resume: () => void }) {
             </p>
           ))}
           <h4 className="micro">Selected work</h4>
-          {projectOrder.slice(0, 4).map((id) => {
-            const item = dossiers.find(({ slug }) => slug === id)!;
-            return (
-              <Link key={id} href={"/work/" + id}>
-                <strong>
-                  {item.brand} <ArrowUpRight size={15} aria-hidden />
-                </strong>
-                <span>{item.highlight}</span>
-              </Link>
-            );
-          })}
+          {orderedProjects.slice(0, 4).map((item) => (
+            <Link key={item.slug} href={"/work/" + item.slug}>
+              <strong>
+                {item.brand} <ArrowUpRight size={15} aria-hidden />
+              </strong>
+              <span>{item.highlight}</span>
+            </Link>
+          ))}
         </div>
       </Modal>
     </>

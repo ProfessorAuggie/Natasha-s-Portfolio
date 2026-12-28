@@ -1,6 +1,7 @@
 import { ImageResponse } from "next/og";
 import { notFound } from "next/navigation";
-import { dossiers, profile } from "@/data";
+import { findProject } from "@/lib/projects";
+import { profile } from "@/data";
 
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
@@ -11,7 +12,7 @@ export default async function Preview({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const study = dossiers.find((item) => item.slug === slug) ?? notFound();
+  const study = findProject(slug) ?? notFound();
   return new ImageResponse(
     <div
       style={{

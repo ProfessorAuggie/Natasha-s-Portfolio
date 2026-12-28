@@ -4,22 +4,17 @@ import { Save, SavedProjects } from "./ReadingList";
 import Image from "next/image";
 import { useState, useRef, useEffect } from "react";
 import { ArrowUpRight, ScanEye, ArrowLeft, ArrowRight } from "lucide-react";
-import {
-  dossiers,
-  projectCovers,
-  projectOrder,
-  results,
-  redditPosts,
-} from "@/data";
-import Modal from "../ui/Modal";
-import { useSwipe } from "../ui/useSwipe";
+import { dossiers, projectCovers, results, redditPosts } from "@/data";
+import { orderedProjects } from "@/lib/projects";
+import Modal from "@/components/ui/Modal";
+import { useSwipe } from "@/hooks/useSwipe";
 
 export default function ProjectGrid() {
   const [filter, set] = useState("All");
   const [preview, setPreview] = useState<number | null>(null);
-  const items = projectOrder
-    .map((slug) => dossiers.find((x) => x.slug === slug)!)
-    .filter((x) => filter === "All" || x.group === filter);
+  const items = orderedProjects.filter(
+    (x) => filter === "All" || x.group === filter,
+  );
   const active = preview === null ? null : items[preview];
   const story = useRef<HTMLDivElement>(null);
   const viewportRef = useRef<HTMLDivElement>(null);

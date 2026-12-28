@@ -19,3 +19,8 @@
   crawlers that revisit the homepage can fetch fresh artwork. Generate only
   the current static JPEG and reject retired filenames. Keep the project
   previews separate from the homepage card.
+- Keep editorial values together in `src/data.ts`. Group React components
+  by feature and use `src/lib/projects.ts` for project resolution and order.
+  Case navigation and detail anchors come from the same list of steps.
+- Keep the original image directory, résumé sources and homepage preview
+  folder stable. Use the `@preview/` alias from the App Router.

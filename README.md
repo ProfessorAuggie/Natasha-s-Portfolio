@@ -25,20 +25,25 @@ Homepage sections follow the order: **Hero → Results → Projects → About �
 
 The header and case studies have a sun or moon button. Dark mode is the default. The browser saves the visitor’s selection in local storage under `portfolio-theme`. Edit the cream, ink black and burnt orange palette in `src/styles/globals.css`. Primary buttons use black text on orange. Small accent text adjusts for contrast in each mode.
 
-## Project structure
+## Repository map
 
-- `assets/images/` holds all image files, including source art, previews and the favicon.
-- `assets/documents/` and `assets/videos/` hold original project PDFs and footage.
-- `public/` contains downloadable files, approved PDF samples and the browser-ready reel.
-- `src/app/` composes the homepage on the server and defines routes, metadata, sitemap and social preview.
-- `src/components/home/` separates the interactive shell, hero, portrait, typewriter, custom ink illustrations, campaign comparisons and skills controls from the career timeline.
-- `src/components/motion/` isolates Lenis smooth scrolling (`SmoothScroll.tsx`), GSAP ScrollTrigger effects (`ScrollEffects.tsx`), the skills ticker (`SkillsTicker.tsx`) and the fixed pixel cat (`PixelCat.tsx`).
-- `src/components/projects/` contains the project grid (with Quick look), individual case studies, featured briefs, gallery and Orvana Instagram phone view (`OrvanaInstagram.tsx`).
-- `src/components/ui/` holds the navigation console, accessible dialog, email options, theme toggle, reveal/count-up primitives and swipe helper (`useSwipe.ts`).
-- `src/styles/` separates shared rules, navigation, hero, typewriter, disclosure, project, Orvana Instagram, résumé and scroll-motion styles.
-- `src/types/` defines shared content types. `tests/portfolio.mjs`, `tests/reader.mjs` and `tests/responsive.mjs` check the production site.
+| Area | Where to work |
+| --- | --- |
+| Portfolio content | [src/data.ts](src/data.ts) holds the profile, career, results, project briefs and samples. |
+| Routes and SEO | `src/app/` composes the homepage, case pages, metadata, sitemap and metrics endpoint. |
+| Homepage | `src/components/home/` contains the section layouts, intro, hero and recruiter view. |
+| Navigation | `src/components/navigation/` owns the header, active section and command palette. |
+| Projects | `src/lib/projects.ts` handles lookup and display order. `src/components/projects/` renders cards, case studies, charts and saved items. |
+| Work samples | `src/components/gallery/` handles filters, featured work, page turns and the Instagram viewer. |
+| Résumé | Edit [resume/resume.tex](resume/resume.tex). `src/components/resume/` separates server-side reading from the interactive dialog. |
+| Motion | `src/components/motion/ScrollEffects.tsx` controls activation and cleanup. Section animations live under `motion/scroll/`. |
+| Shared code | `src/components/ui/` holds dialogs, theme and email controls. `src/hooks/` holds shared hooks and `src/types/` holds content types. |
+| Styles | `src/styles/` contains global and feature CSS. Project, gallery and page-turn rules live under `src/styles/projects/`. |
+| Artwork and downloads | `assets/images/` holds original images. `assets/documents/` and `assets/videos/` hold source documents and footage. `public/` holds deployable downloads and the Reel. |
+| Social card | [portfolio link preview](portfolio%20link%20preview/) contains the homepage artwork and metadata. |
+| Maintenance | `scripts/` prepares assets and checks links. `tests/` covers functionality and responsive layouts. See [project notes](docs/PROJECT.md). |
 
-Use the `@/` alias for shared modules under `src/`. Portrait, project and gallery previews use Next Image. Keep preview `sizes` aligned with the grid breakpoints when changing columns. Full work samples remain available in the viewer.
+Use `@/` for imports across features under `src/`, `@preview/` for the homepage card and relative imports within a feature. Keep filesystem access in server components. Keep image sizes aligned with grid breakpoints.
 
 ## Update the résumé
 
@@ -56,7 +61,7 @@ Edit [src/data.ts](src/data.ts) for website content. See [content notes](docs/CO
 - Edit `experience` to update the timeline. Each entry has an introductory body, a list of titled contributions and optional links. Set `compact: true` to display a role as a compact single-line expandable row under *Earlier roles & leadership*. All career entries and marketing insights start collapsed.
 - The gallery filter menu uses the formats in `workSamples`. Set `featured` to an object with `goal` and `decision` on a sample to include it in the brief selector. The first featured item appears initially. Visitors can switch briefs, swipe, preview an asset or open its case study. Use `/images/filename.webp` for images stored in `assets/images/`. Before development and production builds, `scripts/prepare-images.mjs` copies only the favicon, portraits and referenced samples to the ignored build directory `public/images/`. Never edit generated copies. Restart the dev server when adding images. Preserve original assets and supply meaningful labels.
 - Keep projectOrder and projectCovers in sync with the five case studies. Edit publishedWork in src/data.ts for LinkedIn and Instagram links. Serve reviewed PDF samples from `public/work-samples/`. When adding emails, remove embedded links and tracking targets from public examples and review each page for personal data.
-- Keep caseStudies and files keyed to the same slugs. The App Router and sitemap derive their paths from this data. Edit the samples in src/components/projects/Dossier.tsx when adding a different media format.
+- Keep caseStudies and files keyed to the same slugs. The App Router and sitemap derive their paths from this data. Update `src/components/projects/ProjectSamples.tsx` when adding a different media format. Case navigation and detail anchors share the steps defined in `Dossier.tsx`.
 - The typewriter reads `writingSamples` in src/data.ts. Its four lines fit 21 characters each for Reddit and email, or 11 each for the shorter LinkedIn headline. Keep each result tied to that individual piece. Verify line breaks at phone sizes after editing.
 - The hero results strip reads `numberStrip` and the comparisons use `redditPosts` and `emailCampaigns` for both creative examples and metrics. Keep click rates as numeric percentages. The comparison bars show each value relative to the higher of the two.
 - The Orvana Instagram phone view and matching gallery cards read `orvanaLogo` and `orvanaInstagram` in `src/data.ts` (keeping `orvana-2.jpeg`–`orvana-5.jpeg` unpublished and omitting any invented followers, likes, comments or posts). `scripts/prepare-images.mjs` stages `orvana-logo.jpeg` alongside the referenced sample artwork.

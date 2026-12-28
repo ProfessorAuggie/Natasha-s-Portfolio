@@ -3,9 +3,10 @@
 import { useState, useSyncExternalStore } from "react";
 import Link from "next/link";
 import { Bookmark, Link2, ArrowUpRight } from "lucide-react";
+import { findProject } from "@/lib/projects";
 import { dossiers, profile } from "@/data";
-import { notify } from "../ui/Feedback";
-import Modal from "../ui/Modal";
+import { notify } from "@/components/ui/Feedback";
+import Modal from "@/components/ui/Modal";
 
 const key = "portfolio-saved";
 let temporary: string | undefined;
@@ -55,7 +56,7 @@ export function Save({ slug }: { slug: string }) {
   return (
     <button
       className="save-project"
-      aria-label={"Save " + dossiers.find((item) => item.slug === slug)?.brand}
+      aria-label={"Save " + findProject(slug)?.brand}
       aria-pressed={selected}
       onClick={toggle}
     >

@@ -12,7 +12,7 @@ import {
   X,
 } from "lucide-react";
 import { orvanaInstagram } from "@/data";
-import Modal from "../ui/Modal";
+import Modal from "@/components/ui/Modal";
 
 type PostItem = (typeof orvanaInstagram.posts)[number];
 type ReelItem = (typeof orvanaInstagram.reels)[number];

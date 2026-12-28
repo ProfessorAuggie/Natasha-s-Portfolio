@@ -10,9 +10,9 @@ import Recruiter from "./Recruiter";
 import Comparison from "./Comparison";
 import { ResultMark } from "./Ink";
 import Typewriter from "./Typewriter";
-import SkillsTicker from "../motion/SkillsTicker";
+import SkillsTicker from "@/components/motion/SkillsTicker";
 import { EmailLink } from "@/components/ui/Email";
-import { CountUp } from "@/components/ui/Motion";
+import { CountUp } from "@/components/motion/Reveal";
 
 function Impact() {
   return (

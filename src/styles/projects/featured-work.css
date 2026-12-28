@@ -1,0 +1,199 @@
+#creative.module .gallery-header h2 {
+  font-size: clamp(2.1rem, 5vw, 5rem);
+}
+#creative.module .gallery-header select {
+  max-width: 100%;
+}
+.featured {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(1.2rem, 3.2vw, 3rem);
+  border-top: 1px solid var(--line);
+  padding-top: clamp(1.4rem, 3vw, 2.5rem);
+}
+.briefs h3 {
+  font: italic 400 clamp(1.8rem, 3.3vw, 3.4rem)/1.1 var(--serif);
+  margin: 0 0 1rem;
+}
+.briefs select {
+  width: 100%;
+  background: var(--surface);
+  padding-inline: 0.7rem;
+}
+.goals {
+  display: none;
+}
+.showcase {
+  min-width: 0;
+  border-radius: var(--radius);
+  border: 1px solid var(--line);
+  background: var(--surface);
+  padding: 0 clamp(0.9rem, 2vw, 2rem) clamp(0.9rem, 2vw, 2rem);
+}
+.showcase-controls,
+.showcase-controls button,
+.showcase-copy a {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.showcase-controls {
+  padding: 0.75rem 0;
+}
+.showcase-controls .micro {
+  margin-right: auto;
+}
+.showcase-controls button {
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--edge);
+  border-radius: 50%;
+  justify-content: center;
+}
+.showcase-controls button:hover {
+  color: var(--on-accent);
+  background: var(--accent);
+  border-color: var(--accent);
+}
+.showcase-story {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(1.2rem, 2.4vw, 2.4rem);
+}
+.showcase-art {
+  height: clamp(16rem, 63vw, 22rem);
+  touch-action: pan-y pinch-zoom;
+  display: grid;
+  place-items: center;
+  position: relative;
+  border-radius: 8px;
+  background:
+    repeating-linear-gradient(
+      135deg,
+      transparent 0 6px,
+      color-mix(in srgb, var(--line) 32%, transparent) 6px 7px
+    ),
+    var(--bg);
+}
+.showcase-art .brief-art {
+  position: relative;
+  width: 88%;
+  height: 90%;
+  display: grid;
+  place-items: center;
+}
+.showcase-art img {
+  object-fit: contain;
+  filter: drop-shadow(0 6px 8px #0002);
+}
+.showcase-art .brief-art:has(img) {
+  transform: rotate(-3deg);
+  transition: transform 0.3s;
+}
+.showcase-art:hover .brief-art:has(img),
+.showcase-art:focus-visible .brief-art:has(img) {
+  transform: rotate(0deg) scale(1.035);
+}
+.showcase-art svg {
+  position: absolute;
+  right: 0.75rem;
+  bottom: 0.75rem;
+  width: 46px;
+  height: 46px;
+  padding: 0.75rem;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--on-accent);
+}
+.showcase-art q {
+  font: italic 400 clamp(1.25rem, 2.1vw, 2.1rem)/1.15 var(--serif);
+  color: var(--ink);
+  max-width: 20ch;
+  overflow-wrap: anywhere;
+}
+.showcase-copy {
+  animation: fadein 0.32s ease-out;
+}
+.showcase-copy h3 {
+  margin: 0.55rem 0 0.85rem;
+  font-size: clamp(1.35rem, 2vw, 2rem);
+  line-height: 1.15;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+.showcase-copy a {
+  min-height: 44px;
+  margin-top: 0.8rem;
+  font-weight: 600;
+}
+@media (min-width: 740px) {
+  .featured {
+    grid-template-columns: minmax(17rem, 1fr) minmax(0, 1.95fr);
+  }
+  .briefs select {
+    display: none;
+  }
+  .goals {
+    display: grid;
+  }
+  .goals button {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: clamp(0.6rem, 1.2vw, 1.2rem);
+    text-align: left;
+    padding: 1.05rem 0.1rem;
+    border-block-start: 1px solid var(--line);
+    font-size: clamp(1rem, 1.35vw, 1.32rem);
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    line-height: 1.25;
+  }
+  .goals button:last-child {
+    border-block-end: 1px solid var(--line);
+  }
+  .goals button svg {
+    opacity: 0;
+  }
+  .goals button:is([aria-pressed="true"], :hover, :focus-visible) {
+    color: var(--accent-text);
+  }
+  .goals button[aria-pressed="true"] svg {
+    opacity: 1;
+  }
+  .showcase-art {
+    height: 18rem;
+  }
+}
+@media (min-width: 1050px), (min-width: 580px) and (max-width: 739px) {
+  .showcase-story {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+  .showcase-art {
+    height: clamp(21rem, 29vw, 26rem);
+  }
+}
+
+@media (max-width: 550px) {
+  #creative.module .gallery-header {
+    gap: 0.75rem;
+    margin-bottom: 1rem;
+  }
+  #creative.module .gallery-header h2 {
+    font-size: clamp(1.6rem, 7.5vw, 2.1rem);
+  }
+  #creative.module .gallery-header select {
+    field-sizing: content;
+    padding-inline: 0.65rem;
+    font-size: 0.9rem;
+  }
+  .briefs h3 {
+    font-size: 1.6rem;
+    margin-bottom: 0.6rem;
+  }
+  .featured {
+    padding-top: 1rem;
+    gap: 1rem;
+  }
+}

@@ -1,4 +1,91 @@
 import type { CareerEntry, CreativeSample } from "./types/portfolio";
+
+// Profile, contact and homepage sharing
+export const profile = {
+  name: "Natasha Pandey",
+  role: "Content & Brand Marketer",
+  location: "New Delhi, India",
+  zone: "Asia/Kolkata",
+  email: "natashapandey2611@gmail.com",
+  linkedin: "https://www.linkedin.com/in/natasha-pandey",
+  resume: "/natasha-pandey-resume.pdf",
+  site: "https://natashapandey.vercel.app",
+  headline:
+    "Content and brand marketer for B2B SaaS and D2C fashion. I turn audience research into campaigns that get people talking.",
+  specialties: "B2B SaaS · AI Marketing · Brand Storytelling",
+  intro:
+    "I build content strategies, campaigns and brand narratives that turn audience insights into measurable engagement.",
+  bio: [
+    "I’m Natasha, an MBA graduate and content marketer. I’ve worked on everything from explaining AI products to B2B audiences to creating campaigns for a handmade fashion brand.",
+    "I can help your team turn a product brief into a campaign: research the audience, find the angle, write the copy and guide the visuals. I’m also comfortable working directly with founders to get their ideas into content that sounds like their brand, not everyone else’s.",
+  ],
+  education: [
+    "MBA in Marketing · Chandigarh University, 2025",
+    "BBA · New Delhi Institute of Management, 2023",
+  ],
+  invitation:
+    "I’m open to content, brand and digital marketing roles. Tell me about your audience and the first project you’d like me to take on.",
+  availability: "Open to work",
+  reel: "/orvana.mp4",
+  description:
+    "Explore Natasha Pandey’s content marketing work in B2B SaaS and D2C fashion, from LinkedIn and Reddit campaigns to AI search, email and Shopify.",
+};
+export const opportunities = [
+  "Marketing opportunity",
+  "Full-time role",
+  "Freelance project",
+  "Brand collaboration",
+];
+
+export const shareCard = {
+  title: profile.name + " | Marketing Portfolio",
+  description:
+    "I’m Natasha. I go down internet rabbit holes and come back with campaign ideas.",
+};
+
+// Site navigation, intro and assistant
+export const projectLabel = "Projects";
+export const modules = [
+  ["impact", "Results", "Results"],
+  ["projects", projectLabel, "Projects"],
+  ["about", "About Me", "About"],
+  ["creative", "Work samples", "Samples"],
+  ["experience", "Experience", "Experience"],
+  ["reports", "Marketing Insights", "Insights"],
+  ["tools", "Skills & Tools", "Skills"],
+  ["contact", "Let’s build something worth talking about.", "Contact"],
+] as const;
+export const bootLines = [
+  "INITIALIZING CONTENT INTELLIGENCE...",
+  "ACTIVATING STRATEGIC MODULES...",
+  "ESTABLISHING CONNECTION...",
+];
+
+export const answers = [
+  {
+    label: "What results has Natasha achieved?",
+    terms: "impact numbers metrics results",
+    text: "Two Grafiti Reddit discussions drew approximately 217.8K views and 433 comments combined. Ziply AI’s LinkedIn audience grew 5×, from about 200 to 1,000+ followers.",
+    href: "#impact",
+    action: "See results",
+  },
+  {
+    label: "What roles is she looking for?",
+    terms: "work job hire available contact",
+    text: profile.invitation,
+    href: "#contact",
+    action: "Contact Natasha",
+  },
+  {
+    label: "Show me a writing sample",
+    terms: "examples copy writing",
+    text: "Read the two Reddit posts I wrote for Grafiti. One asks readers to debate a sampling choice. The other invites them to share a surprising fact.",
+    href: "/work/grafiti",
+    action: "Read the Reddit posts",
+  },
+];
+
+// Shared assets and brand links
 export const profileImage = "/images/profile.jpeg";
 export const doodleImage = "/images/doodle.jpeg";
 export const nykaaPitchDeckUrl = "/nykaa-pitch-deck.pptx";
@@ -9,6 +96,7 @@ export const orvanaLinks = {
 };
 export const orvanaLogo = "/images/orvana-logo.jpeg";
 
+// Career, skills and insights
 export const experience = [
   {
     timeline: "March 2026 – December 2026",
@@ -215,6 +303,53 @@ export const experience = [
   },
 ] satisfies CareerEntry[];
 
+export const arsenal = [
+  [
+    "Research",
+    "Audience & search",
+    "Semrush",
+    "Google Analytics",
+    "Excel",
+    "Google Sheets",
+    "SQL (basic)",
+  ],
+  [
+    "Production",
+    "Design & publishing",
+    "Canva",
+    "Adobe Express",
+    "CapCut",
+    "VN Editor",
+    "Shopify",
+    "Webflow",
+    "WordPress",
+  ],
+];
+export const reports = [
+  [
+    "Market research",
+    "Start with the choice, not the demographic.",
+    "Nykaa · Concept research",
+    "For the Gen Z beauty brief, I paired social listening with trend research. The useful question was when a person feels free to choose a look. That led to a mirror scene with two equally valid choices.",
+    "nykaa",
+  ],
+  [
+    "Content audit",
+    "Follow a product from feed to checkout.",
+    "Orvana · Proposed audit",
+    "Pick a product post and open its store page. Check whether the image, material description and offer match. Log the first point of friction, rewrite one element and compare product clicks and add-to-cart rates before expanding the change.",
+    "orvana",
+  ],
+  [
+    "Marketing insight",
+    "A view and a reply answer different questions.",
+    "Grafiti · Measurement",
+    "The sampling debate drew 18 comments. The invitation to share a surprising statistical fact drew 415. Views describe exposure. Replies give a place to look for objections and follow-up questions. Neither tells us how many people became customers.",
+    "grafiti",
+  ],
+];
+
+// Presentation and campaign artwork
 export const nykaaCampaign: CreativeSample = {
   title: "Make Your Own Divine",
   image: "/images/nykaa-make-your-own-divine-campaign-visual.jpeg",
@@ -243,6 +378,20 @@ export const projectSlides = [
   },
 ];
 
+export const presentation = {
+  pdf: "/natasha-pandey-portfolio.pdf",
+  pptx: "/natasha-pandey-portfolio.pptx",
+  slideCount: 15,
+  chapters: {
+    ziply: 4,
+    "traction-layer": 8,
+    grafiti: 10,
+    orvana: 12,
+    nykaa: 14,
+  },
+};
+
+// Case studies and project grid
 const ziplyGrowth =
   "Ziply AI’s LinkedIn audience grew 5×, from about 200 to 1,000+ followers.";
 
@@ -322,18 +471,134 @@ export const caseStudies = [
   },
 ] as const;
 
-export const presentation = {
-  pdf: "/natasha-pandey-portfolio.pdf",
-  pptx: "/natasha-pandey-portfolio.pptx",
-  slideCount: 15,
-  chapters: {
-    ziply: 4,
-    "traction-layer": 8,
-    grafiti: 10,
-    orvana: 12,
-    nykaa: 14,
+export type ProjectSlug = (typeof caseStudies)[number]["slug"];
+
+const files = {
+  grafiti: {
+    role: "Reddit Content & Community Marketing",
+    challenge:
+      "Start organic conversations in statistics communities where product promotion would feel out of place.",
+    group: "B2B",
+    research:
+      "I identified relevant subreddits and explored recurring interests in probability, statistics and data analysis.",
+    strategy:
+      "Build account credibility through participation and give readers a question they can answer without knowing the brand.",
+    deliverables:
+      "Subreddit research, community engagement, two discussion prompts and content ideas for AI discovery.",
+  },
+  ziply: {
+    role: "Marketing Executive",
+    challenge:
+      "Explain how buyers find brands through AI search and what marketing teams can do about gaps in visibility.",
+    group: "B2B",
+    research:
+      "I generated reports in Ziply’s AI visibility platform, researched buyer prompts and identified topics missing from existing content. I applied the same process to Grafiti and Traction Layer.",
+    strategy:
+      "Pair a founder’s perspective on LinkedIn with longer explanations for readers ready to explore the product.",
+    deliverables:
+      "LinkedIn calendar, copy and design, blogs, emails, visibility reports and topic recommendations.",
+  },
+  "traction-layer": {
+    role: "Content Marketing & Creative Communication",
+    challenge:
+      "Make complex infrastructure concepts accessible to business readers while keeping the technical details accurate.",
+    group: "B2B",
+    research:
+      "I researched infrastructure trends, AI visibility gaps and the questions engineering teams and data centre operators ask about running models.",
+    strategy:
+      "Describe technical features in terms a business reader would use when researching an AI product.",
+    deliverables:
+      "LinkedIn posts and graphics, technical blogs, newsletter content and eBook design.",
+  },
+  orvana: {
+    role: "Freelance Marketing & Content Strategist (Part-Time)",
+    challenge:
+      "Show the craft behind each collection and give online shoppers a reason to visit the Princeton boutique.",
+    group: "Brand Commerce",
+    research:
+      "I worked with the founder to identify which collection details, seasonal offers and boutique stories belonged in the content calendar.",
+    strategy:
+      "Carry one visual direction from the founder’s videos through the product shoot and storefront.",
+    deliverables:
+      "Instagram posts, Reels, captions, email campaigns, Shopify product copy and shoot briefs.",
+  },
+  nykaa: {
+    group: "Concept Campaign",
+    research:
+      "Gen Z trend research, social listening and competitor review informed the proposal.",
+    strategy:
+      "Present minimal and bold makeup as equally valid choices, then invite viewers to share their version.",
+    deliverables:
+      "Campaign proposal, key visual, hero film concept and pitch deck.",
   },
 };
+
+export const dossiers = caseStudies.map((study) => ({
+  ...study,
+  ...files[study.slug],
+  highlight: study.slug === "ziply" ? ziplyGrowth : study.outcome,
+  brief: study.slug === "nykaa" ? study.context : files[study.slug].challenge,
+}));
+
+const art = (id: string) => `/images/${id}.webp`;
+export const projectCovers = {
+  ziply: [art("shortlist"), art("announcement")],
+  "traction-layer": [art("ai-request"), art("inference")],
+  grafiti: [],
+  orvana: [art("textile"), art("sale")],
+  nykaa: [nykaaCampaign.image],
+} satisfies Record<ProjectSlug, string[]>;
+export const projectOrder = [
+  "ziply",
+  "traction-layer",
+  "grafiti",
+  "orvana",
+  "nykaa",
+] as const satisfies readonly ProjectSlug[];
+
+// Campaign results and comparisons
+export const audience = [
+  { label: "Before", count: 200, display: "~200" },
+  { label: "After", count: 1000, display: "1,000+" },
+] as const;
+
+export const numberStrip = [
+  {
+    mark: "views",
+    value: "217.8K",
+    label: "Reddit views across two Grafiti posts",
+    slug: "grafiti",
+  },
+  {
+    mark: "comments",
+    value: "433",
+    label: "comments on those posts",
+    slug: "grafiti",
+  },
+  {
+    mark: "growth",
+    value: "5×",
+    label: "Ziply AI LinkedIn growth (about 200 to 1,000+)",
+    slug: "ziply",
+  },
+] as const;
+export const results = [
+  {
+    brand: "Grafiti",
+    slug: "grafiti",
+    metrics: [
+      { value: "217.8K", label: "Reddit views" },
+      { value: "433", label: "Comments" },
+    ],
+  },
+  {
+    brand: "Ziply AI",
+    slug: "ziply",
+    metrics: [{ value: "5×", label: "LinkedIn audience growth" }],
+    detail: "~200 → 1,000+ followers",
+  },
+] as const;
+
 export const redditPosts = [
   {
     angle: "Debate",
@@ -408,262 +673,7 @@ export const comparisons = {
   },
 } as const;
 
-export const profile = {
-  name: "Natasha Pandey",
-  role: "Content & Brand Marketer",
-  location: "New Delhi, India",
-  zone: "Asia/Kolkata",
-  email: "natashapandey2611@gmail.com",
-  linkedin: "https://www.linkedin.com/in/natasha-pandey",
-  resume: "/natasha-pandey-resume.pdf",
-  site: "https://natashapandey.vercel.app",
-  headline:
-    "Content and brand marketer for B2B SaaS and D2C fashion. I turn audience research into campaigns that get people talking.",
-  specialties: "B2B SaaS · AI Marketing · Brand Storytelling",
-  intro:
-    "I build content strategies, campaigns and brand narratives that turn audience insights into measurable engagement.",
-  bio: [
-    "I’m Natasha, an MBA graduate and content marketer. I’ve worked on everything from explaining AI products to B2B audiences to creating campaigns for a handmade fashion brand.",
-    "I can help your team turn a product brief into a campaign: research the audience, find the angle, write the copy and guide the visuals. I’m also comfortable working directly with founders to get their ideas into content that sounds like their brand, not everyone else’s.",
-  ],
-  education: [
-    "MBA in Marketing · Chandigarh University, 2025",
-    "BBA · New Delhi Institute of Management, 2023",
-  ],
-  invitation:
-    "I’m open to content, brand and digital marketing roles. Tell me about your audience and the first project you’d like me to take on.",
-  availability: "Open to work",
-  reel: "/orvana.mp4",
-  description:
-    "Explore Natasha Pandey’s content marketing work in B2B SaaS and D2C fashion, from LinkedIn and Reddit campaigns to AI search, email and Shopify.",
-};
-export const opportunities = [
-  "Marketing opportunity",
-  "Full-time role",
-  "Freelance project",
-  "Brand collaboration",
-];
-
-export const audience = [
-  { label: "Before", count: 200, display: "~200" },
-  { label: "After", count: 1000, display: "1,000+" },
-] as const;
-
-export const projectLabel = "Projects";
-export const modules = [
-  ["impact", "Results", "Results"],
-  ["projects", projectLabel, "Projects"],
-  ["about", "About Me", "About"],
-  ["creative", "Work samples", "Samples"],
-  ["experience", "Experience", "Experience"],
-  ["reports", "Marketing Insights", "Insights"],
-  ["tools", "Skills & Tools", "Skills"],
-  ["contact", "Let’s build something worth talking about.", "Contact"],
-] as const;
-export const bootLines = [
-  "INITIALIZING CONTENT INTELLIGENCE...",
-  "ACTIVATING STRATEGIC MODULES...",
-  "ESTABLISHING CONNECTION...",
-];
-export const numberStrip = [
-  {
-    mark: "views",
-    value: "217.8K",
-    label: "Reddit views across two Grafiti posts",
-    slug: "grafiti",
-  },
-  {
-    mark: "comments",
-    value: "433",
-    label: "comments on those posts",
-    slug: "grafiti",
-  },
-  {
-    mark: "growth",
-    value: "5×",
-    label: "Ziply AI LinkedIn growth (about 200 to 1,000+)",
-    slug: "ziply",
-  },
-] as const;
-export const results = [
-  {
-    brand: "Grafiti",
-    slug: "grafiti",
-    metrics: [
-      { value: "217.8K", label: "Reddit views" },
-      { value: "433", label: "Comments" },
-    ],
-  },
-  {
-    brand: "Ziply AI",
-    slug: "ziply",
-    metrics: [{ value: "5×", label: "LinkedIn audience growth" }],
-    detail: "~200 → 1,000+ followers",
-  },
-] as const;
-export const shareCard = {
-  title: profile.name + " | Marketing Portfolio",
-  description:
-    "I’m Natasha. I go down internet rabbit holes and come back with campaign ideas.",
-};
-
-export const arsenal = [
-  [
-    "Research",
-    "Audience & search",
-    "Semrush",
-    "Google Analytics",
-    "Excel",
-    "Google Sheets",
-    "SQL (basic)",
-  ],
-  [
-    "Production",
-    "Design & publishing",
-    "Canva",
-    "Adobe Express",
-    "CapCut",
-    "VN Editor",
-    "Shopify",
-    "Webflow",
-    "WordPress",
-  ],
-];
-export const reports = [
-  [
-    "Market research",
-    "Start with the choice, not the demographic.",
-    "Nykaa · Concept research",
-    "For the Gen Z beauty brief, I paired social listening with trend research. The useful question was when a person feels free to choose a look. That led to a mirror scene with two equally valid choices.",
-    "nykaa",
-  ],
-  [
-    "Content audit",
-    "Follow a product from feed to checkout.",
-    "Orvana · Proposed audit",
-    "Pick a product post and open its store page. Check whether the image, material description and offer match. Log the first point of friction, rewrite one element and compare product clicks and add-to-cart rates before expanding the change.",
-    "orvana",
-  ],
-  [
-    "Marketing insight",
-    "A view and a reply answer different questions.",
-    "Grafiti · Measurement",
-    "The sampling debate drew 18 comments. The invitation to share a surprising statistical fact drew 415. Views describe exposure. Replies give a place to look for objections and follow-up questions. Neither tells us how many people became customers.",
-    "grafiti",
-  ],
-];
-const files = {
-  grafiti: {
-    role: "Reddit Content & Community Marketing",
-    challenge:
-      "Start organic conversations in statistics communities where product promotion would feel out of place.",
-    group: "B2B",
-    research:
-      "I identified relevant subreddits and explored recurring interests in probability, statistics and data analysis.",
-    strategy:
-      "Build account credibility through participation and give readers a question they can answer without knowing the brand.",
-    deliverables:
-      "Subreddit research, community engagement, two discussion prompts and content ideas for AI discovery.",
-  },
-  ziply: {
-    role: "Marketing Executive",
-    challenge:
-      "Explain how buyers find brands through AI search and what marketing teams can do about gaps in visibility.",
-    group: "B2B",
-    research:
-      "I generated reports in Ziply’s AI visibility platform, researched buyer prompts and identified topics missing from existing content. I applied the same process to Grafiti and Traction Layer.",
-    strategy:
-      "Pair a founder’s perspective on LinkedIn with longer explanations for readers ready to explore the product.",
-    deliverables:
-      "LinkedIn calendar, copy and design, blogs, emails, visibility reports and topic recommendations.",
-  },
-  "traction-layer": {
-    role: "Content Marketing & Creative Communication",
-    challenge:
-      "Make complex infrastructure concepts accessible to business readers while keeping the technical details accurate.",
-    group: "B2B",
-    research:
-      "I researched infrastructure trends, AI visibility gaps and the questions engineering teams and data centre operators ask about running models.",
-    strategy:
-      "Describe technical features in terms a business reader would use when researching an AI product.",
-    deliverables:
-      "LinkedIn posts and graphics, technical blogs, newsletter content and eBook design.",
-  },
-  orvana: {
-    role: "Freelance Marketing & Content Strategist (Part-Time)",
-    challenge:
-      "Show the craft behind each collection and give online shoppers a reason to visit the Princeton boutique.",
-    group: "Brand Commerce",
-    research:
-      "I worked with the founder to identify which collection details, seasonal offers and boutique stories belonged in the content calendar.",
-    strategy:
-      "Carry one visual direction from the founder’s videos through the product shoot and storefront.",
-    deliverables:
-      "Instagram posts, Reels, captions, email campaigns, Shopify product copy and shoot briefs.",
-  },
-  nykaa: {
-    group: "Concept Campaign",
-    research:
-      "Gen Z trend research, social listening and competitor review informed the proposal.",
-    strategy:
-      "Present minimal and bold makeup as equally valid choices, then invite viewers to share their version.",
-    deliverables:
-      "Campaign proposal, key visual, hero film concept and pitch deck.",
-  },
-};
-
-export const dossiers = caseStudies.map((study) => ({
-  ...study,
-  ...files[study.slug],
-  highlight: study.slug === "ziply" ? ziplyGrowth : study.outcome,
-  brief: study.slug === "nykaa" ? study.context : files[study.slug].challenge,
-}));
-
-export const answers = [
-  {
-    label: "What results has Natasha achieved?",
-    terms: "impact numbers metrics results",
-    text: "Two Grafiti Reddit discussions drew approximately 217.8K views and 433 comments combined. Ziply AI’s LinkedIn audience grew 5×, from about 200 to 1,000+ followers.",
-    href: "#impact",
-    action: "See results",
-  },
-  {
-    label: "What roles is she looking for?",
-    terms: "work job hire available contact",
-    text: profile.invitation,
-    href: "#contact",
-    action: "Contact Natasha",
-  },
-  {
-    label: "Show me a writing sample",
-    terms: "examples copy writing",
-    text: "Read the two Reddit posts I wrote for Grafiti. One asks readers to debate a sampling choice. The other invites them to share a surprising fact.",
-    href: "/work/grafiti",
-    action: "Read the Reddit posts",
-  },
-];
-
-export type WorkSample = {
-  title: string;
-  format:
-    | "Instagram"
-    | "Reels"
-    | "Reddit"
-    | "Campaign concepts"
-    | "Newsletters"
-    | "LinkedIn"
-    | "Email"
-    | "Results";
-  slug: (typeof caseStudies)[number]["slug"];
-  href?: string;
-  result?: string;
-  stats?: string;
-  image?: string;
-  video?: string;
-  post?: (typeof redditPosts)[number];
-  featured?: { goal: string; decision: string };
-};
-
+// Published links and writing samples
 export const publishedWork = {
   ziply: [
     [
@@ -741,21 +751,27 @@ export const writingSamples = [
   },
 ] as const;
 
-const art = (id: string) => `/images/${id}.webp`;
-export const projectCovers = {
-  ziply: [art("shortlist"), art("announcement")],
-  "traction-layer": [art("ai-request"), art("inference")],
-  grafiti: [],
-  orvana: [art("textile"), art("sale")],
-  nykaa: [nykaaCampaign.image],
+// Work sample gallery
+export type WorkSample = {
+  title: string;
+  format:
+    | "Instagram"
+    | "Reels"
+    | "Reddit"
+    | "Campaign concepts"
+    | "Newsletters"
+    | "LinkedIn"
+    | "Email"
+    | "Results";
+  slug: ProjectSlug;
+  href?: string;
+  result?: string;
+  stats?: string;
+  image?: string;
+  video?: string;
+  post?: (typeof redditPosts)[number];
+  featured?: { goal: string; decision: string };
 };
-export const projectOrder = [
-  "ziply",
-  "traction-layer",
-  "grafiti",
-  "orvana",
-  "nykaa",
-] as const;
 
 const newsletterSamples: WorkSample[] = (
   ["ziply", "traction-layer"] as const

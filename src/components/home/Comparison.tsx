@@ -1,7 +1,7 @@
 import { useRef, useState } from "react";
 import { ArrowUpRight, MousePointerClick, RotateCcw } from "lucide-react";
 import { comparisons } from "@/data";
-import Modal from "../ui/Modal";
+import Modal from "@/components/ui/Modal";
 
 type Campaign = keyof typeof comparisons;
 

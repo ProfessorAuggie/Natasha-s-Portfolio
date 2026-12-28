@@ -5,17 +5,20 @@ import { EmailProvider } from "@/components/ui/Email";
 import Interactions from "@/components/motion/Interactions";
 import Feedback from "@/components/ui/Feedback";
 import { profile } from "@/data";
-import "../styles/globals.css";
-import "../styles/navigation.css";
-import "../styles/resume.css";
-import "../styles/hero.css";
-import "../styles/typewriter.css";
-import "../styles/disclosures.css";
-import "../styles/projects.css";
-import "../styles/orvana.css";
-import "../styles/scroll-motion.css";
-import "../styles/reader.css";
-import "../styles/interactions.css";
+import "@/styles/globals.css";
+import "@/styles/navigation.css";
+import "@/styles/resume.css";
+import "@/styles/hero.css";
+import "@/styles/typewriter.css";
+import "@/styles/disclosures.css";
+import "@/styles/projects/base.css";
+import "@/styles/projects/featured-work.css";
+import "@/styles/projects/quick-look.css";
+import "@/styles/projects/paper-turn.css";
+import "@/styles/projects/orvana.css";
+import "@/styles/scroll-motion.css";
+import "@/styles/reader.css";
+import "@/styles/interactions.css";
 // Restore the saved palette before the browser paints or React hydrates.
 const restoreTheme = `try {
   if (localStorage.getItem("portfolio-theme") === "light")

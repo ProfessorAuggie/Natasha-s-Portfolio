@@ -10,7 +10,7 @@ import {
   ChartNoAxesColumn,
 } from "lucide-react";
 import { writingSamples } from "@/data";
-import { useSwipe } from "../ui/useSwipe";
+import { useSwipe } from "@/hooks/useSwipe";
 
 const icons = {
   Reddit: [Eye, MessageCircle],
