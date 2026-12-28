@@ -12,6 +12,8 @@ import {
   ZoomIn,
 } from "lucide-react";
 import { workSamples, nykaaPitchDeckUrl, orvanaInstagram } from "@/data";
+import { useSwipe } from "../ui/useSwipe";
+import { usePaperTurn } from "./usePaperTurn";
 import Bookshelf from "./Bookshelf";
 import FeaturedWork from "./FeaturedWork";
 import OrvanaInstagram from "./OrvanaInstagram";
@@ -39,8 +41,11 @@ export default function Gallery({ slug }: { slug?: string }) {
     if (index !== null) preview.current?.closest("dialog")?.scrollTo(0, 0);
   }, [index]);
   const active = index === null ? null : items[index];
+  const { flip, sheet, reset } = usePaperTurn();
+  const swipe = useSwipe(move);
   function move(offset: number) {
-    if (index === null) return;
+    if (index === null || items.length < 2) return;
+    flip(items[index], offset);
     const next = (index + offset + items.length) % items.length;
     setIndex(next);
     if (isFeatured) setFeatured(next);
@@ -212,7 +217,10 @@ export default function Gallery({ slug }: { slug?: string }) {
           if (event.key === "ArrowLeft") move(-1);
         }}
         open={!!active}
-        onClose={() => setIndex(null)}
+        onClose={() => {
+          reset();
+          setIndex(null);
+        }}
         maxWidth="max-w-3xl"
       >
         {active && index !== null && (
@@ -222,30 +230,34 @@ export default function Gallery({ slug }: { slug?: string }) {
                 {index + 1} / {items.length} · {active.format}
               </small>
               <h3>{active.title}</h3>
-              {active.video ? (
-                <video
-                  controls
-                  playsInline
-                  src={active.video}
-                  poster={active.image}
-                  aria-label={active.title}
-                />
-              ) : active.post ? (
-                <blockquote>
-                  <q>{active.post.question}</q>
-                  <p>
-                    {active.post.views} views · {active.post.comments} comments
-                  </p>
-                </blockquote>
-              ) : (
-                <a
-                  href={active.href ?? active.image}
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  <img src={active.image} alt={active.title} />
-                </a>
-              )}
+              <div className="sample-media" {...(active.video ? {} : swipe)}>
+                {active.video ? (
+                  <video
+                    controls
+                    playsInline
+                    src={active.video}
+                    poster={active.image}
+                    aria-label={active.title}
+                  />
+                ) : active.post ? (
+                  <blockquote>
+                    <q>{active.post.question}</q>
+                    <p>
+                      {active.post.views} views · {active.post.comments}{" "}
+                      comments
+                    </p>
+                  </blockquote>
+                ) : (
+                  <a
+                    href={active.href ?? active.image}
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    <img src={active.image} alt={active.title} />
+                  </a>
+                )}
+                {sheet}
+              </div>
               {active.stats && <p className="sample-stats">{active.stats}</p>}
               {active.result && (
                 <a href={active.result} target="_blank" rel="noreferrer">

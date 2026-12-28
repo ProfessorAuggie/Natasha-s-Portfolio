@@ -87,3 +87,10 @@ GSAP while leaving native scrolling and the full grid available. The header
 returns on upward scroll or keyboard focus. Use the reader tools on each
 case for saving and copying its canonical URL. Retain the full text below
 the campaign navigation and never add measured outcomes to proposals.
+
+## Work sample transitions
+
+Keep the current artwork and its controls interactive during the 540ms page
+turn. Only the outgoing sheet rotates, hinged on the left for next and on
+the right for previous. Use a poster when leaving video. Keep native player
+gestures intact. Skip the sheet entirely when paused or motion is reduced.

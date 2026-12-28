@@ -40,3 +40,4 @@ See HANDOFF.md for current verification steps and Git history for earlier work.
 - [x] Codex · 2026-12-27 · main — Add drawing, press, cursor, reveal, navigation, theme, portrait and disclosure interactions with keyboard and reduced-motion fallbacks.
 - [x] Codex · 2026-12-27 · main — Keep animated stats accessible, prioritize recruiter actions and improve the mobile hero and slider.
 - [x] Codex · 2026-12-27 · main — Size the comparison handle to its full width. Keep optional captures in test-results.
+- [x] Codex · 2026-12-28 · main — Add directional paper turns to featured briefs and enlarged work samples. Cover keyboard navigation, wraparound, video and reduced motion in the browser tests.

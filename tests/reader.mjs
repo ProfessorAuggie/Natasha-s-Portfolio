@@ -119,6 +119,34 @@ try {
   await page.waitForFunction(() => scrollY > 100);
   await page.locator(".motion-toggle").click();
   await page.waitForSelector("html:not(.paused)");
+  await page.goto("/#creative");
+  await page.waitForFunction(() =>
+    document.querySelector("time")?.textContent.includes(":"),
+  );
+  // Hold the sheet while checking direction, including the wrap to the last sample.
+  const hold = await page.addStyleTag({
+    content: ".paper-leaf { animation-play-state: paused !important }",
+  });
+  await click("Previous brief");
+  const leaf = page.locator(".showcase-art .paper-leaf");
+  assert.equal(await leaf.getAttribute("data-backward"), "true");
+  assert.equal(
+    await leaf.evaluate((el) => getComputedStyle(el).animationName),
+    "turn-sheet",
+  );
+  await page.locator(".showcase-art").click();
+  await modal.waitFor();
+  await page.keyboard.press("ArrowRight");
+  await modal.locator("video").waitFor();
+  assert.equal(
+    await modal.locator(".paper-leaf").getAttribute("data-backward"),
+    "false",
+  );
+  await page.keyboard.press("ArrowLeft");
+  assert.equal(await modal.locator("video").count(), 0);
+  await hold.evaluate((el) => el.remove());
+  await modal.locator(".paper-leaf").waitFor({ state: "detached" });
+  await close();
   assert.deepEqual(errors, []);
   console.log("Reader checks passed");
 } finally {

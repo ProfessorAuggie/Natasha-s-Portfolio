@@ -433,9 +433,11 @@ try {
       "/work/nykaa",
     );
     await click("Previous brief");
+    assert.equal(await page.locator(".paper-leaf").count(), 0);
     await page.locator(".showcase-art").click();
     await page.locator(".sample-view blockquote").waitFor();
     await click("Next sample");
+    assert.equal(await page.locator(".paper-leaf").count(), 0);
     await page.keyboard.press("Escape");
     assert.equal(
       await page.locator(".showcase-copy a").getAttribute("href"),

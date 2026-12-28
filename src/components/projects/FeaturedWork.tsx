@@ -9,6 +9,7 @@ import {
   Play,
   ZoomIn,
 } from "lucide-react";
+import { briefSizes, usePaperTurn } from "./usePaperTurn";
 import type { WorkSample } from "@/data";
 
 type Props = {
@@ -21,8 +22,13 @@ type Props = {
 export default function FeaturedWork({ items, selected, select, open }: Props) {
   const item = items[selected];
   const touch = useRef<{ x: number; y: number; time: number } | null>(null);
+  const { flip, sheet } = usePaperTurn(true);
+  function choose(index: number, direction = index - selected) {
+    flip(item, direction);
+    select(index);
+  }
   const step = (offset: number) =>
-    select((selected + offset + items.length) % items.length);
+    choose((selected + offset + items.length) % items.length, offset);
   const position = (i: number) => String(i + 1).padStart(2, "0");
   return (
     <div
@@ -37,7 +43,7 @@ export default function FeaturedWork({ items, selected, select, open }: Props) {
             <button
               key={title}
               aria-pressed={i === selected}
-              onClick={() => select(i)}
+              onClick={() => choose(i)}
             >
               <span className="micro">{position(i)}</span>
               {featured?.goal}
@@ -48,7 +54,7 @@ export default function FeaturedWork({ items, selected, select, open }: Props) {
         <select
           aria-label="Choose a marketing goal"
           value={selected}
-          onChange={(e) => select(Number(e.target.value))}
+          onChange={(e) => choose(Number(e.target.value))}
         >
           {items.map(({ featured, title }, i) => (
             <option key={title} value={i}>
@@ -110,7 +116,7 @@ export default function FeaturedWork({ items, selected, select, open }: Props) {
             onClick={open}
             aria-label={"Preview " + item.title}
           >
-            <span key={item.title}>
+            <span className="brief-art" key={item.title}>
               {item.post ? (
                 <q>{item.post.question}</q>
               ) : (
@@ -118,12 +124,13 @@ export default function FeaturedWork({ items, selected, select, open }: Props) {
                   <Image
                     src={item.image}
                     fill
-                    sizes="(min-width: 1050px) 27vw, (min-width: 740px) 50vw, 84vw"
+                    sizes={briefSizes}
                     alt={item.title}
                   />
                 )
               )}
             </span>
+            {sheet}
             {item.video ? <Play aria-hidden /> : <ZoomIn aria-hidden />}
           </button>
           <div key={item.title} className="showcase-copy">

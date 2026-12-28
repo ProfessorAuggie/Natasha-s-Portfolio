@@ -315,3 +315,11 @@ reader checks passed, including mobile contact and all project images.
 Inspected two palettes and reviewed the revised chart and recruiter actions.
 Fixed the overflow found at 280px by giving the divider its own handle width.
 Diagnostic captures are now local only. Next verify all CI checks on main.
+
+2026-12-28 · Codex · main — Added directional paper turns to the featured
+briefs and shared sample viewer. Image and text previews also accept swipes.
+Video keeps native controls. Lint, typecheck, production build, internal
+links, reader, Chromium with axe, Firefox and WebKit passed locally. One
+Chromium renderer crash after closing the Reel did not recur on rerun or
+during 16 rapid open and close cycles. Inspected the turn at 375px and
+1280px. No physical device test. Next verify Vercel and CI after push.
