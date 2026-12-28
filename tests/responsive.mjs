@@ -3,6 +3,7 @@ import { firefox, webkit } from "playwright";
 
 const screens = [
   [320, 568],
+  [360, 800],
   [390, 844],
   [568, 320],
   [679, 900],

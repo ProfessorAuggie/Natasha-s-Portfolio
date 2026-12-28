@@ -19,6 +19,10 @@ background. Keep the theme variables in
 
 ## Navigation and accessibility
 
+- Keep the floating return arrow in the desktop gutter. At 1220px and
+  below, show the arrow beside the name in the header after scrolling
+  and provide a Back to top link after each case study.
+- Reserve space for sticky dialog headers when scrolling to focused links.
 - Offer a theme switch on the homepage and every case study. Restore the
   saved choice before first paint. Keep the résumé sheet white in both modes.
 - The intro is skippable. Skip it for deep links and reduced motion. Keep the
@@ -34,6 +38,10 @@ background. Keep the theme variables in
 
 ## Layout
 
+- Apply typewriter parallax only in the two-column hero (780px and up).
+  Keep the pixel cat inside the left margin on wide screens and below
+  the footer links at 1280px and below. Limit Orvana thumbnail zoom to
+  fine pointers with hover and motion enabled.
 - Place a responsive three-stat Results number strip below Projects (217.8K,
   433, 5×) with the Grafiti and Ziply AI comparison triggers underneath.
   Each card links to its case study. Each question opens a comparison

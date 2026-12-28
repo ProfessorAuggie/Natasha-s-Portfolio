@@ -6,7 +6,6 @@ import { useMagneticButtons } from "@/components/motion/useMagneticButtons";
 import Intro from "./Intro";
 import SmoothScroll from "@/components/motion/SmoothScroll";
 import ScrollEffects from "@/components/motion/ScrollEffects";
-import PixelCat from "@/components/motion/PixelCat";
 import Hero from "./Hero";
 
 export default function InteractiveShell({
@@ -33,7 +32,6 @@ export default function InteractiveShell({
         <Hero resume={() => setResumeOpen(true)} />
         {children}
       </main>
-      <PixelCat />
       <ResumeDialog open={resumeOpen} onClose={() => setResumeOpen(false)}>
         {resumePreview}
       </ResumeDialog>

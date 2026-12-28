@@ -1,6 +1,6 @@
 "use client";
 import { useState } from "react";
-import { Command, Menu, Pause, Play } from "lucide-react";
+import { ArrowUp, Command, Menu, Pause, Play } from "lucide-react";
 import { motion, useScroll, useSpring } from "framer-motion";
 import { modules, profile } from "@/data";
 import ThemeToggle from "@/components/ui/ThemeToggle";
@@ -34,9 +34,14 @@ export default function SiteHeader({
           style={{ scaleX: progress }}
         />
         <div className="frame">
-          <a className="brand" href="#main">
+          <a
+            className="brand"
+            href="#main"
+            aria-label={profile.name + " · Back to top"}
+          >
             <span className="sigil" aria-hidden="true" />
             {profile.name}
+            <ArrowUp className="brand-up" size={17} aria-hidden />
           </a>
           <nav aria-label="Primary" id="navbar">
             {modules.map(([id, , label]) => (

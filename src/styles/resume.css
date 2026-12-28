@@ -2,7 +2,6 @@
 dialog:has(.resume-tools) {
   background: #fff;
   border: 0;
-  scroll-padding-top: 5rem;
 }
 dialog header:has(.resume-tools) {
   padding: 0.45rem clamp(0.5rem, 2vw, 1.25rem);

@@ -406,3 +406,15 @@ Updated documentation, navigation and tests. The full npm check, reader,
 Chromium with axe, Firefox and WebKit passed locally. Reviewed both palettes
 at 280, 390, 768 and 1440px and tested keyboard and touch disclosure.
 Next verify the Vercel homepage, five case links and hosted checks.
+
+2026-12-28 · Codex · main — Checked the production build at 360×800 and
+1440×900 in both themes. Kept typewriter parallax in the two-column layout
+and moved the cat and return controls out of the content area. Reserved
+space for sticky headers when scrolling dialogs. Restricted Orvana image
+zoom to fine hover pointers with motion enabled. Updated browser tests.
+The production check, reader tests, Chromium with axe and Firefox and
+WebKit at 11 sizes passed. All 24 page, theme and size combinations passed
+layout and asset checks. Internal links passed. Of 15 external URLs, 14
+returned HTTP 200 after redirects. LinkedIn blocked the automated profile
+request with HTTP 999, so the supplied URL remains unchanged. Next verify
+hosted checks and Vercel. Check the profile in a signed-in browser.

@@ -144,7 +144,8 @@ try {
   await page.getByRole("slider").press("End");
   await click("View doodle");
   assert.equal(await page.getByRole("slider").inputValue(), "0");
-  await click("Return to top");
+  await page.locator(".topbar .brand-up").waitFor();
+  await page.locator(".topbar .brand").click();
   await page.waitForFunction(() => scrollY === 0);
   await page.locator(".intro .primary").click();
   await modal.locator("select").selectOption("Freelance project");
@@ -184,6 +185,18 @@ try {
   await page.locator(".theme-toggle").press("Tab");
   await page.waitForTimeout(600);
   await capture("light");
+  await page.setViewportSize({ width: 360, height: 800 });
+  await page.locator(".overview-link").evaluate((link) =>
+    window.scrollTo({
+      top: link.getBoundingClientRect().top + scrollY - 145,
+      behavior: "instant",
+    }),
+  );
+  await page.waitForTimeout(650);
+  const recruiter = await page.locator(".overview-link").boundingBox();
+  const illustration = await page.locator(".typewriter").boundingBox();
+  assert.ok(illustration.y >= recruiter.y + recruiter.height);
+  await page.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
   await page.locator(".motion-toggle").click();
   await page.waitForSelector("html.paused");
   await page.mouse.wheel(0, 700);

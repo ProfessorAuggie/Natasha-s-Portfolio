@@ -132,6 +132,7 @@ dialog {
   color: var(--ink);
   border-radius: var(--radius);
   overscroll-behavior: contain;
+  scroll-padding-top: 5rem;
 }
 dialog header {
   z-index: 2;

@@ -6,6 +6,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { revealHeadings } from "./scroll/headings";
 import {
   animateHero,
+  animateTypewriter,
   animateAbout,
   animateGallery,
   animateDisclosures,
@@ -20,6 +21,7 @@ export default function ScrollEffects({ paused }: { paused: boolean }) {
   useEffect(() => {
     if (paused) return;
     const media = gsap.matchMedia();
+    media.add(motionAllowed + " and (min-width: 780px)", animateTypewriter);
     media.add(motionAllowed, () => {
       animateHero();
       const restoreHeadings = revealHeadings();

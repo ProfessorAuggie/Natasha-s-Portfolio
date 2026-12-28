@@ -2,7 +2,6 @@ import gsap from "gsap";
 export function animateHero() {
   const hero = document.querySelector<HTMLElement>(".hero");
   const heroHeading = document.querySelector<HTMLElement>(".hero h1");
-  const heroCard = document.querySelector<HTMLElement>(".typewriter");
   if (hero && heroHeading) {
     gsap.to(heroHeading, {
       y: -48,
@@ -17,6 +16,12 @@ export function animateHero() {
       },
     });
   }
+}
+
+// The illustration can move independently only in the two-column hero.
+export function animateTypewriter() {
+  const hero = document.querySelector<HTMLElement>(".hero");
+  const heroCard = document.querySelector<HTMLElement>(".typewriter");
   if (hero && heroCard) {
     gsap.to(heroCard, {
       y: -86,

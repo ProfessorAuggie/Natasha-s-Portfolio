@@ -419,9 +419,14 @@
   background-size: 235% auto;
   background-position: 0% 0%;
 }
-.gallery .ig-post-card:is(:hover, :focus-visible) .ig-card-media img,
-.gallery .ig-post-card:is(:hover, :focus-visible) .ig-card-media .ig-crop-bg {
-  transform: scale(1.035);
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  html:not(.paused)
+    .gallery
+    .ig-post-card:hover
+    .ig-card-media
+    :is(img, .ig-crop-bg) {
+    transform: scale(1.035);
+  }
 }
 .ig-card-icons {
   display: flex;

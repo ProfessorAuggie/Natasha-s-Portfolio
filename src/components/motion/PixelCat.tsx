@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useRef, useState } from "react";
+import { type CSSProperties, useEffect, useRef, useState } from "react";
 
 export default function PixelCat() {
   const [state, setState] = useState<"idle" | "walk">("idle");
@@ -55,7 +55,7 @@ export default function PixelCat() {
       data-state={state}
       data-dir={direction}
       aria-hidden="true"
-      style={{ transform: `translate3d(${offset.toFixed(1)}px, 0, 0)` }}
+      style={{ "--walk": `${offset.toFixed(1)}px` } as CSSProperties}
     >
       <svg
         viewBox="0 0 18 14"

@@ -92,15 +92,16 @@
   gap: 0.45rem 0;
 }
 
-/* Pixel cat fixed near bottom, never blocks clicks */
+/* The cat walks in the left gutter or in a reserved strip under the footer. */
 .pixel-cat {
   position: fixed;
-  left: 16px;
+  left: 8px;
   bottom: 10px;
   z-index: 20;
   pointer-events: none;
   color: var(--ink);
   opacity: 0.85;
+  transform: translateX(min(var(--walk), max(5vw, 50vw - 640px) - 60px));
   transition: transform 0.18s ease-out;
   will-change: transform;
 }
@@ -161,9 +162,14 @@
     transform: rotate(7deg);
   }
 }
-@media (max-width: 640px) {
+@media (max-width: 1280px) {
+  footer.frame {
+    position: relative;
+  }
   .pixel-cat {
-    left: 10px;
+    position: absolute;
+    transform: translateX(var(--walk));
+    left: 0;
     bottom: 6px;
     opacity: 0.72;
   }

@@ -238,6 +238,49 @@ try {
               ],
         );
       }
+      for (const width of [360, 1440]) {
+        await page.setViewportSize({
+          width,
+          height: width === 360 ? 800 : 900,
+        });
+        await page.evaluate(() => scrollTo(0, document.body.scrollHeight));
+        const topLink = page.locator(
+          width === 1440
+            ? ".return-top"
+            : route === "/"
+              ? "footer a"
+              : ".case-top",
+        );
+        assert.ok(
+          await page.evaluate(
+            () => document.documentElement.scrollWidth <= innerWidth,
+          ),
+          route + " " + mode + " at " + width,
+        );
+        // Short desktop cases can end before the floating arrow appears.
+        if (
+          width === 1440 &&
+          (await page.evaluate(() => scrollY <= innerHeight * 0.8))
+        ) {
+          await page.evaluate(() => scrollTo(0, 0));
+          continue;
+        }
+        await topLink.waitFor();
+        assert.equal(
+          await page.locator(".return-top").isVisible(),
+          width === 1440,
+        );
+        if (width === 1440) {
+          const button = await topLink.boundingBox();
+          const content = await page
+            .locator(route === "/" ? "footer" : ".file")
+            .boundingBox();
+          assert.ok(button.x >= content.x + content.width);
+        }
+        await topLink.click();
+        await page.waitForFunction(() => scrollY === 0);
+      }
+      await page.setViewportSize({ width: 2560, height: 850 });
       const issues = await page.evaluate(async () =>
         (await window.axe.run()).violations.map(({ id, nodes }) => [
           id,

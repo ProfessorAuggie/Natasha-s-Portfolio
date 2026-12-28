@@ -2,7 +2,7 @@
   position: fixed;
   z-index: 21;
   bottom: max(1rem, env(safe-area-inset-bottom));
-  right: 1rem;
+  right: min(1rem, 1vw);
   width: 44px;
   height: 44px;
   display: grid;
@@ -11,6 +11,33 @@
   background: var(--bg);
   border: 1px solid var(--edge);
   border-radius: 50%;
+}
+.brand-up,
+.case-top {
+  display: none;
+}
+/* Keep floating controls in the page gutters. Where space is tight,
+   use the header link and the end of the case study instead. */
+@media (max-width: 1220px) {
+  .return-top {
+    display: none;
+  }
+  .topbar .brand {
+    min-height: 44px;
+  }
+  body:has(.return-top) .brand-up {
+    display: block;
+    margin-left: 0.35rem;
+    color: var(--accent-text);
+  }
+  .case-top {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    min-height: 44px;
+    width: fit-content;
+    margin-left: auto;
+  }
 }
 .return-top:hover {
   color: var(--on-accent);

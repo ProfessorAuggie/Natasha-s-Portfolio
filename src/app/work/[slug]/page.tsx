@@ -89,6 +89,9 @@ export default async function Case(props: Props) {
             </Link>
           ))}
       </nav>
+      <a className="case-top" href="#main">
+        Back to top ↑
+      </a>
     </main>
   );
 }

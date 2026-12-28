@@ -19,7 +19,7 @@ Switch the typewriter between Reddit, Email and LinkedIn by tapping a channel or
 
 Homepage sections follow the order: **Hero → Projects → Results → About → Work samples → Experience → Marketing Insights → Skills → Contact**, matching the header navigation.
 
-- **Smooth scroll & scroll choreography** live in `src/components/motion/` and `src/styles/scroll-motion.css`: Lenis inertia scrolling with `#anchor` support, hero heading/typewriter parallax and light blur, scroll-linked word reveals on section headings, an accent skills ticker below Projects, rolling result figures (`217.8K`, `433`, `5×`), gentle reveals from **About** through the **Footer**, soft hover highlights on **Experience** and **Marketing Insights** rows, and a fixed non-blocking pixel cat that walks with scroll direction and idles when stopped.
+- **Smooth scroll & scroll choreography** live in `src/components/motion/` and `src/styles/scroll-motion.css`: Lenis inertia scrolling with `#anchor` support, hero heading parallax and light blur, typewriter parallax in the two-column layout, scroll-linked word reveals on section headings, an accent skills ticker below Projects, rolling result figures (`217.8K`, `433`, `5×`), gentle reveals from **About** through the **Footer**, soft hover highlights on **Experience** and **Marketing Insights** rows, and a pixel cat that walks in the desktop margin or below the footer links on smaller screens.
 - Every effect respects `prefers-reduced-motion` and the header Pause motion toggle. Server HTML stays readable if JavaScript is unavailable.
 - **Experience** shows the four recent roles as full expandable disclosures and the four earlier campus/internship roles as compact one-line expandable rows with their full descriptions. **Marketing Insights** displays Market research, Content audit and Marketing insight.
 
@@ -96,7 +96,7 @@ CHROMIUM_PATH=/usr/bin/google-chrome npm run test:browser
 | --- | --- |
 | `npm run test:reader` | Recruiter mode, downloads, project links, galleries, theme, motion and sharing metadata |
 | `npm test` | Chromium at 21 widths, axe accessibility, keyboard and touch navigation, media and dialogs |
-| `npm run test:responsive` | All six pages in Firefox and WebKit at ten viewport sizes |
+| `npm run test:responsive` | All six pages in Firefox and WebKit at 11 viewport sizes, including 360px and 1440px |
 
 `TEST_URL` defaults to `http://localhost:3000`. Set `CAPTURE=1` for reader screenshots in the ignored `test-results/` directory. Run `npm audit` for dependency advisories.
 

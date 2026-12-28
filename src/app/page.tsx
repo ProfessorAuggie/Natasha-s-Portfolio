@@ -11,6 +11,7 @@ import {
 import CareerTimeline from "@/components/home/CareerTimeline";
 import Skills from "@/components/home/Skills";
 import Impact from "@/components/home/Impact";
+import PixelCat from "@/components/motion/PixelCat";
 import SkillsTicker from "@/components/motion/SkillsTicker";
 import LocalTime from "@/components/home/LocalTime";
 import Gallery from "@/components/gallery/Gallery";
@@ -43,6 +44,7 @@ export default function HomePage() {
           {profile.location} · <LocalTime />
         </span>
         <a href="#main">Back to top ↑</a>
+        <PixelCat />
       </footer>
     </>
   );
