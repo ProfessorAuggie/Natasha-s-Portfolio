@@ -350,3 +350,9 @@ WhatsApp-style HTML without JS, the legacy redirect and both JPEG paths.
 Next verify hosted browser suites and fetch the public homepage and card
 after deployment. WhatsApp controls cache refresh and cannot be tested
 directly here.
+
+2026-12-28 · Codex · main — Updated the shared homepage description in
+`src/data.ts` and the writing guidance in DESIGN.md. Kept the portrait,
+page title, URL and project evidence unchanged. Lint, typecheck, build,
+internal links and Chromium reader tests passed locally. Next verify the
+live description and hosted checks. Messaging apps set their own refresh timing.

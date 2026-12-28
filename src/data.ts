@@ -503,7 +503,8 @@ export const results = [
 ] as const;
 export const shareCard = {
   title: profile.name + " | Marketing Portfolio",
-  description: `How I grew Ziply AI’s LinkedIn audience ${results[1].metrics[0].value} and earned ${results[0].metrics[0].value} views from two Reddit posts for Grafiti.`,
+  description:
+    "I’m Natasha. I go down internet rabbit holes and come back with campaign ideas.",
 };
 
 export const arsenal = [

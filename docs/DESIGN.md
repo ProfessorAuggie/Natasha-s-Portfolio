@@ -98,6 +98,7 @@ gestures intact. Skip the sheet entirely when paused or motion is reduced.
 ## Homepage sharing
 
 Use the existing portrait, a two-line name, a compact role and orange
-ink marks on cream. Keep the metrics in the preview description so the
-image stays readable at chat width. Check the 1200 × 630 JPEG on a narrow
+ink marks on cream. Keep the preview description short, playful and in
+Natasha’s voice. Save client names and metrics for the work itself.
+Check the 1200 × 630 JPEG on a narrow
 screen after changing the name, role or portrait. Keep project cards distinct.
