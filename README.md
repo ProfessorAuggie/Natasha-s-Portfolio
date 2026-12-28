@@ -47,7 +47,7 @@ Use `@/` for imports across features under `src/`, `@preview/` for the homepage 
 
 ## Update the résumé
 
-Edit [resume/resume.tex](resume/resume.tex) and commit to `main`. The **Publish résumé** workflow generates a PDF with pdfLaTeX and a responsive HTML preview with Pandoc. GitHub verifies and commits both files before Vercel publishes them. A failed compilation leaves the previous versions in place. Check the workflow log if the PDF does not update.
+Edit [resume/resume.tex](resume/resume.tex) and commit to `main`. The [Publish résumé](.github/workflows/resume.yml) workflow runs for edits to the LaTeX file or its build script on `main`. It generates a PDF with pdfLaTeX and a responsive HTML preview with Pandoc. GitHub verifies and commits both files before Vercel publishes them. A failed compilation leaves the previous versions in place. This requires GitHub Actions to be allowed to push to `main`. Check the workflow log if the PDF does not update. You can rerun it from the Actions tab on `main`.
 
 The reader uses the generated `resume/preview.html` so phone browsers can display text immediately. Edit the LaTeX source only. PDF links, the command palette and both presentation formats use `/natasha-pandey-resume.pdf`. Keep that address stable. The site copy and slides are separately authored, so update them when a job or figure changes. The repository is public. Include only contact information intended for publication.
 

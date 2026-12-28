@@ -20,9 +20,7 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
-      - run: npm run typecheck
-      - run: npm run build
-      - run: npm run links:internal
+      - run: npm run check
       - if: github.event_name != 'push'
         run: npm run links
       - name: Install responsive test browsers
@@ -34,8 +32,4 @@ jobs:
           trap 'kill "$server"' EXIT
           curl --retry 10 --retry-connrefused --fail --silent --output /dev/null http://localhost:3000/
           export CHROMIUM_PATH=/usr/bin/google-chrome
-          node tests/reader.mjs
-          npm test
-          npm run test:responsive
-      - if: always()
-        run: npm run lint
+          npm run test:browser

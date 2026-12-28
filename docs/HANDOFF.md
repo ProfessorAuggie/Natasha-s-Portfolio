@@ -389,3 +389,11 @@ The full check, reader, Firefox and WebKit passed. A local Chromium renderer
 crashed after the mobile video closed. The full suite passed with software
 video decoding. Static page comparisons still matched on all six routes.
 Next verify hosted CI and Vercel, then reconcile résumé publishing.
+
+2026-12-28 · Codex · main — Portfolio CI uses the same check and browser
+scripts as local development. Restored the documented résumé workflow for
+changes to resume.tex or its build script on main. It can also run manually.
+Parsed both workflows, syntax-checked their shell commands and tested the
+résumé build step in isolation. A test edit reached both the PDF and HTML.
+The published files are unchanged. Next verify hosted checks and Vercel.
+The résumé push step requires Actions write access and awaits a real edit.

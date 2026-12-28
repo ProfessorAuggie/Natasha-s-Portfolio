@@ -49,3 +49,4 @@ See HANDOFF.md for current verification steps and Git history for earlier work.
 - [x] Codex · 2026-12-28 · main — Publish a single lightweight homepage JPEG, remove the old image aliases and verify retired paths, unique metadata and the current image in the reader suite.
 - [x] Codex · 2026-12-28 · main — Separate navigation, gallery, résumé and motion modules, simplify route composition, group editable content and consolidate project lookup. Compare all six rendered pages with the original build.
 - [x] Codex · 2026-12-28 · main — Add Node and editor conventions, one-command production checks and tests for project, slide and media references. Verify Chromium, Firefox and WebKit locally.
+- [x] Codex · 2026-12-28 · main — Align CI with local checks and restore a main-only résumé build for LaTeX edits. Check both formats with an isolated test edit.
