@@ -821,8 +821,10 @@ try {
     "1",
   );
   await page.click('[aria-label="Resume motion"]');
-  await page.click('[aria-label="Enable sound"]');
-  await page.click('[aria-label="Mute sound"]');
+  assert.equal(
+    await page.locator('.topbar button[aria-label*="sound" i]').count(),
+    0,
+  );
   await page.reload();
   await page.waitForFunction(() =>
     document.querySelector("time")?.textContent.includes(":"),

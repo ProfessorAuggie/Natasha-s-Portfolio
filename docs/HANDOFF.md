@@ -356,3 +356,10 @@ directly here.
 page title, URL and project evidence unchanged. Lint, typecheck, build,
 internal links and Chromium reader tests passed locally. Next verify the
 live description and hosted checks. Messaging apps set their own refresh timing.
+
+2026-12-28 · Codex · main — Removed the header sound toggle, its Web Audio
+handler and unused styling. Kept video controls intact. Updated the browser
+test and navigation guidance. Lint, typecheck, production build and internal
+links passed. Chromium verified the header at eight widths from 280 to
+1440px and exercised motion, theme and menu controls at 390 and 1440px.
+Next check Vercel and the full hosted browser suites.

@@ -11,7 +11,7 @@ npm ci
 npm run dev
 ```
 
-Visit http://localhost:3000. The brief introduction runs once per tab. Press any key or click to skip. Direct section links and reduced-motion preferences bypass it. Use the header assistant, mobile menu or Ctrl/Command + V to search commands. The shortcut leaves paste available in fields and dialogs. Arrow keys and Enter select a result. Escape closes the dialog. Sound starts muted. The live clock shows New Delhi time.
+Visit http://localhost:3000. The brief introduction runs once per tab. Press any key or click to skip. Direct section links and reduced-motion preferences bypass it. Use the header assistant, mobile menu or Ctrl/Command + V to search commands. The shortcut leaves paste available in fields and dialogs. Arrow keys and Enter select a result. Escape closes the dialog. The live clock shows New Delhi time.
 
 Switch the typewriter between Reddit, Email and LinkedIn by tapping a channel or swiping the illustration. Quick look opens a project summary. Browse the selected category with the arrow buttons, left and right keys, or a horizontal swipe. Escape returns to the project grid. On `/work/orvana` and inside **Work samples** (**Orvana Instagram** button), browse approved Orvana work in an Instagram-style phone view with Posts/Reels tabs, swipeable post viewer and muted-by-default vertical Reel playback.
 

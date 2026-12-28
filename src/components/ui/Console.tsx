@@ -6,8 +6,6 @@ import {
   Menu,
   Pause,
   Play,
-  Volume2,
-  VolumeX,
   Download,
 } from "lucide-react";
 import {
@@ -141,7 +139,6 @@ export default function Console({
 }) {
   const [query, search] = useState(""),
     [active, select] = useState(0),
-    [sound, mute] = useState(false),
     [currentSection, setCurrentSection] = useState<string>("");
   const { scrollYProgress } = useScroll();
   const progress = useSpring(scrollYProgress, {
@@ -149,7 +146,6 @@ export default function Console({
     damping: 32,
     restDelta: 0.001,
   });
-  const audio = useRef<AudioContext | null>(null);
   const links = useRef<(HTMLAnchorElement | null)[]>([]);
   const [reply, answer] = useState<(typeof answers)[number] | null>(null);
   const filtered = commands.filter((c) =>
@@ -219,35 +215,6 @@ export default function Console({
       window.removeEventListener("resize", schedule);
     };
   }, []);
-  useEffect(() => {
-    if (!sound) return;
-    function ping(e: MouseEvent) {
-      if (!(
-        e.target instanceof Element && e.target.closest("button,a,summary")
-      ))
-        return;
-      const ctx = audio.current;
-      if (!ctx) return;
-      const o = ctx.createOscillator(),
-        g = ctx.createGain(),
-        t = ctx.currentTime;
-      o.frequency.value = 660;
-      o.frequency.exponentialRampToValueAtTime(990, t + 0.07);
-      g.gain.value = 0.025;
-      g.gain.exponentialRampToValueAtTime(0.0001, t + 0.12);
-      o.connect(g).connect(ctx.destination);
-      o.start();
-      o.stop(t + 0.13);
-    }
-    document.addEventListener("click", ping);
-    return () => document.removeEventListener("click", ping);
-  }, [sound]);
-  useEffect(
-    () => () => {
-      audio.current?.close();
-    },
-    [],
-  );
   return (
     <>
       <a className="skip" href="#main">
@@ -283,19 +250,6 @@ export default function Console({
               onClick={() => pause(!paused)}
             >
               {paused ? <Play /> : <Pause />}
-            </button>
-            <button
-              aria-label={sound ? "Mute sound" : "Enable sound"}
-              aria-pressed={sound}
-              onClick={() => {
-                if (!sound && window.AudioContext) {
-                  audio.current ??= new AudioContext();
-                  void audio.current.resume();
-                }
-                mute(!sound);
-              }}
-            >
-              {sound ? <Volume2 /> : <VolumeX />}
             </button>
             <button
               className="key"

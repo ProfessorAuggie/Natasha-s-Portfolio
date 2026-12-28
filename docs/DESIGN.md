@@ -21,8 +21,8 @@ background. Keep the theme variables in
 
 - Offer a theme switch on the homepage and every case study. Restore the
   saved choice before first paint. Keep the résumé sheet white in both modes.
-- The intro is skippable. Skip it for deep links and reduced motion. Keep sound
-  off by default and support the pause control.
+- The intro is skippable. Skip it for deep links and reduced motion. Keep the
+  motion pause control. Audio controls belong only to video players.
 - The header assistant, mobile menu and Ctrl/Command + V open the
   same searchable dialog. Preserve paste in text fields and dialogs.
   Keep keyboard focus visible and restore it on close.

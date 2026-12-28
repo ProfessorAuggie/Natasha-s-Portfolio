@@ -99,8 +99,7 @@
   border-radius: 8px;
   color: var(--copy);
 }
-.utilities button:hover,
-.utilities [aria-pressed="true"] {
+.utilities button:hover {
   color: var(--accent-text);
 }
 .utilities svg {
