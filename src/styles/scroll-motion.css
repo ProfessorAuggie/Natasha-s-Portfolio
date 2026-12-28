@@ -1,4 +1,4 @@
-/* Scroll animation, accent ticker, horizontal projects & pixel cat styles */
+/* Scroll animation, accent ticker & pixel cat styles */
 
 .skills-ticker {
   width: 100%;
@@ -53,87 +53,7 @@
   will-change: opacity, filter;
 }
 
-/* Projects horizontal track & progress bar (desktop pinned, mobile swipe) */
-@media (min-width: 800px) and (prefers-reduced-motion: no-preference) {
-  html:not(.paused) #projects.module {
-    padding-top: 5.75rem;
-  }
-  html:not(.paused) #projects .heading {
-    margin-bottom: 1.5rem;
-  }
-  html:not(.paused) #projects .filters {
-    margin-bottom: 1.15rem;
-  }
-  html:not(.paused) .projects-scroll-track.project-grid article {
-    flex: 0 0 clamp(17.5rem, 32vw, 27rem);
-    width: clamp(17.5rem, 32vw, 27rem);
-  }
-}
-
-.projects-progress {
-  width: 100%;
-  height: 3px;
-  border-radius: 999px;
-  background: var(--line);
-  margin-top: 0.9rem;
-  margin-bottom: 2rem;
-  overflow: hidden;
-}
-.projects-progress-bar {
-  width: 100%;
-  height: 100%;
-  background: var(--accent);
-  transform-origin: left center;
-  transform: scaleX(0);
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  html:not(.paused) .projects-scroll-viewport {
-    overflow: hidden;
-    width: 100%;
-  }
-  html:not(.paused) .projects-scroll-track.project-grid {
-    display: flex;
-    flex-wrap: nowrap;
-    gap: clamp(1rem, 2vw, 1.75rem);
-    margin-bottom: 0;
-    width: max-content;
-    padding-block: 4px 10px;
-  }
-  html:not(.paused) .projects-scroll-track.project-grid article {
-    flex: 0 0 clamp(17.5rem, 34vw, 29rem);
-    width: clamp(17.5rem, 34vw, 29rem);
-  }
-}
-
-@media (max-width: 799px) and (prefers-reduced-motion: no-preference) {
-  html:not(.paused) .projects-scroll-viewport {
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    -webkit-overflow-scrolling: touch;
-    scrollbar-width: none;
-    margin-inline: -5vw;
-    padding-inline: 5vw;
-    width: calc(100% + 10vw);
-  }
-  html:not(.paused) .projects-scroll-viewport::-webkit-scrollbar {
-    display: none;
-  }
-  html:not(.paused) .projects-scroll-track.project-grid {
-    flex-direction: row;
-    padding-bottom: 10px;
-  }
-  html:not(.paused) .projects-scroll-track.project-grid article {
-    flex: 0 0 min(82vw, 22rem);
-    width: min(82vw, 22rem);
-    scroll-snap-align: start;
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
-  .projects-progress {
-    display: none;
-  }
   .ticker-track {
     animation: none;
     flex-wrap: wrap;
@@ -170,9 +90,6 @@
   flex-wrap: wrap;
   justify-content: center;
   gap: 0.45rem 0;
-}
-.paused .projects-progress {
-  display: none;
 }
 
 /* Pixel cat fixed near bottom, never blocks clicks */

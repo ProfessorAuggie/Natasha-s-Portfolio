@@ -13,7 +13,7 @@ import "@/styles/typewriter.css";
 import "@/styles/disclosures.css";
 import "@/styles/projects/base.css";
 import "@/styles/projects/featured-work.css";
-import "@/styles/projects/quick-look.css";
+import "@/styles/projects/grid.css";
 import "@/styles/projects/paper-turn.css";
 import "@/styles/projects/orvana.css";
 import "@/styles/scroll-motion.css";

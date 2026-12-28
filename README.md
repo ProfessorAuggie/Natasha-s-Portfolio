@@ -13,13 +13,13 @@ npm run dev
 
 Visit http://localhost:3000. The brief introduction runs once per tab. Press any key or click to skip. Direct section links and reduced-motion preferences bypass it. Use the header assistant, mobile menu or Ctrl/Command + V to search commands. The shortcut leaves paste available in fields and dialogs. Arrow keys and Enter select a result. Escape closes the dialog. The live clock shows New Delhi time.
 
-Switch the typewriter between Reddit, Email and LinkedIn by tapping a channel or swiping the illustration. Quick look opens a project summary. Browse the selected category with the arrow buttons, left and right keys, or a horizontal swipe. Escape returns to the project grid. On `/work/orvana` and inside **Work samples** (**Orvana Instagram** button), browse approved Orvana work in an Instagram-style phone view with Posts/Reels tabs, swipeable post viewer and muted-by-default vertical Reel playback.
+Switch the typewriter between Reddit, Email and LinkedIn by tapping a channel or swiping the illustration. Each project links straight to its case study. Open **More projects** to see Traction Layer AI and Nykaa. On `/work/orvana` and inside **Work samples** (**Orvana Instagram** button), browse approved Orvana work in an Instagram-style phone view with Posts/Reels tabs, swipeable post viewer and muted-by-default vertical Reel playback.
 
 ## Motion and sections
 
-Homepage sections follow the order: **Hero → Results → Projects → About → Work samples → Experience → Marketing Insights → Skills → Contact**, matching the header navigation.
+Homepage sections follow the order: **Hero → Projects → Results → About → Work samples → Experience → Marketing Insights → Skills → Contact**, matching the header navigation.
 
-- **Smooth scroll & scroll choreography** live in `src/components/motion/` and `src/styles/scroll-motion.css`: Lenis inertia scrolling with `#anchor` support, hero heading/typewriter parallax and light blur, scroll-linked word reveals on section headings, an accent skills ticker below the hero, rolling result figures (`217.8K`, `433`, `5×`), desktop pinned horizontal **Projects** scrolling with a progress bar (native horizontal touch swipe on mobile), gentle reveals from **About** through the **Footer**, soft hover highlights on **Experience** and **Marketing Insights** rows, and a fixed non-blocking pixel cat that walks with scroll direction and idles when stopped.
+- **Smooth scroll & scroll choreography** live in `src/components/motion/` and `src/styles/scroll-motion.css`: Lenis inertia scrolling with `#anchor` support, hero heading/typewriter parallax and light blur, scroll-linked word reveals on section headings, an accent skills ticker below Projects, rolling result figures (`217.8K`, `433`, `5×`), gentle reveals from **About** through the **Footer**, soft hover highlights on **Experience** and **Marketing Insights** rows, and a fixed non-blocking pixel cat that walks with scroll direction and idles when stopped.
 - Every effect respects `prefers-reduced-motion` and the header Pause motion toggle. Server HTML stays readable if JavaScript is unavailable.
 - **Experience** shows the four recent roles as full expandable disclosures and the four earlier campus/internship roles as compact one-line expandable rows with their full descriptions. **Marketing Insights** displays Market research, Content audit and Marketing insight.
 
@@ -33,7 +33,7 @@ The header and case studies have a sun or moon button. Dark mode is the default.
 | Routes and SEO | `src/app/` composes the homepage, case pages, metadata, sitemap and metrics endpoint. |
 | Homepage | `src/components/home/` contains the section layouts, intro, hero and recruiter view. |
 | Navigation | `src/components/navigation/` owns the header, active section and command palette. |
-| Projects | `src/lib/projects.ts` handles lookup and display order. `src/components/projects/` renders cards, case studies, charts and saved items. |
+| Projects | `src/lib/projects.ts` handles lookup and display order. `src/components/projects/` renders cards, case studies, charts and copy-link actions. |
 | Work samples | `src/components/gallery/` handles filters, featured work, page turns and the Instagram viewer. |
 | Résumé | Edit [resume/resume.tex](resume/resume.tex). `src/components/resume/` separates server-side reading from the interactive dialog. |
 | Motion | `src/components/motion/ScrollEffects.tsx` controls activation and cleanup. Section animations live under `motion/scroll/`. |
@@ -60,10 +60,10 @@ Edit [src/data.ts](src/data.ts) for website content. See [content notes](docs/CO
 - The profile object holds identity, links, SEO description, biography, education, headline, availability, contact invitation and production domain.
 - Edit `experience` to update the timeline. Each entry has an introductory body, a list of titled contributions and optional links. Set `compact: true` to display a role as a compact single-line expandable row under *Earlier roles & leadership*. All career entries and marketing insights start collapsed.
 - The gallery filter menu uses the formats in `workSamples`. Set `featured` to an object with `goal` and `decision` on a sample to include it in the brief selector. The first featured item appears initially. Visitors can switch briefs, swipe, preview an asset or open its case study. Use `/images/filename.webp` for images stored in `assets/images/`. Before development and production builds, `scripts/prepare-images.mjs` copies only the favicon, portraits and referenced samples to the ignored build directory `public/images/`. Never edit generated copies. Restart the dev server when adding images. Preserve original assets and supply meaningful labels.
-- Keep projectOrder and projectCovers in sync with the five case studies. Edit publishedWork in src/data.ts for LinkedIn and Instagram links. Serve reviewed PDF samples from `public/work-samples/`. When adding emails, remove embedded links and tracking targets from public examples and review each page for personal data.
+- The first three entries in `projectOrder` appear under the hero and the rest appear in **More projects**. Set one image path per project in `projectCovers`. Edit publishedWork in src/data.ts for LinkedIn and Instagram links. Serve reviewed PDF samples from `public/work-samples/`. When adding emails, remove embedded links and tracking targets from public examples and review each page for personal data.
 - Keep caseStudies and files keyed to the same slugs. The App Router and sitemap derive their paths from this data. Update `src/components/projects/ProjectSamples.tsx` when adding a different media format. Case navigation and detail anchors share the steps defined in `Dossier.tsx`.
 - The typewriter reads `writingSamples` in src/data.ts. Its four lines fit 21 characters each for Reddit and email, or 11 each for the shorter LinkedIn headline. Keep each result tied to that individual piece. Verify line breaks at phone sizes after editing.
-- The hero results strip reads `numberStrip` and the comparisons use `redditPosts` and `emailCampaigns` for both creative examples and metrics. Keep click rates as numeric percentages. The comparison bars show each value relative to the higher of the two.
+- The results strip reads `numberStrip` and the comparisons use `redditPosts` and `emailCampaigns` for both creative examples and metrics. Keep click rates as numeric percentages. The comparison bars show each value relative to the higher of the two.
 - The Orvana Instagram phone view and matching gallery cards read `orvanaLogo` and `orvanaInstagram` in `src/data.ts` (keeping `orvana-2.jpeg`–`orvana-5.jpeg` unpublished and omitting any invented followers, likes, comments or posts). `scripts/prepare-images.mjs` stages `orvana-logo.jpeg` alongside the referenced sample artwork.
 - Update results, outcomes and answers together. Preserve the reported nature of the results and the conceptual status of the Nykaa project. Replace missing evidence only with authorised links.
 - `profile.email` supplies the contact dialog, Gmail and Outlook compose links, the default mail app and copy button. The address stays out of the visible footer. It is still public in email links and the résumé.
@@ -94,7 +94,7 @@ CHROMIUM_PATH=/usr/bin/google-chrome npm run test:browser
 
 | Command | Coverage |
 | --- | --- |
-| `npm run test:reader` | Recruiter mode, downloads, saved projects, galleries, theme, motion and sharing metadata |
+| `npm run test:reader` | Recruiter mode, downloads, project links, galleries, theme, motion and sharing metadata |
 | `npm test` | Chromium at 21 widths, axe accessibility, keyboard and touch navigation, media and dialogs |
 | `npm run test:responsive` | All six pages in Firefox and WebKit at ten viewport sizes |
 
@@ -118,8 +118,7 @@ login-only links manually. Confirmed 404 and 410 responses fail the check.
 The 60-second overview, bookshelf, performance comparisons and share images
 use the same profile and study data as the main pages. Keep audience endpoints
 in sync with the reported LinkedIn growth. The slider reveals two snapshots.
-Its intermediate positions have no time or performance meaning. Saved projects
-use localStorage on the visitor’s device and fall back to memory if unavailable.
+Its intermediate positions have no time or performance meaning.
 
 In production, filter Vercel runtime logs for `portfolio-event` to count
 homepage and case views, Hire me, other contact clicks and résumé download

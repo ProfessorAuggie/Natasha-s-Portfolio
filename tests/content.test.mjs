@@ -49,7 +49,7 @@ test("navigation targets and sample references are valid", () => {
 
 test("each cover, post, highlight and reel has a local source", () => {
   const sources = [
-    ...Object.values(projectCovers).flat(),
+    ...Object.values(projectCovers),
     ...orvanaInstagram.highlights.map(({ cover }) => cover),
     ...orvanaInstagram.posts.map(({ image }) => image),
     ...orvanaInstagram.reels.flatMap(({ poster, video }) => [poster, video]),

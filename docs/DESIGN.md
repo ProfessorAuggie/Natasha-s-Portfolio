@@ -34,15 +34,17 @@ background. Keep the theme variables in
 
 ## Layout
 
-- Place a responsive three-stat Results number strip below the hero (217.8K,
+- Place a responsive three-stat Results number strip below Projects (217.8K,
   433, 5×) with the Grafiti and Ziply AI comparison triggers underneath.
   Each card links to its case study. Each question opens a comparison
   with a choice, a skip option, the actual figures and supporting evidence.
   Keep the New Delhi clock in the footer.
-- Order the homepage: hero, results, projects, about, work samples,
+- Order the homepage: hero, projects, results, about, work samples,
   experience, marketing insights, skills, contact. Match the header nav order.
-- Show two wide projects and three narrower ones on desktop. Collapse to two
-  columns and then one as available space shrinks.
+- Feature Ziply AI, Grafiti and Orvana immediately below the hero. Stack
+  their large covers vertically on phones, use image-and-text rows on
+  tablets and three columns on desktop. Place Traction Layer AI and Nykaa
+  inside a native More projects disclosure, closed by default.
 - Use a list of briefs on wide screens and a selector on phones for Work
   samples. Offer previous and next controls alongside touch gestures. Keep all
   samples available by format. On case pages show each post or video once and
@@ -65,8 +67,7 @@ Keep actions above the illustration on phones.
 The typewriter switches between the Grafiti question, Ziply workshop
 recap and Traction Layer newsletter headline. Allow horizontal swipes,
 manual replay and a static channel switcher with reduced motion.
-Keep direct project links alongside Quick look. Preview navigation stays
-within the active filter. Keep the Nykaa proposal clearly identified.
+Each project links directly to the full case study. Keep the Nykaa proposal clearly identified.
 
 Results use small ink illustrations. The envelope in Contact opens the
 same email options as Email me. Keep its visible wording in the accessible
@@ -81,11 +82,10 @@ paused or reduced. Disabled controls stay still.
 Keep the native cursor and add the orange marker on fine pointers only.
 Use the existing controls and the labelled range inputs as alternatives to
 dragging. Native disclosures stay readable without transition support.
-Project artwork tilts independently of the scroll track. Keep the project
-track reference current when filters replace it. Pause stops Lenis and
+Recalculate scroll positions when More projects opens or closes. Pause stops Lenis and
 GSAP while leaving native scrolling and the full grid available. The header
 returns on upward scroll or keyboard focus. Use the reader tools on each
-case for saving and copying its canonical URL. Retain the full text below
+case for copying its canonical URL. Retain the full text below
 the campaign navigation and never add measured outcomes to proposals.
 
 ## Work sample transitions

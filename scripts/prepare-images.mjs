@@ -17,7 +17,7 @@ for (const url of [
   ...orvanaInstagram.posts.map(({ image }) => image),
   ...orvanaInstagram.reels.map(({ poster }) => poster),
   ...orvanaInstagram.highlights.map(({ cover }) => cover),
-  ...Object.values(projectCovers).flat(),
+  ...Object.values(projectCovers),
   ...workSamples.flatMap(({ image, result }) => [image, result]),
 ]) {
   if (!url?.startsWith("/images/")) continue;

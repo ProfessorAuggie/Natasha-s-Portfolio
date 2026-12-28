@@ -107,17 +107,14 @@ try {
   await modal.getByText("View resume").click();
   await modal.locator(".resume-sheet").waitFor();
   await close();
-  await page.locator("#case-ziply .save-project").click();
-  await page.reload();
-  await click("Saved (1)");
-  await modal.getByRole("link", { name: "Ziply AI" }).click();
+  await page.locator("#case-ziply a").click();
   await page.waitForURL("**/work/ziply");
   await click("Copy link");
   assert.equal(
     await page.evaluate(() => navigator.clipboard.readText()),
     "https://natashapandey.vercel.app/work/ziply",
   );
-  await page.locator(".study-actions .save-project").click();
+  assert.equal(await page.locator(".study-actions button").count(), 1);
   await page.getByText("04 Results").click();
   await page.waitForURL("**/work/ziply#step-impact");
   await click("Clicks");

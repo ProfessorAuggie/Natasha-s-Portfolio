@@ -144,8 +144,8 @@ try {
           ),
         [
           "hero",
-          "impact",
           "projects",
+          "impact",
           "about",
           "creative",
           "experience",
@@ -159,8 +159,8 @@ try {
           .locator("#navbar a")
           .evaluateAll((links) => links.map((link) => link.hash)),
         [
-          "#impact",
           "#projects",
+          "#impact",
           "#about",
           "#creative",
           "#experience",
@@ -506,44 +506,36 @@ try {
     await page.locator("#search").fill("projects");
     await page.keyboard.press("Enter");
     await page.waitForURL("**/#projects");
-    await click("B2B");
-    const quick = page.locator("#case-ziply .quick-look");
-    await quick.click();
-    const project = page.locator("dialog[open] .quick-story");
-    await project.waitFor();
+    const featured = page.locator("#case-studies > .project-grid a");
+    assert.deepEqual(
+      await featured.evaluateAll((links) => links.map((link) => link.pathname)),
+      ["/work/ziply", "/work/grafiti", "/work/orvana"],
+    );
+    assert.equal(
+      await page
+        .locator("#projects button, .save-project, .quick-look")
+        .count(),
+      0,
+    );
+    const more = page.locator("#projects summary");
+    assert.equal(await more.innerText(), "More projects");
+    assert.equal(await page.locator("#projects article:visible").count(), 3);
+    await more.press("Enter");
+    assert.deepEqual(
+      await page
+        .locator("#projects details a")
+        .evaluateAll((links) => links.map((link) => link.pathname)),
+      ["/work/traction-layer", "/work/nykaa"],
+    );
+    assert.equal(await page.locator("#projects article:visible").count(), 5);
     assert.deepEqual(
       await page.evaluate(async () =>
-        (await window.axe.run("dialog[open]")).violations.map((v) => v.id),
+        (await window.axe.run("#projects")).violations.map((v) => v.id),
       ),
       [],
     );
-    await page.keyboard.press("ArrowLeft");
-    assert.equal(await project.locator("h3").textContent(), "Grafiti");
-    await click("Next project");
-    assert.equal(
-      await project.locator("a").getAttribute("href"),
-      "/work/ziply",
-    );
-    await page.keyboard.press("ArrowRight");
-    assert.equal(
-      await project.locator("h3").textContent(),
-      "Traction Layer AI",
-    );
-    await page.keyboard.press("Escape");
-    assert.ok(await quick.evaluate((el) => document.activeElement === el));
-    await click("Brand Commerce");
-    assert.equal(await page.locator("#projects article").count(), 1);
-    await click("Concept Campaign");
-    assert.equal(
-      await page.locator("#case-nykaa a").getAttribute("href"),
-      "/work/nykaa",
-    );
-    await page.locator("#case-nykaa .quick-look").click();
-    assert.equal(await page.locator(".project-pager").count(), 0);
-    assert.match(await project.textContent(), /Campaign proposal/);
-    await page.keyboard.press("Escape");
-    await click("All");
-    assert.equal(await page.locator(".project-grid article").count(), 5);
+    await more.press("Space");
+    assert.equal(await page.locator("#projects article:visible").count(), 3);
     await click("View doodle");
     await page
       .locator("figure img")
@@ -646,7 +638,6 @@ try {
       await page.locator("#tools h3").innerText(),
       "Audience & search",
     );
-    await click("B2B");
     assert.match(
       await page.locator("#experience details").nth(1).textContent(),
       /January 2026 – September 2026.*Freelance Marketing.*Orvana Collection/s,
@@ -759,12 +750,20 @@ try {
   await phone
     .locator('.writing-switch [aria-pressed="true"]', { hasText: "Email" })
     .waitFor();
-  await phone.locator("#case-ziply .quick-look").tap();
-  await dialog.locator(".quick-art").waitFor();
-  await swipe(dialog.locator(".quick-art"), -1);
-  await dialog.locator("h3", { hasText: "Traction Layer AI" }).waitFor();
-  await dialog.getByRole("button", { name: "Close modal" }).tap();
-  await dialog.waitFor({ state: "detached", timeout: 3000 });
+  const phoneCards = await phone
+    .locator("#case-studies > .project-grid article")
+    .evaluateAll((cards) =>
+      cards.map((card) => card.getBoundingClientRect().toJSON()),
+    );
+  assert.equal(phoneCards.length, 3);
+  for (const [index, card] of phoneCards.entries()) {
+    assert.ok(card.width >= 280);
+    if (index) assert.ok(card.top > phoneCards[index - 1].bottom);
+  }
+  await phone.locator("#projects summary").tap();
+  await phone.locator("#case-nykaa a").waitFor();
+  await phone.locator("#projects summary").tap();
+  await phone.locator("#case-nykaa a").waitFor({ state: "hidden" });
   await touch.detach();
   await phone.locator("#contact .primary").tap();
   await dialog.locator(".email-options").waitFor();

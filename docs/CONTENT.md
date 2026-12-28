@@ -41,9 +41,10 @@ a concept. Suggested follow-ups are ideas for future work.
 
 The hero includes one Grafiti question, the Ziply workshop recap excerpt
 and the Traction Layer newsletter headline. Its badges report performance of
-those individual pieces. Quick look uses the project brief, strategy and
-outcome, with just the LinkedIn growth figure for Ziply. Keep the full
-campaign report on the case page.
+those individual pieces. The homepage features the Ziply shortlist creative,
+Grafiti’s two published Reddit posts and Orvana’s textile photo. Use
+`projectOrder` and `projectCovers` in `src/data.ts` to manage those links.
+Keep the full campaign report on the case page.
 
 
 ## Portfolio downloads

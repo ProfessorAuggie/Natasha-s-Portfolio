@@ -82,12 +82,33 @@ for (const engine of [firefox, webkit]) {
           );
           assert.ok((await preview.locator(".resume-sheet h3").count()) > 0);
           await preview.getByRole("button", { name: "Close modal" }).click();
-          const intro = await page.locator(".hero .intro").boundingBox();
+          const projects = await page
+            .locator(".hero + #projects")
+            .boundingBox();
           const impact = await page.locator("#impact").boundingBox();
           assert.ok(
-            impact.y >= intro.y + intro.height - 1,
-            "Hero overlap at " + width,
+            impact.y >= projects.y + projects.height - 1,
+            "Projects overlap results at " + width,
           );
+          const covers = await page
+            .locator("#case-studies > .project-grid img")
+            .evaluateAll((images) =>
+              images.map((img) => img.getBoundingClientRect().toJSON()),
+            );
+          assert.equal(covers.length, 3);
+          for (const [index, cover] of covers.entries()) {
+            if (width < 760) {
+              assert.ok(
+                cover.width > width * 0.85 && cover.height > width * 0.75,
+              );
+              if (index) assert.ok(cover.top > covers[index - 1].bottom);
+            } else if (width < 960) {
+              assert.ok(cover.width > width * 0.38);
+              if (index) assert.ok(cover.top > covers[index - 1].bottom);
+            } else {
+              assert.equal(cover.y, covers[0].y);
+            }
+          }
         }
       }
     }

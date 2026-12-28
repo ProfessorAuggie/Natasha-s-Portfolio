@@ -46,7 +46,7 @@ function ripple(event: PointerEvent) {
 function reveal(event: Event) {
   const image = event.target;
   if (!(image instanceof HTMLImageElement) || !image.naturalWidth) return;
-  if (!image.closest(".cover, .sample-art, .showcase-art, .quick-art")) return;
+  if (!image.closest(".cover, .sample-art, .showcase-art")) return;
   image.dataset.loaded = "true";
 }
 

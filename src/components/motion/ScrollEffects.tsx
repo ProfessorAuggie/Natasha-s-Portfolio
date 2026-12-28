@@ -4,7 +4,6 @@ import { useEffect } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { revealHeadings } from "./scroll/headings";
-import { pinProjects } from "./scroll/projects";
 import {
   animateHero,
   animateAbout,
@@ -29,9 +28,15 @@ export default function ScrollEffects({ paused }: { paused: boolean }) {
       animateDisclosures();
       animateSkills();
       animateContact();
-      return restoreHeadings;
+      // Expanding the additional projects moves every later scroll trigger.
+      const more = document.querySelector(".more-projects");
+      const refresh = () => ScrollTrigger.refresh();
+      more?.addEventListener("toggle", refresh);
+      return () => {
+        more?.removeEventListener("toggle", refresh);
+        restoreHeadings();
+      };
     });
-    media.add(`(min-width: 800px) and ${motionAllowed}`, pinProjects);
     return () => {
       media.revert();
     };

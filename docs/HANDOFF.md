@@ -397,3 +397,12 @@ Parsed both workflows, syntax-checked their shell commands and tested the
 résumé build step in isolation. A test edit reached both the PDF and HTML.
 The published files are unchanged. Next verify hosted checks and Vercel.
 The résumé push step requires Actions write access and awaits a real edit.
+
+2026-12-28 · Codex · main — Projects now follows the hero. The first three
+items in projectOrder are featured. More projects opens the other cases.
+Removed project pinning and swiping, saving, project filters and Quick look.
+Retained the work sample format selector, results, sharing and theme controls.
+Updated documentation, navigation and tests. The full npm check, reader,
+Chromium with axe, Firefox and WebKit passed locally. Reviewed both palettes
+at 280, 390, 768 and 1440px and tested keyboard and touch disclosure.
+Next verify the Vercel homepage, five case links and hosted checks.

@@ -10,6 +10,8 @@ import {
 } from "@/components/home/Sections";
 import CareerTimeline from "@/components/home/CareerTimeline";
 import Skills from "@/components/home/Skills";
+import Impact from "@/components/home/Impact";
+import SkillsTicker from "@/components/motion/SkillsTicker";
 import LocalTime from "@/components/home/LocalTime";
 import Gallery from "@/components/gallery/Gallery";
 import ResumePreview from "@/components/resume/ResumePreview";
@@ -23,6 +25,8 @@ export default function HomePage() {
       <ProfileSchema />
       <InteractiveShell resumePreview={<ResumePreview />}>
         <Projects />
+        <SkillsTicker />
+        <Impact />
         <About />
         <Gallery />
         <Section id="experience">

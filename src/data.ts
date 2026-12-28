@@ -46,8 +46,8 @@ export const shareCard = {
 // Site navigation, intro and assistant
 export const projectLabel = "Projects";
 export const modules = [
-  ["impact", "Results", "Results"],
   ["projects", projectLabel, "Projects"],
+  ["impact", "Results", "Results"],
   ["about", "About Me", "About"],
   ["creative", "Work samples", "Samples"],
   ["experience", "Experience", "Experience"],
@@ -478,7 +478,6 @@ const files = {
     role: "Reddit Content & Community Marketing",
     challenge:
       "Start organic conversations in statistics communities where product promotion would feel out of place.",
-    group: "B2B",
     research:
       "I identified relevant subreddits and explored recurring interests in probability, statistics and data analysis.",
     strategy:
@@ -490,7 +489,6 @@ const files = {
     role: "Marketing Executive",
     challenge:
       "Explain how buyers find brands through AI search and what marketing teams can do about gaps in visibility.",
-    group: "B2B",
     research:
       "I generated reports in Ziply’s AI visibility platform, researched buyer prompts and identified topics missing from existing content. I applied the same process to Grafiti and Traction Layer.",
     strategy:
@@ -502,7 +500,6 @@ const files = {
     role: "Content Marketing & Creative Communication",
     challenge:
       "Make complex infrastructure concepts accessible to business readers while keeping the technical details accurate.",
-    group: "B2B",
     research:
       "I researched infrastructure trends, AI visibility gaps and the questions engineering teams and data centre operators ask about running models.",
     strategy:
@@ -514,7 +511,6 @@ const files = {
     role: "Freelance Marketing & Content Strategist (Part-Time)",
     challenge:
       "Show the craft behind each collection and give online shoppers a reason to visit the Princeton boutique.",
-    group: "Brand Commerce",
     research:
       "I worked with the founder to identify which collection details, seasonal offers and boutique stories belonged in the content calendar.",
     strategy:
@@ -523,7 +519,6 @@ const files = {
       "Instagram posts, Reels, captions, email campaigns, Shopify product copy and shoot briefs.",
   },
   nykaa: {
-    group: "Concept Campaign",
     research:
       "Gen Z trend research, social listening and competitor review informed the proposal.",
     strategy:
@@ -537,22 +532,23 @@ export const dossiers = caseStudies.map((study) => ({
   ...study,
   ...files[study.slug],
   highlight: study.slug === "ziply" ? ziplyGrowth : study.outcome,
-  brief: study.slug === "nykaa" ? study.context : files[study.slug].challenge,
 }));
 
 const art = (id: string) => `/images/${id}.webp`;
 export const projectCovers = {
-  ziply: [art("shortlist"), art("announcement")],
-  "traction-layer": [art("ai-request"), art("inference")],
-  grafiti: [],
-  orvana: [art("textile"), art("sale")],
-  nykaa: [nykaaCampaign.image],
-} satisfies Record<ProjectSlug, string[]>;
+  ziply: art("shortlist"),
+  grafiti: art("reddit"),
+  orvana: art("textile"),
+  "traction-layer": art("ai-request"),
+  nykaa: nykaaCampaign.image,
+} satisfies Record<ProjectSlug, string>;
+
+// The first three appear directly below the hero. The rest open under More projects.
 export const projectOrder = [
   "ziply",
-  "traction-layer",
   "grafiti",
   "orvana",
+  "traction-layer",
   "nykaa",
 ] as const satisfies readonly ProjectSlug[];
 

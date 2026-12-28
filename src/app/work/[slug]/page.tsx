@@ -8,7 +8,7 @@ import ThemeToggle from "@/components/ui/ThemeToggle";
 import Gallery from "@/components/gallery/Gallery";
 import OrvanaInstagram from "@/components/gallery/OrvanaInstagram";
 import Performance from "@/components/projects/Performance";
-import { Save, Share } from "@/components/projects/ReadingList";
+import { Share } from "@/components/projects/Share";
 import { Dossier } from "@/components/projects/Dossier";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -58,7 +58,6 @@ export default async function Case(props: Props) {
       </p>
       <h1>{study.title}</h1>
       <div className="study-actions">
-        <Save slug={study.slug} />
         <Share slug={study.slug} />
       </div>
       <Dossier study={study} />
