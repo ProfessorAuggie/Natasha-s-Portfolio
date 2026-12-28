@@ -103,7 +103,7 @@ This checks all six routes in Firefox and WebKit at ten viewport sizes, verifyin
 
 Import the repository root and select Next.js with Node 22 or 24. Use the committed vercel.json settings for npm ci, npm run build and .next. Clear any dashboard overrides pointing at Vite, dist or public. No environment variables are required. For a different domain update profile.site and the links embedded in the résumé.
 
-The production branch is main. Pushes can deploy automatically. Read AGENTS.md and docs before changes. Check GitHub Actions and the Vercel commit status, then verify the homepage, /work/ziply, /opengraph-image, /icon.svg, /robots.txt and /sitemap.xml on the production domain.
+The production branch is main. Pushes can deploy automatically. Read AGENTS.md and docs before changes. Check GitHub Actions and the Vercel commit status, then verify the homepage and its advertised Open Graph image, /work/ziply, /icon.svg, /robots.txt and /sitemap.xml on the production domain.
 
 ### Link checks
 

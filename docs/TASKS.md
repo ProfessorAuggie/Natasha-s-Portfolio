@@ -46,3 +46,4 @@ See HANDOFF.md for current verification steps and Git history for earlier work.
 - [x] Codex · 2026-12-28 · main — Use only the root URL for sharing. Move card and metadata into `portfolio link preview`, version the JPEG and test the homepage without JavaScript and the old links.
 - [x] Codex · 2026-12-28 · main — Introduce Natasha in the homepage link preview with a playful line about research and campaign ideas. Keep client results in the portfolio.
 - [x] Codex · 2026-12-28 · main — Remove the header sound button and click tones. Preserve Reel audio controls and check mobile and desktop navigation.
+- [x] Codex · 2026-12-28 · main — Publish a single lightweight homepage JPEG, remove the old image aliases and verify retired paths, unique metadata and the current image in the reader suite.

@@ -16,4 +16,6 @@
 - Keep the homepage as the single portfolio sharing URL. Redirect the former
   sharing path to the homepage. The `portfolio link preview` folder owns the
   card and metadata. Version the JPEG filename when its inputs change so
-  crawlers that revisit the homepage can fetch fresh artwork.
+  crawlers that revisit the homepage can fetch fresh artwork. Generate only
+  the current static JPEG and reject retired filenames. Keep the project
+  previews separate from the homepage card.

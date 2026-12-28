@@ -189,7 +189,7 @@ export default async function Preview() {
 
   // Compress the rendered card once at build time for messaging apps.
   const jpeg = await sharp(await card.arrayBuffer())
-    .jpeg({ quality: 92, chromaSubsampling: "4:4:4" })
+    .jpeg({ quality: 82, chromaSubsampling: "4:2:0" })
     .toBuffer();
   return new Response(new Uint8Array(jpeg), {
     headers: { "Content-Type": contentType },

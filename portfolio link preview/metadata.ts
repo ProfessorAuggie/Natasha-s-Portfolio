@@ -14,7 +14,8 @@ const version = createHash("sha256")
   .update(JSON.stringify(shareCard))
   .digest("hex")
   .slice(0, 12);
-const image = new URL(`/natasha-pandey-${version}.jpg`, profile.site);
+export const previewFilename = `natasha-pandey-${version}.jpg`;
+const image = new URL(`/preview/${previewFilename}`, profile.site);
 
 export const portfolioMetadata: Metadata = {
   ...shareCard,

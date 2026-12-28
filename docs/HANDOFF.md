@@ -363,3 +363,12 @@ test and navigation guidance. Lint, typecheck, production build and internal
 links passed. Chromium verified the header at eight widths from 280 to
 1440px and exercised motion, theme and menu controls at 390 and 1440px.
 Next check Vercel and the full hosted browser suites.
+
+2026-12-28 · Codex · main — Removed the generic homepage image route and
+wildcard JPEG rewrite. Only the current homepage JPEG is built under
+`/preview/`. The existing portfolio URL, portrait, introduction and individual
+project cards remain. Lint, typecheck, build, internal links and Chromium
+reader checks passed. Verified HTTP 404 for old JPEG names and the former
+image route. Inspected the compressed 1200 × 630 card. Next check production
+and hosted tests. Third-party caches and existing messages are outside
+the site’s control.

@@ -36,7 +36,7 @@ try {
   const card = new URL(await meta("og:image"));
   assert.equal(card.protocol, "https:");
   assert.equal(card.origin, "https://natashapandey.vercel.app");
-  assert.match(card.pathname, /^\/natasha-pandey-[a-f0-9]{12}\.jpg$/);
+  assert.match(card.pathname, /^\/preview\/natasha-pandey-[a-f0-9]{12}\.jpg$/);
   assert.equal(card.search, "");
   assert.equal(await meta("og:image:secure_url"), card.href);
   assert.equal(new URL(await meta("og:url")).href, card.origin + "/");
@@ -47,7 +47,7 @@ try {
   assert.equal(preview.status(), 200);
   assert.equal(preview.headers()["content-type"], "image/jpeg");
   const bytes = await preview.body();
-  assert.ok(bytes.length < 300_000, "Keep the homepage share card lightweight");
+  assert.ok(bytes.length < 100_000, "Keep the homepage share card lightweight");
   const { width, height, format } = await sharp(bytes).metadata();
   assert.equal(format, "jpeg");
   assert.equal(width, 1200);
@@ -58,11 +58,16 @@ try {
   const legacy = await page.request.get("/portfolio", { maxRedirects: 0 });
   assert.equal(legacy.status(), 308);
   assert.equal(new URL(legacy.headers().location, page.url()).href, page.url());
-  const original = await page.request.get("/natasha-pandey-portfolio.jpg", {
-    maxRedirects: 0,
-  });
-  assert.equal(original.status(), 200);
-  assert.deepEqual(await original.body(), bytes);
+  for (const retired of [
+    "/opengraph-image",
+    "/natasha-pandey-portfolio.jpg",
+    "/natasha-pandey-f2d9bf41df73.jpg",
+    "/natasha-pandey-9482ab9742b6.jpg",
+    "/preview/natasha-pandey-000000000000.jpg",
+  ]) {
+    const response = await page.request.get(retired, { maxRedirects: 0 });
+    assert.equal(response.status(), 404, retired);
+  }
 
   // A messaging crawler should see the same card in plain HTML.
   const share = await browser.newPage({
@@ -82,12 +87,19 @@ try {
     ['meta[name="twitter:image"]', "content", card.href],
     ['meta[name="description"]', "content", await meta("og:description")],
   ]) {
-    const value = await share.locator("head " + selector).getAttribute(attr);
+    const tag = share.locator("head " + selector);
+    assert.equal(await tag.count(), 1, selector);
+    const value = await tag.getAttribute(attr);
     assert.equal(
       expected === card.origin + "/" ? new URL(value).href : value,
       expected,
     );
   }
+  const crawlerImage = await share.request.get(card.pathname, {
+    maxRedirects: 0,
+  });
+  assert.equal(crawlerImage.status(), 200);
+  assert.deepEqual(await crawlerImage.body(), bytes);
   await share.close();
   await click("Recruiter mode");
   await modal.getByText("Ziply AI", { exact: false }).first().waitFor();

@@ -665,7 +665,6 @@ try {
     "/work-samples/secure-llm.pdf",
     "/work-samples/seo-tools.pdf",
     "/icon.svg",
-    "/opengraph-image",
     "/images/icon.svg",
     "/work-samples/ai-request.webp",
     "/robots.txt",
