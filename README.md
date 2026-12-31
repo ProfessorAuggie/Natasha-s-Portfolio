@@ -13,7 +13,7 @@ npm run dev
 
 Visit http://localhost:3000. The brief introduction runs once per tab. Press any key or click to skip. Direct section links and reduced-motion preferences bypass it. Use the header assistant, mobile menu or Ctrl/Command + V to search commands. The shortcut leaves paste available in fields and dialogs. Arrow keys and Enter select a result. Escape closes the dialog. The live clock shows New Delhi time.
 
-Switch the typewriter between Reddit, Email and LinkedIn by tapping a channel or swiping the illustration. Each project links straight to its case study. Open **More projects** to see Traction Layer AI and Nykaa. On `/work/orvana` and inside **Work samples** (**Orvana Instagram** button), browse approved Orvana work in an Instagram-style phone view with Posts/Reels tabs, swipeable post viewer and muted-by-default vertical Reel playback.
+Switch the typewriter between Reddit, Email and LinkedIn by tapping a channel or swiping the illustration. Each project links straight to its case study. Open **More projects** to see Grafiti and Nykaa. On `/work/orvana` and inside **Work samples** (**Orvana Instagram** button), browse approved Orvana work in an Instagram-style phone view with Posts/Reels tabs, swipeable post viewer and muted-by-default vertical Reel playback.
 
 ## Motion and sections
 

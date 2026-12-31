@@ -52,3 +52,4 @@ See HANDOFF.md for current verification steps and Git history for earlier work.
 - [x] Codex · 2026-12-28 · main — Align CI with local checks and restore a main-only résumé build for LaTeX edits. Check both formats with an isolated test edit.
 - [x] Codex · 2026-12-28 · main — Lead with Ziply AI, Grafiti and Orvana below the hero. Stack full-width cards on phones, group the other cases in More projects, and remove project filters, saving and Quick look.
 - [x] Codex · 2026-12-28 · main — Audit all six pages at 360px and 1440px in both themes. Keep the typewriter, cat, return controls and Orvana thumbnails clear of nearby content. Verify dialogs and links, and add browser regression checks.
+- [x] Codex · 2026-12-31 · main — Feature Traction Layer AI between Ziply AI and Orvana Collection. Move Grafiti beside Nykaa in More projects and update the browser assertions.

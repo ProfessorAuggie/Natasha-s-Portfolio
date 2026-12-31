@@ -49,9 +49,9 @@ background. Keep the theme variables in
   Keep the New Delhi clock in the footer.
 - Order the homepage: hero, projects, results, about, work samples,
   experience, marketing insights, skills, contact. Match the header nav order.
-- Feature Ziply AI, Grafiti and Orvana immediately below the hero. Stack
+- Feature Ziply AI, Traction Layer AI and Orvana immediately below the hero. Stack
   their large covers vertically on phones, use image-and-text rows on
-  tablets and three columns on desktop. Place Traction Layer AI and Nykaa
+  tablets and three columns on desktop. Place Grafiti and Nykaa
   inside a native More projects disclosure, closed by default.
 - Use a list of briefs on wide screens and a selector on phones for Work
   samples. Offer previous and next controls alongside touch gestures. Keep all

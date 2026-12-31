@@ -418,3 +418,13 @@ layout and asset checks. Internal links passed. Of 15 external URLs, 14
 returned HTTP 200 after redirects. LinkedIn blocked the automated profile
 request with HTTP 999, so the supplied URL remains unchanged. Next verify
 hosted checks and Vercel. Check the profile in a signed-in browser.
+
+2026-12-31 · Codex · main — Swapped Traction Layer AI and Grafiti in
+projectOrder. Recruiter mode follows the same order. Left the hero,
+results, artwork and case study URLs unchanged. The production check
+passed. Verified both cards with touch at 360px and mouse at 1440px
+in both themes.
+Reader and Chromium with axe passed using software video decoding after
+a renderer crash on Reel close. Firefox and WebKit passed 11 sizes on
+all six pages using local browser libraries. No physical devices tested.
+No local blockers. Next verify the deployed order and case links.

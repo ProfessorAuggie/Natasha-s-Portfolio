@@ -552,7 +552,7 @@ try {
     const featured = page.locator("#case-studies > .project-grid a");
     assert.deepEqual(
       await featured.evaluateAll((links) => links.map((link) => link.pathname)),
-      ["/work/ziply", "/work/grafiti", "/work/orvana"],
+      ["/work/ziply", "/work/traction-layer", "/work/orvana"],
     );
     assert.equal(
       await page
@@ -568,7 +568,7 @@ try {
       await page
         .locator("#projects details a")
         .evaluateAll((links) => links.map((link) => link.pathname)),
-      ["/work/traction-layer", "/work/nykaa"],
+      ["/work/grafiti", "/work/nykaa"],
     );
     assert.equal(await page.locator("#projects article:visible").count(), 5);
     assert.deepEqual(

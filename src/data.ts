@@ -546,9 +546,9 @@ export const projectCovers = {
 // The first three appear directly below the hero. The rest open under More projects.
 export const projectOrder = [
   "ziply",
-  "grafiti",
-  "orvana",
   "traction-layer",
+  "orvana",
+  "grafiti",
   "nykaa",
 ] as const satisfies readonly ProjectSlug[];
 
